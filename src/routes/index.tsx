@@ -42,7 +42,7 @@ function Index() {
         <SectionHead eyebrow={t.features.eyebrow} title={t.features.title} subtitle={t.features.subtitle} />
         <div className="mx-auto mt-14 grid max-w-7xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {t.features.items.map((f, i) => {
-            const Icon = featureIcons[i];
+            const Icon = featureIcons[i % featureIcons.length]!;
             return (
               <article key={i} className="card-elegant p-6">
                 <Icon className="h-7 w-7 text-navy" strokeWidth={1.5} />
@@ -90,7 +90,7 @@ function Index() {
         <SectionHead eyebrow={t.vendors.eyebrow} title={t.vendors.title} subtitle={t.vendors.subtitle} />
         <div className="mx-auto mt-12 grid max-w-4xl grid-cols-2 gap-4 md:grid-cols-4">
           {t.vendors.cats.map((c, i) => {
-            const Icon = vendorIcons[i];
+            const Icon = vendorIcons[i % vendorIcons.length]!;
             return (
               <div key={c} className="card-elegant flex flex-col items-center gap-3 p-6 text-center">
                 <Icon className="h-7 w-7 text-gold" strokeWidth={1.5} />
