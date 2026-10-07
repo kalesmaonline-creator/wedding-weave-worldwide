@@ -76,7 +76,7 @@ function Index() {
                     </li>
                   ))}
                 </ul>
-                <Link to="/auth" search={{ plan: ["free", "standard", "premium"][i] }} className={`mt-8 py-3 text-center ${featured ? "btn-gold" : "btn-outline-navy"}`}>
+                <Link to="/auth" search={{ plan: ["free", "standard", "premium"][i] ?? "free" }} className={`mt-8 py-3 text-center ${featured ? "btn-gold" : "btn-outline-navy"}`}>
                   {p.cta}
                 </Link>
               </div>
