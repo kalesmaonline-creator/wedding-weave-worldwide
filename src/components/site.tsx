@@ -84,7 +84,7 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
             </Link>
           ))}
           <LanguageSwitcher light={overlay} />
-          <Link to="/auth" className="btn-gold px-5 py-2.5 text-sm">{t.nav.getStarted}</Link>
+          <Link to="/auth" className="btn-gold px-5 py-2.5 text-sm">{session ? t.auth.account : t.nav.getStarted}</Link>
         </nav>
       </div>
     </header>
