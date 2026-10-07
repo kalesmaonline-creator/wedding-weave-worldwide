@@ -54,7 +54,7 @@ const en = {
     submitIn: "Sign in", submitUp: "Create account", switchToUp: "No account yet? Create one", switchToIn: "Already have an account? Sign in",
     welcome: "Welcome to Kalesma", sub: "Plan every detail of your big day in one place.",
     invalidEmail: "Please enter a valid email", shortPw: "Password must be at least 6 characters", nameReq: "Please enter your name",
-    soon: "Accounts are coming soon. We saved your request and will contact you at", back: "Back to home",
+    checkEmail: "Almost done! We sent a confirmation link to", signedIn: "You are signed in as", logout: "Sign out", account: "My account", save: "Save", saved: "Saved", badLogin: "Wrong email or password", exists: "This email is already registered", unconfirmed: "Please confirm your email first", genericErr: "Something went wrong. Please try again", loading: "Please wait…", soon: "Accounts are coming soon. We saved your request and will contact you at", back: "Back to home",
   },
   rsvp: {
     invited: "You are invited to the wedding of", date: "Saturday, 12 June 2027", ceremony: "Ceremony", reception: "Reception",
@@ -130,7 +130,7 @@ const el: Dict = {
     submitIn: "Σύνδεση", submitUp: "Δημιουργία λογαριασμού", switchToUp: "Δεν έχετε λογαριασμό; Δημιουργήστε έναν", switchToIn: "Έχετε ήδη λογαριασμό; Συνδεθείτε",
     welcome: "Καλώς ήρθατε στο Kalesma", sub: "Οργανώστε κάθε λεπτομέρεια της μεγάλης σας μέρας σε ένα μέρος.",
     invalidEmail: "Εισάγετε ένα έγκυρο email", shortPw: "Ο κωδικός πρέπει να έχει τουλάχιστον 6 χαρακτήρες", nameReq: "Εισάγετε το όνομά σας",
-    soon: "Οι λογαριασμοί έρχονται σύντομα. Καταχωρήσαμε το αίτημά σας και θα επικοινωνήσουμε στο", back: "Επιστροφή στην αρχική",
+    checkEmail: "Σχεδόν έτοιμο! Στείλαμε σύνδεσμο επιβεβαίωσης στο", signedIn: "Έχετε συνδεθεί ως", logout: "Αποσύνδεση", account: "Ο λογαριασμός μου", save: "Αποθήκευση", saved: "Αποθηκεύτηκε", badLogin: "Λάθος email ή κωδικός", exists: "Αυτό το email είναι ήδη εγγεγραμμένο", unconfirmed: "Επιβεβαιώστε πρώτα το email σας", genericErr: "Κάτι πήγε στραβά. Δοκιμάστε ξανά", loading: "Παρακαλώ περιμένετε…", soon: "Οι λογαριασμοί έρχονται σύντομα. Καταχωρήσαμε το αίτημά σας και θα επικοινωνήσουμε στο", back: "Επιστροφή στην αρχική",
   },
   rsvp: {
     invited: "Σας προσκαλούμε στον γάμο των", date: "Σάββατο, 12 Ιουνίου 2027", ceremony: "Τελετή", reception: "Δεξίωση",
@@ -205,7 +205,7 @@ const it: Dict = {
     submitIn: "Accedi", submitUp: "Crea account", switchToUp: "Non hai un account? Creane uno", switchToIn: "Hai già un account? Accedi",
     welcome: "Benvenuti su Kalesma", sub: "Organizza ogni dettaglio del tuo grande giorno in un unico posto.",
     invalidEmail: "Inserisci un'email valida", shortPw: "La password deve avere almeno 6 caratteri", nameReq: "Inserisci il tuo nome",
-    soon: "Gli account arriveranno presto. Abbiamo registrato la tua richiesta e ti contatteremo a", back: "Torna alla home",
+    checkEmail: "Quasi fatto! Abbiamo inviato un link di conferma a", signedIn: "Hai effettuato l'accesso come", logout: "Esci", account: "Il mio account", save: "Salva", saved: "Salvato", badLogin: "Email o password errati", exists: "Questa email è già registrata", unconfirmed: "Conferma prima la tua email", genericErr: "Qualcosa è andato storto. Riprova", loading: "Attendere…", soon: "Gli account arriveranno presto. Abbiamo registrato la tua richiesta e ti contatteremo a", back: "Torna alla home",
   },
   rsvp: {
     invited: "Siete invitati al matrimonio di", date: "Sabato 12 giugno 2027", ceremony: "Cerimonia", reception: "Ricevimento",
