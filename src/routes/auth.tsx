@@ -1,8 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { z } from "zod";
 import { PageShell } from "@/components/site";
 import { useI18n } from "@/lib/i18n";
+import { useSession } from "@/lib/auth";
+import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/auth")({
   validateSearch: (s: Record<string, unknown>): { plan?: string } => (typeof s["plan"] === "string" ? { plan: s["plan"] } : {}),
@@ -12,6 +14,8 @@ export const Route = createFileRoute("/auth")({
       { name: "description", content: "Sign in or create your Kalesma account to start planning your wedding." },
       { property: "og:title", content: "Sign in — Kalesma" },
       { property: "og:description", content: "Create your Kalesma account and plan every detail of your wedding." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: AuthPage,
@@ -19,12 +23,73 @@ export const Route = createFileRoute("/auth")({
 
 function AuthPage() {
   const { t } = useI18n();
+  const { session, ready } = useSession();
+  return (
+    <PageShell>
+      <div className="mx-auto max-w-md px-6 py-20">
+        <div className="card-elegant p-8">
+          {!ready ? (
+            <p className="text-center text-muted-foreground">{t.auth.loading}</p>
+          ) : session ? (
+            <AccountPanel userId={session.user.id} email={session.user.email ?? ""} />
+          ) : (
+            <AuthForm />
+          )}
+        </div>
+      </div>
+    </PageShell>
+  );
+}
+
+function AccountPanel({ userId, email }: { userId: string; email: string }) {
+  const { t } = useI18n();
+  const [name, setName] = useState("");
+  const [status, setStatus] = useState<"" | "saving" | "saved" | "error">("");
+
+  useEffect(() => {
+    supabase.from("profiles").select("full_name").eq("id", userId).maybeSingle().then(({ data }) => {
+      if (data?.full_name) setName(data.full_name);
+    });
+  }, [userId]);
+
+  const save = async (e: FormEvent) => {
+    e.preventDefault();
+    setStatus("saving");
+    const { error } = await supabase.from("profiles").upsert({ id: userId, full_name: name.trim().slice(0, 100), email, updated_at: new Date().toISOString() });
+    setStatus(error ? "error" : "saved");
+  };
+
+  return (
+    <div>
+      <h1 className="text-center font-display text-3xl text-foreground">{t.auth.account}</h1>
+      <p className="mt-2 text-center text-sm text-muted-foreground">{t.auth.signedIn} <strong className="text-foreground">{email}</strong></p>
+      <form onSubmit={save} className="mt-8 space-y-4">
+        <label className="block">
+          <span className="text-sm text-foreground">{t.auth.name}</span>
+          <input value={name} onChange={(e) => { setName(e.target.value); setStatus(""); }} className="input-elegant mt-1" maxLength={100} />
+        </label>
+        <button type="submit" disabled={status === "saving"} className="btn-gold w-full py-3">
+          {status === "saving" ? t.auth.loading : status === "saved" ? t.auth.saved : t.auth.save}
+        </button>
+        {status === "error" && <p className="text-center text-xs text-destructive">{t.auth.genericErr}</p>}
+      </form>
+      <button type="button" onClick={() => supabase.auth.signOut()} className="mt-4 w-full rounded-md border py-3 text-sm text-foreground hover:bg-muted">
+        {t.auth.logout}
+      </button>
+      <Link to="/" className="mt-4 block text-center text-sm text-muted-foreground hover:text-foreground">{t.auth.back}</Link>
+    </div>
+  );
+}
+
+function AuthForm() {
+  const { t } = useI18n();
   const [mode, setMode] = useState<"in" | "up">("up");
   const [form, setForm] = useState({ name: "", email: "", password: "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [done, setDone] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [sentTo, setSentTo] = useState<string | null>(null);
 
-  const submit = (e: FormEvent) => {
+  const submit = async (e: FormEvent) => {
     e.preventDefault();
     const schema = z.object({
       name: mode === "up" ? z.string().trim().min(1, t.auth.nameReq).max(100) : z.string().optional(),
@@ -39,7 +104,33 @@ function AuthPage() {
       return;
     }
     setErrors({});
-    setDone(true);
+    setBusy(true);
+    const email = form.email.trim();
+    try {
+      if (mode === "up") {
+        const { data, error } = await supabase.auth.signUp({
+          email,
+          password: form.password,
+          options: { emailRedirectTo: `${window.location.origin}/auth`, data: { full_name: form.name.trim() } },
+        });
+        if (error) throw error;
+        if (data.user && data.user.identities?.length === 0) setErrors({ form: t.auth.exists });
+        else if (!data.session) setSentTo(email);
+      } else {
+        const { error } = await supabase.auth.signInWithPassword({ email, password: form.password });
+        if (error) throw error;
+      }
+    } catch (err) {
+      const msg = err instanceof Error ? err.message.toLowerCase() : "";
+      setErrors({
+        form: msg.includes("invalid login") ? t.auth.badLogin
+          : msg.includes("not confirmed") ? t.auth.unconfirmed
+          : msg.includes("already") ? t.auth.exists
+          : t.auth.genericErr,
+      });
+    } finally {
+      setBusy(false);
+    }
   };
 
   const field = (key: "name" | "email" | "password", label: string, type = "text") => (
@@ -57,29 +148,28 @@ function AuthPage() {
   );
 
   return (
-    <PageShell>
-      <div className="mx-auto max-w-md px-6 py-20">
-        <div className="card-elegant p-8">
-          <h1 className="text-center font-display text-3xl text-foreground">{t.auth.welcome}</h1>
-          <p className="mt-2 text-center text-sm text-muted-foreground">{t.auth.sub}</p>
-          {done ? (
-            <div className="mt-8 text-center">
-              <p className="text-foreground">{t.auth.soon} <strong>{form.email}</strong>.</p>
-              <Link to="/" className="btn-gold mt-6 inline-block px-6 py-3">{t.auth.back}</Link>
-            </div>
-          ) : (
-            <form onSubmit={submit} className="mt-8 space-y-4" noValidate>
-              {mode === "up" && field("name", t.auth.name)}
-              {field("email", t.auth.email, "email")}
-              {field("password", t.auth.password, "password")}
-              <button type="submit" className="btn-gold w-full py-3">{mode === "up" ? t.auth.submitUp : t.auth.submitIn}</button>
-              <button type="button" onClick={() => { setMode(mode === "up" ? "in" : "up"); setErrors({}); }} className="w-full text-sm text-muted-foreground hover:text-foreground">
-                {mode === "up" ? t.auth.switchToIn : t.auth.switchToUp}
-              </button>
-            </form>
-          )}
+    <>
+      <h1 className="text-center font-display text-3xl text-foreground">{t.auth.welcome}</h1>
+      <p className="mt-2 text-center text-sm text-muted-foreground">{t.auth.sub}</p>
+      {sentTo ? (
+        <div className="mt-8 text-center">
+          <p className="text-foreground">{t.auth.checkEmail} <strong>{sentTo}</strong>.</p>
+          <Link to="/" className="btn-gold mt-6 inline-block px-6 py-3">{t.auth.back}</Link>
         </div>
-      </div>
-    </PageShell>
+      ) : (
+        <form onSubmit={submit} className="mt-8 space-y-4" noValidate>
+          {mode === "up" && field("name", t.auth.name)}
+          {field("email", t.auth.email, "email")}
+          {field("password", t.auth.password, "password")}
+          {errors["form"] && <p className="text-center text-sm text-destructive">{errors["form"]}</p>}
+          <button type="submit" disabled={busy} className="btn-gold w-full py-3">
+            {busy ? t.auth.loading : mode === "up" ? t.auth.submitUp : t.auth.submitIn}
+          </button>
+          <button type="button" onClick={() => { setMode(mode === "up" ? "in" : "up"); setErrors({}); }} className="w-full text-sm text-muted-foreground hover:text-foreground">
+            {mode === "up" ? t.auth.switchToIn : t.auth.switchToUp}
+          </button>
+        </form>
+      )}
+    </>
   );
 }

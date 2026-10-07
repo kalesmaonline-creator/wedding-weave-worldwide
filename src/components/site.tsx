@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Check, Globe, Heart } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { LANGS, useI18n } from "@/lib/i18n";
+import { useSession } from "@/lib/auth";
 
 export function Logo({ light = false, tagline = true }: { light?: boolean; tagline?: boolean }) {
   const { t } = useI18n();
@@ -68,6 +69,7 @@ export function LanguageSwitcher({ light = false }: { light?: boolean }) {
 
 export function Header({ overlay = false }: { overlay?: boolean }) {
   const { t } = useI18n();
+  const { session } = useSession();
   const links = [
     { hash: "features", label: t.nav.features },
     { hash: "pricing", label: t.nav.pricing },
@@ -84,7 +86,7 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
             </Link>
           ))}
           <LanguageSwitcher light={overlay} />
-          <Link to="/auth" className="btn-gold px-5 py-2.5 text-sm">{t.nav.getStarted}</Link>
+          <Link to="/auth" className="btn-gold px-5 py-2.5 text-sm">{session ? t.auth.account : t.nav.getStarted}</Link>
         </nav>
       </div>
     </header>
