@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Armchair, Camera, ClipboardList, Landmark, MapPin, Mail, Sparkles, Check, Music, UtensilsCrossed, Building2, Aperture } from "lucide-react";
+import { Armchair, Camera, ClipboardList, Landmark, MapPin, Mail, Sparkles, Check } from "lucide-react";
 import hero from "@/assets/hero.jpg";
 import { Footer, Header, SectionHead } from "@/components/site";
 import { useI18n } from "@/lib/i18n";
@@ -20,7 +20,6 @@ export const Route = createFileRoute("/")({
 });
 
 const featureIcons = [ClipboardList, Mail, Armchair, MapPin, Camera, Landmark];
-const vendorIcons = [Building2, Music, UtensilsCrossed, Aperture];
 
 function Index() {
   const { t } = useI18n();
