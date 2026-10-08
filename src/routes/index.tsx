@@ -3,6 +3,7 @@ import { Armchair, Camera, ClipboardList, Landmark, MapPin, Mail, Sparkles, Chec
 import hero from "@/assets/hero.jpg";
 import { Footer, Header, SectionHead } from "@/components/site";
 import { useI18n } from "@/lib/i18n";
+import { VendorDirectory } from "@/components/VendorDirectory";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -90,17 +91,7 @@ function Index() {
 
       <section id="vendors" className="scroll-mt-8 px-6 py-24 md:px-12">
         <SectionHead eyebrow={t.vendors.eyebrow} title={t.vendors.title} subtitle={t.vendors.subtitle} />
-        <div className="mx-auto mt-12 grid max-w-4xl grid-cols-2 gap-4 md:grid-cols-4">
-          {t.vendors.cats.map((c, i) => {
-            const Icon = vendorIcons[i % vendorIcons.length]!;
-            return (
-              <div key={c} className="card-elegant flex flex-col items-center gap-3 p-6 text-center">
-                <Icon className="h-7 w-7 text-gold" strokeWidth={1.5} />
-                <span className="text-sm text-foreground">{c}</span>
-              </div>
-            );
-          })}
-        </div>
+        <div className="mx-auto mt-12 max-w-7xl"><VendorDirectory /></div>
         <div className="mt-10 flex justify-center">
           <Link to="/auth" search={{ plan: "professional" }} className="btn-outline-navy px-8 py-3">{t.vendors.cta}</Link>
         </div>

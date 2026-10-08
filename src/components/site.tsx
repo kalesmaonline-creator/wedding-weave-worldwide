@@ -81,7 +81,7 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
         <Logo light={overlay} />
         <nav className="flex items-center gap-2 md:gap-6">
           {links.map((l) => (
-            <Link key={l.hash} to={l.hash === "vendors" ? "/vendors" : "/"} hash={l.hash === "vendors" ? undefined : l.hash} className={`hidden text-sm md:block ${overlay ? "text-hero-foreground/90 hover:text-hero-foreground" : "text-muted-foreground hover:text-foreground"}`}>
+            <Link key={l.hash} to={l.hash === "vendors" ? "/vendors" : "/"} {...(l.hash === "vendors" ? {} : { hash: l.hash })} className={`hidden text-sm md:block ${overlay ? "text-hero-foreground/90 hover:text-hero-foreground" : "text-muted-foreground hover:text-foreground"}`}>
               {l.label}
             </Link>
           ))}
