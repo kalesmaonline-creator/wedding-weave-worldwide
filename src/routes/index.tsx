@@ -7,6 +7,8 @@ import { useI18n } from "@/lib/i18n";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { title: "Kalesma — All-in-one Wedding Platform" },
       { name: "description", content: "Guest lists, RSVPs, Viber & SMS invitations, seating plans and photo galleries for your wedding." },
       { property: "og:title", content: "Kalesma — All-in-one Wedding Platform" },
