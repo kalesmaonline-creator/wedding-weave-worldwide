@@ -7,6 +7,8 @@ import { useI18n } from "@/lib/i18n";
 export const Route = createFileRoute("/rsvp/$token")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { title: "RSVP — Kalesma" },
       { name: "description", content: "Respond to your wedding invitation on Kalesma." },
       { property: "og:title", content: "RSVP — Kalesma" },
@@ -34,8 +36,8 @@ function RsvpPage() {
   };
 
   const places = [
-    { label: t.rsvp.ceremony, place: t.rsvp.ceremonyPlace, q: "Agios Nikolaos Church Athens" },
-    { label: t.rsvp.reception, place: t.rsvp.receptionPlace, q: "Athens Greece" },
+    { label: t.rsvp.ceremony, place: t.rsvp.ceremonyPlace, q: "Ιερός Ναός Αγίου Νικολάου Αναβύσσος" },
+    { label: t.rsvp.reception, place: t.rsvp.receptionPlace, q: "Κτήμα Ορίζοντες Κορωπί" },
   ];
 
   return (
@@ -43,8 +45,9 @@ function RsvpPage() {
       <div className="mx-auto max-w-xl px-6 py-16 text-center">
         <span className="rounded-full bg-gold/15 px-3 py-1 text-xs text-gold">{t.rsvp.demo}</span>
         <p className="mt-6 text-muted-foreground">{t.rsvp.invited}</p>
-        <h1 className="mt-2 font-display text-5xl text-foreground">Maria & Nikos</h1>
+        <h1 className="mt-2 font-display text-5xl text-foreground">{t.rsvp.title}</h1>
         <p className="eyebrow mt-4">{t.rsvp.date}</p>
+        <p className="mt-4 text-sm text-muted-foreground">{t.rsvp.deadline}</p>
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2">
           {places.map((p) => (

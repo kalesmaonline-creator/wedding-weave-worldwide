@@ -31,10 +31,10 @@ const en = {
   },
   vendors: {
     eyebrow: "For professionals",
-    title: "Grow your wedding business",
-    subtitle: "Venues, DJs, caterers and photographers can list their services and reach couples planning on Kalesma.",
+    title: "Wedding professionals",
+    subtitle: "Find the people who will bring your wedding to life.",
     cta: "Join as a Professional",
-    cats: ["Venues", "DJs & Music", "Catering", "Photography"],
+    cats: ["Photography", "DJ & Music", "Estates / Venues", "Catering", "Floral styling", "Decor"],
   },
   pricing: {
     eyebrow: "Simple pricing",
@@ -57,8 +57,8 @@ const en = {
     checkEmail: "Almost done! We sent a confirmation link to", signedIn: "You are signed in as", logout: "Sign out", account: "My account", save: "Save", saved: "Saved", badLogin: "Wrong email or password", exists: "This email is already registered", unconfirmed: "Please confirm your email first", genericErr: "Something went wrong. Please try again", loading: "Please wait…", soon: "Accounts are coming soon. We saved your request and will contact you at", back: "Back to home",
   },
   rsvp: {
-    invited: "You are invited to the wedding of", date: "Saturday, 12 June 2027", ceremony: "Ceremony", reception: "Reception",
-    ceremonyPlace: "Church of Agios Nikolaos, Athens · 18:00", receptionPlace: "Ktima Kalesma, Athens · 20:30",
+    invited: "You are invited to the wedding of", title: "Maria & Nikos — Our Wedding Day", deadline: "Please confirm your attendance by 15 August 2026.", date: "Saturday, 12 September 2026 at 18:30", ceremony: "Ceremony", reception: "Reception",
+    ceremonyPlace: "Church of Agios Nikolaos, Anavyssos", receptionPlace: "Ktima Orizontes, Koropi",
     directions: "Directions", question: "Will you attend?", yes: "Joyfully accept", no: "Regretfully decline",
     guests: "Number of guests", diet: "Dietary preferences (optional)", send: "Send RSVP", name: "Your name",
     thanksYes: "Thank you! We can't wait to celebrate with you.", thanksNo: "Thank you for letting us know. You will be missed.",
@@ -67,17 +67,19 @@ const en = {
   legal: {
     termsTitle: "Terms of Service", privacyTitle: "Privacy Policy", updated: "Last updated: October 2026",
     terms: [
-      "By using Kalesma you agree to use the platform only for lawful purposes related to planning and managing events.",
-      "You are responsible for the content you upload, including guest information and photos, and for having permission to share it.",
-      "Paid packages are one-time purchases per event. Early Bird discounts apply only to the first 50 users.",
-      "For any question, contact us at kalesmaonline@gmail.com.",
-    ],
+      "Kalesma grants a personal right to use the platform for lawful event planning and management. Users must respect the rights and privacy of others.",
+      "Professionals registering on the platform must provide accurate business and service information, keep their profiles up to date and have the permissions required to offer their services. Registration does not constitute endorsement by Kalesma.",
+      "For every confirmed booking through the platform, a 5% service commission applies. A quote request alone is not a confirmed booking. The service, agreed amount and commission must be disclosed before confirmation.",
+      "Users are responsible for the wishes, photos and other content they upload. They must hold the necessary rights and permissions and must not upload unlawful, offensive or privacy-infringing content.",
+      "For questions about these terms, contact kalesmaonline@gmail.com."
+],
     privacy: [
-      "We collect only the data needed to run your event: your account details and the guest information you enter.",
-      "Guest data is used exclusively to send invitations and collect RSVPs. We never sell personal data.",
-      "You can request export or deletion of your data at any time by emailing kalesmaonline@gmail.com.",
-      "We use essential cookies only, to remember your language and keep you signed in.",
-    ],
+      "RSVP responses, guest names, emails and wishes in the Guestbook are collected exclusively to manage the event.",
+      "These data are not shared with third parties, sold or used for advertising or promotional purposes.",
+      "Account information is used to provide access to the platform. Access to personal event data is restricted to the people authorized to manage that event.",
+      "Under the GDPR, you may request access, correction, export or deletion of your personal data by contacting kalesmaonline@gmail.com. Requests are handled in accordance with applicable law.",
+      "Only essential storage is used to maintain your sign-in and language preference."
+],
   },
   notFound: { title: "Page not found", body: "The page you're looking for doesn't exist or has been moved.", home: "Go home" },
 };
@@ -107,10 +109,10 @@ const el: Dict = {
   },
   vendors: {
     eyebrow: "Για επαγγελματίες",
-    title: "Αναπτύξτε την επιχείρησή σας",
-    subtitle: "Χώροι, DJ, catering και φωτογράφοι μπορούν να προβάλουν τις υπηρεσίες τους σε ζευγάρια που οργανώνουν στο Kalesma.",
+    title: "Κατάλογος Επαγγελματιών",
+    subtitle: "Βρείτε τους ανθρώπους που θα δώσουν ζωή στον γάμο σας.",
     cta: "Εγγραφή Επαγγελματία",
-    cats: ["Χώροι", "DJ & Μουσική", "Catering", "Φωτογραφία"],
+    cats: ["Φωτογράφοι", "DJ / Μουσική", "Κτήματα / Venue", "Catering", "Ανθοστολισμός", "Decor"],
   },
   pricing: {
     eyebrow: "Απλές τιμές",
@@ -133,8 +135,8 @@ const el: Dict = {
     checkEmail: "Σχεδόν έτοιμο! Στείλαμε σύνδεσμο επιβεβαίωσης στο", signedIn: "Έχετε συνδεθεί ως", logout: "Αποσύνδεση", account: "Ο λογαριασμός μου", save: "Αποθήκευση", saved: "Αποθηκεύτηκε", badLogin: "Λάθος email ή κωδικός", exists: "Αυτό το email είναι ήδη εγγεγραμμένο", unconfirmed: "Επιβεβαιώστε πρώτα το email σας", genericErr: "Κάτι πήγε στραβά. Δοκιμάστε ξανά", loading: "Παρακαλώ περιμένετε…", soon: "Οι λογαριασμοί έρχονται σύντομα. Καταχωρήσαμε το αίτημά σας και θα επικοινωνήσουμε στο", back: "Επιστροφή στην αρχική",
   },
   rsvp: {
-    invited: "Σας προσκαλούμε στον γάμο των", date: "Σάββατο, 12 Ιουνίου 2027", ceremony: "Τελετή", reception: "Δεξίωση",
-    ceremonyPlace: "Ι.Ν. Αγίου Νικολάου, Αθήνα · 18:00", receptionPlace: "Κτήμα Kalesma, Αθήνα · 20:30",
+    invited: "Σας προσκαλούμε στον γάμο των", title: "Μαρία & Νίκος — Η Ημέρα του Γάμου μας", deadline: "Παρακαλούμε επιβεβαιώστε την παρουσία σας έως τις 15 Αυγούστου 2026.", date: "Σάββατο, 12 Σεπτεμβρίου 2026 στις 18:30", ceremony: "Τελετή", reception: "Δεξίωση",
+    ceremonyPlace: "Ιερός Ναός Αγίου Νικολάου, Αναβύσσος", receptionPlace: "Κτήμα Ορίζοντες, Κορωπί",
     directions: "Οδηγίες", question: "Θα παρευρεθείτε;", yes: "Με χαρά θα έρθω", no: "Δυστυχώς δεν μπορώ",
     guests: "Αριθμός ατόμων", diet: "Διατροφικές προτιμήσεις (προαιρετικά)", send: "Αποστολή RSVP", name: "Το όνομά σας",
     thanksYes: "Ευχαριστούμε! Ανυπομονούμε να γιορτάσουμε μαζί σας.", thanksNo: "Ευχαριστούμε που μας ενημερώσατε. Θα μας λείψετε.",
@@ -143,17 +145,19 @@ const el: Dict = {
   legal: {
     termsTitle: "Όροι Χρήσης", privacyTitle: "Πολιτική Απορρήτου", updated: "Τελευταία ενημέρωση: Οκτώβριος 2026",
     terms: [
-      "Χρησιμοποιώντας το Kalesma συμφωνείτε να χρησιμοποιείτε την πλατφόρμα μόνο για νόμιμους σκοπούς σχετικούς με την οργάνωση εκδηλώσεων.",
-      "Είστε υπεύθυνοι για το περιεχόμενο που ανεβάζετε, συμπεριλαμβανομένων στοιχείων καλεσμένων και φωτογραφιών.",
-      "Τα επί πληρωμή πακέτα είναι εφάπαξ αγορές ανά εκδήλωση. Η έκπτωση Early Bird ισχύει μόνο για τους πρώτους 50 χρήστες.",
-      "Για οποιαδήποτε ερώτηση, επικοινωνήστε στο kalesmaonline@gmail.com.",
-    ],
+      "Το Kalesma παρέχει προσωπικό δικαίωμα χρήσης της πλατφόρμας για νόμιμη οργάνωση και διαχείριση εκδηλώσεων. Οι χρήστες οφείλουν να σέβονται τα δικαιώματα και την ιδιωτικότητα των άλλων.",
+      "Οι επαγγελματίες που εγγράφονται οφείλουν να παρέχουν ακριβή στοιχεία επιχείρησης και υπηρεσιών, να διατηρούν ενημερωμένο το προφίλ τους και να διαθέτουν τις απαραίτητες άδειες για τις υπηρεσίες τους. Η εγγραφή δεν αποτελεί εγγύηση ή έγκριση από το Kalesma.",
+      "Για κάθε επιβεβαιωμένη κράτηση μέσω της πλατφόρμας, εφαρμόζεται προμήθεια υπηρεσίας 5%. Το αίτημα προσφοράς δεν αποτελεί από μόνο του επιβεβαιωμένη κράτηση. Η υπηρεσία, το συμφωνημένο ποσό και η προμήθεια γνωστοποιούνται πριν από την επιβεβαίωση.",
+      "Οι χρήστες είναι υπεύθυνοι για τις ευχές, τις φωτογραφίες και κάθε περιεχόμενο που ανεβάζουν. Πρέπει να διαθέτουν τα απαραίτητα δικαιώματα και άδειες και να μην αναρτούν παράνομο, προσβλητικό περιεχόμενο ή περιεχόμενο που παραβιάζει την ιδιωτικότητα.",
+      "Για ερωτήσεις σχετικά με τους όρους, επικοινωνήστε στο kalesmaonline@gmail.com."
+],
     privacy: [
-      "Συλλέγουμε μόνο τα δεδομένα που απαιτούνται για την εκδήλωσή σας: στοιχεία λογαριασμού και στοιχεία καλεσμένων που καταχωρείτε.",
-      "Τα δεδομένα καλεσμένων χρησιμοποιούνται αποκλειστικά για προσκλήσεις και RSVP. Δεν πουλάμε ποτέ προσωπικά δεδομένα.",
-      "Μπορείτε να ζητήσετε εξαγωγή ή διαγραφή των δεδομένων σας οποτεδήποτε στο kalesmaonline@gmail.com.",
-      "Χρησιμοποιούμε μόνο απαραίτητα cookies, για να θυμόμαστε τη γλώσσα σας και τη σύνδεσή σας.",
-    ],
+      "Οι απαντήσεις RSVP, τα ονόματα προσκεκλημένων, τα emails και οι ευχές στο Βιβλίο Ευχών συλλέγονται αποκλειστικά για τη διαχείριση της εκδήλωσης.",
+      "Τα δεδομένα αυτά δεν προωθούνται σε τρίτους, δεν πωλούνται και δεν χρησιμοποιούνται για διαφημιστικούς ή προωθητικούς σκοπούς.",
+      "Τα στοιχεία λογαριασμού χρησιμοποιούνται για την πρόσβαση στην πλατφόρμα. Η πρόσβαση στα προσωπικά δεδομένα της εκδήλωσης περιορίζεται στα πρόσωπα που έχουν εξουσιοδότηση για τη διαχείρισή της.",
+      "Σύμφωνα με τον GDPR, μπορείτε να ζητήσετε πρόσβαση, διόρθωση, εξαγωγή ή διαγραφή των προσωπικών σας δεδομένων στο kalesmaonline@gmail.com. Τα αιτήματα εξετάζονται σύμφωνα με την ισχύουσα νομοθεσία.",
+      "Χρησιμοποιείται μόνο η απαραίτητη αποθήκευση για τη διατήρηση της σύνδεσης και της προτίμησης γλώσσας."
+],
   },
   notFound: { title: "Η σελίδα δεν βρέθηκε", body: "Η σελίδα που αναζητάτε δεν υπάρχει ή έχει μετακινηθεί.", home: "Αρχική" },
 };
@@ -182,10 +186,10 @@ const it: Dict = {
   },
   vendors: {
     eyebrow: "Per i professionisti",
-    title: "Fai crescere la tua attività",
-    subtitle: "Location, DJ, catering e fotografi possono presentare i loro servizi agli sposi che organizzano su Kalesma.",
+    title: "Elenco Professionisti",
+    subtitle: "Trova i professionisti che daranno vita al tuo matrimonio.",
     cta: "Registrati come Professionista",
-    cats: ["Location", "DJ & Musica", "Catering", "Fotografia"],
+    cats: ["Fotografi", "DJ / Musica", "Tenute / Location", "Catering", "Allestimenti floreali", "Decor"],
   },
   pricing: {
     eyebrow: "Prezzi semplici",
@@ -208,8 +212,8 @@ const it: Dict = {
     checkEmail: "Quasi fatto! Abbiamo inviato un link di conferma a", signedIn: "Hai effettuato l'accesso come", logout: "Esci", account: "Il mio account", save: "Salva", saved: "Salvato", badLogin: "Email o password errati", exists: "Questa email è già registrata", unconfirmed: "Conferma prima la tua email", genericErr: "Qualcosa è andato storto. Riprova", loading: "Attendere…", soon: "Gli account arriveranno presto. Abbiamo registrato la tua richiesta e ti contatteremo a", back: "Torna alla home",
   },
   rsvp: {
-    invited: "Siete invitati al matrimonio di", date: "Sabato 12 giugno 2027", ceremony: "Cerimonia", reception: "Ricevimento",
-    ceremonyPlace: "Chiesa di Agios Nikolaos, Atene · 18:00", receptionPlace: "Tenuta Kalesma, Atene · 20:30",
+    invited: "Siete invitati al matrimonio di", title: "Maria & Nikos — Il giorno del nostro matrimonio", deadline: "Vi preghiamo di confermare la presenza entro il 15 agosto 2026.", date: "Sabato 12 settembre 2026 alle 18:30", ceremony: "Cerimonia", reception: "Ricevimento",
+    ceremonyPlace: "Chiesa di Agios Nikolaos, Anavyssos", receptionPlace: "Tenuta Orizontes, Koropi",
     directions: "Indicazioni", question: "Parteciperai?", yes: "Accetto con gioia", no: "Purtroppo non posso",
     guests: "Numero di ospiti", diet: "Preferenze alimentari (facoltativo)", send: "Invia RSVP", name: "Il tuo nome",
     thanksYes: "Grazie! Non vediamo l'ora di festeggiare con te.", thanksNo: "Grazie per avercelo fatto sapere. Ci mancherai.",
@@ -218,17 +222,19 @@ const it: Dict = {
   legal: {
     termsTitle: "Termini di Servizio", privacyTitle: "Informativa sulla Privacy", updated: "Ultimo aggiornamento: ottobre 2026",
     terms: [
-      "Utilizzando Kalesma accetti di usare la piattaforma solo per scopi leciti legati all'organizzazione di eventi.",
-      "Sei responsabile dei contenuti che carichi, inclusi i dati degli invitati e le foto.",
-      "I pacchetti a pagamento sono acquisti una tantum per evento. Lo sconto Early Bird vale solo per i primi 50 utenti.",
-      "Per qualsiasi domanda, scrivici a kalesmaonline@gmail.com.",
-    ],
+      "Kalesma concede un diritto personale di utilizzo della piattaforma per organizzare e gestire eventi leciti. Gli utenti devono rispettare i diritti e la privacy altrui.",
+      "I professionisti registrati devono fornire informazioni accurate sulla propria attività e sui servizi, mantenere aggiornato il profilo e possedere le autorizzazioni necessarie. La registrazione non costituisce una garanzia o approvazione da parte di Kalesma.",
+      "Per ogni prenotazione confermata tramite la piattaforma si applica una commissione di servizio del 5%. Una richiesta di preventivo non è una prenotazione confermata. Il servizio, l'importo concordato e la commissione sono comunicati prima della conferma.",
+      "Gli utenti sono responsabili degli auguri, delle foto e degli altri contenuti caricati. Devono avere i diritti e i permessi necessari e non pubblicare contenuti illeciti, offensivi o che violino la privacy.",
+      "Per domande sui termini, contatta kalesmaonline@gmail.com."
+],
     privacy: [
-      "Raccogliamo solo i dati necessari per il tuo evento: i dati dell'account e le informazioni sugli invitati che inserisci.",
-      "I dati degli invitati sono usati esclusivamente per inviti e RSVP. Non vendiamo mai dati personali.",
-      "Puoi richiedere l'esportazione o la cancellazione dei tuoi dati in qualsiasi momento a kalesmaonline@gmail.com.",
-      "Usiamo solo cookie essenziali, per ricordare la lingua e mantenere l'accesso.",
-    ],
+      "Le risposte RSVP, i nomi degli invitati, le email e gli auguri nel Libro degli Ospiti sono raccolti esclusivamente per gestire l'evento.",
+      "Questi dati non sono condivisi con terzi, venduti o usati per pubblicità o promozioni.",
+      "I dati dell'account consentono l'accesso alla piattaforma. L'accesso ai dati personali dell'evento è limitato alle persone autorizzate a gestirlo.",
+      "Ai sensi del GDPR, puoi richiedere accesso, rettifica, esportazione o cancellazione dei tuoi dati personali scrivendo a kalesmaonline@gmail.com. Le richieste sono gestite secondo la normativa vigente.",
+      "Utilizziamo solo la memorizzazione essenziale per mantenere l'accesso e la preferenza di lingua."
+],
   },
   notFound: { title: "Pagina non trovata", body: "La pagina che cerchi non esiste o è stata spostata.", home: "Vai alla home" },
 };
