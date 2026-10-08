@@ -23,7 +23,7 @@ export function LanguageSwitcher({ light = false }: { light?: boolean }) {
   const { lang, setLang, t } = useI18n();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-  const current = LANGS.find((l) => l.code === lang)!;
+  const current = LANGS.find((l) => l.code === lang) ?? LANGS[0];
 
   useEffect(() => {
     if (!open) return;
@@ -81,7 +81,7 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
         <Logo light={overlay} />
         <nav className="flex items-center gap-2 md:gap-6">
           {links.map((l) => (
-            <Link key={l.hash} to="/" hash={l.hash} className={`hidden text-sm md:block ${overlay ? "text-hero-foreground/90 hover:text-hero-foreground" : "text-muted-foreground hover:text-foreground"}`}>
+            <Link key={l.hash} to={l.hash === "vendors" ? "/vendors" : "/"} hash={l.hash === "vendors" ? undefined : l.hash} className={`hidden text-sm md:block ${overlay ? "text-hero-foreground/90 hover:text-hero-foreground" : "text-muted-foreground hover:text-foreground"}`}>
               {l.label}
             </Link>
           ))}

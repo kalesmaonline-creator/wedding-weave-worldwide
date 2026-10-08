@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep the sample vendor catalog and its localized copy in a browser-safe shared module; the public directory and home preview reuse it to avoid divergent data.
+- Sample professional interactions must explicitly remain previews, never claim delivery or confirmed bookings; real requests require a separately implemented persistence and recipient workflow.
