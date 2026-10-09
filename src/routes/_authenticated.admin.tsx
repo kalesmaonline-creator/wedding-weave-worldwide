@@ -10,6 +10,7 @@ import {
   recordBooking,
   recordPurchase,
   confirmPurchase,
+  rejectPurchase,
   reviewVendorApplication,
   setBookingStatus,
 } from "@/lib/admin.functions";
@@ -279,14 +280,25 @@ function AdminPage() {
           <ul className="space-y-2">
             {data.purchases.map((p) => (
               <li key={p.id} className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius)] border border-[var(--border)] px-4 py-3 text-sm">
+                <span className="text-[var(--muted-foreground)]">{data.purchaseUsers?.[p.user_id] ?? p.user_id.slice(0, 8)}</span>
                 <span className="uppercase tracking-[0.15em] text-[var(--navy)]">{p.plan}</span>
                 <span className="text-[var(--gold)]">{money(Number(p.amount))}</span>
                 <span className="text-[var(--muted-foreground)]">{p.created_at.slice(0, 10)}</span>
                 {p.status === "paid" ? (
                   <span className="text-[var(--navy)]">✓</span>
+                ) : p.status === "refunded" ? (
+                  <span className="text-[var(--muted-foreground)]">✕</span>
                 ) : (
+                  <span className="text-[var(--gold)]">⏳</span>
+                )}
+                {p.status === "pending" && (
                   <button type="button" onClick={() => void run(() => confirmPurchase({ data: { id: p.id } }))} className="rounded-[var(--radius)] border border-[var(--gold)] px-3 py-1 text-xs uppercase tracking-[0.12em] text-[var(--navy)]">
                     {lang === "el" ? "Επιβεβαίωση πληρωμής" : lang === "it" ? "Conferma pagamento" : "Confirm payment"}
+                  </button>
+                )}
+                {p.status !== "refunded" && (
+                  <button type="button" onClick={() => void run(() => rejectPurchase({ data: { id: p.id } }))} className="rounded-[var(--radius)] border border-[var(--border)] px-3 py-1 text-xs uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
+                    {lang === "el" ? "Απόρριψη" : lang === "it" ? "Rifiuta" : "Reject"}
                   </button>
                 )}
               </li>
