@@ -20,7 +20,7 @@ export const Route = createFileRoute("/guestbook/$event")({
   component: GuestbookPage,
 });
 
-type Entry = { id: string; author_name: string; message: string; photo_path: string | null; created_at: string; url?: string };
+type Entry = { id: string; author_name: string; message: string; photo_path: string | null; created_at: string; url?: string | undefined };
 const MAX = 8 * 1024 * 1024;
 const schema = z.object({ name: z.string().trim().min(1).max(100), message: z.string().trim().min(1).max(1000) });
 // Table is created when the draft is accepted; typed loosely until types regenerate.
