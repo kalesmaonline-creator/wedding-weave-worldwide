@@ -124,15 +124,18 @@ export function VendorDirectory() {
       <DialogContent closeLabel={c.close} className="max-h-[90dvh] w-[calc(100%-2rem)] overflow-y-auto rounded-lg">
         <DialogTitle className="pr-8 font-display text-2xl">{selected?.name}</DialogTitle>
         <DialogDescription>{selected?.real ? c.realNote : mode === 'gallery' ? c.sampleNote : c.demoForm}</DialogDescription>
-        {selected && selected.image && mode === 'gallery' ? <>
-          <img src={selected.image} width={1024} height={768} alt={`${selected.name} — ${c.gallery} ${image + 1}`} className="aspect-[4/3] w-full rounded-md object-cover" />
+        {selected && selected.image && mode === 'gallery' ? (() => {
+          const imgs = selected.sample ? selected.sample.images : [selected.image];
+          return <>
+          <img src={imgs[image]} width={1024} height={768} alt={`${selected.name} — ${c.gallery} ${image + 1}`} className="aspect-[4/3] w-full rounded-md object-cover" />
           <div className="flex items-center justify-between">
             <Button variant="outline" size="icon" aria-label={c.previous} title={c.previous} onClick={() => setImage(n => n - 1)} disabled={image === 0}><ChevronLeft /></Button>
-            <span className="text-sm text-muted-foreground">{image + 1} / {selected.images?.length ?? 1}</span>
-            <Button variant="outline" size="icon" aria-label={c.next} title={c.next} onClick={() => setImage(n => n + 1)} disabled={image >= (selected.images?.length ?? 1) - 1}><ChevronRight /></Button>
+            <span className="text-sm text-muted-foreground">{image + 1} / {imgs.length}</span>
+            <Button variant="outline" size="icon" aria-label={c.next} title={c.next} onClick={() => setImage(n => n + 1)} disabled={image >= imgs.length - 1}><ChevronRight /></Button>
           </div>
           <Button className="h-auto min-h-10 whitespace-normal" onClick={() => setMode('request')}>{c.request}</Button>
-        </> : selected ? <SampleRequest key={selected.id} vendorId={selected.id} vendorName={selected.name} /> : null}
+        </>;
+        })() : selected ? <SampleRequest key={selected.id} vendorId={selected.id} vendorName={selected.name} /> : null}
       </DialogContent>
     </Dialog>
   </>;
