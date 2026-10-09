@@ -1,3 +1,4 @@
+import { PRICES } from "@/lib/commission";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Armchair, Camera, ClipboardList, Landmark, MapPin, Mail, Sparkles, Check } from "lucide-react";
@@ -109,6 +110,7 @@ function Index() {
                 <PlanButton
                   plan={(["free", "standard", "premium"] as const)[i] ?? "free"}
                   early={earlyBird.active}
+                  amount={i === 0 ? undefined : (earlyBird.active ? PRICES.earlyBird : PRICES.regular)[i === 1 ? "standard" : "premium"]}
                   label={p.cta}
                   className={`mt-8 py-3 text-center ${featured ? "btn-gold" : "btn-outline-navy"}`}
                 />
