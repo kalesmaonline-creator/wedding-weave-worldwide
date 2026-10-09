@@ -1,0 +1,315 @@
+import { queryOptions, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
+import { createFileRoute } from "@tanstack/react-router";
+import { useState, type FormEvent, type ReactNode } from "react";
+import { PageShell } from "@/components/site";
+import {
+  getAdminOverview,
+  recordBooking,
+  recordPurchase,
+  reviewVendorApplication,
+  setBookingStatus,
+} from "@/lib/admin.functions";
+import { currentPrices, money } from "@/lib/commission";
+import { useI18n } from "@/lib/i18n";
+
+const adminOverviewOptions = queryOptions({
+  queryKey: ["admin-overview"],
+  queryFn: () => getAdminOverview({ data: { scope: "overview" } }),
+});
+
+export const Route = createFileRoute("/_authenticated/admin")({
+  head: () => ({
+    meta: [
+      { title: "Admin Panel — Kalesma" },
+      { name: "robots", content: "noindex, nofollow" },
+    ],
+  }),
+  loader: ({ context }) => context.queryClient.ensureQueryData(adminOverviewOptions),
+  component: AdminPage,
+});
+
+function AdminPage() {
+  const { t } = useI18n();
+  const c = t.admin;
+  const { data } = useSuspenseQuery(adminOverviewOptions);
+  const queryClient = useQueryClient();
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [notes, setNotes] = useState<Record<string, string>>({});
+  const [booking, setBooking] = useState({
+    coupleLabel: "",
+    vendorName: "",
+    category: t.vendors.cats[0],
+    eventDate: "",
+    grossAmount: "",
+    note: "",
+  });
+  const [payment, setPayment] = useState({ plan: "standard", amount: "" });
+
+  const run = async (fn: () => Promise<unknown>) => {
+    setBusy(true);
+    setError("");
+    try {
+      await fn();
+      await queryClient.invalidateQueries({ queryKey: ["admin-overview"] });
+    } catch (e) {
+      setError(e instanceof Error ? e.message : c.error);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const prices = currentPrices(data.earlyBird.remaining);
+  const pending = data.applications.filter((a) => a.status === "pending");
+  const decided = data.applications.filter((a) => a.status !== "pending");
+  const outstanding = data.totals.commission - data.totals.collected;
+
+  const addBooking = (e: FormEvent) => {
+    e.preventDefault();
+    void run(() =>
+      recordBooking({
+        data: {
+          coupleLabel: booking.coupleLabel,
+          vendorName: booking.vendorName,
+          category: booking.category,
+          eventDate: booking.eventDate,
+          grossAmount: Number(booking.grossAmount),
+          note: booking.note,
+        },
+      }),
+    ).then(() =>
+      setBooking({ coupleLabel: "", vendorName: "", category: booking.category, eventDate: "", grossAmount: "", note: "" }),
+    );
+  };
+
+  const addPayment = (e: FormEvent) => {
+    e.preventDefault();
+    void run(() =>
+      recordPurchase({
+        data: { plan: payment.plan === "premium" ? "premium" : "standard", amount: Number(payment.amount) },
+      }),
+    ).then(() => setPayment({ plan: payment.plan, amount: "" }));
+  };
+
+  return (
+    <PageShell wide>
+      <div className="mx-auto max-w-5xl px-5 py-12 sm:py-16">
+        <p className="text-xs uppercase tracking-[0.3em] text-[var(--gold)]">Kalesma</p>
+        <h1 className="mt-3 font-serif text-4xl text-[var(--navy)]">{c.title}</h1>
+        <p className="mt-2 max-w-2xl text-[var(--muted-foreground)]">{c.sub}</p>
+
+        {error && (
+          <p className="mt-6 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--secondary)] px-4 py-3 text-sm text-[var(--secondary-foreground)]">
+            {error}
+          </p>
+        )}
+
+        <div className="mt-8 grid gap-4 sm:grid-cols-3">
+          <Stat label={c.counterTitle} value={`${data.earlyBird.remaining} / ${data.earlyBird.limit}`} hint={c.placesLeft} />
+          <Stat label={c.total} value={money(data.totals.gross)} hint={c.bookingValue} />
+          <Stat label={c.commission} value={money(data.totals.commission)} hint={`${c.outstanding}: ${money(outstanding)}`} />
+        </div>
+        <p className="mt-3 text-sm text-[var(--muted-foreground)]">
+          {data.earlyBird.remaining > 0 ? c.earlyActive : c.regularActive} · {c.paidSignups}: {data.earlyBird.taken} · Standard{" "}
+          {money(prices.standard)}, Premium {money(prices.premium)}
+        </p>
+
+        <Card title={c.applicationsTitle} hint={c.privacyHint}>
+          {data.applications.length === 0 && <p className="text-sm text-[var(--muted-foreground)]">{c.applicationsNone}</p>}
+          <ul className="space-y-3">
+            {pending.map((a) => (
+              <li key={a.id} className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--background)] p-4">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <p className="font-medium text-[var(--navy)]">{a.business_name}</p>
+                  <p className="text-xs uppercase tracking-[0.15em] text-[var(--gold)]">{t.vendors.cats[Number(a.category)] ?? a.category}</p>
+                </div>
+                <p className="mt-1 text-sm text-[var(--muted-foreground)]">
+                  {a.city} · {a.description}
+                </p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <input
+                    value={notes[a.id] ?? ""}
+                    onChange={(e) => setNotes((n) => ({ ...n, [a.id]: e.target.value }))}
+                    placeholder={c.notePlaceholder}
+                    className="min-w-0 flex-1 rounded-[var(--radius)] border border-[var(--input)] bg-[var(--background)] px-3 py-2 text-sm"
+                  />
+                  <button
+                    disabled={busy}
+                    onClick={() => void run(() => reviewVendorApplication({ data: { id: a.id, status: "approved", note: notes[a.id] } }))}
+                    className="rounded-full bg-[var(--navy)] px-4 py-2 text-sm text-[var(--navy-foreground)] disabled:opacity-60"
+                  >
+                    {c.approve}
+                  </button>
+                  <button
+                    disabled={busy}
+                    onClick={() => void run(() => reviewVendorApplication({ data: { id: a.id, status: "rejected", note: notes[a.id] } }))}
+                    className="rounded-full border border-[var(--border)] px-4 py-2 text-sm text-[var(--foreground)] disabled:opacity-60"
+                  >
+                    {c.reject}
+                  </button>
+                </div>
+              </li>
+            ))}
+            {decided.map((a) => (
+              <li key={a.id} className="flex flex-wrap items-baseline justify-between gap-2 rounded-[var(--radius)] border border-[var(--border)] px-4 py-3">
+                <span className="text-sm text-[var(--navy)]">
+                  {a.business_name} · {a.city}
+                </span>
+                <span className="text-xs uppercase tracking-[0.15em] text-[var(--muted-foreground)]">
+                  {a.status === "approved" ? c.approved : c.rejected}
+                  {a.review_note ? ` — ${a.review_note}` : ""}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </Card>
+
+        <Card title={c.ledgerTitle} hint={c.ledgerNone}>
+          {data.bookings.length === 0 && <p className="text-sm text-[var(--muted-foreground)]">{c.ledgerNone}</p>}
+          <ul className="space-y-2">
+            {data.bookings.map((b) => (
+              <li key={b.id} className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius)] border border-[var(--border)] px-4 py-3 text-sm">
+                <span className="text-[var(--navy)]">
+                  {b.couple_label} · {b.vendor_name}
+                </span>
+                <span className="text-[var(--muted-foreground)]">{b.event_date}</span>
+                <span className="text-[var(--navy)]">{money(Number(b.gross_amount))}</span>
+                <span className="text-[var(--gold)]">{money(Number(b.commission_amount))}</span>
+                <button
+                  disabled={busy}
+                  onClick={() => void run(() => setBookingStatus({ data: { id: b.id, status: b.status === "paid" ? "confirmed" : "paid" } }))}
+                  className="rounded-full border border-[var(--border)] px-3 py-1 text-xs uppercase tracking-[0.15em] text-[var(--foreground)] disabled:opacity-60"
+                >
+                  {b.status === "paid" ? c.markedPaid : c.status}
+                </button>
+              </li>
+            ))}
+          </ul>
+          <form onSubmit={addBooking} className="mt-5 grid gap-3 sm:grid-cols-2">
+            <Field label={c.couple}>
+              <input
+                required
+                value={booking.coupleLabel}
+                onChange={(e) => setBooking({ ...booking, coupleLabel: e.target.value })}
+                className={inputClass}
+              />
+            </Field>
+            <Field label={c.professional}>
+              <input
+                required
+                value={booking.vendorName}
+                onChange={(e) => setBooking({ ...booking, vendorName: e.target.value })}
+                className={inputClass}
+              />
+            </Field>
+            <Field label={c.category}>
+              <select value={booking.category} onChange={(e) => setBooking({ ...booking, category: e.target.value })} className={inputClass}>
+                {t.vendors.cats.map((cat, i) => (
+                  <option key={cat} value={String(i)}>
+                    {cat}
+                  </option>
+                ))}
+              </select>
+            </Field>
+            <Field label={c.date}>
+              <input
+                required
+                type="date"
+                value={booking.eventDate}
+                onChange={(e) => setBooking({ ...booking, eventDate: e.target.value })}
+                className={inputClass}
+              />
+            </Field>
+            <Field label={c.amount}>
+              <input
+                required
+                type="number"
+                min="0"
+                step="0.01"
+                value={booking.grossAmount}
+                onChange={(e) => setBooking({ ...booking, grossAmount: e.target.value })}
+                className={inputClass}
+              />
+            </Field>
+            <Field label={c.note}>
+              <input value={booking.note} onChange={(e) => setBooking({ ...booking, note: e.target.value })} className={inputClass} />
+            </Field>
+            <button
+              disabled={busy}
+              className="justify-self-start rounded-full bg-[var(--gold)] px-5 py-2 text-sm text-[var(--gold-foreground)] disabled:opacity-60"
+            >
+              {c.saveBooking}
+            </button>
+          </form>
+        </Card>
+
+        <Card title={c.paymentsTitle} hint={c.paymentsHint}>
+          {data.purchases.length === 0 && <p className="text-sm text-[var(--muted-foreground)]">{c.paymentsNone}</p>}
+          <ul className="space-y-2">
+            {data.purchases.map((p) => (
+              <li key={p.id} className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius)] border border-[var(--border)] px-4 py-3 text-sm">
+                <span className="uppercase tracking-[0.15em] text-[var(--navy)]">{p.plan}</span>
+                <span className="text-[var(--gold)]">{money(Number(p.amount))}</span>
+                <span className="text-[var(--muted-foreground)]">{p.created_at.slice(0, 10)}</span>
+              </li>
+            ))}
+          </ul>
+          <form onSubmit={addPayment} className="mt-5 flex flex-wrap gap-3">
+            <select value={payment.plan} onChange={(e) => setPayment({ ...payment, plan: e.target.value })} className={inputClass}>
+              <option value="standard">{t.pricing.plans[1].name}</option>
+              <option value="premium">{t.pricing.plans[2].name}</option>
+            </select>
+            <input
+              required
+              type="number"
+              min="0"
+              step="0.01"
+              placeholder={c.amount}
+              value={payment.amount}
+              onChange={(e) => setPayment({ ...payment, amount: e.target.value })}
+              className={inputClass}
+            />
+            <button
+              disabled={busy}
+              className="rounded-full bg-[var(--navy)] px-5 py-2 text-sm text-[var(--navy-foreground)] disabled:opacity-60"
+            >
+              {c.savePayment}
+            </button>
+          </form>
+        </Card>
+      </div>
+    </PageShell>
+  );
+}
+
+const inputClass =
+  "rounded-[var(--radius)] border border-[var(--input)] bg-[var(--background)] px-3 py-2 text-sm text-[var(--foreground)]";
+
+function Stat({ label, value, hint }: { label: string; value: string; hint: string }) {
+  return (
+    <div className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--card)] p-4 shadow-[var(--shadow-soft)]">
+      <p className="text-xs uppercase tracking-[0.2em] text-[var(--muted-foreground)]">{label}</p>
+      <p className="mt-1 font-serif text-2xl text-[var(--navy)]">{value}</p>
+      <p className="mt-1 text-xs text-[var(--muted-foreground)]">{hint}</p>
+    </div>
+  );
+}
+
+function Card({ title, hint, children }: { title: string; hint?: string; children: ReactNode }) {
+  return (
+    <section className="mt-10 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--card)] p-5 shadow-[var(--shadow-soft)]">
+      <h2 className="font-serif text-2xl text-[var(--navy)]">{title}</h2>
+      {hint && <p className="mt-1 text-sm text-[var(--muted-foreground)]">{hint}</p>}
+      <div className="mt-4">{children}</div>
+    </section>
+  );
+}
+
+function Field({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <label className="block">
+      <span className="mb-1 block text-xs uppercase tracking-[0.15em] text-[var(--muted-foreground)]">{label}</span>
+      {children}
+    </label>
+  );
+}
