@@ -14,6 +14,114 @@ export type Database = {
   }
   public: {
     Tables: {
+      bookings: {
+        Row: {
+          category: string
+          commission_amount: number | null
+          commission_rate: number
+          couple_label: string
+          couple_user_id: string | null
+          created_at: string
+          created_by: string
+          currency: string
+          event_date: string
+          gross_amount: number
+          id: string
+          note: string | null
+          status: string
+          vendor_name: string
+          vendor_user_id: string | null
+        }
+        Insert: {
+          category: string
+          commission_amount?: number | null
+          commission_rate?: number
+          couple_label: string
+          couple_user_id?: string | null
+          created_at?: string
+          created_by: string
+          currency?: string
+          event_date: string
+          gross_amount: number
+          id?: string
+          note?: string | null
+          status?: string
+          vendor_name: string
+          vendor_user_id?: string | null
+        }
+        Update: {
+          category?: string
+          commission_amount?: number | null
+          commission_rate?: number
+          couple_label?: string
+          couple_user_id?: string | null
+          created_at?: string
+          created_by?: string
+          currency?: string
+          event_date?: string
+          gross_amount?: number
+          id?: string
+          note?: string | null
+          status?: string
+          vendor_name?: string
+          vendor_user_id?: string | null
+        }
+        Relationships: []
+      }
+      event_purchases: {
+        Row: {
+          amount: number
+          created_at: string
+          currency: string
+          id: string
+          paid_at: string | null
+          plan: string
+          status: string
+          user_id: string
+        }
+        Insert: {
+          amount?: number
+          created_at?: string
+          currency?: string
+          id?: string
+          paid_at?: string | null
+          plan: string
+          status?: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          currency?: string
+          id?: string
+          paid_at?: string | null
+          plan?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      favorite_vendors: {
+        Row: {
+          created_at: string
+          id: string
+          user_id: string
+          vendor_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          user_id: string
+          vendor_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          user_id?: string
+          vendor_id?: string
+        }
+        Relationships: []
+      }
       guestbook_entries: {
         Row: {
           author_name: string
@@ -65,15 +173,147 @@ export type Database = {
         }
         Relationships: []
       }
+      quote_requests: {
+        Row: {
+          created_at: string
+          event_date: string | null
+          guests: number | null
+          id: string
+          kind: string
+          message: string
+          offer_amount: number | null
+          replied_at: string | null
+          reply: string | null
+          status: string
+          user_id: string
+          vendor_id: string
+          vendor_name: string
+        }
+        Insert: {
+          created_at?: string
+          event_date?: string | null
+          guests?: number | null
+          id?: string
+          kind?: string
+          message: string
+          offer_amount?: number | null
+          replied_at?: string | null
+          reply?: string | null
+          status?: string
+          user_id: string
+          vendor_id: string
+          vendor_name: string
+        }
+        Update: {
+          created_at?: string
+          event_date?: string | null
+          guests?: number | null
+          id?: string
+          kind?: string
+          message?: string
+          offer_amount?: number | null
+          replied_at?: string | null
+          reply?: string | null
+          status?: string
+          user_id?: string
+          vendor_id?: string
+          vendor_name?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
+      vendor_applications: {
+        Row: {
+          business_name: string
+          category: string
+          city: string
+          created_at: string
+          description: string
+          email: string | null
+          id: string
+          phone: string | null
+          price_from: number | null
+          review_note: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: string
+          user_id: string
+          website: string | null
+        }
+        Insert: {
+          business_name: string
+          category: string
+          city: string
+          created_at?: string
+          description: string
+          email?: string | null
+          id?: string
+          phone?: string | null
+          price_from?: number | null
+          review_note?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          user_id: string
+          website?: string | null
+        }
+        Update: {
+          business_name?: string
+          category?: string
+          city?: string
+          created_at?: string
+          description?: string
+          email?: string | null
+          id?: string
+          phone?: string | null
+          price_from?: number | null
+          review_note?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          user_id?: string
+          website?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      early_bird_remaining: { Args: never; Returns: number }
+      early_bird_taken: { Args: never; Returns: number }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      is_admin: { Args: never; Returns: boolean }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "user" | "vendor" | "admin"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -200,6 +440,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["user", "vendor", "admin"],
+    },
   },
 } as const
