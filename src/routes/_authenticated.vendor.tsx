@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState, type FormEvent } from "react";
 import { PageShell } from "@/components/site";
+import { directoryCopy } from "@/lib/vendors";
 import { getVendorPortal, saveVendorProfile, type VendorInquiryRow, type VendorProfileRow } from "@/lib/vendor.functions";
 import { useI18n } from "@/lib/i18n";
 
@@ -25,8 +26,9 @@ function statusLabel(v: VendorInquiryRow["status"], t: ReturnType<typeof useI18n
 }
 
 function VendorPortalPage() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const p = t.vendorPortal;
+  const kindLabel = (kind: "quote" | "booking") => (kind === "booking" ? directoryCopy[lang].booking : directoryCopy[lang].quote);
   const qc = useQueryClient();
   const portalFn = useServerFn(getVendorPortal);
   const saveFn = useServerFn(saveVendorProfile);
