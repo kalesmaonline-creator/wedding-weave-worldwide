@@ -1,9 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { Check, Copy, Link2, Trash2 } from "lucide-react";
+import { Check, Copy, Link2, Lock, Trash2 } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 import { PageShell } from "@/components/site";
+import { getMyPlan } from "@/lib/account.functions";
+import { guestCap, type Plan } from "@/lib/entitlements";
 import {
   addGuest, deleteAllGuests, deleteGuest, getLogistics, getRegistry, listGuests, saveLogistics, saveRegistry, setThanked,
 } from "@/lib/guests.functions";
@@ -44,11 +46,13 @@ function GuestsPage() {
   const getLogFn = useServerFn(getLogistics);
   const saveLogFn = useServerFn(saveLogistics);
   const thankedFn = useServerFn(setThanked);
+  const planFn = useServerFn(getMyPlan);
   const qc = useQueryClient();
 
   const q = useQuery({ queryKey: ["guests", "mine"], queryFn: () => listFn(), retry: false });
   const rq = useQuery({ queryKey: ["registry", "mine"], queryFn: () => getRegFn(), retry: false });
   const lq = useQuery({ queryKey: ["logistics", "mine"], queryFn: () => getLogFn(), retry: false });
+  const planQ = useQuery({ queryKey: ["account", "plan"], queryFn: () => planFn(), retry: false });
 
   const [name, setName] = useState("");
   const [party, setParty] = useState(1);
