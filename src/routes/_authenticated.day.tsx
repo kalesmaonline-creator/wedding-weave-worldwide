@@ -1,7 +1,7 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { Check, ListMusic, Trash2 } from "lucide-react";
+import { Check, CheckCheck, ListMusic, Trash2 } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { PageShell } from "@/components/site";
 import { Button } from "@/components/ui/button";
