@@ -96,7 +96,9 @@ function GuestsPage() {
       await addFn({ data: { name, partySize: party } });
       setName(""); setParty(1);
       invalidate();
-    } catch { setErr(g.err); }
+    } catch (error) {
+      setErr(error instanceof Error && error.message === "GUEST_LIMIT" ? t.upgrade.guestCap.replace("{cap}", String(cap)) : g.err);
+    }
   };
 
   const saveReg = async () => {
@@ -160,6 +162,17 @@ function GuestsPage() {
 
         <form onSubmit={add} className="card-elegant mt-8 p-6">
           <h2 className="font-display text-xl text-foreground">{g.addTitle}</h2>
+          {planQ.data && (
+            <p className="mt-1 text-xs text-muted-foreground">
+              {guestRows.length} / {cap === Number.POSITIVE_INFINITY ? "∞" : cap}
+            </p>
+          )}
+          {atCap && (
+            <div className="mt-3 rounded-md border border-gold/40 bg-gold/5 p-4 text-sm">
+              <p className="flex items-center gap-2 font-medium text-foreground"><Lock className="h-4 w-4 text-gold" />{t.upgrade.guestCap.replace("{cap}", String(cap))}</p>
+              <p className="mt-1 text-muted-foreground">{t.upgrade.guestCapSub} <Link to="/" hash="pricing" className="text-gold underline">{t.upgrade.cta}</Link></p>
+            </div>
+          )}
           <div className="mt-4 grid gap-3 sm:grid-cols-[1fr_120px]">
             <label className="block">
               <span className="text-sm text-foreground">{g.name}</span>
