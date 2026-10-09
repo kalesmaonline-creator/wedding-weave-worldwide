@@ -49,6 +49,7 @@ const en = {
     ],
   },
   footer: { terms: "Terms of Service", privacy: "Privacy" },
+  guestbook: { eyebrow: "Digital Guestbook", title: "Leave your wishes", subtitle: "Scan the QR on your table, write a wish and share your photos with the couple.", name: "Your name", message: "Your wish", photo: "Add a photo (optional, up to 8MB)", send: "Send wish", sending: "Sending…", thanks: "Thank you! Your wish has been added.", empty: "Be the first to leave a wish.", nameReq: "Please enter your name and a wish.", tooBig: "The photo must be under 8MB.", failed: "Something went wrong. Please try again.", qr: "Table QR code", qrHint: "Print this and place it on the tables.", print: "Print QR", open: "Digital Guestbook", note: "Wishes and photos are visible to everyone with this link." },
   auth: {
     signIn: "Sign in", signUp: "Create account", email: "Email", password: "Password", name: "Full name",
     submitIn: "Sign in", submitUp: "Create account", switchToUp: "No account yet? Create one", switchToIn: "Already have an account? Sign in",
@@ -127,6 +128,7 @@ const el: Dict = {
     ],
   },
   footer: { terms: "Όροι Χρήσης", privacy: "Απόρρητο" },
+  guestbook: { eyebrow: "Ψηφιακό Βιβλίο Ευχών", title: "Αφήστε την ευχή σας", subtitle: "Σκανάρετε το QR στο τραπέζι σας, γράψτε μια ευχή και μοιραστείτε φωτογραφίες με το ζευγάρι.", name: "Το όνομά σας", message: "Η ευχή σας", photo: "Προσθέστε φωτογραφία (προαιρετικά, έως 8MB)", send: "Αποστολή ευχής", sending: "Αποστολή…", thanks: "Ευχαριστούμε! Η ευχή σας προστέθηκε.", empty: "Γίνετε οι πρώτοι που θα αφήσουν ευχή.", nameReq: "Συμπληρώστε όνομα και ευχή.", tooBig: "Η φωτογραφία πρέπει να είναι κάτω από 8MB.", failed: "Κάτι πήγε στραβά. Δοκιμάστε ξανά.", qr: "QR για τα τραπέζια", qrHint: "Εκτυπώστε το και τοποθετήστε το στα τραπέζια.", print: "Εκτύπωση QR", open: "Βιβλίο Ευχών", note: "Οι ευχές και οι φωτογραφίες είναι ορατές σε όσους έχουν τον σύνδεσμο." },
   auth: {
     signIn: "Σύνδεση", signUp: "Δημιουργία λογαριασμού", email: "Email", password: "Κωδικός", name: "Ονοματεπώνυμο",
     submitIn: "Σύνδεση", submitUp: "Δημιουργία λογαριασμού", switchToUp: "Δεν έχετε λογαριασμό; Δημιουργήστε έναν", switchToIn: "Έχετε ήδη λογαριασμό; Συνδεθείτε",
@@ -204,6 +206,7 @@ const it: Dict = {
     ],
   },
   footer: { terms: "Termini di Servizio", privacy: "Privacy" },
+  guestbook: { eyebrow: "Libro degli Auguri Digitale", title: "Lascia i tuoi auguri", subtitle: "Scansiona il QR sul tuo tavolo, scrivi un augurio e condividi le tue foto con gli sposi.", name: "Il tuo nome", message: "Il tuo augurio", photo: "Aggiungi una foto (facoltativa, max 8MB)", send: "Invia augurio", sending: "Invio…", thanks: "Grazie! Il tuo augurio è stato aggiunto.", empty: "Sii il primo a lasciare un augurio.", nameReq: "Inserisci nome e augurio.", tooBig: "La foto deve essere inferiore a 8MB.", failed: "Qualcosa è andato storto. Riprova.", qr: "QR per i tavoli", qrHint: "Stampalo e posizionalo sui tavoli.", print: "Stampa QR", open: "Libro degli Auguri", note: "Auguri e foto sono visibili a chiunque abbia questo link." },
   auth: {
     signIn: "Accedi", signUp: "Crea account", email: "Email", password: "Password", name: "Nome e cognome",
     submitIn: "Accedi", submitUp: "Crea account", switchToUp: "Non hai un account? Creane uno", switchToIn: "Hai già un account? Accedi",

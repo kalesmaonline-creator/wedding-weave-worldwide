@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { MapPin } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { PageShell } from "@/components/site";
@@ -48,6 +48,7 @@ function RsvpPage() {
         <h1 className="mt-2 font-display text-5xl text-foreground">{t.rsvp.title}</h1>
         <p className="eyebrow mt-4">{t.rsvp.date}</p>
         <p className="mt-4 text-sm text-muted-foreground">{t.rsvp.deadline}</p>
+        <Link to="/guestbook/$event" params={{ event: "maria-nikos" }} className="btn-outline-navy mt-6 inline-block px-6 py-2 text-sm">{t.guestbook.open}</Link>
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2">
           {places.map((p) => (
