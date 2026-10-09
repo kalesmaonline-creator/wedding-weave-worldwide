@@ -17,7 +17,7 @@ describe('Professional directory', () => {
       expect(dictionaries[lang].vendors.cats).toHaveLength(6);
       expect(directoryCopy[lang].commission).toContain('5%');
       expect(Object.values(directoryCopy[lang]).every(v => v.trim().length > 0)).toBe(true);
-      expect(sampleVendors).toHaveLength(5);
+      expect(sampleVendors).toHaveLength(8);
       sampleVendors.forEach(v => {
         expect(v.description[lang].length).toBeGreaterThan(80);
         expect(v.location[lang].length).toBeGreaterThan(0);
@@ -29,17 +29,17 @@ describe('Professional directory', () => {
   it('filters all six categories and updates content in Greek and Italian', () => {
     localStorage.setItem('kalesma-lang', 'en');
     render(<I18nProvider><Harness /></I18nProvider>);
-    expect(screen.getAllByRole('article')).toHaveLength(5);
+    expect(screen.getAllByRole('article')).toHaveLength(8);
     dictionaries.en.vendors.cats.forEach((cat, i) => {
       fireEvent.click(screen.getByRole('button', { name: cat }));
       expect(screen.getAllByRole('article')).toHaveLength(sampleVendors.filter(v => v.categories.includes(i)).length);
     });
     fireEvent.click(screen.getByRole('button', { name: 'All' }));
     fireEvent.click(screen.getByRole('button', { name: 'EL' }));
-    expect(screen.getAllByRole('button', { name: directoryCopy.el.request })).toHaveLength(5);
+    expect(screen.getAllByRole('button', { name: directoryCopy.el.request })).toHaveLength(8);
     expect(screen.getByText(sampleVendors[0]!.description.el)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'IT' }));
-    expect(screen.getAllByRole('button', { name: directoryCopy.it.request })).toHaveLength(5);
+    expect(screen.getAllByRole('button', { name: directoryCopy.it.request })).toHaveLength(8);
     expect(screen.getByText(sampleVendors[0]!.description.it)).toBeInTheDocument();
   });
 
