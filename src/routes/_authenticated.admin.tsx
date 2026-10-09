@@ -41,7 +41,7 @@ function AdminPage() {
   const [booking, setBooking] = useState({
     coupleLabel: "",
     vendorName: "",
-    category: t.vendors.cats[0],
+    category: t.vendors.cats[0] ?? "",
     eventDate: "",
     grossAmount: "",
     note: "",
@@ -123,7 +123,7 @@ function AdminPage() {
               <li key={a.id} className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--background)] p-4">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <p className="font-medium text-[var(--navy)]">{a.business_name}</p>
-                  <p className="text-xs uppercase tracking-[0.15em] text-[var(--gold)]">{t.vendors.cats[Number(a.category)] ?? a.category}</p>
+                  <p className="text-xs uppercase tracking-[0.15em] text-[var(--gold)]">{a.category}</p>
                 </div>
                 <p className="mt-1 text-sm text-[var(--muted-foreground)]">
                   {a.city} · {a.description}
@@ -206,8 +206,9 @@ function AdminPage() {
             </Field>
             <Field label={c.category}>
               <select value={booking.category} onChange={(e) => setBooking({ ...booking, category: e.target.value })} className={inputClass}>
-                {t.vendors.cats.map((cat, i) => (
-                  <option key={cat} value={String(i)}>
+                {t.vendors.cats.map((cat) => (
+                  <option key={cat} value={cat}>
+
                     {cat}
                   </option>
                 ))}

@@ -10,7 +10,7 @@ export const PRICES = {
   regular: { standard: 149, premium: 299 },
 } as const;
 
-export type PriceSet = typeof PRICES.earlyBird;
+export type PriceSet = { standard: number; premium: number };
 
 /** Commission on a booking, rounded to cents. */
 export function commissionFor(gross: number) {

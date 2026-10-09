@@ -31,7 +31,7 @@ function VendorApplyPage() {
   const [error, setError] = useState("");
   const [form, setForm] = useState({
     businessName: "",
-    category: "0",
+    category: t.vendors.cats[0] ?? "",
     city: "",
     description: "",
     phone: "",
@@ -98,8 +98,9 @@ function VendorApplyPage() {
           <label className="block">
             <span className="mb-1 block text-xs uppercase tracking-[0.15em] text-[var(--muted-foreground)]">{t.admin.category}</span>
             <select value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} className={inputClass}>
-              {t.vendors.cats.map((cat, i) => (
-                <option key={cat} value={String(i)}>
+              {t.vendors.cats.map((cat) => (
+                <option key={cat} value={cat}>
+
                   {cat}
                 </option>
               ))}
