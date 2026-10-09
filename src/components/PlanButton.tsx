@@ -1,53 +1,70 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { QRCodeSVG } from "qrcode.react";
 import { useSession } from "@/lib/auth";
-import { openPlanCheckout } from "@/lib/paddle";
 import { useI18n } from "@/lib/i18n";
+import { requestIrisPayment } from "@/lib/admin.functions";
+import { PAYEE } from "@/lib/payee";
 
-const failCopy = {
-  el: "Η πληρωμή δεν άνοιξε. Δοκιμάστε ξανά.",
-  en: "Checkout could not open. Please try again.",
-  it: "Impossibile aprire il pagamento. Riprova.",
+const copy = {
+  el: { title: "Πληρωμή με IRIS ή κατάθεση", amount: "Ποσό", name: "Δικαιούχος", iris: "IRIS (κινητό)", ref: "Αιτιολογία", scan: "Σκανάρετε με την εφαρμογή της τράπεζάς σας ή πληρώστε μέσω IRIS στο κινητό.", paid: "Έκανα την πληρωμή", sent: "Ευχαριστούμε! Το πακέτο θα ενεργοποιηθεί μόλις επιβεβαιωθεί η πληρωμή.", close: "Κλείσιμο", copy: "Αντιγραφή", fail: "Κάτι πήγε στραβά. Δοκιμάστε ξανά." },
+  en: { title: "Pay with IRIS or bank transfer", amount: "Amount", name: "Beneficiary", iris: "IRIS (mobile)", ref: "Reference", scan: "Scan with your banking app or pay via IRIS to the mobile number.", paid: "I have paid", sent: "Thank you! Your plan will be activated once the payment is confirmed.", close: "Close", copy: "Copy", fail: "Something went wrong. Please try again." },
+  it: { title: "Paga con IRIS o bonifico", amount: "Importo", name: "Beneficiario", iris: "IRIS (cellulare)", ref: "Causale", scan: "Scansiona con l'app della tua banca o paga tramite IRIS al numero di cellulare.", paid: "Ho pagato", sent: "Grazie! Il pacchetto sarà attivato appena confermato il pagamento.", close: "Chiudi", copy: "Copia", fail: "Qualcosa è andato storto. Riprova." },
 } as const;
 
-/** Free plan → sign up. Paid plans → card checkout for signed-in users, otherwise sign in first. */
-export function PlanButton({ plan, early, label, className }: { plan: "free" | "standard" | "premium"; early: boolean; label: string; className: string }) {
+/** Free plan → sign up. Paid plans → IRIS / bank transfer details, confirmed manually by the admin. */
+export function PlanButton({ plan, early, label, className, amount }: { plan: "free" | "standard" | "premium"; early: boolean; label: string; className: string; amount?: number }) {
   const { session } = useSession();
   const { lang } = useI18n();
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState(false);
+  const c = copy[lang];
+  const [open, setOpen] = useState(false);
+  const [state, setState] = useState<"idle" | "busy" | "sent" | "error">("idle");
 
   if (plan === "free" || !session) {
     return <Link to="/auth" search={{ plan }} className={className}>{label}</Link>;
   }
-  const priceId = `${plan}_${early ? "early" : "regular"}`;
+  void early;
+  const ref = `KALESMA ${plan.toUpperCase()} ${session.user.email ?? ""}`.trim();
+  const epc = ["BCD", "002", "1", "SCT", "", PAYEE.name, PAYEE.iban, amount ? `EUR${amount.toFixed(2)}` : "", "", "", ref].join("\n");
+  const row = (k: string, v: string) => (
+    <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] py-2 text-sm">
+      <span className="text-[var(--muted-foreground)]">{k}</span>
+      <button type="button" onClick={() => navigator.clipboard?.writeText(v)} title={c.copy} className="text-right font-medium text-[var(--navy)] break-all">{v}</button>
+    </div>
+  );
+
   return (
     <>
-      <button
-        type="button"
-        disabled={busy}
-        className={`${className} disabled:opacity-60`}
-        onClick={async () => {
-          setBusy(true);
-          setError(false);
-          try {
-            await openPlanCheckout({
-              priceId,
-              userId: session.user.id,
-              email: session.user.email ?? undefined,
-              successUrl: `${window.location.origin}/?checkout=success#pricing`,
-            });
-          } catch (e) {
-            console.error(e);
-            setError(true);
-          } finally {
-            setBusy(false);
-          }
-        }}
-      >
-        {label}
-      </button>
-      {error && <p role="alert" className="mt-2 text-center text-xs text-destructive">{failCopy[lang]}</p>}
+      <button type="button" className={className} onClick={() => { setOpen(true); setState("idle"); }}>{label}</button>
+      {open && (
+        <div role="dialog" aria-modal="true" className="fixed inset-0 z-[100] flex items-center justify-center bg-[var(--navy)]/60 p-4" onClick={() => setOpen(false)}>
+          <div className="w-full max-w-md rounded-[var(--radius)] bg-[var(--background)] p-6 shadow-xl" onClick={(e) => e.stopPropagation()}>
+            <h3 className="font-serif text-2xl text-[var(--navy)]">{c.title}</h3>
+            <div className="my-4 flex justify-center rounded bg-[var(--card)] p-3"><QRCodeSVG value={epc} size={180} /></div>
+            <p className="mb-3 text-center text-xs text-[var(--muted-foreground)]">{c.scan}</p>
+            {amount !== undefined && row(c.amount, `${amount}€`)}
+            {row(c.name, PAYEE.name)}
+            {row("IBAN", PAYEE.iban)}
+            {row(c.iris, PAYEE.iris)}
+            {row(c.ref, ref)}
+            {state === "sent" ? (
+              <p className="mt-4 text-center text-sm text-[var(--navy)]">{c.sent}</p>
+            ) : (
+              <button
+                type="button"
+                disabled={state === "busy"}
+                className="mt-5 w-full rounded-[var(--radius)] bg-[var(--navy)] px-4 py-3 text-sm uppercase tracking-[0.15em] text-[var(--primary-foreground)] disabled:opacity-60"
+                onClick={async () => {
+                  setState("busy");
+                  try { await requestIrisPayment({ data: { plan } }); setState("sent"); } catch (e) { console.error(e); setState("error"); }
+                }}
+              >{c.paid}</button>
+            )}
+            {state === "error" && <p role="alert" className="mt-2 text-center text-xs text-destructive">{c.fail}</p>}
+            <button type="button" onClick={() => setOpen(false)} className="mt-3 w-full text-xs uppercase tracking-[0.15em] text-[var(--muted-foreground)]">{c.close}</button>
+          </div>
+        </div>
+      )}
     </>
   );
 }
