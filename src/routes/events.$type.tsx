@@ -36,7 +36,7 @@ function EventPage() {
   return (
     <PageShell>
       <section className="px-6 py-20 md:px-12">
-        <SectionHead as="h1" eyebrow={t.eventTypes.eyebrow} title={page.title[lang]} subtitle={item?.d} />
+        <SectionHead as="h1" eyebrow={t.eventTypes.eyebrow} title={page.title[lang]} subtitle={item?.d ?? ""} />
         <ul className="mx-auto mt-12 grid max-w-3xl gap-4 sm:grid-cols-2">
           {page.points.map((p, i) => (
             <li key={i} className="card-elegant flex items-start gap-3 p-5 text-foreground">
