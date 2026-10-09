@@ -1,8 +1,9 @@
 # Requested updates
-- [ ] Six-category professional directory with five sample profiles, galleries and quote/booking interaction.
-- [ ] Consistent 5% confirmed-booking commission note and updated Terms/Privacy in three languages.
-- [ ] Exact wedding and RSVP deadline details in three languages.
-- [ ] Verify navigation, filtering, gallery/dialog controls and translations.- [x] Digital guestbook with table QR, wishes and photo uploads (couple + guests).
+- [x] Professional directory (9 categories) with eight sample profiles, galleries and quote/booking interaction.
+- [x] Consistent 5% confirmed-booking commission note and updated Terms/Privacy in three languages.
+- [x] Exact wedding and RSVP deadline details in three languages.
+- [x] Verify navigation, filtering, gallery/dialog controls and translations.
+- [x] Digital guestbook with table QR, wishes and photo uploads (couple + guests).
 - [x] Double-sided invitation with RSVP QR + print-ready PDF (/invitation).
 - [x] Real guest list per couple, private per-guest secure links, delete-all-guest-data (/guests; wedding_guests + wedding_registry tables live).
 - [x] Gift registry card (IBAN/IRIS) with copy button on RSVP, shown only after guest confirms attendance — end-to-end tested with a real private link.
