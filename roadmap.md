@@ -40,4 +40,4 @@
 ## Current task
 - [x] Full audit of business logic (catalog, auth, payments, entitlements, account mgmt) + fix all gaps + test plan
 - [ ] E2E verify plan locks as a non-admin free account (server gates unit-tested; admin bypasses by design)
-- [ ] Button audit: verify every clickable element responds (no overlap, no dead handlers)
+- [x] Button audit: every clickable element on all public + signed-in pages hit-tested for overlap and click response (no overlays, no dead handlers, no console errors); AI Planner answer and RSVP registry re-check still open
