@@ -71,6 +71,9 @@ export const answerQuoteRequest = createServerFn({ method: "POST" })
     const { data: isAdmin } = await (context.supabase as unknown as { rpc: (f: string, a: object) => Promise<{ data: boolean }> })
       .rpc("has_role", { _user_id: context.userId, _role: "admin" });
     if (!isAdmin) throw new Error("Admin access is required for this area.");
+    const { data: row } = await qr(context.supabase).select("*").eq("id", data.id).maybeSingle();
+    const req = row as QuoteRow | null;
+    if (!req) throw new Error("Not allowed");
     const { error } = await qr(context.supabase)
       .update({ reply: data.reply.trim() || null, offer_amount: data.offerAmount, status: data.status, replied_at: new Date().toISOString() })
       .eq("id", data.id);
