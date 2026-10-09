@@ -18,3 +18,18 @@
 - [x] Real quote requests: couple sends, admin replies, couple accepts (/requests; applies on draft accept)
 - [x] Accepted offer auto-creates booking with 5% commission
 - [x] Admin role for kalesmaonline@gmail.com too (applies on draft accept)
+
+## Backlog (from latest full spec)
+- [ ] Seating chart + live door check-in list for venue staff
+- [ ] Catering & dietary report export (PDF/Excel)
+- [ ] Family RSVP (+1 & children) grouping
+- [ ] One-click RSVP reminder via Viber / WhatsApp / SMS
+- [ ] Day-of timeline (run of show)
+- [ ] DJ music wishlist + "Do NOT play" list
+- [ ] Vendor portal (portfolio, packages, offers); contacts unlock only after accepted offer
+- [ ] Vendor comparison side-by-side
+- [ ] Thank-you notes after the wedding
+- [ ] Hotels with discount code + shuttle schedule (editable per couple)
+- [ ] Early-bird live badge on pricing (auto switch 0/149/299 after 50)
+- [ ] Card payments — blocked: workspace plan upgrade needed
+- [ ] SEO: sitemap.xml, robots.txt, H1s, localized image alt texts
