@@ -8,7 +8,6 @@ import { AddToCalendar, Countdown, GuestInfo } from "@/components/EventExtras";
 
 export const Route = createFileRoute("/rsvp/$token")({
   head: () => ({
-    head: undefined,
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

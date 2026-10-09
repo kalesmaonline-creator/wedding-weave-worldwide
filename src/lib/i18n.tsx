@@ -10,7 +10,7 @@ export type Lang = (typeof LANGS)[number]["code"];
 const en = {
   brand: { tagline: "Wedding Invitation" },
   eventTypes: { eyebrow: "Not just weddings", title: "One platform for every celebration", items: [{ t: "Weddings", d: "Invitations, RSVP, guestbook, registry and professionals." }, { t: "Christenings", d: "Godparents, church and reception details, wishes and photos." }, { t: "Kids parties", d: "Quick invitations, attendance and allergies for every little guest." }, { t: "Celebrations", d: "Engagements, anniversaries and name days with the same tools." }] },
-  nav: { features: "Features", pricing: "Pricing", professionals: "Professionals", getStarted: "Get Started", language: "Language" },
+  nav: { features: "Features", pricing: "Pricing", professionals: "Professionals", getStarted: "Get Started", language: "Language", guests: "Guests", invitation: "Invitation" },
   hero: {
     eyebrow: "All-in-one wedding platform",
     subtitle: "The complete event & guest management ecosystem that connects couples, guests, and professionals in one elegant platform.",
@@ -133,7 +133,7 @@ export type Dict = typeof en;
 const el: Dict = {
   brand: { tagline: "Ψηφιακό Προσκλητήριο" },
   eventTypes: { eyebrow: "Όχι μόνο γάμοι", title: "Μία πλατφόρμα για κάθε γιορτή", items: [{ t: "Γάμοι", d: "Προσκλήσεις, RSVP, βιβλίο ευχών, λίστα γάμου και επαγγελματίες." }, { t: "Βαπτίσεις", d: "Νονοί, εκκλησία και δεξίωση, ευχές και φωτογραφίες." }, { t: "Παιδικά πάρτι", d: "Γρήγορες προσκλήσεις, παρουσίες και αλλεργίες για κάθε μικρό καλεσμένο." }, { t: "Εκδηλώσεις", d: "Αρραβώνες, επέτειοι και γιορτές με τα ίδια εργαλεία." }] },
-  nav: { features: "Λειτουργίες", pricing: "Τιμές", professionals: "Επαγγελματίες", getStarted: "Ξεκινήστε", language: "Γλώσσα" },
+  nav: { features: "Λειτουργίες", pricing: "Τιμές", professionals: "Επαγγελματίες", getStarted: "Ξεκινήστε", language: "Γλώσσα", guests: "Καλεσμένοι", invitation: "Προσκλητήριο" },
   hero: {
     eyebrow: "Η ολοκληρωμένη πλατφόρμα γάμου",
     subtitle: "Το πλήρες οικοσύστημα διαχείρισης εκδηλώσεων και καλεσμένων που ενώνει ζευγάρια, καλεσμένους και επαγγελματίες σε μία κομψή πλατφόρμα.",
@@ -255,7 +255,7 @@ const el: Dict = {
 const it: Dict = {
   brand: { tagline: "Partecipazione di Nozze" },
   eventTypes: { eyebrow: "Non solo matrimoni", title: "Una piattaforma per ogni festa", items: [{ t: "Matrimoni", d: "Inviti, RSVP, libro degli auguri, lista nozze e professionisti." }, { t: "Battesimi", d: "Padrini, chiesa e ricevimento, auguri e foto." }, { t: "Feste per bambini", d: "Inviti veloci, presenze e allergie per ogni piccolo ospite." }, { t: "Celebrazioni", d: "Fidanzamenti, anniversari e onomastici con gli stessi strumenti." }] },
-  nav: { features: "Funzionalità", pricing: "Prezzi", professionals: "Professionisti", getStarted: "Inizia", language: "Lingua" },
+  nav: { features: "Funzionalità", pricing: "Prezzi", professionals: "Professionisti", getStarted: "Inizia", language: "Lingua", guests: "Invitati", invitation: "Partecipazione" },
   hero: {
     eyebrow: "La piattaforma per matrimoni tutto-in-uno",
     subtitle: "L'ecosistema completo per la gestione di eventi e ospiti che unisce sposi, invitati e professionisti in un'unica elegante piattaforma.",
