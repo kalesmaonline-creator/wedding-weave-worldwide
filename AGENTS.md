@@ -14,3 +14,4 @@
 - Privileges live only in a dedicated roles table verified by server-side security-definer helpers — never in user-editable profile fields or browser storage. Why: prevents privilege escalation from the client.
 - Pages that belong to a signed-in account live under the shared authenticated route group so they all inherit one guard. Why: avoids a protected page being reachable while signed out.
 
+- Quote requests are routed to the Kalesma admin team, who reply on the professional's behalf; professionals never receive couple contact details before a confirmed booking. Why: protects the 5% commission (no disintermediation).

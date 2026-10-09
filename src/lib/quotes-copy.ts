@@ -1,0 +1,8 @@
+import type { Lang } from "@/lib/i18n";
+import type { QuoteStatus } from "@/lib/quotes.functions";
+
+export const requestsCopy = {
+  el: { title: "Τα αιτήματά μου", sub: "Παρακολουθήστε τις προσφορές και τις απαντήσεις των επαγγελματιών.", empty: "Δεν έχετε στείλει ακόμη αίτημα.", browse: "Δείτε τον κατάλογο", reply: "Απάντηση", offer: "Προσφορά", accept: "Αποδοχή προσφοράς", decline: "Απόρριψη", waiting: "Αναμένεται απάντηση", unavailable: "Τα αιτήματα θα είναι διαθέσιμα μόλις ολοκληρωθεί η ενεργοποίηση.", status: { sent: "Στάλθηκε", answered: "Απαντήθηκε", accepted: "Αποδεκτή", declined: "Απορρίφθηκε", closed: "Έκλεισε" }, quote: "Προσφορά", booking: "Κράτηση" },
+  en: { title: "My requests", sub: "Track offers and replies from professionals.", empty: "You have not sent a request yet.", browse: "Browse the directory", reply: "Reply", offer: "Offer", accept: "Accept offer", decline: "Decline", waiting: "Awaiting reply", unavailable: "Requests will be available once activation is complete.", status: { sent: "Sent", answered: "Answered", accepted: "Accepted", declined: "Declined", closed: "Closed" }, quote: "Quote", booking: "Booking" },
+  it: { title: "Le mie richieste", sub: "Segui offerte e risposte dei professionisti.", empty: "Non hai ancora inviato richieste.", browse: "Esplora l'elenco", reply: "Risposta", offer: "Offerta", accept: "Accetta offerta", decline: "Rifiuta", waiting: "In attesa di risposta", unavailable: "Le richieste saranno disponibili al termine dell'attivazione.", status: { sent: "Inviata", answered: "Risposta ricevuta", accepted: "Accettata", declined: "Rifiutata", closed: "Chiusa" }, quote: "Preventivo", booking: "Prenotazione" },
+} satisfies Record<Lang, { status: Record<QuoteStatus, string> } & Record<string, unknown>>;
