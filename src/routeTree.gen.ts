@@ -19,6 +19,7 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as VendorsRouteImport } from './routes/vendors'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated.admin'
+import { Route as AuthenticatedDayRouteImport } from './routes/_authenticated.day'
 import { Route as AuthenticatedGuestsRouteImport } from './routes/_authenticated.guests'
 import { Route as AuthenticatedInvitationRouteImport } from './routes/_authenticated.invitation'
 import { Route as AuthenticatedPlannerRouteImport } from './routes/_authenticated.planner'
@@ -77,6 +78,11 @@ const VendorsRoute = VendorsRouteImport.update({
 const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   id: '/admin',
   path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedDayRoute = AuthenticatedDayRouteImport.update({
+  id: '/day',
+  path: '/day',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedGuestsRoute = AuthenticatedGuestsRouteImport.update({
@@ -142,6 +148,7 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/vendors': typeof VendorsRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/day': typeof AuthenticatedDayRoute
   '/guests': typeof AuthenticatedGuestsRoute
   '/invitation': typeof AuthenticatedInvitationRoute
   '/planner': typeof AuthenticatedPlannerRoute
@@ -163,6 +170,7 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/vendors': typeof VendorsRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/day': typeof AuthenticatedDayRoute
   '/guests': typeof AuthenticatedGuestsRoute
   '/invitation': typeof AuthenticatedInvitationRoute
   '/planner': typeof AuthenticatedPlannerRoute
@@ -186,6 +194,7 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/vendors': typeof VendorsRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/_authenticated/day': typeof AuthenticatedDayRoute
   '/_authenticated/guests': typeof AuthenticatedGuestsRoute
   '/_authenticated/invitation': typeof AuthenticatedInvitationRoute
   '/_authenticated/planner': typeof AuthenticatedPlannerRoute
@@ -209,6 +218,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/vendors'
     | '/admin'
+    | '/day'
     | '/guests'
     | '/invitation'
     | '/planner'
@@ -230,6 +240,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/vendors'
     | '/admin'
+    | '/day'
     | '/guests'
     | '/invitation'
     | '/planner'
@@ -252,6 +263,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/vendors'
     | '/_authenticated/admin'
+    | '/_authenticated/day'
     | '/_authenticated/guests'
     | '/_authenticated/invitation'
     | '/_authenticated/planner'
@@ -353,6 +365,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/day': {
+      id: '/_authenticated/day'
+      path: '/day'
+      fullPath: '/day'
+      preLoaderRoute: typeof AuthenticatedDayRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/guests': {
       id: '/_authenticated/guests'
       path: '/guests'
@@ -428,6 +447,7 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+  AuthenticatedDayRoute: typeof AuthenticatedDayRoute
   AuthenticatedGuestsRoute: typeof AuthenticatedGuestsRoute
   AuthenticatedInvitationRoute: typeof AuthenticatedInvitationRoute
   AuthenticatedPlannerRoute: typeof AuthenticatedPlannerRoute
@@ -437,6 +457,7 @@ interface AuthenticatedRouteRouteChildren {
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+  AuthenticatedDayRoute: AuthenticatedDayRoute,
   AuthenticatedGuestsRoute: AuthenticatedGuestsRoute,
   AuthenticatedInvitationRoute: AuthenticatedInvitationRoute,
   AuthenticatedPlannerRoute: AuthenticatedPlannerRoute,
