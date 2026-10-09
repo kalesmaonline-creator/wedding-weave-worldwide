@@ -118,7 +118,6 @@ export function VendorDirectory() {
       </article>)}
     </div>
     {visible.length === 0 && <p className="py-16 text-center text-muted-foreground">{c.empty}</p>}
-    <p className="mx-auto mt-8 max-w-2xl text-center text-xs leading-relaxed text-muted-foreground">{c.commission}</p>
     <Dialog open={selected !== null} onOpenChange={value => { if (!value) setSelected(null); }}>
       <DialogContent closeLabel={c.close} className="max-h-[90dvh] w-[calc(100%-2rem)] overflow-y-auto rounded-lg">
         <DialogTitle className="pr-8 font-display text-2xl">{selected?.name}</DialogTitle>
@@ -172,6 +171,5 @@ function SampleRequest({ vendorId, vendorName }: { vendorId: string; vendorName:
     <label className="flex items-start gap-2 text-xs text-muted-foreground"><input required type="checkbox" className="mt-0.5 shrink-0 accent-primary" />{c.accept}</label>
     <Button type="submit" disabled={state === 'busy'} className="h-auto min-h-10 w-full whitespace-normal">{state === 'busy' ? r.busy : r.send}</Button>
     {state === 'error' && <p role="alert" className="text-sm text-destructive">{r.err}</p>}
-    <p className="text-xs leading-relaxed text-muted-foreground">{c.commission}</p>
   </form>;
 }
