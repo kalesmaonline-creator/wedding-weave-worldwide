@@ -156,16 +156,16 @@ function GuestsPage() {
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             <label className="block">
               <span className="text-sm text-foreground">{t.registry.iban}</span>
-              <input value={rq.data?.iban ?? iban} maxLength={40} placeholder="GR16 0110 1250 0000 0001 2300 695" onChange={(e) => setIban(e.target.value)} className="input-elegant mt-1" />
+              <input value={iban} maxLength={40} placeholder="GR16 0110 1250 0000 0001 2300 695" onChange={(e) => setIban(e.target.value)} className="input-elegant mt-1" />
             </label>
             <label className="block">
               <span className="text-sm text-foreground">{t.registry.iris}</span>
-              <input value={rq.data?.iris ?? iris} maxLength={40} placeholder="69X XXX XXXX" onChange={(e) => setIris(e.target.value)} className="input-elegant mt-1" />
+              <input value={iris} maxLength={40} placeholder="69X XXX XXXX" onChange={(e) => setIris(e.target.value)} className="input-elegant mt-1" />
             </label>
           </div>
           <label className="mt-3 block">
             <span className="text-sm text-foreground">{t.registry.note}</span>
-            <input value={rq.data?.note ?? note} maxLength={300} placeholder={t.registry.notePh} onChange={(e) => setNote(e.target.value)} className="input-elegant mt-1" />
+            <input value={note} maxLength={300} placeholder={t.registry.notePh} onChange={(e) => setNote(e.target.value)} className="input-elegant mt-1" />
           </label>
           <button type="button" onClick={saveReg} className="btn-outline-navy mt-4 px-6 py-2.5 text-sm">{regSaved ? t.registry.saved : t.registry.save}</button>
           <p className="mt-4 text-xs text-muted-foreground">
