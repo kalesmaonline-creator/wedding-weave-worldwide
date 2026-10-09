@@ -85,6 +85,7 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
               {l.label}
             </Link>
           ))}
+          {session && <Link to="/planner" className={`text-sm ${overlay ? "text-hero-foreground/90 hover:text-hero-foreground" : "text-muted-foreground hover:text-foreground"}`}>AI Planner</Link>}
           <LanguageSwitcher light={overlay} />
           <Link to="/auth" className="btn-gold px-5 py-2.5 text-sm">{session ? t.auth.account : t.nav.getStarted}</Link>
         </nav>

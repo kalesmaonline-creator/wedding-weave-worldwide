@@ -12,5 +12,6 @@
 - [x] Countdown, Add to Calendar (.ics + Google), GPS (Google/Apple/Waze), dress code, travel, FAQ on RSVP
 - [x] Sample vendors for bridal beauty, cakes/candy bar, favors
 - [x] Admin Panel (/admin) + /vendor-apply: vendor approval, 5% commission ledger, first-50 counter — the database change applies when this draft is accepted.
-- [ ] AI Planner & Favorites
+- [x] AI Planner & Favorites (/planner; favorites table applies on draft accept)
+- [x] Owner admin account invited; admin role applies on draft accept
 - [ ] Event types: christening, parties
