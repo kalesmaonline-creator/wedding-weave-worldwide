@@ -66,6 +66,14 @@ function AdminPage() {
   const pending = data.applications.filter((a) => a.status === "pending");
   const decided = data.applications.filter((a) => a.status !== "pending");
   const outstanding = data.totals.commission - data.totals.collected;
+  const owedByVendor = Object.entries(
+    data.bookings
+      .filter((b) => b.status !== "paid" && b.status !== "cancelled")
+      .reduce<Record<string, number>>((acc, b) => {
+        acc[b.vendor_name] = (acc[b.vendor_name] ?? 0) + Number(b.commission_amount);
+        return acc;
+      }, {}),
+  ).sort((a, b) => b[1] - a[1]);
 
   const addBooking = (e: FormEvent) => {
     e.preventDefault();
@@ -167,6 +175,21 @@ function AdminPage() {
           </ul>
         </Card>
 
+        <Card title={c.owedTitle}>
+          {owedByVendor.length === 0 ? (
+            <p className="text-sm text-[var(--muted-foreground)]">{c.owedNone}</p>
+          ) : (
+            <ul className="space-y-2">
+              {owedByVendor.map(([vendor, amount]) => (
+                <li key={vendor} className="flex justify-between rounded-[var(--radius)] border border-[var(--border)] px-4 py-3 text-sm">
+                  <span className="text-[var(--navy)]">{vendor}</span>
+                  <span className="text-[var(--gold)]">{money(amount)}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Card>
+
         <Card title={c.ledgerTitle} hint={directoryCopy[lang].commission}>
           {data.bookings.length === 0 && <p className="text-sm text-[var(--muted-foreground)]">{c.ledgerNone}</p>}
           <ul className="space-y-2">
@@ -178,12 +201,15 @@ function AdminPage() {
                 <span className="text-[var(--muted-foreground)]">{b.event_date}</span>
                 <span className="text-[var(--navy)]">{money(Number(b.gross_amount))}</span>
                 <span className="text-[var(--gold)]">{money(Number(b.commission_amount))}</span>
+                <span className={`rounded-full px-3 py-1 text-xs font-medium ${b.status === "paid" ? "bg-[var(--secondary)] text-[var(--navy)]" : "border border-[var(--gold)] text-[var(--gold)]"}`}>
+                  {b.status === "paid" ? `✓ ${c.commPaid}` : `⏳ ${c.commPending}`}
+                </span>
                 <button
-                  disabled={busy}
+                  disabled={busy || b.status === "cancelled"}
                   onClick={() => void run(() => setBookingStatus({ data: { id: b.id, status: b.status === "paid" ? "confirmed" : "paid" } }))}
                   className="rounded-full border border-[var(--border)] px-3 py-1 text-xs uppercase tracking-[0.15em] text-[var(--foreground)] disabled:opacity-60"
                 >
-                  {b.status === "paid" ? c.markedPaid : c.status}
+                  {b.status === "paid" ? c.markPendingBtn : c.markPaidBtn}
                 </button>
               </li>
             ))}
