@@ -96,7 +96,7 @@ function VendorApplyPage() {
             <input required value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} className={inputClass} />
           </label>
           <label className="block">
-            <span className="mb-1 block text-xs uppercase tracking-[0.15em] text-[var(--muted-foreground)]">{c.category ?? t.admin.category}</span>
+            <span className="mb-1 block text-xs uppercase tracking-[0.15em] text-[var(--muted-foreground)]">{t.admin.category}</span>
             <select value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} className={inputClass}>
               {t.vendors.cats.map((cat, i) => (
                 <option key={cat} value={String(i)}>
