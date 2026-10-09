@@ -2,6 +2,8 @@ import { queryOptions, useQueryClient, useSuspenseQuery } from "@tanstack/react-
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { PageShell } from "@/components/site";
+import { directoryCopy } from "@/lib/vendors";
+
 import {
   getAdminOverview,
   recordBooking,
@@ -29,7 +31,7 @@ export const Route = createFileRoute("/_authenticated/admin")({
 });
 
 function AdminPage() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const c = t.admin;
   const { data } = useSuspenseQuery(adminOverviewOptions);
   const queryClient = useQueryClient();
@@ -92,7 +94,7 @@ function AdminPage() {
   };
 
   return (
-    <PageShell wide>
+    <PageShell>
       <div className="mx-auto max-w-5xl px-5 py-12 sm:py-16">
         <p className="text-xs uppercase tracking-[0.3em] text-[var(--gold)]">Kalesma</p>
         <h1 className="mt-3 font-serif text-4xl text-[var(--navy)]">{c.title}</h1>
@@ -114,7 +116,7 @@ function AdminPage() {
           {money(prices.standard)}, Premium {money(prices.premium)}
         </p>
 
-        <Card title={c.applicationsTitle} hint={c.privacyHint}>
+        <Card title={c.applicationsTitle} hint={t.vendorApply.privacy}>
           {data.applications.length === 0 && <p className="text-sm text-[var(--muted-foreground)]">{c.applicationsNone}</p>}
           <ul className="space-y-3">
             {pending.map((a) => (
@@ -164,7 +166,7 @@ function AdminPage() {
           </ul>
         </Card>
 
-        <Card title={c.ledgerTitle} hint={c.ledgerNone}>
+        <Card title={c.ledgerTitle} hint={directoryCopy[lang].commission}>
           {data.bookings.length === 0 && <p className="text-sm text-[var(--muted-foreground)]">{c.ledgerNone}</p>}
           <ul className="space-y-2">
             {data.bookings.map((b) => (
