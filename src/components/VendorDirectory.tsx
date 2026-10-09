@@ -68,7 +68,7 @@ export function VendorDirectory() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from('vendor_profiles')
-        .select('id,business_name,category,city,description,price_from,packages,portfolio_url,rating')
+        .select('id,business_name,category,city,description,price_from,packages,portfolio_url')
         .eq('approved', true)
         .order('created_at', { ascending: false })
         .limit(50);
@@ -80,7 +80,7 @@ export function VendorDirectory() {
 
   const cards: Card[] = [
     ...(profiles.data ?? []).map((p) => toCard(p, c.realName, t.vendors.cats[0], c.realNote)),
-    ...sampleVendors.map((v) => sampleCard(v, v.location[lang], v.description[lang])),
+    ...sampleVendors.map((v) => sampleCard(v, v.location[lang] ?? '', v.description[lang] ?? '')),
   ];
   const [category, setCategory] = useState<number | null>(null);
   const [selected, setSelected] = useState<Card | null>(null);
