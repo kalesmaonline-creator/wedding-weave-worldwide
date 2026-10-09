@@ -31,14 +31,14 @@ describe('Professional directory', () => {
     render(<I18nProvider><Harness /></I18nProvider>);
     expect(screen.getAllByRole('article')).toHaveLength(5);
     dictionaries.en.vendors.cats.forEach((cat, i) => {
-      fireEvent.click(screen.getByRole('button', { name: cat, exact: true }));
+      fireEvent.click(screen.getByRole('button', { name: cat }));
       expect(screen.getAllByRole('article')).toHaveLength(sampleVendors.filter(v => v.categories.includes(i)).length);
     });
-    fireEvent.click(screen.getByRole('button', { name: 'All', exact: true }));
-    fireEvent.click(screen.getByRole('button', { name: 'EL', exact: true }));
+    fireEvent.click(screen.getByRole('button', { name: 'All' }));
+    fireEvent.click(screen.getByRole('button', { name: 'EL' }));
     expect(screen.getAllByRole('button', { name: directoryCopy.el.request })).toHaveLength(5);
     expect(screen.getByText(sampleVendors[0]!.description.el)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'IT', exact: true }));
+    fireEvent.click(screen.getByRole('button', { name: 'IT' }));
     expect(screen.getAllByRole('button', { name: directoryCopy.it.request })).toHaveLength(5);
     expect(screen.getByText(sampleVendors[0]!.description.it)).toBeInTheDocument();
   });
@@ -46,7 +46,7 @@ describe('Professional directory', () => {
   it('opens galleries, advances images and validates a clearly labeled request preview', () => {
     localStorage.setItem('kalesma-lang', 'en');
     render(<I18nProvider><VendorDirectory /></I18nProvider>);
-    fireEvent.click(screen.getAllByRole('button', { name: 'Gallery', exact: true })[0]!);
+    fireEvent.click(screen.getAllByRole('button', { name: 'Gallery' })[0]!);
     const dialog = within(screen.getByRole('dialog'));
     expect(dialog.getByText('1 / 3')).toBeInTheDocument();
     fireEvent.click(dialog.getByRole('button', { name: 'Next image' }));
