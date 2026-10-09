@@ -7,3 +7,10 @@
 - [ ] Real guest list per couple, private per-guest secure links, delete-all-guest-data.
 - [ ] Gift registry card (IBAN/IRIS) with copy button on RSVP.
 - [ ] Pricing 0€/79€/149€ one-time per event + Stripe checkout (must be enabled from main thread, not this draft).
+
+## Next (requested)
+- [x] Countdown, Add to Calendar (.ics + Google), GPS (Google/Apple/Waze), dress code, travel, FAQ on RSVP
+- [x] Sample vendors for bridal beauty, cakes/candy bar, favors
+- [ ] Admin Panel (/admin): vendor approval, 5% commission ledger, first-50 counter — needs database changes
+- [ ] AI Planner & Favorites
+- [ ] Event types: christening, parties
