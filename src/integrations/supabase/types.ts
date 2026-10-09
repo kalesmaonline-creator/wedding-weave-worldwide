@@ -305,10 +305,65 @@ export type Database = {
         }
         Relationships: []
       }
+      vendor_profiles: {
+        Row: {
+          approved: boolean
+          business_name: string
+          category: string
+          city: string
+          created_at: string
+          description: string
+          email: string | null
+          id: string
+          packages: string | null
+          phone: string | null
+          portfolio_url: string | null
+          price_from: number | null
+          updated_at: string
+          user_id: string
+          website: string | null
+        }
+        Insert: {
+          approved?: boolean
+          business_name: string
+          category?: string
+          city?: string
+          created_at?: string
+          description?: string
+          email?: string | null
+          id?: string
+          packages?: string | null
+          phone?: string | null
+          portfolio_url?: string | null
+          price_from?: number | null
+          updated_at?: string
+          user_id: string
+          website?: string | null
+        }
+        Update: {
+          approved?: boolean
+          business_name?: string
+          category?: string
+          city?: string
+          created_at?: string
+          description?: string
+          email?: string | null
+          id?: string
+          packages?: string | null
+          phone?: string | null
+          portfolio_url?: string | null
+          price_from?: number | null
+          updated_at?: string
+          user_id?: string
+          website?: string | null
+        }
+        Relationships: []
+      }
       wedding_guests: {
         Row: {
           attending: boolean | null
           checked_in: boolean
+          companions: string | null
           created_at: string
           diet: string | null
           id: string
@@ -317,12 +372,14 @@ export type Database = {
           party_size: number
           responded_at: string | null
           table_no: number | null
+          thanked: boolean
           token: string
           user_id: string
         }
         Insert: {
           attending?: boolean | null
           checked_in?: boolean
+          companions?: string | null
           created_at?: string
           diet?: string | null
           id?: string
@@ -331,12 +388,14 @@ export type Database = {
           party_size?: number
           responded_at?: string | null
           table_no?: number | null
+          thanked?: boolean
           token: string
           user_id: string
         }
         Update: {
           attending?: boolean | null
           checked_in?: boolean
+          companions?: string | null
           created_at?: string
           diet?: string | null
           id?: string
@@ -345,7 +404,32 @@ export type Database = {
           party_size?: number
           responded_at?: string | null
           table_no?: number | null
+          thanked?: boolean
           token?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      wedding_logistics: {
+        Row: {
+          discount_code: string | null
+          hotels: string | null
+          shuttle: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          discount_code?: string | null
+          hotels?: string | null
+          shuttle?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          discount_code?: string | null
+          hotels?: string | null
+          shuttle?: string | null
+          updated_at?: string
           user_id?: string
         }
         Relationships: []
