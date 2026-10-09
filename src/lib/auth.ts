@@ -16,3 +16,14 @@ export function useSession() {
   }, []);
   return { session, ready };
 }
+
+/** Shows admin UI only; real access is still enforced on the server. */
+export function useIsAdmin(userId: string | undefined) {
+  const [isAdmin, setIsAdmin] = useState(false);
+  useEffect(() => {
+    if (!userId) { setIsAdmin(false); return; }
+    supabase.from("user_roles").select("role").eq("user_id", userId).eq("role", "admin").maybeSingle()
+      .then(({ data }) => setIsAdmin(!!data));
+  }, [userId]);
+  return isAdmin;
+}
