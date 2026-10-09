@@ -1,10 +1,10 @@
 import { useQueryClient, useQuery, useMutation } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { PageShell } from "@/components/site";
-import { deleteMyAccount, getMyPlan, updateMyProfile } from "@/lib/account.functions";
+import { deleteMyAccount, getMyPlan, updateMyProfile, type MyPlanInfo } from "@/lib/account.functions";
 import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/_authenticated/account")({
@@ -12,9 +12,10 @@ export const Route = createFileRoute("/_authenticated/account")({
   component: AccountPage,
 });
 
-function planName(c: ReturnType<typeof useT>, plan: "free" | "standard" | "premium") {
+function planName(c: MyStrings, plan: "free" | "standard" | "premium") {
   return plan === "premium" ? c.planPremium : plan === "standard" ? c.planStandard : c.planFree;
 }
+type MyStrings = ReturnType<typeof useT>;
 function useT() {
   const { t } = useI18n();
   return t.account;
@@ -29,20 +30,20 @@ function AccountPage() {
   const saveNameFn = useServerFn(updateMyProfile);
   const deleteFn = useServerFn(deleteMyAccount);
 
-  const q = useQuery({ queryKey: ["account", "plan"], queryFn: () => planFn({ data: { scope: "plan" as const } }), retry: false });
+  const q = useQuery({ queryKey: ["account", "plan"], queryFn: () => planFn(), retry: false });
 
   const [fullName, setFullName] = useState("");
+  const [userEmail, setUserEmail] = useState("");
   const [nameSaved, setNameSaved] = useState(false);
   const [pw, setPw] = useState("");
   const [pwMsg, setPwMsg] = useState("");
   const [confirmText, setConfirmText] = useState("");
   const [deleteErr, setDeleteErr] = useState("");
 
-  const email = q.data ? null : null; // filled below from auth
-  const [userEmail, setUserEmail] = useState("");
-  useState(() => {
+  useEffect(() => {
     supabase.auth.getUser().then(({ data }) => setUserEmail(data.user?.email ?? ""));
-  });
+    supabase.from("profiles").select("full_name").single().then(({ data }) => setFullName(data?.full_name ?? ""));
+  }, []);
 
   const saveName = async (e: FormEvent) => {
     e.preventDefault();
@@ -69,17 +70,26 @@ function AccountPage() {
     mutationFn: () => deleteFn(),
     onSuccess: async () => {
       await supabase.auth.signOut();
+      qc.clear();
       navigate({ to: "/" });
     },
     onError: (e) => setDeleteErr(e instanceof Error ? e.message : "Error"),
   });
 
   if (q.isError) {
+    return (
+      <PageShell>
+        <section className="mx-auto max-w-2xl px-6 py-16">
+          <h1 className="font-display text-4xl text-foreground">{c.title}</h1>
+          <p className="mt-4 text-sm text-muted-foreground">{(q.error as Error)?.message ?? "…"}</p>
+        </section>
+      </PageShell>
+    );
+  }
+  const info: MyPlanInfo | undefined = q.data;
+  if (!info) {
     return <PageShell><section className="mx-auto max-w-2xl px-6 py-16"><p className="text-sm text-muted-foreground">…</p></section></PageShell>;
   }
-  const info = q.data;
-  if (!info) return null;
-  void email;
 
   return (
     <PageShell>
@@ -110,7 +120,7 @@ function AccountPage() {
           <h2 className="font-display text-xl text-foreground">{c.name}</h2>
           <label className="mt-3 block">
             <span className="text-sm text-foreground">{c.name}</span>
-            <input value={fullName} maxLength={120} onChange={(e) => setFullName(e.target.value)} className="input-elegant mt-1" placeholder={info.plan ? "" : ""} />
+            <input value={fullName} maxLength={120} onChange={(e) => setFullName(e.target.value)} className="input-elegant mt-1" />
           </label>
           <label className="mt-3 block">
             <span className="text-sm text-foreground">{c.email}</span>
@@ -147,7 +157,7 @@ function AccountPage() {
           </button>
           {deleteErr && <p className="mt-2 text-sm text-destructive">{deleteErr}</p>}
         </div>
-        <p className="mt-6 text-xs text-muted-foreground">{lang === "el" ? "Χρειάζεστε βοήθεια; kalesmaonline@gmail.com" : "Need help? kalesmaonline@gmail.com"}</p>
+        <p className="mt-6 text-xs text-muted-foreground">kalesmaonline@gmail.com</p>
       </section>
     </PageShell>
   );
