@@ -5,9 +5,20 @@ import { createFileRoute } from "@tanstack/react-router";
  * No login: the 32-char random token IS the credential. GET reads the
  * guest's own row; POST records the reply. Bank details (registry) are
  * returned only after the guest confirms attendance, never on GET.
+ * Hotels/shuttle info of the couple travels with both responses so
+ * guests can plan before they answer.
  */
 
 const TOKEN_RE = /^[a-f0-9]{32}$/;
+
+async function loadLogistics(db: any, userId: string) {
+  const { data } = await db
+    .from("wedding_logistics")
+    .select("hotels,shuttle,discount_code")
+    .eq("user_id", userId)
+    .maybeSingle();
+  return data ?? null;
+}
 
 export const Route = createFileRoute("/api/public/rsvp")({
   server: {
@@ -16,13 +27,16 @@ export const Route = createFileRoute("/api/public/rsvp")({
         const token = new URL(request.url).searchParams.get("token") ?? "";
         if (!TOKEN_RE.test(token)) return new Response("Not found", { status: 404 });
         const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-        const { data, error } = await (supabaseAdmin as any)
+        const db = supabaseAdmin as any;
+        const { data, error } = await db
           .from("wedding_guests")
-          .select("name, party_size, attending, meal, diet")
+          .select("name, party_size, attending, meal, diet, companions, user_id")
           .eq("token", token)
           .maybeSingle();
         if (error || !data) return new Response("Not found", { status: 404 });
-        return Response.json({ guest: data });
+        const logistics = await loadLogistics(db, data.user_id);
+        const { user_id: _omit, ...guest } = data;
+        return Response.json({ guest, logistics });
       },
       POST: async ({ request }) => {
         let body: any;
@@ -36,14 +50,15 @@ export const Route = createFileRoute("/api/public/rsvp")({
         const partySize = Math.min(10, Math.max(1, Number(body?.partySize) || 1));
         const meal = String(body?.meal ?? "").trim().slice(0, 200) || null;
         const diet = String(body?.diet ?? "").trim().slice(0, 200) || null;
+        const companions = String(body?.companions ?? "").trim().slice(0, 600) || null;
 
         const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
         const db = supabaseAdmin as any;
         const { data: row, error } = await db
           .from("wedding_guests")
-          .update({ name, party_size: partySize, attending, meal, diet, responded_at: new Date().toISOString() })
+          .update({ name, party_size: partySize, attending, meal, diet, companions, responded_at: new Date().toISOString() })
           .eq("token", token)
-          .select("name, party_size, attending, user_id")
+          .select("name, party_size, attending, companions, user_id")
           .maybeSingle();
         if (error || !row) return new Response("Not found", { status: 404 });
 
@@ -57,7 +72,8 @@ export const Route = createFileRoute("/api/public/rsvp")({
             .maybeSingle();
           registry = reg ?? null;
         }
-        return Response.json({ ok: true, registry });
+        const logistics = await loadLogistics(db, row.user_id);
+        return Response.json({ ok: true, registry, logistics });
       },
     },
   },

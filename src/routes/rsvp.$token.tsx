@@ -22,6 +22,7 @@ export const Route = createFileRoute("/rsvp/$token")({
 });
 
 type Registry = { iban: string | null; iris: string | null; note: string | null } | null;
+type Logistics = { hotels: string | null; shuttle: string | null; discount_code: string | null } | null;
 
 function RegistryCard({ registry }: { registry: Registry }) {
   const { t } = useI18n();

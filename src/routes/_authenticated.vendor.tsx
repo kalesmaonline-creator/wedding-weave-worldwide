@@ -4,7 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState, type FormEvent } from "react";
 import { PageShell } from "@/components/site";
 import { directoryCopy } from "@/lib/vendors";
-import { getVendorPortal, saveVendorProfile, type VendorInquiryRow, type VendorProfileRow } from "@/lib/vendor.functions";
+import { getVendorPortal, saveVendorProfile, type VendorInquiryRow } from "@/lib/vendor.functions";
 import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/_authenticated/vendor")({
