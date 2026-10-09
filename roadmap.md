@@ -3,9 +3,9 @@
 - [ ] Consistent 5% confirmed-booking commission note and updated Terms/Privacy in three languages.
 - [ ] Exact wedding and RSVP deadline details in three languages.
 - [ ] Verify navigation, filtering, gallery/dialog controls and translations.- [x] Digital guestbook with table QR, wishes and photo uploads (couple + guests).
-- [ ] Double-sided invitation with RSVP QR + print-ready PDF.
-- [ ] Real guest list per couple, private per-guest secure links, delete-all-guest-data.
-- [ ] Gift registry card (IBAN/IRIS) with copy button on RSVP.
+- [x] Double-sided invitation with RSVP QR + print-ready PDF (/invitation).
+- [x] Real guest list per couple, private per-guest secure links, delete-all-guest-data (/guests; wedding_guests + wedding_registry tables live).
+- [x] Gift registry card (IBAN/IRIS) with copy button on RSVP, shown only after guest confirms attendance.
 - [ ] Pricing 0€/79€/149€ one-time per event + Stripe checkout (must be enabled from main thread, not this draft).
 
 ## Next (requested)
