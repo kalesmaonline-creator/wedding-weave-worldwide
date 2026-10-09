@@ -71,6 +71,34 @@ export const reviewVendorApplication = createServerFn({ method: "POST" })
       })
       .eq("id", data.id);
     if (error) throw new Error(error.message);
+    // Approval unlocks the vendor portal: create the public profile from the application data.
+    if (data.status === "approved") {
+      const { data: app } = await asAdminDb(context.supabase)
+        .from("vendor_applications")
+        .select("user_id, business_name, category, city, description, phone, email, website, price_from")
+        .eq("id", data.id)
+        .maybeSingle();
+      if (app) {
+        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+        const { error: profErr } = await (supabaseAdmin as any).from("vendor_profiles").upsert(
+          {
+            user_id: app.user_id,
+            business_name: app.business_name,
+            category: app.category,
+            city: app.city,
+            description: app.description,
+            phone: app.phone,
+            email: app.email,
+            website: app.website,
+            price_from: app.price_from,
+            approved: true,
+            updated_at: new Date().toISOString(),
+          },
+          { onConflict: "user_id" },
+        );
+        if (profErr) throw new Error(profErr.message);
+      }
+    }
     return { ok: true };
   });
 

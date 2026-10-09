@@ -5,10 +5,12 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 export type GuestRow = {
   id: string; token: string; name: string; party_size: number;
   attending: boolean | null; meal: string | null; diet: string | null;
+  companions: string | null; thanked: boolean;
   table_no: number | null; checked_in: boolean;
   created_at: string; responded_at: string | null;
 };
 export type RegistryRow = { iban: string | null; iris: string | null; note: string | null };
+export type LogisticsRow = { hotels: string | null; shuttle: string | null; discount_code: string | null };
 
 // Tables staged via migration; typed locally until generated types include them.
 const guests = (s: SupabaseClient) => (s as unknown as { from: (t: "wedding_guests") => any }).from("wedding_guests");
@@ -80,6 +82,49 @@ export const saveRegistry = createServerFn({ method: "POST" })
   })
   .handler(async ({ data, context }) => {
     const { error } = await reg(context.supabase).upsert({ user_id: context.userId, ...data, updated_at: new Date().toISOString() });
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  });
+
+const logistics = (s: SupabaseClient) => (s as unknown as { from: (t: "wedding_logistics") => any }).from("wedding_logistics");
+
+export const getLogistics = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const { data } = await logistics(context.supabase).select("hotels,shuttle,discount_code").eq("user_id", context.userId).maybeSingle();
+    return (data as LogisticsRow) ?? { hotels: null, shuttle: null, discount_code: null };
+  });
+
+export const saveLogistics = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((v: { hotels: string; shuttle: string; discount: string }) => {
+    const clean = (s: string) => s.trim() || null;
+    const hotels = clean(v.hotels);
+    const shuttle = clean(v.shuttle);
+    const discount = clean(v.discount);
+    if ((hotels && hotels.length > 1000) || (shuttle && shuttle.length > 500) || (discount && discount.length > 60)) throw new Error("Invalid logistics data");
+    return { hotels, shuttle, discount };
+  })
+  .handler(async ({ data, context }) => {
+    const { error } = await logistics(context.supabase).upsert({
+      user_id: context.userId, hotels: data.hotels, shuttle: data.shuttle, discount_code: data.discount, updated_at: new Date().toISOString(),
+    });
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  });
+
+/** Thank-you notes after the wedding: mark a guest as thanked. */
+export const setThanked = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((v: { id: string; thanked: boolean }) => {
+    if (!/^[0-9a-f-]{36}$/.test(v.id)) throw new Error("Invalid id");
+    return v;
+  })
+  .handler(async ({ data, context }) => {
+    const { error } = await guests(context.supabase)
+      .update({ thanked: data.thanked })
+      .eq("id", data.id)
+      .eq("user_id", context.userId);
     if (error) throw new Error(error.message);
     return { ok: true };
   });
