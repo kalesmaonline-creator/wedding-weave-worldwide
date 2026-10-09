@@ -29,8 +29,12 @@ function PlannerPage() {
   const gen = useServerFn(generateWeddingPlan);
   const listFn = useServerFn(listFavorites);
   const toggleFn = useServerFn(toggleFavorite);
+  const planFn = useServerFn(getMyPlan);
   const qc = useQueryClient();
   const favs = useQuery({ queryKey: ["favorites"], queryFn: () => listFn({ data: { scope: "mine" } }), retry: false });
+  const planQ = useQuery({ queryKey: ["account", "plan"], queryFn: () => planFn(), retry: false });
+  // AI Planner unlocks with Premium; admins always have access.
+  const locked = Boolean(planQ.data && !planQ.data.isAdmin && planQ.data.plan !== "premium");
   const [form, setForm] = useState({ date: "", region: "", guests: "120", budget: "20000" });
   const [plan, setPlan] = useState<Plan | null>(null);
   const [busy, setBusy] = useState(false);
