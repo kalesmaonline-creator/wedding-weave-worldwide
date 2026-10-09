@@ -14,6 +14,33 @@ export type Database = {
   }
   public: {
     Tables: {
+      guestbook_entries: {
+        Row: {
+          author_name: string
+          created_at: string
+          event_slug: string
+          id: string
+          message: string
+          photo_path: string | null
+        }
+        Insert: {
+          author_name: string
+          created_at?: string
+          event_slug: string
+          id?: string
+          message: string
+          photo_path?: string | null
+        }
+        Update: {
+          author_name?: string
+          created_at?: string
+          event_slug?: string
+          id?: string
+          message?: string
+          photo_path?: string | null
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           created_at: string
