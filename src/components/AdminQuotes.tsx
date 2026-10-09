@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useI18n, type Lang } from "@/lib/i18n";
 import { answerQuoteRequest, listQuoteRequests, type QuoteRow, type QuoteStatus } from "@/lib/quotes.functions";
-import { requestsCopy } from "@/routes/_authenticated.requests";
+import { requestsCopy } from "@/lib/quotes-copy";
 
 const copy = {
   el: { title: "Αιτήματα προσφορών ζευγαριών", hint: "Απαντήστε εκ μέρους του επαγγελματία. Τα στοιχεία επικοινωνίας μένουν κρυφά έως την κράτηση.", reply: "Απάντηση", amount: "Ποσό προσφοράς (€)", send: "Αποστολή απάντησης", none: "Δεν υπάρχουν αιτήματα.", unavailable: "Διαθέσιμο μετά την ενεργοποίηση.", close: "Κλείσιμο" },

@@ -17,6 +17,7 @@ import { Route as TermsRouteImport } from './routes/terms'
 import { Route as VendorsRouteImport } from './routes/vendors'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated.admin'
 import { Route as AuthenticatedPlannerRouteImport } from './routes/_authenticated.planner'
+import { Route as AuthenticatedRequestsRouteImport } from './routes/_authenticated.requests'
 import { Route as AuthenticatedVendorApplyRouteImport } from './routes/_authenticated.vendor-apply'
 import { Route as GuestbookEventRouteImport } from './routes/guestbook.$event'
 import { Route as RsvpTokenRouteImport } from './routes/rsvp.$token'
@@ -60,6 +61,11 @@ const AuthenticatedPlannerRoute = AuthenticatedPlannerRouteImport.update({
   path: '/planner',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedRequestsRoute = AuthenticatedRequestsRouteImport.update({
+  id: '/requests',
+  path: '/requests',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedVendorApplyRoute =
   AuthenticatedVendorApplyRouteImport.update({
     id: '/vendor-apply',
@@ -85,6 +91,7 @@ export interface FileRoutesByFullPath {
   '/vendors': typeof VendorsRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/planner': typeof AuthenticatedPlannerRoute
+  '/requests': typeof AuthenticatedRequestsRoute
   '/vendor-apply': typeof AuthenticatedVendorApplyRoute
   '/guestbook/$event': typeof GuestbookEventRoute
   '/rsvp/$token': typeof RsvpTokenRoute
@@ -97,6 +104,7 @@ export interface FileRoutesByTo {
   '/vendors': typeof VendorsRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/planner': typeof AuthenticatedPlannerRoute
+  '/requests': typeof AuthenticatedRequestsRoute
   '/vendor-apply': typeof AuthenticatedVendorApplyRoute
   '/guestbook/$event': typeof GuestbookEventRoute
   '/rsvp/$token': typeof RsvpTokenRoute
@@ -111,6 +119,7 @@ export interface FileRoutesById {
   '/vendors': typeof VendorsRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/planner': typeof AuthenticatedPlannerRoute
+  '/_authenticated/requests': typeof AuthenticatedRequestsRoute
   '/_authenticated/vendor-apply': typeof AuthenticatedVendorApplyRoute
   '/guestbook/$event': typeof GuestbookEventRoute
   '/rsvp/$token': typeof RsvpTokenRoute
@@ -125,6 +134,7 @@ export interface FileRouteTypes {
     | '/vendors'
     | '/admin'
     | '/planner'
+    | '/requests'
     | '/vendor-apply'
     | '/guestbook/$event'
     | '/rsvp/$token'
@@ -137,6 +147,7 @@ export interface FileRouteTypes {
     | '/vendors'
     | '/admin'
     | '/planner'
+    | '/requests'
     | '/vendor-apply'
     | '/guestbook/$event'
     | '/rsvp/$token'
@@ -150,6 +161,7 @@ export interface FileRouteTypes {
     | '/vendors'
     | '/_authenticated/admin'
     | '/_authenticated/planner'
+    | '/_authenticated/requests'
     | '/_authenticated/vendor-apply'
     | '/guestbook/$event'
     | '/rsvp/$token'
@@ -224,6 +236,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPlannerRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/requests': {
+      id: '/_authenticated/requests'
+      path: '/requests'
+      fullPath: '/requests'
+      preLoaderRoute: typeof AuthenticatedRequestsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/vendor-apply': {
       id: '/_authenticated/vendor-apply'
       path: '/vendor-apply'
@@ -251,12 +270,14 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedPlannerRoute: typeof AuthenticatedPlannerRoute
+  AuthenticatedRequestsRoute: typeof AuthenticatedRequestsRoute
   AuthenticatedVendorApplyRoute: typeof AuthenticatedVendorApplyRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedPlannerRoute: AuthenticatedPlannerRoute,
+  AuthenticatedRequestsRoute: AuthenticatedRequestsRoute,
   AuthenticatedVendorApplyRoute: AuthenticatedVendorApplyRoute,
 }
 
