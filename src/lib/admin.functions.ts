@@ -203,6 +203,15 @@ export const submitVendorApplication = createServerFn({ method: "POST" })
       status: "pending",
     });
     if (error) throw new Error(error.message);
+    // Best-effort email to the admin team about the new application.
+    const { notifyAdmins } = await import("@/lib/email/resend.server");
+    const { data: profile } = await context.supabase.from("profiles").select("full_name,email").eq("id", context.userId).maybeSingle();
+    const person = (profile as { full_name: string | null; email: string | null } | null)?.full_name
+      || (profile as { email: string | null } | null)?.email || "Επαγγελματίας";
+    await notifyAdmins(
+      `Νέα αίτηση επαγγελματία — ${businessName}`,
+      `Επωνυμία: ${businessName}\nΚατηγορία: ${data.category}\nΠόλη: ${city}\nΥπεύθυνος: ${person}\nEmail: ${data.email || "—"}\nΤηλέφωνο: ${data.phone || "—"}\n\nΠεριγραφή:\n${description}`,
+    );
     return { ok: true };
   });
 
@@ -231,6 +240,15 @@ export const requestIrisPayment = createServerFn({ method: "POST" })
       status: "pending",
     });
     if (error) throw new Error(error.message);
+    // Best-effort email to the admin team so the IRIS payment gets confirmed quickly.
+    const { notifyAdmins } = await import("@/lib/email/resend.server");
+    const { data: profile } = await context.supabase.from("profiles").select("full_name,email").eq("id", context.userId).maybeSingle();
+    const person = (profile as { full_name: string | null; email: string | null } | null)?.full_name
+      || (profile as { email: string | null } | null)?.email || "Ζευγάρι";
+    await notifyAdmins(
+      `Νέο αίτημα πληρωμής ${amount}€ — ${data.plan}`,
+      `Ζευγάρι: ${person}\nΠακέτο: ${data.plan}\nΠοσό: ${amount}€\nΚατάσταση: σε αναμονή επιβεβαίωσης στο /admin`,
+    );
     return { ok: true, amount };
   });
 
