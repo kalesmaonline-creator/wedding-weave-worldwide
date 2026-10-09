@@ -170,14 +170,15 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
               </>
             )}
 
-            <span className="my-3 h-px bg-border" />
-            <Link
-              to="/auth"
-              onClick={close}
-              className="btn-gold mt-1 block rounded-md px-4 py-3 text-center text-sm font-semibold"
-            >
-              {session ? t.auth.account : t.nav.getStarted}
-            </Link>
+            {!session && (
+              <Link
+                to="/auth"
+                onClick={close}
+                className="btn-gold mt-1 block rounded-md px-4 py-3 text-center text-sm font-semibold"
+              >
+                {t.nav.getStarted}
+              </Link>
+            )}
 
             <span className="my-4 h-px bg-border" />
             <div className="flex items-center justify-between px-3">
