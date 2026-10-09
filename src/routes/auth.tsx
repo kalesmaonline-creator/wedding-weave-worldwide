@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
 import { z } from "zod";
 import { PageShell } from "@/components/site";
@@ -24,6 +24,11 @@ export const Route = createFileRoute("/auth")({
 function AuthPage() {
   const { t } = useI18n();
   const { session, ready } = useSession();
+  const navigate = useNavigate();
+  useEffect(() => {
+    // Recovery/invite links that land here go straight to the set-password page.
+    if (/type=(recovery|invite)/.test(window.location.hash)) navigate({ to: "/reset-password" });
+  }, [navigate]);
   return (
     <PageShell>
       <div className="mx-auto max-w-md px-6 py-20">
