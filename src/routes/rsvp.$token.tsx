@@ -22,6 +22,7 @@ export const Route = createFileRoute("/rsvp/$token")({
 });
 
 type Registry = { iban: string | null; iris: string | null; note: string | null } | null;
+type Logistics = { hotels: string | null; shuttle: string | null; discount_code: string | null } | null;
 
 function RegistryCard({ registry }: { registry: Registry }) {
   const { t } = useI18n();
@@ -74,9 +75,11 @@ function RsvpPage() {
   const [name, setName] = useState("");
   const [guests, setGuests] = useState(1);
   const [diet, setDiet] = useState("");
+  const [companions, setCompanions] = useState("");
   const [err, setErr] = useState("");
   const [sent, setSent] = useState(false);
   const [registry, setRegistry] = useState<Registry>(null);
+  const [logistics, setLogistics] = useState<Logistics>(null);
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
@@ -88,6 +91,8 @@ function RsvpPage() {
         setName(d.guest.name ?? "");
         setGuests(d.guest.party_size ?? 1);
         setDiet(d.guest.diet ?? "");
+        setCompanions(d.guest.companions ?? "");
+        setLogistics(d.logistics ?? null);
         if (d.guest.attending !== null) {
           setAttend(d.guest.attending);
           setSent(true);
@@ -106,11 +111,12 @@ function RsvpPage() {
       const res = await fetch("/api/public/rsvp", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ token, name, partySize: guests, attending: attend, diet }),
+        body: JSON.stringify({ token, name, partySize: guests, attending: attend, diet, companions }),
       });
       if (!res.ok) throw new Error("failed");
       const d = await res.json();
       setRegistry(d.registry ?? null);
+      setLogistics(d.logistics ?? logistics);
       setSent(true);
     } catch {
       setErr(t.guestbook.failed);
@@ -156,6 +162,9 @@ function RsvpPage() {
           {sent ? (
             <div className="text-center">
               <p className="font-display text-2xl text-foreground">{attend ? t.rsvp.thanksYes : t.rsvp.thanksNo}</p>
+              {attend && companions.trim() && (
+                <p className="mt-3 whitespace-pre-line text-sm text-muted-foreground">{t.guests.companions}: {companions}</p>
+              )}
               {attend && <AddToCalendar />}
               {attend && <RegistryCard registry={registry} />}
               <button type="button" onClick={() => setSent(false)} className="btn-outline-navy mt-6 px-6 py-2 text-sm">{t.rsvp.change}</button>
@@ -184,6 +193,10 @@ function RsvpPage() {
                         <span className="text-sm text-foreground">{t.rsvp.diet}</span>
                         <input value={diet} maxLength={200} onChange={(e) => setDiet(e.target.value)} className="input-elegant mt-1" />
                       </label>
+                      <label className="block">
+                        <span className="text-sm text-foreground">{t.rsvp.companions}</span>
+                        <textarea value={companions} maxLength={600} rows={3} placeholder={t.rsvp.companionsPh} onChange={(e) => setCompanions(e.target.value)} className="input-elegant mt-1" />
+                      </label>
                     </>
                   )}
                   <button type="submit" disabled={busy} className="btn-gold w-full py-3 disabled:opacity-60">{t.rsvp.send}</button>
@@ -192,7 +205,7 @@ function RsvpPage() {
             </form>
           )}
         </div>
-        <GuestInfo />
+        <GuestInfo logistics={logistics} />
       </div>
     </PageShell>
   );

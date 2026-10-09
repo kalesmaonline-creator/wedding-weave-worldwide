@@ -3,7 +3,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState, type FormEvent } from "react";
 import { PageShell } from "@/components/site";
-import { getVendorPortal, saveVendorProfile, type VendorInquiryRow, type VendorProfileRow } from "@/lib/vendor.functions";
+import { directoryCopy } from "@/lib/vendors";
+import { getVendorPortal, saveVendorProfile, type VendorInquiryRow } from "@/lib/vendor.functions";
 import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/_authenticated/vendor")({
@@ -25,8 +26,9 @@ function statusLabel(v: VendorInquiryRow["status"], t: ReturnType<typeof useI18n
 }
 
 function VendorPortalPage() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const p = t.vendorPortal;
+  const kindLabel = (kind: "quote" | "booking") => (kind === "booking" ? directoryCopy[lang].booking : directoryCopy[lang].quote);
   const qc = useQueryClient();
   const portalFn = useServerFn(getVendorPortal);
   const saveFn = useServerFn(saveVendorProfile);
@@ -167,7 +169,7 @@ function VendorPortalPage() {
                   <li key={r.id} className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--card)] px-4 py-3">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <p className="text-sm font-medium text-[var(--navy)]">
-                        {r.kind === "booking" ? t.vendors.cats.length >= 0 ? directoryKindLabel(r.kind, t) : "" : directoryKindLabel(r.kind, t)}
+                        {kindLabel(r.kind)}
                         {" · "}
                         {r.event_date ?? "—"}
                         {r.guests ? ` · ${r.guests} ${p.reqGuests.toLowerCase()}` : ""}
@@ -192,8 +194,3 @@ function VendorPortalPage() {
   );
 }
 
-function directoryKindLabel(kind: "quote" | "booking", t: ReturnType<typeof useI18n>["t"]) {
-  return kind === "booking" ? t.day.title && (t.eventTypes.items[0].t + " · " + (kind === "booking" ? t.pricing.popular && "Booking" : "")) || kind : kind;
-}
-
-export type { VendorProfileRow };
