@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Check, Globe, Heart } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { LANGS, useI18n } from "@/lib/i18n";
-import { useSession } from "@/lib/auth";
+import { useIsAdmin, useSession } from "@/lib/auth";
 
 export function Logo({ light = false, tagline = true }: { light?: boolean; tagline?: boolean }) {
   const { t } = useI18n();
@@ -70,6 +70,7 @@ export function LanguageSwitcher({ light = false }: { light?: boolean }) {
 export function Header({ overlay = false }: { overlay?: boolean }) {
   const { t } = useI18n();
   const { session } = useSession();
+  const isAdmin = useIsAdmin(session?.user.id);
   const links = [
     { hash: "features", label: t.nav.features },
     { hash: "pricing", label: t.nav.pricing },
@@ -87,6 +88,7 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
           ))}
           {session && <Link to="/requests" className={`text-sm ${overlay ? "text-hero-foreground/90 hover:text-hero-foreground" : "text-muted-foreground hover:text-foreground"}`}>{t.auth.account === "Ο λογαριασμός μου" ? "Αιτήματα" : t.auth.account === "My account" ? "Requests" : "Richieste"}</Link>}
           {session && <Link to="/planner" className={`text-sm ${overlay ? "text-hero-foreground/90 hover:text-hero-foreground" : "text-muted-foreground hover:text-foreground"}`}>AI Planner</Link>}
+          {isAdmin && <Link to="/admin" className="text-sm font-medium text-gold hover:underline">{t.auth.account === "Ο λογαριασμός μου" ? "Διαχείριση" : t.auth.account === "My account" ? "Admin" : "Gestione"}</Link>}
           <LanguageSwitcher light={overlay} />
           <Link to="/auth" className="btn-gold px-5 py-2.5 text-sm">{session ? t.auth.account : t.nav.getStarted}</Link>
         </nav>
