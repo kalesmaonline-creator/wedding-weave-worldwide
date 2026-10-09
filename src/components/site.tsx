@@ -122,7 +122,7 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
   useEffect(() => { setOpen(false); }, [href]);
 
   const subtle = overlay ? "text-hero-foreground/90 hover:text-hero-foreground" : "text-muted-foreground hover:text-foreground";
-  const row = `block rounded-md px-3 py-2.5 text-base font-medium ${overlay ? "text-hero-foreground hover:bg-hero-foreground/10" : "text-foreground hover:bg-muted"}`;
+  const row = "block rounded-md px-3 py-2.5 text-base font-medium text-foreground hover:bg-muted";
 
   return (
     <header ref={headRef} className={`${overlay ? "absolute inset-x-0 top-0" : "relative border-b bg-card"} z-40`}>
@@ -149,7 +149,7 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
       </div>
 
       {open && (
-        <div id="kalesma-mobile-menu" className="border-t bg-card px-6 pb-6 pt-2 shadow-soft md:hidden">
+        <div id="kalesma-mobile-menu" className="border-t bg-card px-6 pb-6 pt-2 shadow-elegant md:hidden">
           <nav className="flex flex-col" aria-label={t.nav.menu}>
             <Link to="/" hash="features" onClick={close} className={row}>{t.nav.features}</Link>
             <Link to="/" hash="pricing" onClick={close} className={row}>{t.nav.pricing}</Link>
