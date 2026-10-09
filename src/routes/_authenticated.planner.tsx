@@ -47,7 +47,7 @@ function PlannerPage() {
       setPlan(await gen({ data: { date: form.date, region: form.region.trim(), guests: Number(form.guests), budget: Number(form.budget), lang } }));
     } catch (err) {
       const code = err instanceof Error ? err.message : "";
-      setError(c.err[code as keyof typeof c.err] ?? c.err.AI_ERROR);
+      setError(code.startsWith("PLAN_REQUIRED") ? t.upgrade.plannerTitle : c.err[code as keyof typeof c.err] ?? c.err.AI_ERROR);
     } finally { setBusy(false); }
   }
 

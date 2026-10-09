@@ -1,8 +1,10 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
+import { Lock } from "lucide-react";
 import { PageShell } from "@/components/site";
 import { Button } from "@/components/ui/button";
+import { getMyPlan } from "@/lib/account.functions";
 import { useI18n } from "@/lib/i18n";
 import { requestsCopy } from "@/lib/quotes-copy";
 import { listQuoteRequests, respondToOffer } from "@/lib/quotes.functions";
