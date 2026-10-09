@@ -21,16 +21,16 @@
 - [x] Admin role for kalesmaonline@gmail.com too (applies on draft accept)
 
 ## Backlog (from latest full spec)
-- [ ] Seating chart + live door check-in list for venue staff
-- [ ] Catering & dietary report export (PDF/Excel)
-- [ ] Family RSVP (+1 & children) grouping
-- [ ] One-click RSVP reminder via Viber / WhatsApp / SMS
-- [ ] Day-of timeline (run of show)
-- [ ] DJ music wishlist + "Do NOT play" list
+- [x] Seating chart + live door check-in list for venue staff (/day; wedding_guests.table_no + checked_in)
+- [x] Catering & dietary report export (CSV, Excel-compatible) on /guests
+- [ ] Family RSVP (+1 & children) grouping — party size exists; child-level detail pending
+- [x] One-click RSVP reminder via WhatsApp share link per guest (SMS/Viber pending carrier setup)
+- [x] Day-of timeline (run of show) on /day (wedding_timeline)
+- [x] DJ music wishlist + "Do NOT play" list on /day (wedding_songs)
 - [ ] Vendor portal (portfolio, packages, offers); contacts unlock only after accepted offer
-- [ ] Vendor comparison side-by-side
+- [x] Vendor comparison side-by-side (favorites table on /planner)
 - [ ] Thank-you notes after the wedding
-- [ ] Hotels with discount code + shuttle schedule (editable per couple)
+- [ ] Hotels with discount code + shuttle schedule (editable per couple) — sample shown on RSVP
 - [x] Early-bird live badge on pricing (auto switch 0/149/299 after 50)
 - [x] Card payments: Standard/Premium one-time checkout, purchases recorded (live only counts toward first 50)
 - [x] SEO: sitemap.xml, robots.txt, H1s, localized image alt texts
