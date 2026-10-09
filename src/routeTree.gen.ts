@@ -29,6 +29,7 @@ import { Route as AuthenticatedVendorRouteImport } from './routes/_authenticated
 import { Route as AuthenticatedVendorApplyRouteImport } from './routes/_authenticated.vendor-apply'
 import { Route as GuestbookEventRouteImport } from './routes/guestbook.$event'
 import { Route as RsvpTokenRouteImport } from './routes/rsvp.$token'
+import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 import { Route as ApiPublicGuestbookPhotoRouteImport } from './routes/api/public/guestbook-photo'
 import { Route as ApiPublicRsvpRouteImport } from './routes/api/public/rsvp'
 
@@ -132,6 +133,11 @@ const RsvpTokenRoute = RsvpTokenRouteImport.update({
   path: '/rsvp/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
+  id: '/.lovable/oauth/consent',
+  path: '/.lovable/oauth/consent',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicGuestbookPhotoRoute = ApiPublicGuestbookPhotoRouteImport.update({
   id: '/api/public/guestbook-photo',
   path: '/api/public/guestbook-photo',
@@ -163,6 +169,7 @@ export interface FileRoutesByFullPath {
   '/vendor-apply': typeof AuthenticatedVendorApplyRoute
   '/guestbook/$event': typeof GuestbookEventRoute
   '/rsvp/$token': typeof RsvpTokenRoute
+  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/public/guestbook-photo': typeof ApiPublicGuestbookPhotoRoute
   '/api/public/rsvp': typeof ApiPublicRsvpRoute
 }
@@ -186,6 +193,7 @@ export interface FileRoutesByTo {
   '/vendor-apply': typeof AuthenticatedVendorApplyRoute
   '/guestbook/$event': typeof GuestbookEventRoute
   '/rsvp/$token': typeof RsvpTokenRoute
+  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/public/guestbook-photo': typeof ApiPublicGuestbookPhotoRoute
   '/api/public/rsvp': typeof ApiPublicRsvpRoute
 }
@@ -211,6 +219,7 @@ export interface FileRoutesById {
   '/_authenticated/vendor-apply': typeof AuthenticatedVendorApplyRoute
   '/guestbook/$event': typeof GuestbookEventRoute
   '/rsvp/$token': typeof RsvpTokenRoute
+  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/public/guestbook-photo': typeof ApiPublicGuestbookPhotoRoute
   '/api/public/rsvp': typeof ApiPublicRsvpRoute
 }
@@ -236,6 +245,7 @@ export interface FileRouteTypes {
     | '/vendor-apply'
     | '/guestbook/$event'
     | '/rsvp/$token'
+    | '/.lovable/oauth/consent'
     | '/api/public/guestbook-photo'
     | '/api/public/rsvp'
   fileRoutesByTo: FileRoutesByTo
@@ -259,6 +269,7 @@ export interface FileRouteTypes {
     | '/vendor-apply'
     | '/guestbook/$event'
     | '/rsvp/$token'
+    | '/.lovable/oauth/consent'
     | '/api/public/guestbook-photo'
     | '/api/public/rsvp'
   id:
@@ -283,6 +294,7 @@ export interface FileRouteTypes {
     | '/_authenticated/vendor-apply'
     | '/guestbook/$event'
     | '/rsvp/$token'
+    | '/.lovable/oauth/consent'
     | '/api/public/guestbook-photo'
     | '/api/public/rsvp'
   fileRoutesById: FileRoutesById
@@ -299,6 +311,7 @@ export interface RootRouteChildren {
   VendorsRoute: typeof VendorsRoute
   GuestbookEventRoute: typeof GuestbookEventRoute
   RsvpTokenRoute: typeof RsvpTokenRoute
+  DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   ApiPublicGuestbookPhotoRoute: typeof ApiPublicGuestbookPhotoRoute
   ApiPublicRsvpRoute: typeof ApiPublicRsvpRoute
 }
@@ -445,6 +458,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RsvpTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/.lovable/oauth/consent': {
+      id: '/.lovable/oauth/consent'
+      path: '/.lovable/oauth/consent'
+      fullPath: '/.lovable/oauth/consent'
+      preLoaderRoute: typeof DotlovableOauthConsentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/guestbook-photo': {
       id: '/api/public/guestbook-photo'
       path: '/api/public/guestbook-photo'
@@ -501,6 +521,7 @@ const rootRouteChildren: RootRouteChildren = {
   VendorsRoute: VendorsRoute,
   GuestbookEventRoute: GuestbookEventRoute,
   RsvpTokenRoute: RsvpTokenRoute,
+  DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   ApiPublicGuestbookPhotoRoute: ApiPublicGuestbookPhotoRoute,
   ApiPublicRsvpRoute: ApiPublicRsvpRoute,
 }
