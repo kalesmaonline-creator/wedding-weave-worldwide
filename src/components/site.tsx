@@ -107,6 +107,7 @@ export function Footer() {
           kalesma.online — {t.brand.tagline} © 2026 ·{" "}
           <a href="mailto:kalesmaonline@gmail.com" className="hover:text-gold">kalesmaonline@gmail.com</a> ·{" "}
           <Link to="/terms" className="hover:text-gold">{t.footer.terms}</Link> ·{" "}
+          <Link to="/refund" className="hover:text-gold">{t.footer.refund}</Link> ·{" "}
           <Link to="/privacy" className="hover:text-gold">{t.footer.privacy}</Link>
         </p>
       </div>

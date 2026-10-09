@@ -1,10 +1,10 @@
 import { PageShell } from "@/components/site";
 import { useI18n } from "@/lib/i18n";
 
-export function LegalPage({ kind }: { kind: "terms" | "privacy" }) {
+export function LegalPage({ kind }: { kind: "terms" | "privacy" | "refund" }) {
   const { t } = useI18n();
-  const title = kind === "terms" ? t.legal.termsTitle : t.legal.privacyTitle;
-  const paras = kind === "terms" ? t.legal.terms : t.legal.privacy;
+  const title = kind === "terms" ? t.legal.termsTitle : kind === "refund" ? t.legal.refundTitle : t.legal.privacyTitle;
+  const paras = kind === "terms" ? t.legal.terms : kind === "refund" ? t.legal.refund : t.legal.privacy;
   return (
     <PageShell>
       <article className="mx-auto max-w-2xl px-6 py-20">
