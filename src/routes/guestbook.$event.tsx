@@ -43,13 +43,9 @@ function GuestbookPage() {
   const load = useCallback(async () => {
     const { data } = await db.from("guestbook_entries").select("id,author_name,message,photo_path,created_at").eq("event_slug", event).order("created_at", { ascending: false }).limit(100);
     const rows = (data ?? []) as Entry[];
-    const paths = rows.map((r) => r.photo_path).filter(Boolean) as string[];
-    if (paths.length) {
-      const { data: signed } = await supabase.storage.from("guestbook-photos").createSignedUrls(paths, 3600);
-      const map = new Map<string, string>();
-      (signed ?? []).forEach((s) => { if (s.path && s.signedUrl) map.set(s.path, s.signedUrl); });
-      rows.forEach((r) => { if (r.photo_path) r.url = map.get(r.photo_path); });
-    }
+    rows.forEach((r) => {
+      if (r.photo_path) r.url = `/api/public/guestbook-photo?event=${encodeURIComponent(event)}&path=${encodeURIComponent(r.photo_path)}`;
+    });
     setEntries(rows);
   }, [event]);
 
