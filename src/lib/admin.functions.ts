@@ -52,6 +52,7 @@ export const getAdminOverview = createServerFn({ method: "POST" })
       applications: applications.data ?? [],
       bookings: bookings.data ?? [],
       purchases: purchases.data ?? [],
+      purchaseUsers,
       totals: {
         gross: active.reduce((total, b) => total + Number(b.gross_amount), 0),
         commission: sum(active),
