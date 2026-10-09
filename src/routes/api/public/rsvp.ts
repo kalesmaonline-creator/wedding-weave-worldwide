@@ -62,6 +62,16 @@ export const Route = createFileRoute("/api/public/rsvp")({
           .maybeSingle();
         if (error || !row) return new Response("Not found", { status: 404 });
 
+        // Best-effort email to the couple about the new answer; never blocks the RSVP.
+        try {
+          const { notifyUser } = await import("@/lib/email/resend.server");
+          await notifyUser(
+            row.user_id,
+            "Νέα απάντηση RSVP — Kalesma",
+            `Ο/Η ${name} (${partySize} άτομα) απάντησε στην πρόσκλησή σας: ${attending ? "θα παρευρεθεί" : "δεν θα παρευρεθεί"}.${attending && meal ? `\nΓεύμα: ${meal}` : ""}${attending && diet ? `\nΔιατροφικές ανάγκες: ${diet}` : ""}\n\nΔείτε τη λίστα στο kalesma.online.`,
+          );
+        } catch { /* email is best-effort */ }
+
         // Registry (IBAN/IRIS) is shown only after a "yes" reply.
         let registry: { iban: string | null; iris: string | null; note: string | null } | null = null;
         if (attending) {
