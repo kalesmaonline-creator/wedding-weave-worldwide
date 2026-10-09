@@ -16,6 +16,7 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as VendorsRouteImport } from './routes/vendors'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated.admin'
+import { Route as AuthenticatedPlannerRouteImport } from './routes/_authenticated.planner'
 import { Route as AuthenticatedVendorApplyRouteImport } from './routes/_authenticated.vendor-apply'
 import { Route as GuestbookEventRouteImport } from './routes/guestbook.$event'
 import { Route as RsvpTokenRouteImport } from './routes/rsvp.$token'
@@ -54,6 +55,11 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedPlannerRoute = AuthenticatedPlannerRouteImport.update({
+  id: '/planner',
+  path: '/planner',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedVendorApplyRoute =
   AuthenticatedVendorApplyRouteImport.update({
     id: '/vendor-apply',
@@ -78,6 +84,7 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/vendors': typeof VendorsRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/planner': typeof AuthenticatedPlannerRoute
   '/vendor-apply': typeof AuthenticatedVendorApplyRoute
   '/guestbook/$event': typeof GuestbookEventRoute
   '/rsvp/$token': typeof RsvpTokenRoute
@@ -89,6 +96,7 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/vendors': typeof VendorsRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/planner': typeof AuthenticatedPlannerRoute
   '/vendor-apply': typeof AuthenticatedVendorApplyRoute
   '/guestbook/$event': typeof GuestbookEventRoute
   '/rsvp/$token': typeof RsvpTokenRoute
@@ -102,6 +110,7 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/vendors': typeof VendorsRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/_authenticated/planner': typeof AuthenticatedPlannerRoute
   '/_authenticated/vendor-apply': typeof AuthenticatedVendorApplyRoute
   '/guestbook/$event': typeof GuestbookEventRoute
   '/rsvp/$token': typeof RsvpTokenRoute
@@ -115,6 +124,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/vendors'
     | '/admin'
+    | '/planner'
     | '/vendor-apply'
     | '/guestbook/$event'
     | '/rsvp/$token'
@@ -126,6 +136,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/vendors'
     | '/admin'
+    | '/planner'
     | '/vendor-apply'
     | '/guestbook/$event'
     | '/rsvp/$token'
@@ -138,6 +149,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/vendors'
     | '/_authenticated/admin'
+    | '/_authenticated/planner'
     | '/_authenticated/vendor-apply'
     | '/guestbook/$event'
     | '/rsvp/$token'
@@ -205,6 +217,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/planner': {
+      id: '/_authenticated/planner'
+      path: '/planner'
+      fullPath: '/planner'
+      preLoaderRoute: typeof AuthenticatedPlannerRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/vendor-apply': {
       id: '/_authenticated/vendor-apply'
       path: '/vendor-apply'
@@ -231,11 +250,13 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+  AuthenticatedPlannerRoute: typeof AuthenticatedPlannerRoute
   AuthenticatedVendorApplyRoute: typeof AuthenticatedVendorApplyRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+  AuthenticatedPlannerRoute: AuthenticatedPlannerRoute,
   AuthenticatedVendorApplyRoute: AuthenticatedVendorApplyRoute,
 }
 
