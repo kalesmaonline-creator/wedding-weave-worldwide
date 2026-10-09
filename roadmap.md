@@ -35,3 +35,4 @@
 - [x] Early-bird live badge on pricing (auto switch 0/149/299 after 50)
 - [x] Card payments: Standard/Premium one-time checkout, purchases recorded (live only counts toward first 50)
 - [x] SEO: sitemap.xml, robots.txt, H1s, localized image alt texts
+- [x] Site menu: mobile hamburger with all sections + legal links, desktop account dropdown, footer columns (EL/EN/IT)
