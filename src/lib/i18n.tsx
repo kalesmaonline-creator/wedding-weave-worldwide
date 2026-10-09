@@ -435,7 +435,7 @@ const it: Dict = {
     sub: "I tuoi dati, il tuo pacchetto e lo stato del pagamento.",
     name: "Nome e cognome", email: "Email", saveName: "Salva nome", saved: "Salvato!",
     plan: "Il tuo pacchetto",
-    planFree: " gratuito", planStandard: "Standard", planPremium: "Premium",
+    planFree: "Gratis", planStandard: "Standard", planPremium: "Premium",
     pending: "Pagamento in attesa di conferma",
     pendingSub: "Abbiamo registrato il tuo pagamento di {amount} per il pacchetto {plan}. Si attiverà appena confermato il pagamento — di solito entro un giorno lavorativo.",
     noPending: "Nessun pagamento in attesa.",
