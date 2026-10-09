@@ -13,7 +13,7 @@ const copy = {
 } as const;
 
 /** Free plan → sign up. Paid plans → IRIS / bank transfer details, confirmed manually by the admin. */
-export function PlanButton({ plan, early, label, className, amount }: { plan: "free" | "standard" | "premium"; early: boolean; label: string; className: string; amount?: number }) {
+export function PlanButton({ plan, early, label, className, amount }: { plan: "free" | "standard" | "premium"; early: boolean; label: string; className: string; amount?: number | undefined }) {
   const { session } = useSession();
   const { lang } = useI18n();
   const c = copy[lang];
