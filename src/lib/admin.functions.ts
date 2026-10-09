@@ -1,0 +1,169 @@
+import { createServerFn } from "@tanstack/react-start";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import type { Database } from "@/integrations/supabase/types";
+import { asAdminDb, type ApplicationStatus, type BookingStatus, type PlanName } from "@/lib/admin-db";
+import { COMMISSION_RATE, EARLY_BIRD_LIMIT, commissionFor } from "@/lib/commission";
+
+/** Admin rights come from public.user_roles only — never from the browser. */
+async function assertAdmin(supabase: SupabaseClient<Database>, userId: string) {
+  const { data, error } = await asAdminDb(supabase).rpc("has_role", { _user_id: userId, _role: "admin" });
+  if (error) throw new Error("Could not verify access. Please try again.");
+  if (!data) throw new Error("Admin access is required for this area.");
+}
+
+export const getMyAccess = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((v: { scope: "access" }) => v)
+  .handler(async ({ context }) => {
+    const { data, error } = await asAdminDb(context.supabase).rpc("is_admin");
+    if (error) throw new Error("Could not verify access. Please try again.");
+    return { isAdmin: Boolean(data) };
+  });
+
+export const getAdminOverview = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((v: { scope: "overview" }) => v)
+  .handler(async ({ context }) => {
+    await assertAdmin(context.supabase, context.userId);
+    const db = asAdminDb(context.supabase);
+    const [applications, bookings, purchases, taken, remaining] = await Promise.all([
+      db.from("vendor_applications").select("*").order("created_at", { ascending: false }),
+      db.from("bookings").select("*").order("event_date", { ascending: false }),
+      db.from("event_purchases").select("*").order("created_at", { ascending: false }),
+      db.rpc("early_bird_taken"),
+      db.rpc("early_bird_remaining"),
+    ]);
+    for (const result of [applications, bookings, purchases, taken, remaining]) {
+      if (result.error) throw new Error(result.error.message);
+    }
+    const active = (bookings.data ?? []).filter((b) => b.status !== "cancelled");
+    const sum = (rows: typeof active) => rows.reduce((total, b) => total + Number(b.commission_amount), 0);
+    return {
+      applications: applications.data ?? [],
+      bookings: bookings.data ?? [],
+      purchases: purchases.data ?? [],
+      totals: {
+        gross: active.reduce((total, b) => total + Number(b.gross_amount), 0),
+        commission: sum(active),
+        collected: sum(active.filter((b) => b.status === "paid")),
+      },
+      earlyBird: {
+        limit: EARLY_BIRD_LIMIT,
+        taken: taken.data ?? 0,
+        remaining: remaining.data ?? EARLY_BIRD_LIMIT,
+      },
+    };
+  });
+
+export const reviewVendorApplication = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((v: { id: string; status: Exclude<ApplicationStatus, "pending">; note?: string }) => v)
+  .handler(async ({ data, context }) => {
+    await assertAdmin(context.supabase, context.userId);
+    const { error } = await asAdminDb(context.supabase)
+      .from("vendor_applications")
+      .update({
+        status: data.status,
+        review_note: data.note?.trim().slice(0, 500) || null,
+        reviewed_at: new Date().toISOString(),
+        reviewed_by: context.userId,
+      })
+      .eq("id", data.id);
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  });
+
+export const recordBooking = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((v: { coupleLabel: string; vendorName: string; category: string; eventDate: string; grossAmount: number; note?: string; status?: BookingStatus }) => v)
+  .handler(async ({ data, context }) => {
+    await assertAdmin(context.supabase, context.userId);
+    const coupleLabel = data.coupleLabel.trim().slice(0, 120);
+    const vendorName = data.vendorName.trim().slice(0, 120);
+    const gross = Number(data.grossAmount);
+    if (coupleLabel.length < 2 || vendorName.length < 2) throw new Error("Please enter the couple and the professional.");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(data.eventDate)) throw new Error("Please choose the event date.");
+    if (!Number.isFinite(gross) || gross < 0) throw new Error("Please enter a valid amount.");
+    const { error } = await asAdminDb(context.supabase).from("bookings").insert({
+      couple_label: coupleLabel,
+      vendor_name: vendorName,
+      category: data.category,
+      event_date: data.eventDate,
+      gross_amount: gross,
+      commission_rate: COMMISSION_RATE,
+      status: data.status ?? "confirmed",
+      note: data.note?.trim().slice(0, 500) || null,
+      created_by: context.userId,
+    });
+    if (error) throw new Error(error.message);
+    return { ok: true, commission: commissionFor(gross) };
+  });
+
+export const setBookingStatus = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((v: { id: string; status: BookingStatus }) => v)
+  .handler(async ({ data, context }) => {
+    await assertAdmin(context.supabase, context.userId);
+    const { error } = await asAdminDb(context.supabase)
+      .from("bookings")
+      .update({ status: data.status })
+      .eq("id", data.id);
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  });
+
+export const recordPurchase = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((v: { plan: PlanName; amount: number }) => v)
+  .handler(async ({ data, context }) => {
+    await assertAdmin(context.supabase, context.userId);
+    const amount = Number(data.amount);
+    if (!Number.isFinite(amount) || amount < 0) throw new Error("Please enter a valid amount.");
+    const { error } = await asAdminDb(context.supabase).from("event_purchases").insert({
+      user_id: context.userId,
+      plan: data.plan,
+      amount,
+      status: "paid",
+      paid_at: new Date().toISOString(),
+    });
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  });
+
+export const getMyApplications = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((v: { scope: "mine" }) => v)
+  .handler(async ({ context }) => {
+    const { data, error } = await asAdminDb(context.supabase)
+      .from("vendor_applications")
+      .select("id, business_name, category, city, status, review_note, created_at")
+      .order("created_at", { ascending: false });
+    if (error) throw new Error(error.message);
+    return data ?? [];
+  });
+
+export const submitVendorApplication = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((v: { businessName: string; category: string; city: string; description: string; phone?: string; email?: string; website?: string; priceFrom?: number }) => v)
+  .handler(async ({ data, context }) => {
+    const businessName = data.businessName.trim().slice(0, 120);
+    const city = data.city.trim().slice(0, 80);
+    const description = data.description.trim().slice(0, 2000);
+    if (businessName.length < 2 || city.length < 1) throw new Error("Please complete the required fields.");
+    if (description.length < 20) throw new Error("Please describe your work in at least 20 characters.");
+    const { error } = await asAdminDb(context.supabase).from("vendor_applications").insert({
+      user_id: context.userId,
+      business_name: businessName,
+      category: data.category,
+      city,
+      description,
+      phone: data.phone?.trim().slice(0, 30) || null,
+      email: data.email?.trim().slice(0, 255) || null,
+      website: data.website?.trim().slice(0, 200) || null,
+      price_from: Number.isFinite(Number(data.priceFrom)) && Number(data.priceFrom) >= 0 ? Number(data.priceFrom) : null,
+      status: "pending",
+    });
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  });
