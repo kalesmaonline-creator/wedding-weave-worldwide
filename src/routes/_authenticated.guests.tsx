@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { Check, Copy, Link2, Trash2 } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { PageShell } from "@/components/site";
 import { addGuest, deleteAllGuests, deleteGuest, getRegistry, listGuests, saveRegistry } from "@/lib/guests.functions";
 import { useI18n } from "@/lib/i18n";
@@ -52,6 +52,13 @@ function GuestsPage() {
   const [iris, setIris] = useState("");
   const [note, setNote] = useState("");
   const [regSaved, setRegSaved] = useState(false);
+
+  useEffect(() => {
+    if (!rq.data) return;
+    setIban(rq.data.iban ?? "");
+    setIris(rq.data.iris ?? "");
+    setNote(rq.data.note ?? "");
+  }, [rq.data]);
 
   const invalidate = () => {
     qc.invalidateQueries({ queryKey: ["guests"] });
