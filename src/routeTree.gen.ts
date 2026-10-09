@@ -29,6 +29,7 @@ import { Route as AuthenticatedPlannerRouteImport } from './routes/_authenticate
 import { Route as AuthenticatedRequestsRouteImport } from './routes/_authenticated.requests'
 import { Route as AuthenticatedVendorRouteImport } from './routes/_authenticated.vendor'
 import { Route as AuthenticatedVendorApplyRouteImport } from './routes/_authenticated.vendor-apply'
+import { Route as EventsTypeRouteImport } from './routes/events.$type'
 import { Route as GuestbookEventRouteImport } from './routes/guestbook.$event'
 import { Route as RsvpTokenRouteImport } from './routes/rsvp.$token'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
@@ -136,6 +137,11 @@ const AuthenticatedVendorApplyRoute =
     path: '/vendor-apply',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const EventsTypeRoute = EventsTypeRouteImport.update({
+  id: '/events/$type',
+  path: '/events/$type',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GuestbookEventRoute = GuestbookEventRouteImport.update({
   id: '/guestbook/$event',
   path: '/guestbook/$event',
@@ -182,6 +188,7 @@ export interface FileRoutesByFullPath {
   '/requests': typeof AuthenticatedRequestsRoute
   '/vendor': typeof AuthenticatedVendorRoute
   '/vendor-apply': typeof AuthenticatedVendorApplyRoute
+  '/events/$type': typeof EventsTypeRoute
   '/guestbook/$event': typeof GuestbookEventRoute
   '/rsvp/$token': typeof RsvpTokenRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
@@ -208,6 +215,7 @@ export interface FileRoutesByTo {
   '/requests': typeof AuthenticatedRequestsRoute
   '/vendor': typeof AuthenticatedVendorRoute
   '/vendor-apply': typeof AuthenticatedVendorApplyRoute
+  '/events/$type': typeof EventsTypeRoute
   '/guestbook/$event': typeof GuestbookEventRoute
   '/rsvp/$token': typeof RsvpTokenRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
@@ -236,6 +244,7 @@ export interface FileRoutesById {
   '/_authenticated/requests': typeof AuthenticatedRequestsRoute
   '/_authenticated/vendor': typeof AuthenticatedVendorRoute
   '/_authenticated/vendor-apply': typeof AuthenticatedVendorApplyRoute
+  '/events/$type': typeof EventsTypeRoute
   '/guestbook/$event': typeof GuestbookEventRoute
   '/rsvp/$token': typeof RsvpTokenRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
@@ -264,6 +273,7 @@ export interface FileRouteTypes {
     | '/requests'
     | '/vendor'
     | '/vendor-apply'
+    | '/events/$type'
     | '/guestbook/$event'
     | '/rsvp/$token'
     | '/.lovable/oauth/consent'
@@ -290,6 +300,7 @@ export interface FileRouteTypes {
     | '/requests'
     | '/vendor'
     | '/vendor-apply'
+    | '/events/$type'
     | '/guestbook/$event'
     | '/rsvp/$token'
     | '/.lovable/oauth/consent'
@@ -317,6 +328,7 @@ export interface FileRouteTypes {
     | '/_authenticated/requests'
     | '/_authenticated/vendor'
     | '/_authenticated/vendor-apply'
+    | '/events/$type'
     | '/guestbook/$event'
     | '/rsvp/$token'
     | '/.lovable/oauth/consent'
@@ -336,6 +348,7 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   VendorsRoute: typeof VendorsRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  EventsTypeRoute: typeof EventsTypeRoute
   GuestbookEventRoute: typeof GuestbookEventRoute
   RsvpTokenRoute: typeof RsvpTokenRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
@@ -485,6 +498,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedVendorApplyRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/events/$type': {
+      id: '/events/$type'
+      path: '/events/$type'
+      fullPath: '/events/$type'
+      preLoaderRoute: typeof EventsTypeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/guestbook/$event': {
       id: '/guestbook/$event'
       path: '/guestbook/$event'
@@ -563,6 +583,7 @@ const rootRouteChildren: RootRouteChildren = {
   VendorsRoute: VendorsRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
+  EventsTypeRoute: EventsTypeRoute,
   GuestbookEventRoute: GuestbookEventRoute,
   RsvpTokenRoute: RsvpTokenRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
