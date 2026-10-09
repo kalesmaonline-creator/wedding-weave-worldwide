@@ -34,7 +34,7 @@ const en = {
     title: "Wedding professionals",
     subtitle: "Find the people who will bring your wedding to life.",
     cta: "Join as a Professional",
-    cats: ["Photography", "DJ & Music", "Estates / Venues", "Catering", "Floral styling", "Decor"],
+    cats: ["Photography", "DJ & Music", "Estates / Venues", "Catering", "Floral styling", "Decor", "Bridal beauty", "Cakes & candy bar", "Favors & gifts"],
   },
   pricing: {
     eyebrow: "Simple pricing",
@@ -113,7 +113,7 @@ const el: Dict = {
     title: "Κατάλογος Επαγγελματιών",
     subtitle: "Βρείτε τους ανθρώπους που θα δώσουν ζωή στον γάμο σας.",
     cta: "Εγγραφή Επαγγελματία",
-    cats: ["Φωτογράφοι", "DJ / Μουσική", "Κτήματα / Venue", "Catering", "Ανθοστολισμός", "Decor"],
+    cats: ["Φωτογράφοι", "DJ / Μουσική", "Κτήματα / Venue", "Catering", "Ανθοστολισμός", "Decor", "Νυφική ομορφιά", "Τούρτες & candy bar", "Μπομπονιέρες & δώρα"],
   },
   pricing: {
     eyebrow: "Απλές τιμές",
@@ -191,7 +191,7 @@ const it: Dict = {
     title: "Elenco Professionisti",
     subtitle: "Trova i professionisti che daranno vita al tuo matrimonio.",
     cta: "Registrati come Professionista",
-    cats: ["Fotografi", "DJ / Musica", "Tenute / Location", "Catering", "Allestimenti floreali", "Decor"],
+    cats: ["Fotografi", "DJ / Musica", "Tenute / Location", "Catering", "Allestimenti floreali", "Decor", "Bellezza sposa", "Torte & candy bar", "Bomboniere & regali"],
   },
   pricing: {
     eyebrow: "Prezzi semplici",

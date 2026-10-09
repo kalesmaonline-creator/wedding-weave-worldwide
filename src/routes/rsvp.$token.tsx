@@ -3,6 +3,8 @@ import { MapPin } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { PageShell } from "@/components/site";
 import { useI18n } from "@/lib/i18n";
+import { mapLinks } from "@/lib/event-info";
+import { AddToCalendar, Countdown, GuestInfo } from "@/components/EventExtras";
 
 export const Route = createFileRoute("/rsvp/$token")({
   head: () => ({
@@ -48,6 +50,7 @@ function RsvpPage() {
         <h1 className="mt-2 font-display text-5xl text-foreground">{t.rsvp.title}</h1>
         <p className="eyebrow mt-4">{t.rsvp.date}</p>
         <p className="mt-4 text-sm text-muted-foreground">{t.rsvp.deadline}</p>
+        <Countdown />
         <Link to="/guestbook/$event" params={{ event: "maria-nikos" }} className="btn-outline-navy mt-6 inline-block px-6 py-2 text-sm">{t.guestbook.open}</Link>
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2">
@@ -55,9 +58,14 @@ function RsvpPage() {
             <div key={p.label} className="card-elegant p-5 text-left">
               <h2 className="font-display text-xl text-foreground">{p.label}</h2>
               <p className="mt-1 text-sm text-muted-foreground">{p.place}</p>
-              <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.q)}`} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1 text-sm text-gold hover:underline">
-                <MapPin className="h-4 w-4" /> {t.rsvp.directions}
-              </a>
+              <p className="mt-3 inline-flex items-center gap-1 text-sm text-foreground"><MapPin className="h-4 w-4 text-gold" /> {t.rsvp.directions}</p>
+              <div className="mt-2 flex flex-wrap gap-3 text-sm">
+                {(["google", "apple", "waze"] as const).map((k) => (
+                  <a key={k} href={mapLinks(p.q)[k]} target="_blank" rel="noopener noreferrer" className="text-gold hover:underline">
+                    {k === "google" ? "Google Maps" : k === "apple" ? "Apple Maps" : "Waze"}
+                  </a>
+                ))}
+              </div>
             </div>
           ))}
         </div>
@@ -66,6 +74,7 @@ function RsvpPage() {
           {sent ? (
             <div className="text-center">
               <p className="font-display text-2xl text-foreground">{attend ? t.rsvp.thanksYes : t.rsvp.thanksNo}</p>
+              {attend && <AddToCalendar />}
               <button type="button" onClick={() => setSent(false)} className="btn-outline-navy mt-6 px-6 py-2 text-sm">{t.rsvp.change}</button>
             </div>
           ) : (
@@ -100,6 +109,7 @@ function RsvpPage() {
             </form>
           )}
         </div>
+        <GuestInfo />
       </div>
     </PageShell>
   );
