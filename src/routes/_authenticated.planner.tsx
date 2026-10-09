@@ -1,10 +1,11 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { Heart, Sparkles } from "lucide-react";
+import { Heart, Lock, Sparkles } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { PageShell } from "@/components/site";
 import { Button } from "@/components/ui/button";
+import { getMyPlan } from "@/lib/account.functions";
 import { useI18n, type Lang } from "@/lib/i18n";
 import { generateWeddingPlan, listFavorites, toggleFavorite } from "@/lib/planner.functions";
 import { sampleVendors } from "@/lib/vendors";
