@@ -91,6 +91,8 @@ function RsvpPage() {
         setName(d.guest.name ?? "");
         setGuests(d.guest.party_size ?? 1);
         setDiet(d.guest.diet ?? "");
+        setCompanions(d.guest.companions ?? "");
+        setLogistics(d.logistics ?? null);
         if (d.guest.attending !== null) {
           setAttend(d.guest.attending);
           setSent(true);
@@ -109,11 +111,12 @@ function RsvpPage() {
       const res = await fetch("/api/public/rsvp", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ token, name, partySize: guests, attending: attend, diet }),
+        body: JSON.stringify({ token, name, partySize: guests, attending: attend, diet, companions }),
       });
       if (!res.ok) throw new Error("failed");
       const d = await res.json();
       setRegistry(d.registry ?? null);
+      setLogistics(d.logistics ?? logistics);
       setSent(true);
     } catch {
       setErr(t.guestbook.failed);
