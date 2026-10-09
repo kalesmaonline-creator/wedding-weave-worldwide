@@ -12,7 +12,7 @@ export const directoryCopy = {
     sampleNote: 'Τα προφίλ, οι βαθμολογίες και οι εικόνες είναι ενδεικτικά δείγματα, όχι πραγματικές καταχωρίσεις ή αξιολογήσεις.',
     empty: 'Δεν υπάρχουν ακόμη δείγματα σε αυτή την κατηγορία.', close: 'Κλείσιμο', previous: 'Προηγούμενη εικόνα', next: 'Επόμενη εικόνα',
     date: 'Ημερομηνία εκδήλωσης', message: 'Περιγράψτε τι χρειάζεστε', quote: 'Προσφορά', booking: 'Κράτηση', send: 'Προεπισκόπηση αιτήματος',
-    preview: 'Προεπισκόπηση αιτήματος — δεν έχει αποσταλεί και δεν αποτελεί κράτηση.', demoForm: 'Δοκιμαστικό αίτημα για ενδεικτικό προφίλ. Δεν αποστέλλεται σε επαγγελματία.', edit: 'Επεξεργασία',
+    preview: 'Προεπισκόπηση αιτήματος — δεν έχει αποσταλεί και δεν αποτελεί κράτηση.', demoForm: 'Το αίτημα πηγαίνει στην ομάδα Kalesma, που το προωθεί στον επαγγελματία. Το προφίλ είναι ενδεικτικό δείγμα.', edit: 'Επεξεργασία',
     accept: 'Έλαβα γνώση του όρου προμήθειας 5% για επιβεβαιωμένες κρατήσεις.',
   },
   en: {
@@ -21,7 +21,7 @@ export const directoryCopy = {
     sampleNote: 'Profiles, ratings and images are illustrative samples, not real listings or reviews.',
     empty: 'No sample professionals in this category yet.', close: 'Close', previous: 'Previous image', next: 'Next image',
     date: 'Event date', message: 'Tell us what you need', quote: 'Quote', booking: 'Booking', send: 'Preview request',
-    preview: 'Request preview — it has not been sent and is not a booking.', demoForm: 'Sample request for an illustrative profile. It will not be sent to a professional.', edit: 'Edit',
+    preview: 'Request preview — it has not been sent and is not a booking.', demoForm: 'Your request goes to the Kalesma team, who forward it to the professional. This profile is an illustrative sample.', edit: 'Edit',
     accept: 'I acknowledge the 5% commission term for confirmed bookings.',
   },
   it: {
@@ -30,7 +30,7 @@ export const directoryCopy = {
     sampleNote: 'Profili, valutazioni e immagini sono esempi illustrativi, non inserzioni o recensioni reali.',
     empty: 'Non ci sono ancora esempi in questa categoria.', close: 'Chiudi', previous: 'Immagine precedente', next: 'Immagine successiva',
     date: "Data dell'evento", message: 'Descrivi cosa ti serve', quote: 'Preventivo', booking: 'Prenotazione', send: 'Anteprima richiesta',
-    preview: 'Anteprima della richiesta — non è stata inviata e non è una prenotazione.', demoForm: 'Richiesta dimostrativa per un profilo di esempio. Non viene inviata a un professionista.', edit: 'Modifica',
+    preview: 'Anteprima della richiesta — non è stata inviata e non è una prenotazione.', demoForm: 'La richiesta arriva al team Kalesma, che la inoltra al professionista. Questo profilo è un esempio illustrativo.', edit: 'Modifica',
     accept: 'Prendo atto della commissione del 5% sulle prenotazioni confermate.',
   },
 } satisfies Record<Lang, Record<string, string>>;
