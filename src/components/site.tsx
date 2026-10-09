@@ -124,11 +124,11 @@ export function PageShell({ children }: { children: ReactNode }) {
   );
 }
 
-export function SectionHead({ eyebrow, title, subtitle }: { eyebrow: string; title: string; subtitle?: string }) {
+export function SectionHead({ eyebrow, title, subtitle, as: H = "h2" }: { eyebrow: string; title: string; subtitle?: string; as?: "h1" | "h2" }) {
   return (
     <div className="mx-auto max-w-2xl text-center">
       <p className="eyebrow">{eyebrow}</p>
-      <h2 className="mt-3 font-display text-4xl text-foreground md:text-5xl">{title}</h2>
+      <H className="mt-3 font-display text-4xl text-foreground md:text-5xl">{title}</H>
       {subtitle && <p className="mt-4 text-muted-foreground">{subtitle}</p>}
     </div>
   );

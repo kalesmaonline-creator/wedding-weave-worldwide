@@ -109,7 +109,7 @@ function GuestbookPage() {
           {entries.length === 0 && <p className="col-span-full text-center text-muted-foreground">{g.empty}</p>}
           {entries.map((en) => (
             <article key={en.id} className="card-elegant overflow-hidden">
-              {en.url && <img src={en.url} alt="" loading="lazy" className="h-56 w-full object-cover" />}
+              {en.url && <img src={en.url} alt={`${en.author_name} — ${g.title}`} loading="lazy" className="h-56 w-full object-cover" />}
               <div className="p-5">
                 <p className="text-foreground">“{en.message}”</p>
                 <p className="mt-3 font-display text-gold">— {en.author_name}</p>

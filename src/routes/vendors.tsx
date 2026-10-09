@@ -17,5 +17,5 @@ export const Route = createFileRoute('/vendors')({
 
 function VendorsPage() {
   const { t } = useI18n();
-  return <PageShell><section className="mx-auto max-w-7xl px-6 py-14 md:px-12"><SectionHead eyebrow={t.vendors.eyebrow} title={t.vendors.title} subtitle={t.vendors.subtitle} /><div className="mt-10"><VendorDirectory /></div></section></PageShell>;
+  return <PageShell><section className="mx-auto max-w-7xl px-6 py-14 md:px-12"><SectionHead eyebrow={t.vendors.eyebrow} title={t.vendors.title} subtitle={t.vendors.subtitle} as="h1" /><div className="mt-10"><VendorDirectory /></div></section></PageShell>;
 }

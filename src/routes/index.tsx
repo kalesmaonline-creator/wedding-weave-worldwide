@@ -26,7 +26,7 @@ function Index() {
   return (
     <div className="bg-background">
       <section className="relative isolate flex min-h-screen items-center justify-center overflow-hidden">
-        <img src={hero} alt="" width={1920} height={1280} className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover" />
+        <img src={hero} alt={t.hero.subtitle} width={1920} height={1280} className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover" />
         <div className="hero-overlay pointer-events-none absolute inset-0 -z-10" />
         <Header overlay />
         <div className="relative z-10 mx-auto max-w-3xl px-6 pt-32 text-center">
