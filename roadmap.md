@@ -5,8 +5,8 @@
 - [ ] Verify navigation, filtering, gallery/dialog controls and translations.- [x] Digital guestbook with table QR, wishes and photo uploads (couple + guests).
 - [x] Double-sided invitation with RSVP QR + print-ready PDF (/invitation).
 - [x] Real guest list per couple, private per-guest secure links, delete-all-guest-data (/guests; wedding_guests + wedding_registry tables live).
-- [x] Gift registry card (IBAN/IRIS) with copy button on RSVP, shown only after guest confirms attendance.
-- [ ] Pricing 0€/79€/149€ one-time per event + Stripe checkout (must be enabled from main thread, not this draft).
+- [x] Gift registry card (IBAN/IRIS) with copy button on RSVP, shown only after guest confirms attendance — end-to-end tested with a real private link.
+- [x] Card payments: Stripe checkout live, purchases recorded by verified webhook.
 
 ## Next (requested)
 - [ ] Connect custom domain (user asked 9 Oct)
