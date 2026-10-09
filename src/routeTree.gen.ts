@@ -24,6 +24,7 @@ import { Route as AuthenticatedGuestsRouteImport } from './routes/_authenticated
 import { Route as AuthenticatedInvitationRouteImport } from './routes/_authenticated.invitation'
 import { Route as AuthenticatedPlannerRouteImport } from './routes/_authenticated.planner'
 import { Route as AuthenticatedRequestsRouteImport } from './routes/_authenticated.requests'
+import { Route as AuthenticatedVendorRouteImport } from './routes/_authenticated.vendor'
 import { Route as AuthenticatedVendorApplyRouteImport } from './routes/_authenticated.vendor-apply'
 import { Route as GuestbookEventRouteImport } from './routes/guestbook.$event'
 import { Route as RsvpTokenRouteImport } from './routes/rsvp.$token'
@@ -105,6 +106,11 @@ const AuthenticatedRequestsRoute = AuthenticatedRequestsRouteImport.update({
   path: '/requests',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedVendorRoute = AuthenticatedVendorRouteImport.update({
+  id: '/vendor',
+  path: '/vendor',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedVendorApplyRoute =
   AuthenticatedVendorApplyRouteImport.update({
     id: '/vendor-apply',
@@ -153,6 +159,7 @@ export interface FileRoutesByFullPath {
   '/invitation': typeof AuthenticatedInvitationRoute
   '/planner': typeof AuthenticatedPlannerRoute
   '/requests': typeof AuthenticatedRequestsRoute
+  '/vendor': typeof AuthenticatedVendorRoute
   '/vendor-apply': typeof AuthenticatedVendorApplyRoute
   '/guestbook/$event': typeof GuestbookEventRoute
   '/rsvp/$token': typeof RsvpTokenRoute
@@ -175,6 +182,7 @@ export interface FileRoutesByTo {
   '/invitation': typeof AuthenticatedInvitationRoute
   '/planner': typeof AuthenticatedPlannerRoute
   '/requests': typeof AuthenticatedRequestsRoute
+  '/vendor': typeof AuthenticatedVendorRoute
   '/vendor-apply': typeof AuthenticatedVendorApplyRoute
   '/guestbook/$event': typeof GuestbookEventRoute
   '/rsvp/$token': typeof RsvpTokenRoute
@@ -199,6 +207,7 @@ export interface FileRoutesById {
   '/_authenticated/invitation': typeof AuthenticatedInvitationRoute
   '/_authenticated/planner': typeof AuthenticatedPlannerRoute
   '/_authenticated/requests': typeof AuthenticatedRequestsRoute
+  '/_authenticated/vendor': typeof AuthenticatedVendorRoute
   '/_authenticated/vendor-apply': typeof AuthenticatedVendorApplyRoute
   '/guestbook/$event': typeof GuestbookEventRoute
   '/rsvp/$token': typeof RsvpTokenRoute
@@ -223,6 +232,7 @@ export interface FileRouteTypes {
     | '/invitation'
     | '/planner'
     | '/requests'
+    | '/vendor'
     | '/vendor-apply'
     | '/guestbook/$event'
     | '/rsvp/$token'
@@ -245,6 +255,7 @@ export interface FileRouteTypes {
     | '/invitation'
     | '/planner'
     | '/requests'
+    | '/vendor'
     | '/vendor-apply'
     | '/guestbook/$event'
     | '/rsvp/$token'
@@ -268,6 +279,7 @@ export interface FileRouteTypes {
     | '/_authenticated/invitation'
     | '/_authenticated/planner'
     | '/_authenticated/requests'
+    | '/_authenticated/vendor'
     | '/_authenticated/vendor-apply'
     | '/guestbook/$event'
     | '/rsvp/$token'
@@ -400,6 +412,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRequestsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/vendor': {
+      id: '/_authenticated/vendor'
+      path: '/vendor'
+      fullPath: '/vendor'
+      preLoaderRoute: typeof AuthenticatedVendorRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/vendor-apply': {
       id: '/_authenticated/vendor-apply'
       path: '/vendor-apply'
@@ -452,6 +471,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedInvitationRoute: typeof AuthenticatedInvitationRoute
   AuthenticatedPlannerRoute: typeof AuthenticatedPlannerRoute
   AuthenticatedRequestsRoute: typeof AuthenticatedRequestsRoute
+  AuthenticatedVendorRoute: typeof AuthenticatedVendorRoute
   AuthenticatedVendorApplyRoute: typeof AuthenticatedVendorApplyRoute
 }
 
@@ -462,6 +482,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedInvitationRoute: AuthenticatedInvitationRoute,
   AuthenticatedPlannerRoute: AuthenticatedPlannerRoute,
   AuthenticatedRequestsRoute: AuthenticatedRequestsRoute,
+  AuthenticatedVendorRoute: AuthenticatedVendorRoute,
   AuthenticatedVendorApplyRoute: AuthenticatedVendorApplyRoute,
 }
 

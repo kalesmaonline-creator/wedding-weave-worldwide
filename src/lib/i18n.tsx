@@ -10,7 +10,7 @@ export type Lang = (typeof LANGS)[number]["code"];
 const en = {
   brand: { tagline: "Wedding Invitation" },
   eventTypes: { eyebrow: "Not just weddings", title: "One platform for every celebration", items: [{ t: "Weddings", d: "Invitations, RSVP, guestbook, registry and professionals." }, { t: "Christenings", d: "Godparents, church and reception details, wishes and photos." }, { t: "Kids parties", d: "Quick invitations, attendance and allergies for every little guest." }, { t: "Celebrations", d: "Engagements, anniversaries and name days with the same tools." }] },
-  nav: { features: "Features", pricing: "Pricing", professionals: "Professionals", getStarted: "Get Started", language: "Language", guests: "Guests", invitation: "Invitation", day: "Wedding Day" },
+  nav: { features: "Features", pricing: "Pricing", professionals: "Professionals", getStarted: "Get Started", language: "Language", guests: "Guests", invitation: "Invitation", day: "Wedding Day", vendorPortal: "Portal" },
   hero: {
     eyebrow: "All-in-one wedding platform",
     subtitle: "The complete event & guest management ecosystem that connects couples, guests, and professionals in one elegant platform.",
@@ -69,6 +69,7 @@ const en = {
     guests: "Number of guests", diet: "Dietary preferences (optional)", send: "Send RSVP", name: "Your name",
     thanksYes: "Thank you! We can't wait to celebrate with you.", thanksNo: "Thank you for letting us know. You will be missed.",
     demo: "Demo invitation", nameReq: "Please enter your name", change: "Change answer",
+    companions: "Companions / children (one name per line)", companionsPh: "e.g. Maria\nGiorgos (child)",
   },
   legal: {
     termsTitle: "Terms of Service", privacyTitle: "Privacy Policy", refundTitle: "Refund Policy", updated: "Last updated: October 2026",
@@ -136,6 +137,13 @@ const en = {
     confirmed: "confirmed", people: "people",
     remind: "Remind via WhatsApp", remindMsg: "Hello! Here is your personal link to confirm your attendance at our wedding: {link}",
     exportCatering: "Catering & dietary report (CSV)",
+    companions: "Companions",
+    logisticsTitle: "Hotels & shuttle for your guests", logisticsSub: "Shown on your guests' RSVP page instead of the sample info.",
+    hotels: "Hotels (one per line)", hotelsPh: "e.g. Hotel Aegean, Anavyssos — 10% off with code KALESMA",
+    shuttle: "Shuttle / transport info", shuttlePh: "e.g. Free shuttle from the church at 20:30",
+    discount: "Discount code", logisticsSave: "Save", logisticsSaved: "Saved",
+    thanksMark: "Mark as thanked", thanked: "Thanked ✓", thanksCopy: "Copy thank-you note",
+    thanksTemplate: "Thank you so much for celebrating with us, {name}! Your presence made our day truly special.",
   },
   registry: {
     title: "Wedding Registry", sub: "Add your IBAN / IRIS so guests see it right after they confirm attendance.",
@@ -154,6 +162,20 @@ const en = {
     timeline: "Day-of timeline", timelineSub: "Minute-by-minute run of show for your vendors.", timePh: "Time", event: "Moment", add: "Add", empty: "Nothing here yet.", err: "Could not save. Please try again.",
     songs: "Music lists", songsSub: "Share the play list and the do-not-play list with your DJ.", play: "Play list", avoid: "Do NOT play", songTitle: "Song", artist: "Artist (optional)",
   },
+  vendorPortal: {
+    title: "Vendor Portal", sub: "Manage your public profile and follow the requests that arrive for you.",
+    statusNone: "You have not applied yet.", applyCta: "Apply as a professional",
+    pending: "Your application is under review. Your profile opens once it is approved.",
+    rejected: "Your application was not approved.", reviewNote: "Reviewer note",
+    profileTitle: "Public profile", business: "Business name", city: "City / area", description: "About your work",
+    priceFrom: "Starting price (€)", packages: "Packages (one per line)", packagesPh: "e.g. Silver package — 800€\nGold package — 1,400€",
+    portfolio: "Portfolio image link (https://…)", website: "Website (optional)",
+    save: "Save profile", saved: "Profile saved — it now appears in the directory.",
+    inquiriesTitle: "Requests for you", inquiriesNone: "No requests yet. Couples find you in the directory and send requests through Kalesma.",
+    noContacts: "Couple contact details stay with Kalesma until a booking is confirmed — our team handles the communication on your behalf.",
+    reqDate: "Event date", reqGuests: "Guests", reqMsg: "Message", reqOffer: "Offer", reply: "Reply (by Kalesma)",
+    stSent: "New", stAnswered: "Answered", stAccepted: "Accepted", stDeclined: "Declined", stClosed: "Closed",
+  },
 
 };
 export type Dict = typeof en;
@@ -161,7 +183,7 @@ export type Dict = typeof en;
 const el: Dict = {
   brand: { tagline: "Ψηφιακό Προσκλητήριο" },
   eventTypes: { eyebrow: "Όχι μόνο γάμοι", title: "Μία πλατφόρμα για κάθε γιορτή", items: [{ t: "Γάμοι", d: "Προσκλήσεις, RSVP, βιβλίο ευχών, λίστα γάμου και επαγγελματίες." }, { t: "Βαπτίσεις", d: "Νονοί, εκκλησία και δεξίωση, ευχές και φωτογραφίες." }, { t: "Παιδικά πάρτι", d: "Γρήγορες προσκλήσεις, παρουσίες και αλλεργίες για κάθε μικρό καλεσμένο." }, { t: "Εκδηλώσεις", d: "Αρραβώνες, επέτειοι και γιορτές με τα ίδια εργαλεία." }] },
-  nav: { features: "Λειτουργίες", pricing: "Τιμές", professionals: "Επαγγελματίες", getStarted: "Ξεκινήστε", language: "Γλώσσα", guests: "Καλεσμένοι", invitation: "Προσκλητήριο", day: "Ημέρα Γάμου" },
+  nav: { features: "Λειτουργίες", pricing: "Τιμές", professionals: "Επαγγελματίες", getStarted: "Ξεκινήστε", language: "Γλώσσα", guests: "Καλεσμένοι", invitation: "Προσκλητήριο", day: "Ημέρα Γάμου", vendorPortal: "Portal" },
   hero: {
     eyebrow: "Η ολοκληρωμένη πλατφόρμα γάμου",
     subtitle: "Το πλήρες οικοσύστημα διαχείρισης εκδηλώσεων και καλεσμένων που ενώνει ζευγάρια, καλεσμένους και επαγγελματίες σε μία κομψή πλατφόρμα.",
@@ -220,6 +242,7 @@ const el: Dict = {
     guests: "Αριθμός ατόμων", diet: "Διατροφικές προτιμήσεις (προαιρετικά)", send: "Αποστολή RSVP", name: "Το όνομά σας",
     thanksYes: "Ευχαριστούμε! Ανυπομονούμε να γιορτάσουμε μαζί σας.", thanksNo: "Ευχαριστούμε που μας ενημερώσατε. Θα μας λείψετε.",
     demo: "Δοκιμαστική πρόσκληση", nameReq: "Εισάγετε το όνομά σας", change: "Αλλαγή απάντησης",
+    companions: "Συνοδοί / παιδιά (ένα όνομα ανά γραμμή)", companionsPh: "π.χ. Μαρία\nΓιώργος (παιδί)",
   },
   legal: {
     termsTitle: "Όροι Χρήσης", privacyTitle: "Πολιτική Απορρήτου", refundTitle: "Πολιτική Επιστροφών", updated: "Τελευταία ενημέρωση: Οκτώβριος 2026",
@@ -287,6 +310,13 @@ const el: Dict = {
     confirmed: "επιβεβαιωμένοι", people: "άτομα",
     remind: "Υπενθύμιση (WhatsApp)", remindMsg: "Γεια σας! Εδώ είναι ο προσωπικός σας σύνδεσμος για να επιβεβαιώσετε την παρουσία σας στον γάμο μας: {link}",
     exportCatering: "Αναφορά catering & διατροφής (CSV)",
+    companions: "Συνοδοί",
+    logisticsTitle: "Ξενοδοχεία & μεταφορά για τους καλεσμένους σας", logisticsSub: "Εμφανίζεται στη σελίδα RSVP των καλεσμένων σας αντί των δειγμάτων.",
+    hotels: "Ξενοδοχεία (ένα ανά γραμμή)", hotelsPh: "π.χ. Ξενοδοχείο Αιγαίο, Αναβύσσος — 10% έκπτωση με κωδικό KALESMA",
+    shuttle: "Μεταφορά / shuttle", shuttlePh: "π.χ. Δωρεάν shuttle από την εκκλησία στις 20:30",
+    discount: "Κωδικός έκπτωσης", logisticsSave: "Αποθήκευση", logisticsSaved: "Αποθηκεύτηκε",
+    thanksMark: "Σήμανση ως ευχαριστημένος", thanked: "Ευχαριστήθηκε ✓", thanksCopy: "Αντιγραφή ευχαριστήριου μηνύματος",
+    thanksTemplate: "Σας ευχαριστούμε πολύ που γιορτάσατε μαζί μας, {name}! Η παρουσία σας έκανε τη μέρα μας πραγματικά ξεχωριστή.",
   },
   registry: {
     title: "Λίστα Γάμου", sub: "Προσθέστε το IBAN / IRIS σας ώστε οι καλεσμένοι να το βλέπουν αμέσως μετά την επιβεβαίωση της παρουσίας τους.",
@@ -305,13 +335,27 @@ const el: Dict = {
     timeline: "Πρόγραμμα Ημέρας", timelineSub: "Λεπτό προς λεπτό πρόγραμμα για τους συνεργάτες σας.", timePh: "Ώρα", event: "Στιγμή", add: "Προσθήκη", empty: "Δεν υπάρχει κάτι εδώ ακόμη.", err: "Δεν αποθηκεύτηκε. Δοκιμάστε ξανά.",
     songs: "Λίστες Μουσικής", songsSub: "Μοιραστείτε με τον DJ τη λίστα επιθυμιών και ό,τι ΔΕΝ θέλετε να παίζει.", play: "Λίστα επιθυμιών", avoid: "ΔΕΝ παίζουμε", songTitle: "Τραγούδι", artist: "Καλλιτέχνης (προαιρετικά)",
   },
+  vendorPortal: {
+    title: "Portal Επαγγελματία", sub: "Διαχειριστείτε το δημόσιο προφίλ σας και δείτε τα αιτήματα που σας έφτασαν.",
+    statusNone: "Δεν έχετε στείλει αίτηση ακόμη.", applyCta: "Κάντε αίτηση ως επαγγελματίας",
+    pending: "Η αίτησή σας είναι σε έλεγχο. Το προφίλ σας ανοίγει μετά την έγκριση.",
+    rejected: "Η αίτησή σας δεν εγκρίθηκε.", reviewNote: "Σημείωση ελέγχου",
+    profileTitle: "Δημόσιο προφίλ", business: "Επωνυμία", city: "Περιοχή", description: "Σχετικά με τη δουλειά σας",
+    priceFrom: "Αφετηρία τιμής (€)", packages: "Πακέτα (ένα ανά γραμμή)", packagesPh: "π.χ. Πακέτο Silver — 800€\nΠακέτο Gold — 1.400€",
+    portfolio: "Σύνδεσμος εικόνας portfolio (https://…)", website: "Ιστοσελίδα (προαιρετικά)",
+    save: "Αποθήκευση προφίλ", saved: "Το προφίλ αποθηκεύτηκε — εμφανίζεται πλέον στον κατάλογο.",
+    inquiriesTitle: "Αιτήματα για εσάς", inquiriesNone: "Κανένα αίτημα ακόμη. Τα ζευγάρια σας βρίσκουν στον κατάλογο και στέλνουν αιτήματα μέσω Kalesma.",
+    noContacts: "Τα στοιχεία επικοινωνίας των ζευγαριών παραμένουν στην Kalesma έως την επιβεβαίωση της κράτησης — η ομάδα μας αναλαμβάνει την επικοινωνία για εσάς.",
+    reqDate: "Ημερομηνία εκδήλωσης", reqGuests: "Καλεσμένοι", reqMsg: "Μήνυμα", reqOffer: "Προσφορά", reply: "Απάντηση (από Kalesma)",
+    stSent: "Νέο", stAnswered: "Απαντήθηκε", stAccepted: "Αποδεκτό", stDeclined: "Απορρίφθηκε", stClosed: "Κλειστό",
+  },
 
 };
 
 const it: Dict = {
   brand: { tagline: "Partecipazione di Nozze" },
   eventTypes: { eyebrow: "Non solo matrimoni", title: "Una piattaforma per ogni festa", items: [{ t: "Matrimoni", d: "Inviti, RSVP, libro degli auguri, lista nozze e professionisti." }, { t: "Battesimi", d: "Padrini, chiesa e ricevimento, auguri e foto." }, { t: "Feste per bambini", d: "Inviti veloci, presenze e allergie per ogni piccolo ospite." }, { t: "Celebrazioni", d: "Fidanzamenti, anniversari e onomastici con gli stessi strumenti." }] },
-  nav: { features: "Funzionalità", pricing: "Prezzi", professionals: "Professionisti", getStarted: "Inizia", language: "Lingua", guests: "Invitati", invitation: "Partecipazione", day: "Giorno del Matrimonio" },
+  nav: { features: "Funzionalità", pricing: "Prezzi", professionals: "Professionisti", getStarted: "Inizia", language: "Lingua", guests: "Invitati", invitation: "Partecipazione", day: "Giorno del Matrimonio", vendorPortal: "Portale" },
   hero: {
     eyebrow: "La piattaforma per matrimoni tutto-in-uno",
     subtitle: "L'ecosistema completo per la gestione di eventi e ospiti che unisce sposi, invitati e professionisti in un'unica elegante piattaforma.",
@@ -370,6 +414,7 @@ const it: Dict = {
     guests: "Numero di ospiti", diet: "Preferenze alimentari (facoltativo)", send: "Invia RSVP", name: "Il tuo nome",
     thanksYes: "Grazie! Non vediamo l'ora di festeggiare con te.", thanksNo: "Grazie per avercelo fatto sapere. Ci mancherai.",
     demo: "Invito dimostrativo", nameReq: "Inserisci il tuo nome", change: "Modifica risposta",
+    companions: "Accompagnatori / bambini (un nome per riga)", companionsPh: "es. Maria\nGiorgio (bambino)",
   },
   legal: {
     termsTitle: "Termini di Servizio", privacyTitle: "Informativa sulla Privacy", refundTitle: "Politica di Rimborso", updated: "Ultimo aggiornamento: ottobre 2026",
@@ -437,6 +482,13 @@ const it: Dict = {
     confirmed: "confermati", people: "persone",
     remind: "Promemoria (WhatsApp)", remindMsg: "Ciao! Ecco il tuo link personale per confermare la presenza al nostro matrimonio: {link}",
     exportCatering: "Report catering & alimentare (CSV)",
+    companions: "Accompagnatori",
+    logisticsTitle: "Hotel & navetta per i tuoi invitati", logisticsSub: "Visibile sulla pagina RSVP dei tuoi invitati al posto delle informazioni d'esempio.",
+    hotels: "Hotel (uno per riga)", hotelsPh: "es. Hotel Egeo, Anavyssos — 10% di sconto con codice KALESMA",
+    shuttle: "Navetta / trasporto", shuttlePh: "es. Navetta gratuita dalla chiesa alle 20:30",
+    discount: "Codice sconto", logisticsSave: "Salva", logisticsSaved: "Salvato",
+    thanksMark: "Segna come ringraziato", thanked: "Ringraziato ✓", thanksCopy: "Copia messaggio di ringraziamento",
+    thanksTemplate: "Grazie di cuore per aver festeggiato con noi, {name}! La tua presenza ha reso il nostro giorno davvero speciale.",
   },
   registry: {
     title: "Lista Nozze", sub: "Aggiungi il tuo IBAN / IRIS così gli invitati lo vedono subito dopo la conferma della presenza.",
@@ -454,6 +506,20 @@ const it: Dict = {
     checkin: "Check-in all'ingresso", checkinSub: "Segna gli invitati quando arrivano al ricevimento.", arrived: "Arrivato", markIn: "È arrivato", checkedInCount: "presenti",
     timeline: "Programma della giornata", timelineSub: "Programma minuto per minuto per i tuoi fornitori.", timePh: "Ora", event: "Momento", add: "Aggiungi", empty: "Ancora niente qui.", err: "Salvataggio non riuscito. Riprova.",
     songs: "Liste musicali", songsSub: "Condividi con il DJ la lista dei desideri e i brani da non suonare.", play: "Lista desideri", avoid: "Da NON suonare", songTitle: "Brano", artist: "Artista (facoltativo)",
+  },
+  vendorPortal: {
+    title: "Portale Professionista", sub: "Gestisci il tuo profilo pubblico e segui le richieste che ti arrivano.",
+    statusNone: "Non hai ancora inviato una candidatura.", applyCta: "Candidati come professionista",
+    pending: "La tua candidatura è in verifica. Il tuo profilo si apre dopo l'approvazione.",
+    rejected: "La tua candidatura non è stata approvata.", reviewNote: "Nota di revisione",
+    profileTitle: "Profilo pubblico", business: "Nome attività", city: "Città / zona", description: "Sul tuo lavoro",
+    priceFrom: "Prezzo di partenza (€)", packages: "Pacchetti (uno per riga)", packagesPh: "es. Pacchetto Silver — 800€\nPacchetto Gold — 1.400€",
+    portfolio: "Link immagine portfolio (https://…)", website: "Sito web (facoltativo)",
+    save: "Salva profilo", saved: "Profilo salvato — ora compare nell'elenco.",
+    inquiriesTitle: "Richieste per te", inquiriesNone: "Nessuna richiesta. Le coppie ti trovano nell'elenco e inviano richieste tramite Kalesma.",
+    noContacts: "I contatti delle coppie restano a Kalesma fino alla conferma della prenotazione — il nostro team gestisce la comunicazione per te.",
+    reqDate: "Data evento", reqGuests: "Invitati", reqMsg: "Messaggio", reqOffer: "Offerta", reply: "Risposta (di Kalesma)",
+    stSent: "Nuova", stAnswered: "Risposta inviata", stAccepted: "Accettata", stDeclined: "Rifiutata", stClosed: "Chiusa",
   },
 
 };
