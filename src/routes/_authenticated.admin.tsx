@@ -9,6 +9,7 @@ import {
   getAdminOverview,
   recordBooking,
   recordPurchase,
+  confirmPurchase,
   reviewVendorApplication,
   setBookingStatus,
 } from "@/lib/admin.functions";
@@ -281,6 +282,13 @@ function AdminPage() {
                 <span className="uppercase tracking-[0.15em] text-[var(--navy)]">{p.plan}</span>
                 <span className="text-[var(--gold)]">{money(Number(p.amount))}</span>
                 <span className="text-[var(--muted-foreground)]">{p.created_at.slice(0, 10)}</span>
+                {p.status === "paid" ? (
+                  <span className="text-[var(--navy)]">✓</span>
+                ) : (
+                  <button type="button" onClick={() => void run(() => confirmPurchase({ data: { id: p.id } }))} className="rounded-[var(--radius)] border border-[var(--gold)] px-3 py-1 text-xs uppercase tracking-[0.12em] text-[var(--navy)]">
+                    {lang === "el" ? "Επιβεβαίωση πληρωμής" : lang === "it" ? "Conferma pagamento" : "Confirm payment"}
+                  </button>
+                )}
               </li>
             ))}
           </ul>

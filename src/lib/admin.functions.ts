@@ -3,7 +3,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { Database } from "@/integrations/supabase/types";
 import { asAdminDb, type ApplicationStatus, type BookingStatus, type PlanName } from "@/lib/admin-db";
-import { COMMISSION_RATE, EARLY_BIRD_LIMIT, commissionFor } from "@/lib/commission";
+import { COMMISSION_RATE, EARLY_BIRD_LIMIT, commissionFor, currentPrices } from "@/lib/commission";
 
 /** Admin rights come from public.user_roles only — never from the browser. */
 async function assertAdmin(supabase: SupabaseClient<Database>, userId: string) {
@@ -192,6 +192,38 @@ export const submitVendorApplication = createServerFn({ method: "POST" })
       price_from: Number.isFinite(Number(data.priceFrom)) && Number(data.priceFrom) >= 0 ? Number(data.priceFrom) : null,
       status: "pending",
     });
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  });
+
+/** Couple declares an IRIS/bank payment; the amount is computed on the server and stays pending until an admin confirms it. */
+export const requestIrisPayment = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((v: { plan: "standard" | "premium" }) => ({ plan: v.plan === "premium" ? "premium" : "standard" }) as { plan: PlanName })
+  .handler(async ({ data, context }) => {
+    const db = asAdminDb(context.supabase);
+    const { data: remaining } = await db.rpc("early_bird_remaining");
+    const prices = currentPrices(Number(remaining ?? 0));
+    const amount = data.plan === "premium" ? prices.premium : prices.standard;
+    const { error } = await db.from("event_purchases").insert({
+      user_id: context.userId,
+      plan: data.plan,
+      amount,
+      status: "pending",
+    });
+    if (error) throw new Error(error.message);
+    return { ok: true, amount };
+  });
+
+export const confirmPurchase = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((v: { id: string }) => v)
+  .handler(async ({ data, context }) => {
+    await assertAdmin(context.supabase, context.userId);
+    const { error } = await asAdminDb(context.supabase)
+      .from("event_purchases")
+      .update({ status: "paid", paid_at: new Date().toISOString() })
+      .eq("id", data.id);
     if (error) throw new Error(error.message);
     return { ok: true };
   });

@@ -57,6 +57,13 @@
       "when": 1791573571806,
       "tag": "0007_family_rsvp_vendor_portal_thanks_logistics",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1791575773419,
+      "tag": "0008_iris_manual_payments",
+      "breakpoints": true
     }
   ]
 }

@@ -16,5 +16,5 @@
 - Day-of tools (seating, door check-in, timeline, music lists) persist in wedding_guests columns and the wedding_timeline / wedding_songs tables, all scoped by the signed-in user's id. Why: every couple manages only their own event data.
 
 - Quote requests are routed to the Kalesma admin team, who reply on the professional's behalf; professionals never receive couple contact details before a confirmed booking. Why: protects the 5% commission (no disintermediation).
-- Paid plan purchases are recorded only by the verified payments webhook into event_purchases; only live purchases count toward the early-bird limit. Why: test checkouts must not consume real spots and clients cannot fake payments.
+- Paid plans are recorded as pending in event_purchases by the signed-in couple and only an admin (server-verified) can mark them paid; only paid live rows count toward the early-bird limit. Why: payments are manual IRIS transfers and clients must not self-activate.
 - Guest RSVP is authorized by the 32-hex per-guest token alone (validated in /api/public/rsvp), not by sign-in; the gift registry (IBAN/IRIS) is returned only after the guest answers "yes". Why: guests have no accounts, and bank details must not leak to non-attendees.
