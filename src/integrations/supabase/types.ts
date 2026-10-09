@@ -73,9 +73,12 @@ export type Database = {
           amount: number
           created_at: string
           currency: string
+          environment: string
           id: string
+          paddle_transaction_id: string | null
           paid_at: string | null
           plan: string
+          price_id: string | null
           status: string
           user_id: string
         }
@@ -83,9 +86,12 @@ export type Database = {
           amount?: number
           created_at?: string
           currency?: string
+          environment?: string
           id?: string
+          paddle_transaction_id?: string | null
           paid_at?: string | null
           plan: string
+          price_id?: string | null
           status?: string
           user_id: string
         }
@@ -93,9 +99,12 @@ export type Database = {
           amount?: number
           created_at?: string
           currency?: string
+          environment?: string
           id?: string
+          paddle_transaction_id?: string | null
           paid_at?: string | null
           plan?: string
+          price_id?: string | null
           status?: string
           user_id?: string
         }
