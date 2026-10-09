@@ -5,9 +5,13 @@ import { PageShell } from "@/components/site";
 import { useI18n } from "@/lib/i18n";
 import { useSession } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
+import { oauthReturnPath } from "@/lib/oauth-return-path";
 
 export const Route = createFileRoute("/auth")({
-  validateSearch: (s: Record<string, unknown>): { plan?: string } => (typeof s["plan"] === "string" ? { plan: s["plan"] } : {}),
+  validateSearch: (s: Record<string, unknown>): { plan?: string; next?: string } => ({
+    ...(typeof s["plan"] === "string" ? { plan: s["plan"] } : {}),
+    ...(typeof s["next"] === "string" && oauthReturnPath(s["next"]) !== "/" ? { next: oauthReturnPath(s["next"]) } : {}),
+  }),
   head: () => ({
     meta: [
       { title: "Sign in — Kalesma" },
@@ -25,6 +29,11 @@ function AuthPage() {
   const { t } = useI18n();
   const { session, ready } = useSession();
   const navigate = useNavigate();
+  const { next } = Route.useSearch();
+  useEffect(() => {
+    // Return to the agent-connection approval page after signing in.
+    if (ready && session && next) window.location.assign(oauthReturnPath(next));
+  }, [ready, session, next]);
   useEffect(() => {
     // Recovery/invite links that land here go straight to the set-password page.
     if (/type=(recovery|invite)/.test(window.location.hash)) navigate({ to: "/reset-password" });
@@ -131,7 +140,7 @@ function AuthForm() {
         const { data, error } = await supabase.auth.signUp({
           email,
           password: form.password,
-          options: { emailRedirectTo: `${window.location.origin}/auth`, data: { full_name: form.name.trim() } },
+          options: { emailRedirectTo: new URL(`/auth${window.location.search}`, window.location.origin).href, data: { full_name: form.name.trim() } },
         });
         if (error) throw error;
         if (data.user && data.user.identities?.length === 0) setErrors({ form: t.auth.exists });
