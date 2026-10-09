@@ -9,6 +9,7 @@
 - [ ] Pricing 0€/79€/149€ one-time per event + Stripe checkout (must be enabled from main thread, not this draft).
 
 ## Next (requested)
+- [ ] Connect custom domain (user asked 9 Oct)
 - [x] Countdown, Add to Calendar (.ics + Google), GPS (Google/Apple/Waze), dress code, travel, FAQ on RSVP
 - [x] Sample vendors for bridal beauty, cakes/candy bar, favors
 - [x] Admin Panel (/admin) + /vendor-apply: vendor approval, 5% commission ledger, first-50 counter — the database change applies when this draft is accepted.
