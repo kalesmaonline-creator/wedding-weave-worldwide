@@ -59,14 +59,24 @@ function PlannerPage() {
       <section className="container mx-auto max-w-4xl px-4 py-12">
         <h1 className="font-display text-4xl text-foreground">{c.title}</h1>
         <p className="mt-2 text-muted-foreground">{c.sub}</p>
-        <form onSubmit={submit} className="mt-8 grid gap-4 rounded-lg border bg-card p-6 shadow-soft sm:grid-cols-2">
-          <label className="text-sm text-foreground">{c.date}<input required type="date" className={field} value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} /></label>
-          <label className="text-sm text-foreground">{c.region}<input required maxLength={120} className={field} value={form.region} onChange={(e) => setForm({ ...form, region: e.target.value })} /></label>
-          <label className="text-sm text-foreground">{c.guests}<input required type="number" min={1} max={2000} className={field} value={form.guests} onChange={(e) => setForm({ ...form, guests: e.target.value })} /></label>
-          <label className="text-sm text-foreground">{c.budget}<input required type="number" min={0} className={field} value={form.budget} onChange={(e) => setForm({ ...form, budget: e.target.value })} /></label>
-          <Button type="submit" disabled={busy} className="bg-gold text-gold-foreground hover:bg-gold/90 sm:col-span-2"><Sparkles />{busy ? c.busy : c.go}</Button>
-          {error && <p role="alert" className="text-sm text-destructive sm:col-span-2">{error}</p>}
-        </form>
+        {locked ? (
+          <div className="card-elegant mt-8 flex flex-col items-center p-10 text-center">
+            <Lock className="h-8 w-8 text-gold" />
+            <p className="mt-1 text-xs uppercase tracking-[0.2em] text-muted-foreground">{t.upgrade.locked}</p>
+            <h2 className="mt-3 font-display text-2xl text-foreground">{t.upgrade.plannerTitle}</h2>
+            <p className="mt-2 max-w-md text-sm text-muted-foreground">{t.upgrade.plannerSub}</p>
+            <Link to="/" hash="pricing" className="btn-gold mt-5 px-6 py-2.5 text-sm">{t.upgrade.cta}</Link>
+          </div>
+        ) : (
+          <form onSubmit={submit} className="mt-8 grid gap-4 rounded-lg border bg-card p-6 shadow-soft sm:grid-cols-2">
+            <label className="text-sm text-foreground">{c.date}<input required type="date" className={field} value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} /></label>
+            <label className="text-sm text-foreground">{c.region}<input required maxLength={120} className={field} value={form.region} onChange={(e) => setForm({ ...form, region: e.target.value })} /></label>
+            <label className="text-sm text-foreground">{c.guests}<input required type="number" min={1} max={2000} className={field} value={form.guests} onChange={(e) => setForm({ ...form, guests: e.target.value })} /></label>
+            <label className="text-sm text-foreground">{c.budget}<input required type="number" min={0} className={field} value={form.budget} onChange={(e) => setForm({ ...form, budget: e.target.value })} /></label>
+            <Button type="submit" disabled={busy} className="bg-gold text-gold-foreground hover:bg-gold/90 sm:col-span-2"><Sparkles />{busy ? c.busy : c.go}</Button>
+            {error && <p role="alert" className="text-sm text-destructive sm:col-span-2">{error}</p>}
+          </form>
+        )}
 
         {plan && (
           <div className="mt-10 space-y-8">
