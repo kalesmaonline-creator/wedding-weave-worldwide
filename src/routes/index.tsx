@@ -38,7 +38,7 @@ function Index() {
         <Header overlay />
         <div className="relative z-10 mx-auto max-w-3xl px-6 pt-32 text-center">
           <p className="eyebrow tracking-[0.4em]">{t.hero.eyebrow}</p>
-          <h1 className="mt-4 font-display text-6xl text-hero-foreground md:text-7xl">Kalesma</h1>
+          <h1 className="mt-4 font-display text-6xl text-hero-foreground md:text-7xl">Kalesma<span className="sr-only"> — {t.hero.eyebrow}</span></h1>
           <p className="mt-6 text-lg text-hero-foreground/90 md:text-xl">{t.hero.subtitle}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Link to="/auth" className="btn-gold px-8 py-4">{t.hero.plan}</Link>

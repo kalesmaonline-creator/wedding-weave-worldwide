@@ -9,4 +9,4 @@ Disallow: /requests
 Disallow: /vendor-apply
 Disallow: /reset-password
 
-Sitemap: https://wedding-weave-worldwide.lovable.app/sitemap.xml
+Sitemap: https://kalesma.online/sitemap.xml

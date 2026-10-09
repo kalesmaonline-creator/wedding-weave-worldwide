@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-const ORIGIN = "https://wedding-weave-worldwide.lovable.app";
+const ORIGIN = "https://kalesma.online";
 const PAGES = ["/", "/vendors", "/terms", "/refund", "/privacy"];
 
 export const Route = createFileRoute("/sitemap.xml")({
