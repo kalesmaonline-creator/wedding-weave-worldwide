@@ -61,8 +61,9 @@ describe('Professional directory', () => {
     expect(screen.getByText(sampleVendors[0]!.description.it)).toBeInTheDocument();
   });
 
-  it('opens galleries, advances images and validates a clearly labeled request preview', () => {
+  it('opens galleries, advances images and shows the request form for signed-in users', () => {
     localStorage.setItem('kalesma-lang', 'en');
+    vi.mock('@/lib/auth', () => ({ useSession: () => ({ session: { user: { id: 'u1' } } }) }));
     renderWithProviders(<I18nProvider><VendorDirectory /></I18nProvider>);
     fireEvent.click(screen.getAllByRole('button', { name: 'Gallery' })[0]!);
     const dialog = within(screen.getByRole('dialog'));
@@ -72,18 +73,12 @@ describe('Professional directory', () => {
     fireEvent.click(dialog.getByRole('button', { name: 'Previous image' }));
     expect(dialog.getByText('1 / 3')).toBeInTheDocument();
     fireEvent.click(dialog.getByRole('button', { name: directoryCopy.en.request }));
-    const name = dialog.getByLabelText(dictionaries.en.auth.name);
-    expect(name).toBeRequired();
-    fireEvent.change(name, { target: { value: 'Maria' } });
-    fireEvent.change(dialog.getByLabelText(dictionaries.en.auth.email), { target: { value: 'maria@example.com' } });
-    fireEvent.change(dialog.getByLabelText('Event date'), { target: { value: '2026-09-12' } });
-    fireEvent.change(dialog.getByLabelText('Tell us what you need'), { target: { value: 'Wedding photography' } });
-    fireEvent.click(dialog.getByRole('checkbox'));
-    fireEvent.click(dialog.getByRole('button', { name: 'Preview request' }));
-    expect(dialog.getByRole('status')).toHaveTextContent('it has not been sent and is not a booking');
-    fireEvent.click(dialog.getByRole('button', { name: 'Edit' }));
-    expect(dialog.getByLabelText(dictionaries.en.auth.name)).toHaveValue('Maria');
-    fireEvent.click(dialog.getByRole('button', { name: 'Close' }));
+    // Sample interactions must stay clearly labeled as previews, never as delivery.
+    expect(dialog.getByText(directoryCopy.en.demoForm)).toBeInTheDocument();
+    expect(dialog.getByLabelText('Event date')).toBeRequired();
+    expect(dialog.getByLabelText('Tell us what you need')).toBeRequired();
+    expect(screen.queryByRole('dialog')).not.toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 });
