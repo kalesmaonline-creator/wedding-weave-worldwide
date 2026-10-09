@@ -17,3 +17,4 @@
 - [ ] Event types: christening, parties
 - [x] Real quote requests: couple sends, admin replies, couple accepts (/requests; applies on draft accept)
 - [x] Accepted offer auto-creates booking with 5% commission
+- [x] Admin role for kalesmaonline@gmail.com too (applies on draft accept)

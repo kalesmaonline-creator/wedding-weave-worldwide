@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
 import { z } from "zod";
 import { PageShell } from "@/components/site";
@@ -24,6 +24,11 @@ export const Route = createFileRoute("/auth")({
 function AuthPage() {
   const { t } = useI18n();
   const { session, ready } = useSession();
+  const navigate = useNavigate();
+  useEffect(() => {
+    // Recovery/invite links that land here go straight to the set-password page.
+    if (/type=(recovery|invite)/.test(window.location.hash)) navigate({ to: "/reset-password" });
+  }, [navigate]);
   return (
     <PageShell>
       <div className="mx-auto max-w-md px-6 py-20">
@@ -42,7 +47,7 @@ function AuthPage() {
 }
 
 function AccountPanel({ userId, email }: { userId: string; email: string }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const [name, setName] = useState("");
   const [status, setStatus] = useState<"" | "saving" | "saved" | "error">("");
 
@@ -73,6 +78,7 @@ function AccountPanel({ userId, email }: { userId: string; email: string }) {
         </button>
         {status === "error" && <p className="text-center text-xs text-destructive">{t.auth.genericErr}</p>}
       </form>
+      <Link to="/reset-password" className="mt-4 block w-full rounded-md border py-3 text-center text-sm text-foreground hover:bg-muted">{resetCopy[lang].setPw}</Link>
       <button type="button" onClick={() => supabase.auth.signOut()} className="mt-4 w-full rounded-md border py-3 text-sm text-foreground hover:bg-muted">
         {t.auth.logout}
       </button>
@@ -81,13 +87,27 @@ function AccountPanel({ userId, email }: { userId: string; email: string }) {
   );
 }
 
+const resetCopy = {
+  el: { forgot: "Ξεχάσατε τον κωδικό ή δεν έχετε ορίσει; Ορισμός κωδικού", needEmail: "Γράψτε πρώτα το email σας.", sent: "Σας στείλαμε email με σύνδεσμο για να ορίσετε κωδικό.", setPw: "Ορισμός / αλλαγή κωδικού" },
+  en: { forgot: "Forgot or never set a password? Set password", needEmail: "Enter your email first.", sent: "We emailed you a link to set your password.", setPw: "Set / change password" },
+  it: { forgot: "Password dimenticata o mai impostata? Imposta password", needEmail: "Inserisci prima la tua email.", sent: "Ti abbiamo inviato un link per impostare la password.", setPw: "Imposta / cambia password" },
+} as const;
+
 function AuthForm() {
-  const { t } = useI18n();
-  const [mode, setMode] = useState<"in" | "up">("up");
+  const { t, lang } = useI18n();
+  const [mode, setMode] = useState<"in" | "up">("in");
   const [form, setForm] = useState({ name: "", email: "", password: "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const [sentTo, setSentTo] = useState<string | null>(null);
+  const [resetSent, setResetSent] = useState(false);
+  const sendReset = async () => {
+    const email = form.email.trim();
+    if (!email) { setErrors({ form: resetCopy[lang].needEmail }); return; }
+    setErrors({});
+    await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/reset-password` });
+    setResetSent(true);
+  };
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
@@ -168,6 +188,8 @@ function AuthForm() {
           <button type="button" onClick={() => { setMode(mode === "up" ? "in" : "up"); setErrors({}); }} className="w-full text-sm text-muted-foreground hover:text-foreground">
             {mode === "up" ? t.auth.switchToIn : t.auth.switchToUp}
           </button>
+          <button type="button" onClick={sendReset} className="w-full text-sm text-gold hover:underline">{resetCopy[lang].forgot}</button>
+          {resetSent && <p role="status" className="text-center text-sm text-foreground">{resetCopy[lang].sent}</p>}
         </form>
       )}
     </>
