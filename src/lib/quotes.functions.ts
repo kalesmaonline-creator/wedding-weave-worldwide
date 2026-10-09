@@ -1,6 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { resolveAccess } from "@/lib/account.functions";
+import { planAllows } from "@/lib/entitlements";
 
 export type QuoteStatus = "sent" | "answered" | "accepted" | "declined" | "closed";
 export type QuoteRow = {
@@ -25,6 +27,9 @@ export const createQuoteRequest = createServerFn({ method: "POST" })
     return { ...v, message };
   })
   .handler(async ({ data, context }) => {
+    // Contacting professionals requires Standard or Premium (admins bypass).
+    const { plan, isAdmin } = await resolveAccess(context.supabase, context.userId);
+    if (!isAdmin && !planAllows(plan, "standard")) throw new Error("PLAN_REQUIRED:standard");
     const { error } = await qr(context.supabase).insert({
       user_id: context.userId, vendor_id: data.vendorId, vendor_name: data.vendorName, kind: data.kind,
       event_date: data.eventDate || null, guests: data.guests, message: data.message,

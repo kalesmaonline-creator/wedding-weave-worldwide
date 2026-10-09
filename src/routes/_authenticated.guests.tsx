@@ -1,9 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { Check, Copy, Link2, Trash2 } from "lucide-react";
+import { Check, Copy, Link2, Lock, Trash2 } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 import { PageShell } from "@/components/site";
+import { getMyPlan } from "@/lib/account.functions";
+import { guestCap, type Plan } from "@/lib/entitlements";
 import {
   addGuest, deleteAllGuests, deleteGuest, getLogistics, getRegistry, listGuests, saveLogistics, saveRegistry, setThanked,
 } from "@/lib/guests.functions";
@@ -44,11 +46,13 @@ function GuestsPage() {
   const getLogFn = useServerFn(getLogistics);
   const saveLogFn = useServerFn(saveLogistics);
   const thankedFn = useServerFn(setThanked);
+  const planFn = useServerFn(getMyPlan);
   const qc = useQueryClient();
 
   const q = useQuery({ queryKey: ["guests", "mine"], queryFn: () => listFn(), retry: false });
   const rq = useQuery({ queryKey: ["registry", "mine"], queryFn: () => getRegFn(), retry: false });
   const lq = useQuery({ queryKey: ["logistics", "mine"], queryFn: () => getLogFn(), retry: false });
+  const planQ = useQuery({ queryKey: ["account", "plan"], queryFn: () => planFn(), retry: false });
 
   const [name, setName] = useState("");
   const [party, setParty] = useState(1);
@@ -92,7 +96,9 @@ function GuestsPage() {
       await addFn({ data: { name, partySize: party } });
       setName(""); setParty(1);
       invalidate();
-    } catch { setErr(g.err); }
+    } catch (error) {
+      setErr(error instanceof Error && error.message === "GUEST_LIMIT" ? t.upgrade.guestCap.replace("{cap}", String(cap)) : g.err);
+    }
   };
 
   const saveReg = async () => {
@@ -129,6 +135,11 @@ function GuestsPage() {
   const confirmed = guestRows.filter((r) => r.attending === true);
   const people = confirmed.reduce((sum, r) => sum + r.party_size, 0);
 
+  // Package guest limit (Free 40 / Standard 150 / Premium unlimited); the server enforces it too.
+  const plan: Plan = planQ.data?.isAdmin ? "premium" : planQ.data?.plan ?? "free";
+  const cap = planQ.data ? guestCap(plan) : Number.POSITIVE_INFINITY;
+  const atCap = guestRows.length >= cap;
+
   const exportCsv = () => {
     const esc = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
     const head = ["name", "people", "attending", "companions", "diet", "meal", "table", "thanked"].join(",");
@@ -151,6 +162,17 @@ function GuestsPage() {
 
         <form onSubmit={add} className="card-elegant mt-8 p-6">
           <h2 className="font-display text-xl text-foreground">{g.addTitle}</h2>
+          {planQ.data && (
+            <p className="mt-1 text-xs text-muted-foreground">
+              {guestRows.length} / {cap === Number.POSITIVE_INFINITY ? "∞" : cap}
+            </p>
+          )}
+          {atCap && (
+            <div className="mt-3 rounded-md border border-gold/40 bg-gold/5 p-4 text-sm">
+              <p className="flex items-center gap-2 font-medium text-foreground"><Lock className="h-4 w-4 text-gold" />{t.upgrade.guestCap.replace("{cap}", String(cap))}</p>
+              <p className="mt-1 text-muted-foreground">{t.upgrade.guestCapSub} <Link to="/" hash="pricing" className="text-gold underline">{t.upgrade.cta}</Link></p>
+            </div>
+          )}
           <div className="mt-4 grid gap-3 sm:grid-cols-[1fr_120px]">
             <label className="block">
               <span className="text-sm text-foreground">{g.name}</span>
@@ -162,7 +184,7 @@ function GuestsPage() {
             </label>
           </div>
           {err && <p className="mt-2 text-sm text-destructive">{err}</p>}
-          <button type="submit" className="btn-gold mt-4 px-6 py-2.5 text-sm">{g.add}</button>
+          <button type="submit" disabled={atCap} className="btn-gold mt-4 px-6 py-2.5 text-sm disabled:opacity-50">{g.add}</button>
         </form>
 
         <div className="mt-8">

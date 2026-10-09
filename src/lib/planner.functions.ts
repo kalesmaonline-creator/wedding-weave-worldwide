@@ -1,6 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { resolveAccess } from "@/lib/account.functions";
+import { planAllows } from "@/lib/entitlements";
 
 export type PlanInput = { date: string; region: string; guests: number; budget: number; lang: "el" | "en" | "it" };
 export type PlanStep = { when: string; title: string; detail: string };
@@ -17,7 +19,10 @@ export const generateWeddingPlan = createServerFn({ method: "POST" })
     if (!(v.lang in LANG_NAME)) throw new Error("Invalid language");
     return v;
   })
-  .handler(async ({ data }) => {
+  .handler(async ({ data, context }) => {
+    // AI Planner is a Premium feature (admins bypass).
+    const { plan, isAdmin } = await resolveAccess(context.supabase, context.userId);
+    if (!isAdmin && !planAllows(plan, "premium")) throw new Error("PLAN_REQUIRED:premium");
     const key = process.env["LOVABLE_API_KEY"];
     if (!key) throw new Error("AI service is not configured");
     const today = new Date().toISOString().slice(0, 10);

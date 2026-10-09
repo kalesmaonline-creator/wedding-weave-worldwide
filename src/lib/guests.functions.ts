@@ -1,6 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { resolveAccess } from "@/lib/account.functions";
+import { guestCap } from "@/lib/entitlements";
 
 export type GuestRow = {
   id: string; token: string; name: string; party_size: number;
@@ -33,6 +35,15 @@ export const addGuest = createServerFn({ method: "POST" })
     return { name, partySize };
   })
   .handler(async ({ data, context }) => {
+    // Package limits (Free 40 / Standard 150 / Premium unlimited), enforced server-side.
+    const { plan, isAdmin } = await resolveAccess(context.supabase, context.userId);
+    if (!isAdmin) {
+      const { count, error: cErr } = await guests(context.supabase)
+        .select("id", { count: "exact", head: true })
+        .eq("user_id", context.userId);
+      if (cErr) throw new Error(cErr.message);
+      if ((count ?? 0) >= guestCap(plan)) throw new Error("GUEST_LIMIT");
+    }
     const token = crypto.randomUUID().replace(/-/g, "");
     const { data: row, error } = await guests(context.supabase)
       .insert({ user_id: context.userId, token, name: data.name, party_size: data.partySize })

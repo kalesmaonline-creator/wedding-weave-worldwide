@@ -1,8 +1,10 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
+import { Lock } from "lucide-react";
 import { PageShell } from "@/components/site";
 import { Button } from "@/components/ui/button";
+import { getMyPlan } from "@/lib/account.functions";
 import { useI18n } from "@/lib/i18n";
 import { requestsCopy } from "@/lib/quotes-copy";
 import { listQuoteRequests, respondToOffer } from "@/lib/quotes.functions";
@@ -14,12 +16,16 @@ export const Route = createFileRoute("/_authenticated/requests")({
 });
 
 function RequestsPage() {
-  const { lang } = useI18n();
+  const { lang, t } = useI18n();
   const c = requestsCopy[lang];
   const listFn = useServerFn(listQuoteRequests);
   const respondFn = useServerFn(respondToOffer);
+  const planFn = useServerFn(getMyPlan);
   const qc = useQueryClient();
   const q = useQuery({ queryKey: ["quotes", "mine"], queryFn: () => listFn({ data: { scope: "mine" } }), retry: false });
+  const planQ = useQuery({ queryKey: ["account", "plan"], queryFn: () => planFn(), retry: false });
+  // Contacting professionals unlocks with Standard or Premium.
+  const locked = Boolean(planQ.data && !planQ.data.isAdmin && planQ.data.plan === "free");
   const respond = async (id: string, accept: boolean) => {
     await respondFn({ data: { id, accept } });
     qc.invalidateQueries({ queryKey: ["quotes"] });
@@ -29,6 +35,14 @@ function RequestsPage() {
       <section className="container mx-auto max-w-3xl px-4 py-12">
         <h1 className="font-display text-4xl text-foreground">{c.title}</h1>
         <p className="mt-2 text-muted-foreground">{c.sub}</p>
+        {locked && (
+          <div className="card-elegant mt-6 flex flex-col items-center p-8 text-center">
+            <Lock className="h-7 w-7 text-gold" />
+            <h2 className="mt-3 font-display text-2xl text-foreground">{t.upgrade.requestsTitle}</h2>
+            <p className="mt-2 max-w-md text-sm text-muted-foreground">{t.upgrade.requestsSub}</p>
+            <Link to="/" hash="pricing" className="btn-gold mt-5 px-6 py-2.5 text-sm">{t.upgrade.cta}</Link>
+          </div>
+        )}
         {q.isError ? <p className="mt-8 text-sm text-muted-foreground">{c.unavailable}</p>
           : q.data && q.data.length === 0 ? <p className="mt-8 text-sm text-muted-foreground">{c.empty} <Link to="/vendors" className="text-gold underline">{c.browse}</Link></p>
           : <ul className="mt-8 space-y-4">

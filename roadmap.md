@@ -38,4 +38,5 @@
 - [x] Site menu: mobile hamburger with all sections + legal links, desktop account dropdown, footer columns (EL/EN/IT)
 
 ## Current task
-- [ ] Full audit of business logic (catalog, auth, payments, entitlements, account mgmt) + fix all gaps + test plan
+- [x] Full audit of business logic (catalog, auth, payments, entitlements, account mgmt) + fix all gaps + test plan
+- [ ] E2E verify plan locks as a non-admin free account (server gates unit-tested; admin bypasses by design)

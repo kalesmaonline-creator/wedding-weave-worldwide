@@ -97,6 +97,7 @@ function AccountMenu({ light = false }: { light?: boolean }) {
       </button>
       {open && (
         <ul role="menu" className="absolute right-0 mt-2 w-56 overflow-hidden rounded-lg border bg-popover py-1 text-popover-foreground shadow-elegant">
+          <li><Link role="menuitem" to="/account" onClick={close} className={item}>{t.nav.account}</Link></li>
           <li><Link role="menuitem" to="/requests" onClick={close} className={item}>{t.nav.requests}</Link></li>
           <li><Link role="menuitem" to="/guests" onClick={close} className={item}>{t.nav.guests}</Link></li>
           <li><Link role="menuitem" to="/day" onClick={close} className={item}>{t.nav.day}</Link></li>
@@ -160,6 +161,7 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
               <>
                 <span className="my-3 h-px bg-border" />
                 <p className="px-3 pb-1 font-display text-xs uppercase tracking-[0.2em] text-muted-foreground">{t.auth.account}</p>
+                <Link to="/account" onClick={close} className={row}>{t.nav.account}</Link>
                 <Link to="/requests" onClick={close} className={row}>{t.nav.requests}</Link>
                 <Link to="/guests" onClick={close} className={row}>{t.nav.guests}</Link>
                 <Link to="/day" onClick={close} className={row}>{t.nav.day}</Link>

@@ -37,12 +37,22 @@ export const getAdminOverview = createServerFn({ method: "POST" })
     for (const result of [applications, bookings, purchases, taken, remaining]) {
       if (result.error) throw new Error(result.error.message);
     }
+    // Buyer emails so the admin knows whose payment each request belongs to.
+    const buyerIds = [...new Set((purchases.data ?? []).map((p) => p.user_id))];
+    const { data: buyers } = buyerIds.length
+      ? await db.from("profiles").select("id, email, full_name").in("id", buyerIds)
+      : { data: [] as Array<{ id: string; email: string | null; full_name: string | null }> };
+    const purchaseUsers: Record<string, string> = {};
+    for (const b of buyers ?? []) {
+      purchaseUsers[b.id] = [b.full_name, b.email].filter(Boolean).join(" · ") || b.id;
+    }
     const active = (bookings.data ?? []).filter((b) => b.status !== "cancelled");
     const sum = (rows: typeof active) => rows.reduce((total, b) => total + Number(b.commission_amount), 0);
     return {
       applications: applications.data ?? [],
       bookings: bookings.data ?? [],
       purchases: purchases.data ?? [],
+      purchaseUsers,
       totals: {
         gross: active.reduce((total, b) => total + Number(b.gross_amount), 0),
         commission: sum(active),
@@ -202,6 +212,15 @@ export const requestIrisPayment = createServerFn({ method: "POST" })
   .inputValidator((v: { plan: "standard" | "premium" }) => ({ plan: v.plan === "premium" ? "premium" : "standard" }) as { plan: PlanName })
   .handler(async ({ data, context }) => {
     const db = asAdminDb(context.supabase);
+    // No duplicate pending requests for the same plan.
+    const { data: existing } = await db
+      .from("event_purchases")
+      .select("amount")
+      .eq("user_id", context.userId)
+      .eq("plan", data.plan)
+      .eq("status", "pending")
+      .maybeSingle();
+    if (existing) return { ok: true, amount: Number(existing.amount), already: true };
     const { data: remaining } = await db.rpc("early_bird_remaining");
     const prices = currentPrices(Number(remaining ?? 0));
     const amount = data.plan === "premium" ? prices.premium : prices.standard;
@@ -213,6 +232,20 @@ export const requestIrisPayment = createServerFn({ method: "POST" })
     });
     if (error) throw new Error(error.message);
     return { ok: true, amount };
+  });
+
+/** Admin confirms a pending payment or rejects a wrong/duplicate one. */
+export const rejectPurchase = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((v: { id: string }) => v)
+  .handler(async ({ data, context }) => {
+    await assertAdmin(context.supabase, context.userId);
+    const { error } = await asAdminDb(context.supabase)
+      .from("event_purchases")
+      .update({ status: "refunded", paid_at: null })
+      .eq("id", data.id);
+    if (error) throw new Error(error.message);
+    return { ok: true };
   });
 
 export const confirmPurchase = createServerFn({ method: "POST" })
