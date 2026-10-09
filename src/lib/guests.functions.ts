@@ -1,6 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { resolveAccess } from "@/lib/account.functions";
+import { guestCap } from "@/lib/entitlements";
 
 export type GuestRow = {
   id: string; token: string; name: string; party_size: number;
