@@ -6,7 +6,7 @@ import { useI18n } from '@/lib/i18n';
 export const Route = createFileRoute('/vendors')({
   head: () => ({ meta: [
     { title: 'Wedding Professionals — Kalesma' },
-    { name: 'description', content: 'Browse photographers, DJs, venues, catering, floral styling and decor on Kalesma. A 5% service commission applies to confirmed bookings.' },
+    { name: 'description', content: 'Browse photographers, DJs, venues, catering, floral styling and decor on Kalesma. Request quotes and compare offers in one place.' },
     { property: 'og:title', content: 'Wedding Professionals — Kalesma' },
     { property: 'og:description', content: 'Explore wedding professional profiles and sample galleries across six categories.' },
     { property: 'og:type', content: 'website' },

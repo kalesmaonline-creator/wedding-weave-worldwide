@@ -118,7 +118,6 @@ export function VendorDirectory() {
       </article>)}
     </div>
     {visible.length === 0 && <p className="py-16 text-center text-muted-foreground">{c.empty}</p>}
-    <p className="mx-auto mt-8 max-w-2xl text-center text-xs leading-relaxed text-muted-foreground">{c.commission}</p>
     <Dialog open={selected !== null} onOpenChange={value => { if (!value) setSelected(null); }}>
       <DialogContent closeLabel={c.close} className="max-h-[90dvh] w-[calc(100%-2rem)] overflow-y-auto rounded-lg">
         <DialogTitle className="pr-8 font-display text-2xl">{selected?.name}</DialogTitle>
@@ -162,7 +161,7 @@ function SampleRequest({ vendorId, vendorName }: { vendorId: string; vendorName:
       setState('sent');
     } catch { setState('error'); }
   };
-  if (!session) return <div className="space-y-3"><Link to="/auth" className="btn-gold inline-block px-5 py-2.5 text-sm">{r.signIn}</Link><p className="text-xs text-muted-foreground">{c.commission}</p></div>;
+  if (!session) return <div className="space-y-3"><Link to="/auth" className="btn-gold inline-block px-5 py-2.5 text-sm">{r.signIn}</Link></div>;
   if (state === 'sent') return <div className="space-y-3"><p role="status" className="text-sm text-foreground">{r.sent}</p><Link to="/requests" className="text-sm text-gold underline">{r.mine}</Link></div>;
   return <form onSubmit={submit} className="space-y-4">
     <div className="grid grid-cols-2 gap-2">{(['quote', 'booking'] as const).map(k => <Button type="button" key={k} variant={kind === k ? 'default' : 'outline'} aria-pressed={kind === k} onClick={() => setKind(k)}>{k === 'quote' ? c.quote : c.booking}</Button>)}</div>
@@ -172,6 +171,5 @@ function SampleRequest({ vendorId, vendorName }: { vendorId: string; vendorName:
     <label className="flex items-start gap-2 text-xs text-muted-foreground"><input required type="checkbox" className="mt-0.5 shrink-0 accent-primary" />{c.accept}</label>
     <Button type="submit" disabled={state === 'busy'} className="h-auto min-h-10 w-full whitespace-normal">{state === 'busy' ? r.busy : r.send}</Button>
     {state === 'error' && <p role="alert" className="text-sm text-destructive">{r.err}</p>}
-    <p className="text-xs leading-relaxed text-muted-foreground">{c.commission}</p>
   </form>;
 }
