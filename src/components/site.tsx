@@ -1,6 +1,6 @@
-import { Link } from "@tanstack/react-router";
-import { Check, Globe, Heart } from "lucide-react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Link, useRouterState } from "@tanstack/react-router";
+import { Check, ChevronDown, Globe, Heart, Menu, X } from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { LANGS, useI18n } from "@/lib/i18n";
 import { useIsAdmin, useSession } from "@/lib/auth";
 
@@ -19,20 +19,25 @@ export function Logo({ light = false, tagline = true }: { light?: boolean; tagli
   );
 }
 
+/** Closes an open popover when the user clicks outside it or presses Escape. */
+function useDismiss(ref: RefObject<HTMLElement | null>, open: boolean, close: () => void) {
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) close(); };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => { document.removeEventListener("mousedown", onDown); document.removeEventListener("keydown", onKey); };
+  }, [ref, open, close]);
+}
+
 export function LanguageSwitcher({ light = false }: { light?: boolean }) {
   const { lang, setLang, t } = useI18n();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const close = () => setOpen(false);
   const current = LANGS.find((l) => l.code === lang) ?? LANGS[0];
-
-  useEffect(() => {
-    if (!open) return;
-    const close = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false); };
-    const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    document.addEventListener("mousedown", close);
-    document.addEventListener("keydown", esc);
-    return () => { document.removeEventListener("mousedown", close); document.removeEventListener("keydown", esc); };
-  }, [open]);
+  useDismiss(ref, open, close);
 
   return (
     <div ref={ref} className="relative z-50">
@@ -67,53 +72,153 @@ export function LanguageSwitcher({ light = false }: { light?: boolean }) {
   );
 }
 
+/** Desktop dropdown with every signed-in section, so the bar never overflows. */
+function AccountMenu({ light = false }: { light?: boolean }) {
+  const { t } = useI18n();
+  const { session } = useSession();
+  const isAdmin = useIsAdmin(session?.user.id);
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const close = () => setOpen(false);
+  useDismiss(ref, open, close);
+  if (!session) return null;
+
+  const item = "flex w-full items-center px-4 py-2 text-left text-sm hover:bg-muted";
+  return (
+    <div ref={ref} className="relative hidden md:block">
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen((o) => !o)}
+        className={`flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium transition-colors ${light ? "text-hero-foreground hover:bg-hero-foreground/10" : "text-foreground hover:bg-muted"}`}
+      >
+        {t.auth.account}
+        <ChevronDown className="h-3.5 w-3.5" />
+      </button>
+      {open && (
+        <ul role="menu" className="absolute right-0 mt-2 w-56 overflow-hidden rounded-lg border bg-popover py-1 text-popover-foreground shadow-elegant">
+          <li><Link role="menuitem" to="/requests" onClick={close} className={item}>{t.nav.requests}</Link></li>
+          <li><Link role="menuitem" to="/guests" onClick={close} className={item}>{t.nav.guests}</Link></li>
+          <li><Link role="menuitem" to="/day" onClick={close} className={item}>{t.nav.day}</Link></li>
+          <li><Link role="menuitem" to="/invitation" onClick={close} className={item}>{t.nav.invitation}</Link></li>
+          <li><Link role="menuitem" to="/planner" onClick={close} className={item}>{t.nav.aiPlanner}</Link></li>
+          <li><Link role="menuitem" to="/vendor" onClick={close} className={item}>{t.nav.vendorPortal}</Link></li>
+          {isAdmin && <li><Link role="menuitem" to="/admin" onClick={close} className={`${item} font-medium text-gold`}>{t.nav.admin}</Link></li>}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 export function Header({ overlay = false }: { overlay?: boolean }) {
   const { t } = useI18n();
   const { session } = useSession();
   const isAdmin = useIsAdmin(session?.user.id);
-  const links = [
-    { hash: "features", label: t.nav.features },
-    { hash: "pricing", label: t.nav.pricing },
-    { hash: "vendors", label: t.nav.professionals },
-  ];
+  const [open, setOpen] = useState(false);
+  const headRef = useRef<HTMLElement>(null);
+  const close = () => setOpen(false);
+  const href = useRouterState({ select: (s) => s.location.href });
+  useDismiss(headRef, open, close);
+  useEffect(() => { setOpen(false); }, [href]);
+
+  const subtle = overlay ? "text-hero-foreground/90 hover:text-hero-foreground" : "text-muted-foreground hover:text-foreground";
+  const row = "block rounded-md px-3 py-2.5 text-base font-medium text-foreground hover:bg-muted";
+
   return (
-    <header className={`${overlay ? "absolute inset-x-0 top-0" : "relative border-b bg-card"} z-40`}>
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-5 md:px-12">
+    <header ref={headRef} className={`${overlay ? "absolute inset-x-0 top-0" : "relative border-b bg-card"} z-40`}>
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-6 py-5 md:px-12">
         <Logo light={overlay} />
-        <nav className="flex items-center gap-2 md:gap-6">
-          {links.map((l) => (
-            <Link key={l.hash} to={l.hash === "vendors" ? "/vendors" : "/"} {...(l.hash === "vendors" ? {} : { hash: l.hash })} className={`hidden text-sm md:block ${overlay ? "text-hero-foreground/90 hover:text-hero-foreground" : "text-muted-foreground hover:text-foreground"}`}>
-              {l.label}
-            </Link>
-          ))}
-          {session && <Link to="/requests" className={`text-sm ${overlay ? "text-hero-foreground/90 hover:text-hero-foreground" : "text-muted-foreground hover:text-foreground"}`}>{t.auth.account === "Ο λογαριασμός μου" ? "Αιτήματα" : t.auth.account === "My account" ? "Requests" : "Richieste"}</Link>}
-          {session && <Link to="/guests" className={`text-sm ${overlay ? "text-hero-foreground/90 hover:text-hero-foreground" : "text-muted-foreground hover:text-foreground"}`}>{t.nav.guests}</Link>}
-          {session && <Link to="/day" className={`text-sm ${overlay ? "text-hero-foreground/90 hover:text-hero-foreground" : "text-muted-foreground hover:text-foreground"}`}>{t.nav.day}</Link>}
-          {session && <Link to="/vendor" className={`text-sm ${overlay ? "text-hero-foreground/90 hover:text-hero-foreground" : "text-muted-foreground hover:text-foreground"}`}>{t.nav.vendorPortal}</Link>}
-          {session && <Link to="/invitation" className={`hidden text-sm lg:block ${overlay ? "text-hero-foreground/90 hover:text-hero-foreground" : "text-muted-foreground hover:text-foreground"}`}>{t.nav.invitation}</Link>}
-          {session && <Link to="/planner" className={`text-sm ${overlay ? "text-hero-foreground/90 hover:text-hero-foreground" : "text-muted-foreground hover:text-foreground"}`}>AI Planner</Link>}
-          {isAdmin && <Link to="/admin" className="text-sm font-medium text-gold hover:underline">{t.auth.account === "Ο λογαριασμός μου" ? "Διαχείριση" : t.auth.account === "My account" ? "Admin" : "Gestione"}</Link>}
+        <nav className="flex items-center gap-1 md:gap-4" aria-label={t.nav.menu}>
+          <Link to="/" hash="features" className={`hidden text-sm md:block ${subtle}`}>{t.nav.features}</Link>
+          <Link to="/" hash="pricing" className={`hidden text-sm md:block ${subtle}`}>{t.nav.pricing}</Link>
+          <Link to="/vendors" className={`hidden text-sm md:block ${subtle}`}>{t.nav.professionals}</Link>
+          <AccountMenu light={overlay} />
           <LanguageSwitcher light={overlay} />
-          <Link to="/auth" className="btn-gold px-5 py-2.5 text-sm">{session ? t.auth.account : t.nav.getStarted}</Link>
+          <Link to="/auth" className="btn-gold px-4 py-2.5 text-sm">{session ? t.auth.account : t.nav.getStarted}</Link>
+          <button
+            type="button"
+            aria-label={open ? t.nav.close : t.nav.menu}
+            aria-expanded={open}
+            aria-controls="kalesma-mobile-menu"
+            onClick={() => setOpen((o) => !o)}
+            className={`rounded-md p-2 md:hidden ${overlay ? "text-hero-foreground hover:bg-hero-foreground/10" : "text-foreground hover:bg-muted"}`}
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </nav>
       </div>
+
+      {open && (
+        <div id="kalesma-mobile-menu" className="border-t bg-card px-6 pb-6 pt-2 shadow-elegant md:hidden">
+          <nav className="flex flex-col" aria-label={t.nav.menu}>
+            <Link to="/" hash="features" onClick={close} className={row}>{t.nav.features}</Link>
+            <Link to="/" hash="pricing" onClick={close} className={row}>{t.nav.pricing}</Link>
+            <Link to="/vendors" onClick={close} className={row}>{t.nav.professionals}</Link>
+            <span className="my-3 h-px bg-border" />
+            {session ? (
+              <>
+                <Link to="/requests" onClick={close} className={row}>{t.nav.requests}</Link>
+                <Link to="/guests" onClick={close} className={row}>{t.nav.guests}</Link>
+                <Link to="/day" onClick={close} className={row}>{t.nav.day}</Link>
+                <Link to="/invitation" onClick={close} className={row}>{t.nav.invitation}</Link>
+                <Link to="/planner" onClick={close} className={row}>{t.nav.aiPlanner}</Link>
+                <Link to="/vendor" onClick={close} className={row}>{t.nav.vendorPortal}</Link>
+                {isAdmin && <Link to="/admin" onClick={close} className={`${row} font-medium text-gold`}>{t.nav.admin}</Link>}
+                <Link to="/auth" onClick={close} className={row}>{t.auth.account}</Link>
+              </>
+            ) : (
+              <Link to="/auth" onClick={close} className={row}>{t.nav.getStarted}</Link>
+            )}
+            <span className="my-3 h-px bg-border" />
+            <Link to="/terms" onClick={close} className={row}>{t.footer.terms}</Link>
+            <Link to="/privacy" onClick={close} className={row}>{t.footer.privacy}</Link>
+            <Link to="/refund" onClick={close} className={row}>{t.footer.refund}</Link>
+            <a href="mailto:kalesmaonline@gmail.com" className={row}>{t.footer.contact}: kalesmaonline@gmail.com</a>
+          </nav>
+        </div>
+      )}
     </header>
   );
 }
 
 export function Footer() {
   const { t } = useI18n();
+  const link = "text-navy-foreground/70 transition-colors hover:text-gold";
+  const head = "font-display text-sm uppercase tracking-[0.2em] text-gold";
   return (
     <footer className="bg-navy text-navy-foreground">
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 py-10 text-sm md:flex-row md:px-12">
-        <Logo light tagline={false} />
-        <p className="text-center text-navy-foreground/70">
-          kalesma.online — {t.brand.tagline} © 2026 ·{" "}
-          <a href="mailto:kalesmaonline@gmail.com" className="hover:text-gold">kalesmaonline@gmail.com</a> ·{" "}
-          <Link to="/terms" className="hover:text-gold">{t.footer.terms}</Link> ·{" "}
-          <Link to="/refund" className="hover:text-gold">{t.footer.refund}</Link> ·{" "}
-          <Link to="/privacy" className="hover:text-gold">{t.footer.privacy}</Link>
-        </p>
+      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-12 md:grid-cols-4 md:px-12">
+        <div>
+          <Logo light tagline={false} />
+          <p className="mt-4 text-sm text-navy-foreground/70">{t.brand.tagline}</p>
+        </div>
+        <nav aria-label={t.footer.platform}>
+          <h2 className={head}>{t.footer.platform}</h2>
+          <ul className="mt-4 space-y-2 text-sm">
+            <li><Link to="/" hash="features" className={link}>{t.nav.features}</Link></li>
+            <li><Link to="/" hash="pricing" className={link}>{t.nav.pricing}</Link></li>
+            <li><Link to="/vendors" className={link}>{t.footer.professionals}</Link></li>
+            <li><Link to="/auth" className={link}>{t.nav.getStarted}</Link></li>
+          </ul>
+        </nav>
+        <nav aria-label={t.footer.legal}>
+          <h2 className={head}>{t.footer.legal}</h2>
+          <ul className="mt-4 space-y-2 text-sm">
+            <li><Link to="/terms" className={link}>{t.footer.terms}</Link></li>
+            <li><Link to="/privacy" className={link}>{t.footer.privacy}</Link></li>
+            <li><Link to="/refund" className={link}>{t.footer.refund}</Link></li>
+          </ul>
+        </nav>
+        <div>
+          <h2 className={head}>{t.footer.contact}</h2>
+          <ul className="mt-4 space-y-2 text-sm">
+            <li><a href="mailto:kalesmaonline@gmail.com" className={link}>kalesmaonline@gmail.com</a></li>
+            <li className="text-navy-foreground/70">kalesma.online</li>
+          </ul>
+        </div>
+      </div>
+      <div className="border-t border-navy-foreground/10 px-6 py-5 text-center text-xs text-navy-foreground/60 md:px-12">
+        © 2026 Kalesma.online — {t.footer.rights}
       </div>
     </footer>
   );

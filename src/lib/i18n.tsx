@@ -10,7 +10,7 @@ export type Lang = (typeof LANGS)[number]["code"];
 const en = {
   brand: { tagline: "Wedding Invitation" },
   eventTypes: { eyebrow: "Not just weddings", title: "One platform for every celebration", items: [{ t: "Weddings", d: "Invitations, RSVP, guestbook, registry and professionals." }, { t: "Christenings", d: "Godparents, church and reception details, wishes and photos." }, { t: "Kids parties", d: "Quick invitations, attendance and allergies for every little guest." }, { t: "Celebrations", d: "Engagements, anniversaries and name days with the same tools." }] },
-  nav: { features: "Features", pricing: "Pricing", professionals: "Professionals", getStarted: "Get Started", language: "Language", guests: "Guests", invitation: "Invitation", day: "Wedding Day", vendorPortal: "Portal" },
+  nav: { features: "Features", pricing: "Pricing", professionals: "Professionals", getStarted: "Get Started", language: "Language", guests: "Guests", invitation: "Invitation", day: "Wedding Day", vendorPortal: "Portal", menu: "Menu", close: "Close", requests: "Requests", admin: "Admin", home: "Home", aiPlanner: "AI Planner" },
   hero: {
     eyebrow: "All-in-one wedding platform",
     subtitle: "The complete event & guest management ecosystem that connects couples, guests, and professionals in one elegant platform.",
@@ -53,7 +53,7 @@ const en = {
       { name: "Premium", price: "149€", cta: "Go Premium", f: ["Unlimited guests", "Everything in Standard", "AI Photos", "Professional directory", "Priority support"] },
     ],
   },
-  footer: { terms: "Terms of Service", privacy: "Privacy", refund: "Refund Policy" },
+  footer: { terms: "Terms of Service", privacy: "Privacy", refund: "Refund Policy", platform: "Platform", legal: "Legal", contact: "Contact", professionals: "Professionals", rights: "All rights reserved." },
   guestbook: { eyebrow: "Digital Guestbook", title: "Leave your wishes", subtitle: "Scan the QR on your table, write a wish and share your photos with the couple.", name: "Your name", message: "Your wish", photo: "Add a photo (optional, up to 8MB)", send: "Send wish", sending: "Sending…", thanks: "Thank you! Your wish has been added.", empty: "Be the first to leave a wish.", nameReq: "Please enter your name and a wish.", tooBig: "The photo must be under 8MB.", failed: "Something went wrong. Please try again.", qr: "Table QR code", qrHint: "Print this and place it on the tables.", print: "Print QR", open: "Digital Guestbook", note: "Wishes and photos are visible to everyone with this link." },
   auth: {
     signIn: "Sign in", signUp: "Create account", email: "Email", password: "Password", name: "Full name",
@@ -187,7 +187,7 @@ export type Dict = typeof en;
 const el: Dict = {
   brand: { tagline: "Ψηφιακό Προσκλητήριο" },
   eventTypes: { eyebrow: "Όχι μόνο γάμοι", title: "Μία πλατφόρμα για κάθε γιορτή", items: [{ t: "Γάμοι", d: "Προσκλήσεις, RSVP, βιβλίο ευχών, λίστα γάμου και επαγγελματίες." }, { t: "Βαπτίσεις", d: "Νονοί, εκκλησία και δεξίωση, ευχές και φωτογραφίες." }, { t: "Παιδικά πάρτι", d: "Γρήγορες προσκλήσεις, παρουσίες και αλλεργίες για κάθε μικρό καλεσμένο." }, { t: "Εκδηλώσεις", d: "Αρραβώνες, επέτειοι και γιορτές με τα ίδια εργαλεία." }] },
-  nav: { features: "Λειτουργίες", pricing: "Τιμές", professionals: "Επαγγελματίες", getStarted: "Ξεκινήστε", language: "Γλώσσα", guests: "Καλεσμένοι", invitation: "Προσκλητήριο", day: "Ημέρα Γάμου", vendorPortal: "Portal" },
+  nav: { features: "Λειτουργίες", pricing: "Τιμές", professionals: "Επαγγελματίες", getStarted: "Ξεκινήστε", language: "Γλώσσα", guests: "Καλεσμένοι", invitation: "Προσκλητήριο", day: "Ημέρα Γάμου", vendorPortal: "Portal", menu: "Μενού", close: "Κλείσιμο", requests: "Αιτήματα", admin: "Διαχείριση", home: "Αρχική", aiPlanner: "AI Planner" },
   hero: {
     eyebrow: "Η ολοκληρωμένη πλατφόρμα γάμου",
     subtitle: "Το πλήρες οικοσύστημα διαχείρισης εκδηλώσεων και καλεσμένων που ενώνει ζευγάρια, καλεσμένους και επαγγελματίες σε μία κομψή πλατφόρμα.",
@@ -230,7 +230,7 @@ const el: Dict = {
       { name: "Premium", price: "149€", cta: "Επιλογή Premium", f: ["Απεριόριστοι καλεσμένοι", "Όλα του Standard", "AI Φωτογραφίες", "Κατάλογος επαγγελματιών", "Προτεραιότητα υποστήριξης"] },
     ],
   },
-  footer: { terms: "Όροι Χρήσης", privacy: "Απόρρητο", refund: "Πολιτική Επιστροφών" },
+  footer: { terms: "Όροι Χρήσης", privacy: "Απόρρητο", refund: "Πολιτική Επιστροφών", platform: "Πλατφόρμα", legal: "Νομικά", contact: "Επικοινωνία", professionals: "Επαγγελματίες", rights: "Με επιφύλαξη παντός δικαιώματος." },
   guestbook: { eyebrow: "Ψηφιακό Βιβλίο Ευχών", title: "Αφήστε την ευχή σας", subtitle: "Σκανάρετε το QR στο τραπέζι σας, γράψτε μια ευχή και μοιραστείτε φωτογραφίες με το ζευγάρι.", name: "Το όνομά σας", message: "Η ευχή σας", photo: "Προσθέστε φωτογραφία (προαιρετικά, έως 8MB)", send: "Αποστολή ευχής", sending: "Αποστολή…", thanks: "Ευχαριστούμε! Η ευχή σας προστέθηκε.", empty: "Γίνετε οι πρώτοι που θα αφήσουν ευχή.", nameReq: "Συμπληρώστε όνομα και ευχή.", tooBig: "Η φωτογραφία πρέπει να είναι κάτω από 8MB.", failed: "Κάτι πήγε στραβά. Δοκιμάστε ξανά.", qr: "QR για τα τραπέζια", qrHint: "Εκτυπώστε το και τοποθετήστε το στα τραπέζια.", print: "Εκτύπωση QR", open: "Βιβλίο Ευχών", note: "Οι ευχές και οι φωτογραφίες είναι ορατές σε όσους έχουν τον σύνδεσμο." },
   auth: {
     signIn: "Σύνδεση", signUp: "Δημιουργία λογαριασμού", email: "Email", password: "Κωδικός", name: "Ονοματεπώνυμο",
@@ -363,7 +363,7 @@ const el: Dict = {
 const it: Dict = {
   brand: { tagline: "Partecipazione di Nozze" },
   eventTypes: { eyebrow: "Non solo matrimoni", title: "Una piattaforma per ogni festa", items: [{ t: "Matrimoni", d: "Inviti, RSVP, libro degli auguri, lista nozze e professionisti." }, { t: "Battesimi", d: "Padrini, chiesa e ricevimento, auguri e foto." }, { t: "Feste per bambini", d: "Inviti veloci, presenze e allergie per ogni piccolo ospite." }, { t: "Celebrazioni", d: "Fidanzamenti, anniversari e onomastici con gli stessi strumenti." }] },
-  nav: { features: "Funzionalità", pricing: "Prezzi", professionals: "Professionisti", getStarted: "Inizia", language: "Lingua", guests: "Invitati", invitation: "Partecipazione", day: "Giorno del Matrimonio", vendorPortal: "Portale" },
+  nav: { features: "Funzionalità", pricing: "Prezzi", professionals: "Professionisti", getStarted: "Inizia", language: "Lingua", guests: "Invitati", invitation: "Partecipazione", day: "Giorno del Matrimonio", vendorPortal: "Portale", menu: "Menu", close: "Chiudi", requests: "Richieste", admin: "Gestione", home: "Home", aiPlanner: "AI Planner" },
   hero: {
     eyebrow: "La piattaforma per matrimoni tutto-in-uno",
     subtitle: "L'ecosistema completo per la gestione di eventi e ospiti che unisce sposi, invitati e professionisti in un'unica elegante piattaforma.",
@@ -406,7 +406,7 @@ const it: Dict = {
       { name: "Premium", price: "149€", cta: "Scegli Premium", f: ["Invitati illimitati", "Tutto del piano Standard", "Foto AI", "Elenco professionisti", "Supporto prioritario"] },
     ],
   },
-  footer: { terms: "Termini di Servizio", privacy: "Privacy", refund: "Politica di Rimborso" },
+  footer: { terms: "Termini di Servizio", privacy: "Privacy", refund: "Politica di Rimborso", platform: "Piattaforma", legal: "Legale", contact: "Contatti", professionals: "Professionisti", rights: "Tutti i diritti riservati." },
   guestbook: { eyebrow: "Libro degli Auguri Digitale", title: "Lascia i tuoi auguri", subtitle: "Scansiona il QR sul tuo tavolo, scrivi un augurio e condividi le tue foto con gli sposi.", name: "Il tuo nome", message: "Il tuo augurio", photo: "Aggiungi una foto (facoltativa, max 8MB)", send: "Invia augurio", sending: "Invio…", thanks: "Grazie! Il tuo augurio è stato aggiunto.", empty: "Sii il primo a lasciare un augurio.", nameReq: "Inserisci nome e augurio.", tooBig: "La foto deve essere inferiore a 8MB.", failed: "Qualcosa è andato storto. Riprova.", qr: "QR per i tavoli", qrHint: "Stampalo e posizionalo sui tavoli.", print: "Stampa QR", open: "Libro degli Auguri", note: "Auguri e foto sono visibili a chiunque abbia questo link." },
   auth: {
     signIn: "Accedi", signUp: "Crea account", email: "Email", password: "Password", name: "Nome e cognome",
