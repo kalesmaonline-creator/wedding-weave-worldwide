@@ -1,4 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { PaymentTestModeBanner } from "@/components/PaymentTestModeBanner";
 import {
   Outlet,
   Link,
@@ -123,6 +124,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <I18nProvider>
+        <PaymentTestModeBanner />
         <Outlet />
       </I18nProvider>
     </QueryClientProvider>
