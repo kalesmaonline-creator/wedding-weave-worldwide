@@ -16,3 +16,4 @@
 
 - Quote requests are routed to the Kalesma admin team, who reply on the professional's behalf; professionals never receive couple contact details before a confirmed booking. Why: protects the 5% commission (no disintermediation).
 - Paid plan purchases are recorded only by the verified payments webhook into event_purchases; only live purchases count toward the early-bird limit. Why: test checkouts must not consume real spots and clients cannot fake payments.
+- Guest RSVP is authorized by the 32-hex per-guest token alone (validated in /api/public/rsvp), not by sign-in; the gift registry (IBAN/IRIS) is returned only after the guest answers "yes". Why: guests have no accounts, and bank details must not leak to non-attendees.

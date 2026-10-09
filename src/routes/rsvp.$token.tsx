@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { MapPin } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { PageShell } from "@/components/site";
 import { useI18n } from "@/lib/i18n";
 import { mapLinks } from "@/lib/event-info";
@@ -21,20 +21,102 @@ export const Route = createFileRoute("/rsvp/$token")({
   component: RsvpPage,
 });
 
-function RsvpPage() {
+type Registry = { iban: string | null; iris: string | null; note: string | null } | null;
+
+function RegistryCard({ registry }: { registry: Registry }) {
   const { t } = useI18n();
+  const [copied, setCopied] = useState("");
+  const copy = async (key: "iban" | "iris", value: string) => {
+    try { await navigator.clipboard.writeText(value); } catch { /* ignore */ }
+    setCopied(key);
+    setTimeout(() => setCopied(""), 1500);
+  };
+  if (!registry || (!registry.iban && !registry.iris)) {
+    return null; // couple hasn't added bank details — show nothing
+  }
+  return (
+    <div className="card-elegant mt-6 p-6 text-left">
+      <h2 className="text-center font-display text-2xl text-foreground">{t.registry.title}</h2>
+      {registry.note && <p className="mt-2 text-center text-sm text-muted-foreground">{registry.note}</p>}
+      <div className="mt-4 space-y-3">
+        {registry.iban && (
+          <div className="flex items-center justify-between gap-3 rounded-md bg-muted p-3">
+            <div>
+              <p className="text-xs text-muted-foreground">{t.registry.iban}</p>
+              <p className="break-all text-sm font-medium text-foreground">{registry.iban}</p>
+            </div>
+            <button type="button" onClick={() => copy("iban", registry.iban!)} className="shrink-0 text-sm text-gold hover:underline">
+              {copied === "iban" ? t.registry.copied : t.registry.copy}
+            </button>
+          </div>
+        )}
+        {registry.iris && (
+          <div className="flex items-center justify-between gap-3 rounded-md bg-muted p-3">
+            <div>
+              <p className="text-xs text-muted-foreground">{t.registry.iris}</p>
+              <p className="text-sm font-medium text-foreground">{registry.iris}</p>
+            </div>
+            <button type="button" onClick={() => copy("iris", registry.iris!)} className="shrink-0 text-sm text-gold hover:underline">
+              {copied === "iris" ? t.registry.copied : t.registry.copy}
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function RsvpPage() {
+  const { token } = Route.useParams();
+  const { t } = useI18n();
+  const real = /^[a-f0-9]{32}$/.test(token);
   const [attend, setAttend] = useState<boolean | null>(null);
   const [name, setName] = useState("");
   const [guests, setGuests] = useState(1);
   const [diet, setDiet] = useState("");
   const [err, setErr] = useState("");
   const [sent, setSent] = useState(false);
+  const [registry, setRegistry] = useState<Registry>(null);
+  const [busy, setBusy] = useState(false);
 
-  const submit = (e: FormEvent) => {
+  useEffect(() => {
+    if (!real) return;
+    fetch(`/api/public/rsvp?token=${token}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (!d?.guest) return;
+        setName(d.guest.name ?? "");
+        setGuests(d.guest.party_size ?? 1);
+        setDiet(d.guest.diet ?? "");
+        if (d.guest.attending !== null) {
+          setAttend(d.guest.attending);
+          setSent(true);
+        }
+      })
+      .catch(() => {});
+  }, [real, token]);
+
+  const submit = async (e: FormEvent) => {
     e.preventDefault();
     if (!name.trim()) return setErr(t.rsvp.nameReq);
     setErr("");
-    setSent(true);
+    if (!real) { setSent(true); return; } // demo mode: no persistence
+    setBusy(true);
+    try {
+      const res = await fetch("/api/public/rsvp", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ token, name, partySize: guests, attending: attend, diet }),
+      });
+      if (!res.ok) throw new Error("failed");
+      const d = await res.json();
+      setRegistry(d.registry ?? null);
+      setSent(true);
+    } catch {
+      setErr(t.guestbook.failed);
+    } finally {
+      setBusy(false);
+    }
   };
 
   const places = [
@@ -45,7 +127,7 @@ function RsvpPage() {
   return (
     <PageShell>
       <div className="mx-auto max-w-xl px-6 py-16 text-center">
-        <span className="rounded-full bg-gold/15 px-3 py-1 text-xs text-gold">{t.rsvp.demo}</span>
+        {!real && <span className="rounded-full bg-gold/15 px-3 py-1 text-xs text-gold">{t.rsvp.demo}</span>}
         <p className="mt-6 text-muted-foreground">{t.rsvp.invited}</p>
         <h1 className="mt-2 font-display text-5xl text-foreground">{t.rsvp.title}</h1>
         <p className="eyebrow mt-4">{t.rsvp.date}</p>
@@ -75,6 +157,7 @@ function RsvpPage() {
             <div className="text-center">
               <p className="font-display text-2xl text-foreground">{attend ? t.rsvp.thanksYes : t.rsvp.thanksNo}</p>
               {attend && <AddToCalendar />}
+              {attend && <RegistryCard registry={registry} />}
               <button type="button" onClick={() => setSent(false)} className="btn-outline-navy mt-6 px-6 py-2 text-sm">{t.rsvp.change}</button>
             </div>
           ) : (
@@ -103,7 +186,7 @@ function RsvpPage() {
                       </label>
                     </>
                   )}
-                  <button type="submit" className="btn-gold w-full py-3">{t.rsvp.send}</button>
+                  <button type="submit" disabled={busy} className="btn-gold w-full py-3 disabled:opacity-60">{t.rsvp.send}</button>
                 </>
               )}
             </form>

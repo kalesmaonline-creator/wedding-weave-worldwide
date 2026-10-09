@@ -1,0 +1,178 @@
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
+import { Check, Copy, Link2, Trash2 } from "lucide-react";
+import { useEffect, useState, type FormEvent } from "react";
+import { PageShell } from "@/components/site";
+import { addGuest, deleteAllGuests, deleteGuest, getRegistry, listGuests, saveRegistry } from "@/lib/guests.functions";
+import { useI18n } from "@/lib/i18n";
+
+export const Route = createFileRoute("/_authenticated/guests")({
+  head: () => ({ meta: [{ title: "Guest list — Kalesma" }, { name: "robots", content: "noindex, nofollow" }] }),
+  component: GuestsPage,
+});
+
+function CopyBtn({ value, label }: { value: string; label: string }) {
+  const { t } = useI18n();
+  const [done, setDone] = useState(false);
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(value); } catch {
+      const ta = document.createElement("textarea");
+      ta.value = value; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+    }
+    setDone(true);
+    setTimeout(() => setDone(false), 1500);
+  };
+  return (
+    <button type="button" onClick={copy} className="inline-flex items-center gap-1 text-sm text-gold hover:underline">
+      {done ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />} {done ? t.registry.copied : label}
+    </button>
+  );
+}
+
+function GuestsPage() {
+  const { t } = useI18n();
+  const g = t.guests;
+  const listFn = useServerFn(listGuests);
+  const addFn = useServerFn(addGuest);
+  const delFn = useServerFn(deleteGuest);
+  const delAllFn = useServerFn(deleteAllGuests);
+  const getRegFn = useServerFn(getRegistry);
+  const saveRegFn = useServerFn(saveRegistry);
+  const qc = useQueryClient();
+
+  const q = useQuery({ queryKey: ["guests", "mine"], queryFn: () => listFn(), retry: false });
+  const rq = useQuery({ queryKey: ["registry", "mine"], queryFn: () => getRegFn(), retry: false });
+
+  const [name, setName] = useState("");
+  const [party, setParty] = useState(1);
+  const [err, setErr] = useState("");
+
+  const [iban, setIban] = useState("");
+  const [iris, setIris] = useState("");
+  const [note, setNote] = useState("");
+  const [regSaved, setRegSaved] = useState(false);
+
+  useEffect(() => {
+    if (!rq.data) return;
+    setIban(rq.data.iban ?? "");
+    setIris(rq.data.iris ?? "");
+    setNote(rq.data.note ?? "");
+  }, [rq.data]);
+
+  const invalidate = () => {
+    qc.invalidateQueries({ queryKey: ["guests"] });
+    qc.invalidateQueries({ queryKey: ["registry"] });
+  };
+
+  const add = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!name.trim()) return;
+    setErr("");
+    try {
+      await addFn({ data: { name, partySize: party } });
+      setName(""); setParty(1);
+      invalidate();
+    } catch { setErr(g.err); }
+  };
+
+  const saveReg = async () => {
+    setRegSaved(false);
+    try {
+      await saveRegFn({ data: { iban, iris, note } });
+      setRegSaved(true);
+      invalidate();
+      setTimeout(() => setRegSaved(false), 2000);
+    } catch { setErr(g.err); }
+  };
+
+  const guestRows = q.data ?? [];
+  const confirmed = guestRows.filter((r) => r.attending === true);
+  const people = confirmed.reduce((sum, r) => sum + r.party_size, 0);
+
+  return (
+    <PageShell>
+      <section className="mx-auto max-w-3xl px-6 py-12">
+        <h1 className="font-display text-4xl text-foreground">{g.title}</h1>
+        <p className="mt-2 text-muted-foreground">{g.sub}</p>
+
+        <form onSubmit={add} className="card-elegant mt-8 p-6">
+          <h2 className="font-display text-xl text-foreground">{g.addTitle}</h2>
+          <div className="mt-4 grid gap-3 sm:grid-cols-[1fr_120px]">
+            <label className="block">
+              <span className="text-sm text-foreground">{g.name}</span>
+              <input value={name} maxLength={100} placeholder={g.namePh} onChange={(e) => setName(e.target.value)} className="input-elegant mt-1" />
+            </label>
+            <label className="block">
+              <span className="text-sm text-foreground">{g.party}</span>
+              <input type="number" min={1} max={10} value={party} onChange={(e) => setParty(Math.min(10, Math.max(1, Number(e.target.value) || 1)))} className="input-elegant mt-1" />
+            </label>
+          </div>
+          {err && <p className="mt-2 text-sm text-destructive">{err}</p>}
+          <button type="submit" className="btn-gold mt-4 px-6 py-2.5 text-sm">{g.add}</button>
+        </form>
+
+        <div className="mt-8">
+          {q.isError ? <p className="text-sm text-muted-foreground">{g.err}</p>
+            : guestRows.length === 0 ? <p className="text-sm text-muted-foreground">{g.empty}</p>
+            : (
+              <>
+                <p className="text-sm text-muted-foreground">
+                  {confirmed.length} {g.confirmed} · {people} {g.people}
+                </p>
+                <ul className="mt-3 space-y-3">
+                  {guestRows.map((r) => (
+                    <li key={r.id} className="rounded-lg border bg-card p-4 shadow-soft">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <p className="font-medium text-foreground">{r.name} <span className="text-sm text-muted-foreground">· {r.party_size} {g.people.toLowerCase()}</span></p>
+                        <div className="flex items-center gap-3">
+                          <span className={`rounded-full border px-3 py-1 text-xs ${r.attending === true ? "border-gold text-gold" : r.attending === false ? "text-muted-foreground" : "text-muted-foreground"}`}>
+                            {r.attending === true ? g.stYes : r.attending === false ? g.stNo : g.stWaiting}
+                          </span>
+                          <button type="button" aria-label={g.delete} onClick={async () => { await delFn({ data: { id: r.id } }); invalidate(); }} className="text-muted-foreground hover:text-destructive">
+                            <Trash2 className="h-4 w-4" />
+                          </button>
+                        </div>
+                      </div>
+                      <p className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
+                        <Link2 className="h-3.5 w-3.5" /> {g.privateLink}:
+                        <code className="max-w-[12rem] truncate rounded bg-muted px-1.5 py-0.5">/rsvp/{r.token}</code>
+                        <CopyBtn value={`${window.location.origin}/rsvp/${r.token}`} label={g.copy} />
+                      </p>
+                      {r.attending === true && r.diet && <p className="mt-1 text-xs text-muted-foreground">{t.rsvp.diet}: {r.diet}</p>}
+                    </li>
+                  ))}
+                </ul>
+                <button type="button" onClick={() => { if (window.confirm(g.deleteAllConfirm)) delAllFn().then(invalidate); }} className="mt-6 text-xs text-muted-foreground underline hover:text-destructive">
+                  {g.deleteAll}
+                </button>
+              </>
+            )}
+        </div>
+
+        <div className="card-elegant mt-10 p-6">
+          <h2 className="font-display text-xl text-foreground">{t.registry.title}</h2>
+          <p className="mt-1 text-sm text-muted-foreground">{t.registry.sub}</p>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <label className="block">
+              <span className="text-sm text-foreground">{t.registry.iban}</span>
+              <input value={iban} maxLength={40} placeholder="GR16 0110 1250 0000 0001 2300 695" onChange={(e) => setIban(e.target.value)} className="input-elegant mt-1" />
+            </label>
+            <label className="block">
+              <span className="text-sm text-foreground">{t.registry.iris}</span>
+              <input value={iris} maxLength={40} placeholder="69X XXX XXXX" onChange={(e) => setIris(e.target.value)} className="input-elegant mt-1" />
+            </label>
+          </div>
+          <label className="mt-3 block">
+            <span className="text-sm text-foreground">{t.registry.note}</span>
+            <input value={note} maxLength={300} placeholder={t.registry.notePh} onChange={(e) => setNote(e.target.value)} className="input-elegant mt-1" />
+          </label>
+          <button type="button" onClick={saveReg} className="btn-outline-navy mt-4 px-6 py-2.5 text-sm">{regSaved ? t.registry.saved : t.registry.save}</button>
+          <p className="mt-4 text-xs text-muted-foreground">
+            <Link to="/invitation" className="text-gold hover:underline">{t.nav.invitation} →</Link>
+          </p>
+        </div>
+      </section>
+    </PageShell>
+  );
+}

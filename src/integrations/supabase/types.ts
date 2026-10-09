@@ -305,6 +305,69 @@ export type Database = {
         }
         Relationships: []
       }
+      wedding_guests: {
+        Row: {
+          attending: boolean | null
+          created_at: string
+          diet: string | null
+          id: string
+          meal: string | null
+          name: string
+          party_size: number
+          responded_at: string | null
+          token: string
+          user_id: string
+        }
+        Insert: {
+          attending?: boolean | null
+          created_at?: string
+          diet?: string | null
+          id?: string
+          meal?: string | null
+          name: string
+          party_size?: number
+          responded_at?: string | null
+          token: string
+          user_id: string
+        }
+        Update: {
+          attending?: boolean | null
+          created_at?: string
+          diet?: string | null
+          id?: string
+          meal?: string | null
+          name?: string
+          party_size?: number
+          responded_at?: string | null
+          token?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      wedding_registry: {
+        Row: {
+          iban: string | null
+          iris: string | null
+          note: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          iban?: string | null
+          iris?: string | null
+          note?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          iban?: string | null
+          iris?: string | null
+          note?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

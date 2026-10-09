@@ -10,7 +10,7 @@ export type Lang = (typeof LANGS)[number]["code"];
 const en = {
   brand: { tagline: "Wedding Invitation" },
   eventTypes: { eyebrow: "Not just weddings", title: "One platform for every celebration", items: [{ t: "Weddings", d: "Invitations, RSVP, guestbook, registry and professionals." }, { t: "Christenings", d: "Godparents, church and reception details, wishes and photos." }, { t: "Kids parties", d: "Quick invitations, attendance and allergies for every little guest." }, { t: "Celebrations", d: "Engagements, anniversaries and name days with the same tools." }] },
-  nav: { features: "Features", pricing: "Pricing", professionals: "Professionals", getStarted: "Get Started", language: "Language" },
+  nav: { features: "Features", pricing: "Pricing", professionals: "Professionals", getStarted: "Get Started", language: "Language", guests: "Guests", invitation: "Invitation" },
   hero: {
     eyebrow: "All-in-one wedding platform",
     subtitle: "The complete event & guest management ecosystem that connects couples, guests, and professionals in one elegant platform.",
@@ -125,6 +125,25 @@ const en = {
     privacy: "Contact details stay hidden until a booking is confirmed.",
     statusTitle: "Your applications", statusNone: "You have not applied yet.",
   },
+  guests: {
+    title: "Guest List", sub: "Add your guests, copy their private RSVP link and follow their replies in real time.",
+    addTitle: "Add guest", name: "Guest name", namePh: "e.g. Maria Papadopoulou", party: "People", add: "Add",
+    empty: "No guests yet. Add your first guest above.",
+    privateLink: "Private RSVP link", copy: "Copy", copied: "Copied!",
+    stWaiting: "Awaiting reply", stYes: "Attending", stNo: "Declined",
+    delete: "Delete", deleteAll: "Delete all guest data (GDPR)", deleteAllConfirm: "Permanently delete all guests and their RSVP replies? This cannot be undone.",
+    err: "Something went wrong. Please try again.",
+    confirmed: "confirmed", people: "people",
+  },
+  registry: {
+    title: "Wedding Registry", sub: "Add your IBAN / IRIS so guests see it right after they confirm attendance.",
+    iban: "IBAN", iris: "IRIS (phone)", note: "Note (optional)", notePh: "e.g. Thank you for your gift!",
+    save: "Save", saved: "Saved", copy: "Copy", copied: "Copied!", notSet: "The couple has not added their bank details yet.",
+  },
+  invitation: {
+    title: "Your Invitation", sub: "A double-sided invitation with a QR code your guests can scan. Print it or share it as PDF.",
+    print: "Print / Save as PDF", qrHint: "The QR code opens your RSVP page.", sideFront: "Front", sideBack: "Back",
+  },
   notFound: { title: "Page not found", body: "The page you're looking for doesn't exist or has been moved.", home: "Go home" },
 
 };
@@ -133,7 +152,7 @@ export type Dict = typeof en;
 const el: Dict = {
   brand: { tagline: "Ψηφιακό Προσκλητήριο" },
   eventTypes: { eyebrow: "Όχι μόνο γάμοι", title: "Μία πλατφόρμα για κάθε γιορτή", items: [{ t: "Γάμοι", d: "Προσκλήσεις, RSVP, βιβλίο ευχών, λίστα γάμου και επαγγελματίες." }, { t: "Βαπτίσεις", d: "Νονοί, εκκλησία και δεξίωση, ευχές και φωτογραφίες." }, { t: "Παιδικά πάρτι", d: "Γρήγορες προσκλήσεις, παρουσίες και αλλεργίες για κάθε μικρό καλεσμένο." }, { t: "Εκδηλώσεις", d: "Αρραβώνες, επέτειοι και γιορτές με τα ίδια εργαλεία." }] },
-  nav: { features: "Λειτουργίες", pricing: "Τιμές", professionals: "Επαγγελματίες", getStarted: "Ξεκινήστε", language: "Γλώσσα" },
+  nav: { features: "Λειτουργίες", pricing: "Τιμές", professionals: "Επαγγελματίες", getStarted: "Ξεκινήστε", language: "Γλώσσα", guests: "Καλεσμένοι", invitation: "Προσκλητήριο" },
   hero: {
     eyebrow: "Η ολοκληρωμένη πλατφόρμα γάμου",
     subtitle: "Το πλήρες οικοσύστημα διαχείρισης εκδηλώσεων και καλεσμένων που ενώνει ζευγάρια, καλεσμένους και επαγγελματίες σε μία κομψή πλατφόρμα.",
@@ -248,6 +267,25 @@ const el: Dict = {
     privacy: "Τα στοιχεία επικοινωνίας παραμένουν κρυφά έως την επιβεβαίωση της κράτησης.",
     statusTitle: "Οι αιτήσεις σας", statusNone: "Δεν έχετε στείλει αίτηση ακόμη.",
   },
+  guests: {
+    title: "Λίστα Καλεσμένων", sub: "Προσθέστε τους καλεσμένους σας, αντιγράψτε τον ιδιωτικό τους σύνδεσμο RSVP και δείτε τις απαντήσεις τους σε πραγματικό χρόνο.",
+    addTitle: "Προσθήκη καλεσμένου", name: "Όνομα καλεσμένου", namePh: "π.χ. Μαρία Παπαδοπούλου", party: "Άτομα", add: "Προσθήκη",
+    empty: "Δεν υπάρχουν καλεσμένοι ακόμη. Προσθέστε τον πρώτο σας καλεσμένο παραπάνω.",
+    privateLink: "Ιδιωτικός σύνδεσμος RSVP", copy: "Αντιγραφή", copied: "Αντιγράφηκε!",
+    stWaiting: "Αναμένεται απάντηση", stYes: "Θα έρθει", stNo: "Δεν θα έρθει",
+    delete: "Διαγραφή", deleteAll: "Διαγραφή όλων των δεδομένων καλεσμένων (GDPR)", deleteAllConfirm: "Μόνιμη διαγραφή όλων των καλεσμένων και των απαντήσεων RSVP; Η ενέργεια δεν αναιρείται.",
+    err: "Κάτι πήγε στραβά. Δοκιμάστε ξανά.",
+    confirmed: "επιβεβαιωμένοι", people: "άτομα",
+  },
+  registry: {
+    title: "Λίστα Γάμου", sub: "Προσθέστε το IBAN / IRIS σας ώστε οι καλεσμένοι να το βλέπουν αμέσως μετά την επιβεβαίωση της παρουσίας τους.",
+    iban: "IBAN", iris: "IRIS (τηλέφωνο)", note: "Σημείωση (προαιρετικά)", notePh: "π.χ. Ευχαριστούμε για το δώρο!",
+    save: "Αποθήκευση", saved: "Αποθηκεύτηκε", copy: "Αντιγραφή", copied: "Αντιγράφηκε!", notSet: "Το ζευγάρι δεν έχει προσθέσει ακόμη τα τραπεζικά του στοιχεία.",
+  },
+  invitation: {
+    title: "Το Προσκλητήριό σας", sub: "Δίπλωτο προσκλητήριο με κωδικό QR που σκανάρουν οι καλεσμένοι σας. Εκτυπώστε το ή μοιραστείτε το ως PDF.",
+    print: "Εκτύπωση / Αποθήκευση ως PDF", qrHint: "Το QR ανοίγει τη σελίδα RSVP σας.", sideFront: "Μπροστινή όψη", sideBack: "Πίσω όψη",
+  },
   notFound: { title: "Η σελίδα δεν βρέθηκε", body: "Η σελίδα που αναζητάτε δεν υπάρχει ή έχει μετακινηθεί.", home: "Αρχική" },
 
 };
@@ -255,7 +293,7 @@ const el: Dict = {
 const it: Dict = {
   brand: { tagline: "Partecipazione di Nozze" },
   eventTypes: { eyebrow: "Non solo matrimoni", title: "Una piattaforma per ogni festa", items: [{ t: "Matrimoni", d: "Inviti, RSVP, libro degli auguri, lista nozze e professionisti." }, { t: "Battesimi", d: "Padrini, chiesa e ricevimento, auguri e foto." }, { t: "Feste per bambini", d: "Inviti veloci, presenze e allergie per ogni piccolo ospite." }, { t: "Celebrazioni", d: "Fidanzamenti, anniversari e onomastici con gli stessi strumenti." }] },
-  nav: { features: "Funzionalità", pricing: "Prezzi", professionals: "Professionisti", getStarted: "Inizia", language: "Lingua" },
+  nav: { features: "Funzionalità", pricing: "Prezzi", professionals: "Professionisti", getStarted: "Inizia", language: "Lingua", guests: "Invitati", invitation: "Partecipazione" },
   hero: {
     eyebrow: "La piattaforma per matrimoni tutto-in-uno",
     subtitle: "L'ecosistema completo per la gestione di eventi e ospiti che unisce sposi, invitati e professionisti in un'unica elegante piattaforma.",
@@ -369,6 +407,25 @@ const it: Dict = {
     required: "Completa i campi obbligatori (almeno 20 caratteri sul tuo lavoro).",
     privacy: "I contatti restano nascosti fino alla conferma di una prenotazione.",
     statusTitle: "Le tue candidature", statusNone: "Non hai ancora inviato candidature.",
+  },
+  guests: {
+    title: "Lista Invitati", sub: "Aggiungi i tuoi invitati, copia il loro link RSVP privato e segui le risposte in tempo reale.",
+    addTitle: "Aggiungi invitato", name: "Nome dell'invitato", namePh: "es. Maria Rossi", party: "Persone", add: "Aggiungi",
+    empty: "Nessun invitato ancora. Aggiungi il primo invitato qui sopra.",
+    privateLink: "Link RSVP privato", copy: "Copia", copied: "Copiato!",
+    stWaiting: "In attesa di risposta", stYes: "Parteciperà", stNo: "Non parteciperà",
+    delete: "Elimina", deleteAll: "Elimina tutti i dati degli invitati (GDPR)", deleteAllConfirm: "Eliminare definitivamente tutti gli invitati e le risposte RSVP? L'operazione non è annullabile.",
+    err: "Qualcosa è andato storto. Riprova.",
+    confirmed: "confermati", people: "persone",
+  },
+  registry: {
+    title: "Lista Nozze", sub: "Aggiungi il tuo IBAN / IRIS così gli invitati lo vedono subito dopo la conferma della presenza.",
+    iban: "IBAN", iris: "IRIS (telefono)", note: "Nota (facoltativo)", notePh: "es. Grazie per il regalo!",
+    save: "Salva", saved: "Salvato", copy: "Copia", copied: "Copiato!", notSet: "La coppia non ha ancora aggiunto i propri dati bancari.",
+  },
+  invitation: {
+    title: "La tua Partecipazione", sub: "Partecipazione a due facce con codice QR che i tuoi invitati possono scansionare. Stampala o condividila in PDF.",
+    print: "Stampa / Salva in PDF", qrHint: "Il codice QR apre la tua pagina RSVP.", sideFront: "Fronte", sideBack: "Retro",
   },
   notFound: { title: "Pagina non trovata", body: "La pagina che cerchi non esiste o è stata spostata.", home: "Vai alla home" },
 
