@@ -5,6 +5,7 @@ import { Link, useNavigate } from '@tanstack/react-router';
 import { useServerFn } from '@tanstack/react-start';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
+import { supabase } from '@/integrations/supabase/client';
 import { useI18n } from '@/lib/i18n';
 import { useSession } from '@/lib/auth';
 import { listFavorites, toggleFavorite } from '@/lib/planner.functions';
@@ -12,6 +13,37 @@ import { createQuoteRequest } from '@/lib/quotes.functions';
 import { directoryCopy, sampleVendors, type SampleVendor } from '@/lib/vendors';
 
 const favLabel = { el: 'Αποθήκευση στα αγαπημένα', en: 'Save to favorites', it: 'Salva nei preferiti' } as const;
+
+/** Unified card for both approved real vendor profiles and the sample catalog. */
+type Card = {
+  id: string; name: string; cats: number[]; location: string; description: string;
+  image: string | null; rating: number | null; real: boolean;
+  priceFrom: number | null; packages: string | null; portfolioUrl: string | null;
+  sample: SampleVendor | null;
+};
+
+type ProfileRow = {
+  id: string; business_name: string; category: string | null; city: string | null;
+  description: string | null; price_from: number | null; packages: string | null;
+  portfolio_url: string | null; rating: number | null;
+};
+
+const CATEGORY_IDS: Record<string, number> = { photography: 0, music: 1, venue: 2, catering: 3, flowers: 4, planning: 5 };
+
+function toCard(p: ProfileRow, fallbackName: string, fallbackCat: string, fallbackDesc: string): Card {
+  const catId = p.category ? CATEGORY_IDS[p.category] : undefined;
+  return {
+    id: `v:${p.id}`, name: p.business_name || fallbackName,
+    cats: [catId ?? 0], location: p.city || '', description: p.description || fallbackDesc,
+    image: p.portfolio_url && /^https?:\/\//.test(p.portfolio_url) ? p.portfolio_url : null,
+    rating: p.rating ?? null, real: true, priceFrom: p.price_from, packages: p.packages,
+    portfolioUrl: p.portfolio_url, sample: null,
+  };
+}
+
+function sampleCard(v: SampleVendor, location: string, description: string): Card {
+  return { id: v.id, name: v.name, cats: v.categories, location, description, image: v.images[0], rating: v.rating, real: false, priceFrom: null, packages: null, portfolioUrl: null, sample: v };
+}
 
 export function VendorDirectory() {
   const { t, lang } = useI18n();
@@ -29,12 +61,33 @@ export function VendorDirectory() {
       qc.invalidateQueries({ queryKey: ['favorites'] });
     } catch { /* favorites become available after activation */ }
   };
+
+  // Approved professional profiles are public (RLS: SELECT approved only).
+  const profiles = useQuery({
+    queryKey: ['vendor-profiles', 'approved'],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('vendor_profiles')
+        .select('id,business_name,category,city,description,price_from,packages,portfolio_url,rating')
+        .eq('approved', true)
+        .order('created_at', { ascending: false })
+        .limit(50);
+      if (error) return [] as ProfileRow[];
+      return (data ?? []) as ProfileRow[];
+    },
+    retry: false,
+  });
+
+  const cards: Card[] = [
+    ...(profiles.data ?? []).map((p) => toCard(p, c.realName, t.vendors.cats[0], c.realNote)),
+    ...sampleVendors.map((v) => sampleCard(v, v.location[lang], v.description[lang])),
+  ];
   const [category, setCategory] = useState<number | null>(null);
-  const [selected, setSelected] = useState<SampleVendor | null>(null);
+  const [selected, setSelected] = useState<Card | null>(null);
   const [mode, setMode] = useState<'gallery' | 'request'>('gallery');
   const [image, setImage] = useState(0);
-  const open = (vendor: SampleVendor, view: typeof mode) => { setSelected(vendor); setMode(view); setImage(0); };
-  const visible = sampleVendors.filter(v => category === null || v.categories.includes(category));
+  const open = (vendor: Card, view: typeof mode) => { setSelected(vendor); setMode(vendor.real && !vendor.image ? 'request' : view); setImage(0); };
+  const visible = cards.filter(v => category === null || v.cats.includes(category));
   return <>
     <div className="flex flex-wrap justify-center gap-2" aria-label={t.nav.professionals}>
       {[c.all, ...t.vendors.cats].map((label, i) => <Button key={label} variant={category === (i === 0 ? null : i - 1) ? 'default' : 'outline'} className="h-auto min-h-10 whitespace-normal" aria-pressed={category === (i === 0 ? null : i - 1)} onClick={() => setCategory(i === 0 ? null : i - 1)}>{label}</Button>)}
@@ -43,20 +96,23 @@ export function VendorDirectory() {
     <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {visible.map(v => <article key={v.id} className="flex flex-col overflow-hidden rounded-lg border bg-card shadow-soft">
         <div className="relative">
-          <img src={v.images[0]} alt={`${v.name} — ${c.sample}`} width={1024} height={768} loading="lazy" className="aspect-[4/3] w-full object-cover" />
-          <span className="absolute bottom-3 left-3 rounded bg-card px-2 py-1 text-xs text-foreground">{c.sample}</span>
+          {v.image
+            ? <img src={v.image} alt={`${v.name} — ${v.real ? c.verified : c.sample}`} width={1024} height={768} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+            : <div aria-hidden="true" className="flex aspect-[4/3] w-full items-center justify-center bg-muted font-display text-3xl text-gold">{v.name.slice(0, 1)}</div>}
+          <span className="absolute bottom-3 left-3 rounded bg-card px-2 py-1 text-xs text-foreground">{v.real ? c.verified : c.sample}</span>
           <Button type="button" size="icon" variant="outline" className="absolute right-3 top-3 z-10 bg-card" aria-label={favLabel[lang]} title={favLabel[lang]} aria-pressed={!!favs.data?.includes(v.id)} onClick={() => toggleFav(v.id)}><Heart className={favs.data?.includes(v.id) ? 'fill-gold text-gold' : ''} /></Button>
         </div>
         <div className="flex flex-1 flex-col p-5">
-          <p className="text-xs text-muted-foreground">{v.categories.map(n => t.vendors.cats[n]).join(' · ')}</p>
+          <p className="text-xs text-muted-foreground">{v.cats.map(n => t.vendors.cats[n]).join(' · ')}</p>
           <h2 className="mt-2 font-display text-2xl text-foreground">{v.name}</h2>
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground">
-            <span className="inline-flex items-center gap-1"><MapPin className="h-4 w-4" />{v.location[lang]}</span>
-            <span className="inline-flex items-center gap-1" title={c.rating}><Star className="h-4 w-4 text-gold" />{v.rating}</span>
+            <span className="inline-flex items-center gap-1"><MapPin className="h-4 w-4" />{v.location}</span>
+            {v.rating !== null && <span className="inline-flex items-center gap-1" title={c.rating}><Star className="h-4 w-4 text-gold" />{v.rating}</span>}
           </div>
-          <p className="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground">{v.description[lang]}</p>
+          {v.priceFrom !== null && <p className="mt-2 text-sm text-foreground">{c.from} {v.priceFrom}€</p>}
+          <p className="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground">{v.description}</p>
           <div className="mt-5 flex flex-col gap-2">
-            <Button variant="outline" onClick={() => open(v, 'gallery')}><Images />{c.gallery}</Button>
+            {v.image && <Button variant="outline" onClick={() => open(v, 'gallery')}><Images />{v.real ? c.portfolio : c.gallery}</Button>}
             <Button className="h-auto min-h-11 whitespace-normal bg-gold text-gold-foreground hover:bg-gold/90" onClick={() => open(v, 'request')}>{c.request}</Button>
           </div>
         </div>
@@ -67,16 +123,16 @@ export function VendorDirectory() {
     <Dialog open={selected !== null} onOpenChange={value => { if (!value) setSelected(null); }}>
       <DialogContent closeLabel={c.close} className="max-h-[90dvh] w-[calc(100%-2rem)] overflow-y-auto rounded-lg">
         <DialogTitle className="pr-8 font-display text-2xl">{selected?.name}</DialogTitle>
-        <DialogDescription>{mode === 'gallery' ? c.sampleNote : c.demoForm}</DialogDescription>
-        {selected && (mode === 'gallery' ? <>
-          <img src={selected.images[image]} width={1024} height={768} alt={`${selected.name} — ${c.gallery} ${image + 1}`} className="aspect-[4/3] w-full rounded-md object-cover" />
+        <DialogDescription>{selected?.real ? c.realNote : mode === 'gallery' ? c.sampleNote : c.demoForm}</DialogDescription>
+        {selected && selected.image && mode === 'gallery' ? <>
+          <img src={selected.image} width={1024} height={768} alt={`${selected.name} — ${c.gallery} ${image + 1}`} className="aspect-[4/3] w-full rounded-md object-cover" />
           <div className="flex items-center justify-between">
-            <Button variant="outline" size="icon" aria-label={c.previous} title={c.previous} onClick={() => setImage(n => (n - 1 + selected.images.length) % selected.images.length)}><ChevronLeft /></Button>
-            <span className="text-sm text-muted-foreground">{image + 1} / {selected.images.length}</span>
-            <Button variant="outline" size="icon" aria-label={c.next} title={c.next} onClick={() => setImage(n => (n + 1) % selected.images.length)}><ChevronRight /></Button>
+            <Button variant="outline" size="icon" aria-label={c.previous} title={c.previous} onClick={() => setImage(n => n - 1)} disabled={image === 0}><ChevronLeft /></Button>
+            <span className="text-sm text-muted-foreground">{image + 1} / {selected.images?.length ?? 1}</span>
+            <Button variant="outline" size="icon" aria-label={c.next} title={c.next} onClick={() => setImage(n => n + 1)} disabled={image >= (selected.images?.length ?? 1) - 1}><ChevronRight /></Button>
           </div>
           <Button className="h-auto min-h-10 whitespace-normal" onClick={() => setMode('request')}>{c.request}</Button>
-        </> : <SampleRequest key={selected.id} vendor={selected} />)}
+        </> : selected ? <SampleRequest key={selected.id} vendorId={selected.id} vendorName={selected.name} /> : null}
       </DialogContent>
     </Dialog>
   </>;
@@ -88,7 +144,7 @@ const reqCopy = {
   it: { sent: 'Richiesta inviata! Il team Kalesma la inoltra al professionista. Vedrai la risposta in “Le mie richieste”.', mine: 'Le mie richieste', signIn: 'Accedi per inviare una richiesta', guests: 'Numero di invitati', err: 'La richiesta non è stata inviata. Riprova più tardi.', send: 'Invia richiesta', busy: 'Invio…' },
 } as const;
 
-function SampleRequest({ vendor }: { vendor: SampleVendor }) {
+function SampleRequest({ vendorId, vendorName }: { vendorId: string; vendorName: string }) {
   const { lang } = useI18n();
   const c = directoryCopy[lang];
   const r = reqCopy[lang];
@@ -100,7 +156,7 @@ function SampleRequest({ vendor }: { vendor: SampleVendor }) {
   const submit = async (e: FormEvent) => {
     e.preventDefault(); setState('busy');
     try {
-      await createFn({ data: { vendorId: vendor.id, vendorName: vendor.name, kind, eventDate: values.date, guests: values.guests ? Number(values.guests) : null, message: values.message } });
+      await createFn({ data: { vendorId, vendorName, kind, eventDate: values.date, guests: values.guests ? Number(values.guests) : null, message: values.message } });
       setState('sent');
     } catch { setState('error'); }
   };
