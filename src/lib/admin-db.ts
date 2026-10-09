@@ -7,7 +7,7 @@ export type BookingStatus = "confirmed" | "cancelled" | "invoiced" | "paid";
 export type PlanName = "free" | "standard" | "premium";
 export type PurchaseStatus = "pending" | "paid" | "refunded";
 
-type Table<T> = { Row: T; Insert: Partial<T>; Update: Partial<T> };
+type Table<T> = { Row: T; Insert: Partial<T>; Update: Partial<T>; Relationships: [] };
 
 export type UserRoleRow = { id: string; user_id: string; role: AppRole; created_at: string };
 
