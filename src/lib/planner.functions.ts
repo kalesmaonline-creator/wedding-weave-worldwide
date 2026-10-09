@@ -19,7 +19,10 @@ export const generateWeddingPlan = createServerFn({ method: "POST" })
     if (!(v.lang in LANG_NAME)) throw new Error("Invalid language");
     return v;
   })
-  .handler(async ({ data }) => {
+  .handler(async ({ data, context }) => {
+    // AI Planner is a Premium feature (admins bypass).
+    const { plan, isAdmin } = await resolveAccess(context.supabase, context.userId);
+    if (!isAdmin && !planAllows(plan, "premium")) throw new Error("PLAN_REQUIRED:premium");
     const key = process.env["LOVABLE_API_KEY"];
     if (!key) throw new Error("AI service is not configured");
     const today = new Date().toISOString().slice(0, 10);

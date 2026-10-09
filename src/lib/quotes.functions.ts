@@ -1,6 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { resolveAccess } from "@/lib/account.functions";
+import { planAllows } from "@/lib/entitlements";
 
 export type QuoteStatus = "sent" | "answered" | "accepted" | "declined" | "closed";
 export type QuoteRow = {
