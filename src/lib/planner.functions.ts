@@ -1,6 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { resolveAccess } from "@/lib/account.functions";
+import { planAllows } from "@/lib/entitlements";
 
 export type PlanInput = { date: string; region: string; guests: number; budget: number; lang: "el" | "en" | "it" };
 export type PlanStep = { when: string; title: string; detail: string };
