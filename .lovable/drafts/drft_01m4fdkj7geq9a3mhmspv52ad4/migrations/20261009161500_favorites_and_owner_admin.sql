@@ -23,3 +23,7 @@ CREATE POLICY "Users remove own favorites" ON public.favorite_vendors
 INSERT INTO public.user_roles (user_id, role)
 VALUES ('c0c03e89-5550-40a9-ab35-59abf1d82ec9', 'admin')
 ON CONFLICT (user_id, role) DO NOTHING;
+
+INSERT INTO public.user_roles (user_id, role)
+VALUES ('47b54a5f-6d13-451a-8b8d-23fd3296884d', 'admin')
+ON CONFLICT (user_id, role) DO NOTHING;
