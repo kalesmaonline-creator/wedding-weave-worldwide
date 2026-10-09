@@ -78,7 +78,7 @@ export function VendorDirectory() {
   });
 
   const cards: Card[] = [
-    ...(profiles.data ?? []).map((p) => toCard(p, c.realName, t.vendors.cats[0], c.realNote)),
+    ...(profiles.data ?? []).map((p) => toCard(p, c.realName, t.vendors.cats[0] ?? '', c.realNote)),
     ...sampleVendors.map((v) => sampleCard(v, v.location[lang] ?? '', v.description[lang] ?? '')),
   ];
   const [category, setCategory] = useState<number | null>(null);
