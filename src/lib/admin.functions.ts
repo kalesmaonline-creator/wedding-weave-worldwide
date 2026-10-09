@@ -37,6 +37,15 @@ export const getAdminOverview = createServerFn({ method: "POST" })
     for (const result of [applications, bookings, purchases, taken, remaining]) {
       if (result.error) throw new Error(result.error.message);
     }
+    // Buyer emails so the admin knows whose payment each request belongs to.
+    const buyerIds = [...new Set((purchases.data ?? []).map((p) => p.user_id))];
+    const { data: buyers } = buyerIds.length
+      ? await db.from("profiles").select("id, email, full_name").in("id", buyerIds)
+      : { data: [] as Array<{ id: string; email: string | null; full_name: string | null }> };
+    const purchaseUsers: Record<string, string> = {};
+    for (const b of buyers ?? []) {
+      purchaseUsers[b.id] = [b.full_name, b.email].filter(Boolean).join(" · ") || b.id;
+    }
     const active = (bookings.data ?? []).filter((b) => b.status !== "cancelled");
     const sum = (rows: typeof active) => rows.reduce((total, b) => total + Number(b.commission_amount), 0);
     return {
