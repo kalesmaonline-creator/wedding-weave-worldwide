@@ -1,6 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Check, ChevronDown, Globe, Heart, Menu, X } from "lucide-react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { LANGS, useI18n } from "@/lib/i18n";
 import { useIsAdmin, useSession } from "@/lib/auth";
 
@@ -20,7 +20,7 @@ export function Logo({ light = false, tagline = true }: { light?: boolean; tagli
 }
 
 /** Closes an open popover when the user clicks outside it or presses Escape. */
-function useDismiss(ref: React.RefObject<HTMLElement | null>, open: boolean, close: () => void) {
+function useDismiss(ref: RefObject<HTMLElement | null>, open: boolean, close: () => void) {
   useEffect(() => {
     if (!open) return;
     const onDown = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) close(); };
