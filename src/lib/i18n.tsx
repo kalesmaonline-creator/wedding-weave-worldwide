@@ -39,7 +39,7 @@ const en = {
   pricing: {
     eyebrow: "Simple pricing",
     title: "Packages for every wedding",
-    early: "Early Bird: Use code FIRST50 for 50% off",
+    early: "Early bird prices for the first 50 couples",
     popular: "Most popular",
     note: "Prices after the first 50 users automatically increase to regular amounts (Standard €158, Premium €298).",
     plans: [
@@ -147,7 +147,7 @@ const el: Dict = {
   pricing: {
     eyebrow: "Απλές τιμές",
     title: "Πακέτα για κάθε γάμο",
-    early: "Early Bird: Χρησιμοποιήστε τον κωδικό FIRST50 για 50% έκπτωση",
+    early: "Τιμές γνωριμίας για τα πρώτα 50 ζευγάρια",
     popular: "Δημοφιλέστερο",
     note: "Μετά τους πρώτους 50 χρήστες οι τιμές αυξάνονται αυτόματα στις κανονικές (Standard €158, Premium €298).",
     plans: [
@@ -254,7 +254,7 @@ const it: Dict = {
   pricing: {
     eyebrow: "Prezzi semplici",
     title: "Pacchetti per ogni matrimonio",
-    early: "Early Bird: usa il codice FIRST50 per il 50% di sconto",
+    early: "Prezzi di presentazione per i primi 50 sposi",
     popular: "Il più scelto",
     note: "Dopo i primi 50 utenti i prezzi aumentano automaticamente agli importi regolari (Standard €158, Premium €298).",
     plans: [
