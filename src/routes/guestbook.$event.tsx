@@ -46,8 +46,9 @@ function GuestbookPage() {
     const paths = rows.map((r) => r.photo_path).filter(Boolean) as string[];
     if (paths.length) {
       const { data: signed } = await supabase.storage.from("guestbook-photos").createSignedUrls(paths, 3600);
-      const map = new Map((signed ?? []).map((s) => [s.path, s.signedUrl]));
-      rows.forEach((r) => { if (r.photo_path) r.url = map.get(r.photo_path) ?? undefined; });
+      const map = new Map<string, string>();
+      (signed ?? []).forEach((s) => { if (s.path && s.signedUrl) map.set(s.path, s.signedUrl); });
+      rows.forEach((r) => { if (r.photo_path) r.url = map.get(r.photo_path); });
     }
     setEntries(rows);
   }, [event]);
