@@ -88,6 +88,7 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
           ))}
           {session && <Link to="/requests" className={`text-sm ${overlay ? "text-hero-foreground/90 hover:text-hero-foreground" : "text-muted-foreground hover:text-foreground"}`}>{t.auth.account === "Ο λογαριασμός μου" ? "Αιτήματα" : t.auth.account === "My account" ? "Requests" : "Richieste"}</Link>}
           {session && <Link to="/guests" className={`text-sm ${overlay ? "text-hero-foreground/90 hover:text-hero-foreground" : "text-muted-foreground hover:text-foreground"}`}>{t.nav.guests}</Link>}
+          {session && <Link to="/day" className={`text-sm ${overlay ? "text-hero-foreground/90 hover:text-hero-foreground" : "text-muted-foreground hover:text-foreground"}`}>{t.nav.day}</Link>}
           {session && <Link to="/invitation" className={`hidden text-sm lg:block ${overlay ? "text-hero-foreground/90 hover:text-hero-foreground" : "text-muted-foreground hover:text-foreground"}`}>{t.nav.invitation}</Link>}
           {session && <Link to="/planner" className={`text-sm ${overlay ? "text-hero-foreground/90 hover:text-hero-foreground" : "text-muted-foreground hover:text-foreground"}`}>AI Planner</Link>}
           {isAdmin && <Link to="/admin" className="text-sm font-medium text-gold hover:underline">{t.auth.account === "Ο λογαριασμός μου" ? "Διαχείριση" : t.auth.account === "My account" ? "Admin" : "Gestione"}</Link>}

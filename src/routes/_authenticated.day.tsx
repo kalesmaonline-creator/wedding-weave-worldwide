@@ -181,7 +181,7 @@ function Timeline({ q }: { q: ReturnType<typeof useQuery<TimelineRow[]>> }) {
       {err && <p role="alert" className="mt-2 text-sm text-destructive">{d.err}</p>}
       <form onSubmit={add} className="mt-4 grid gap-3 sm:grid-cols-[140px_1fr_auto] sm:items-end">
         <label className="block text-sm">{d.timePh}<input type="time" value={time} onChange={e => setTime(e.target.value)} className={field} /></label>
-        <label className="block text-sm">{d.timeline} — {d.songTitle}<input required maxLength={120} value={title} onChange={e => setTitle(e.target.value)} className={field} /></label>
+        <label className="block text-sm">{d.event}<input required maxLength={120} value={title} onChange={e => setTitle(e.target.value)} className={field} /></label>
         <Button type="submit" className="bg-gold text-gold-foreground hover:bg-gold/90">{d.add}</Button>
       </form>
       {q.isError ? <p className="mt-4 text-sm text-muted-foreground">{d.err}</p>

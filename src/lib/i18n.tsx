@@ -10,7 +10,7 @@ export type Lang = (typeof LANGS)[number]["code"];
 const en = {
   brand: { tagline: "Wedding Invitation" },
   eventTypes: { eyebrow: "Not just weddings", title: "One platform for every celebration", items: [{ t: "Weddings", d: "Invitations, RSVP, guestbook, registry and professionals." }, { t: "Christenings", d: "Godparents, church and reception details, wishes and photos." }, { t: "Kids parties", d: "Quick invitations, attendance and allergies for every little guest." }, { t: "Celebrations", d: "Engagements, anniversaries and name days with the same tools." }] },
-  nav: { features: "Features", pricing: "Pricing", professionals: "Professionals", getStarted: "Get Started", language: "Language", guests: "Guests", invitation: "Invitation" },
+  nav: { features: "Features", pricing: "Pricing", professionals: "Professionals", getStarted: "Get Started", language: "Language", guests: "Guests", invitation: "Invitation", day: "Wedding Day" },
   hero: {
     eyebrow: "All-in-one wedding platform",
     subtitle: "The complete event & guest management ecosystem that connects couples, guests, and professionals in one elegant platform.",
@@ -134,6 +134,8 @@ const en = {
     delete: "Delete", deleteAll: "Delete all guest data (GDPR)", deleteAllConfirm: "Permanently delete all guests and their RSVP replies? This cannot be undone.",
     err: "Something went wrong. Please try again.",
     confirmed: "confirmed", people: "people",
+    remind: "Remind via WhatsApp", remindMsg: "Hello! Here is your personal link to confirm your attendance at our wedding: {link}",
+    exportCatering: "Catering & dietary report (CSV)",
   },
   registry: {
     title: "Wedding Registry", sub: "Add your IBAN / IRIS so guests see it right after they confirm attendance.",
@@ -145,6 +147,13 @@ const en = {
     print: "Print / Save as PDF", qrHint: "The QR code opens your RSVP page.", sideFront: "Front", sideBack: "Back",
   },
   notFound: { title: "Page not found", body: "The page you're looking for doesn't exist or has been moved.", home: "Go home" },
+  day: {
+    title: "Wedding Day", sub: "Seating chart, door check-in, day-of timeline and music lists.",
+    seating: "Seating chart", seatingSub: "Assign your confirmed guests to tables.", table: "Table", unseated: "Not seated", seatedOf: "guests seated",
+    checkin: "Door check-in", checkinSub: "Mark guests as they arrive at the reception.", arrived: "Arrived", markIn: "Arrived", checkedInCount: "checked in",
+    timeline: "Day-of timeline", timelineSub: "Minute-by-minute run of show for your vendors.", timePh: "Time", event: "Moment", add: "Add", empty: "Nothing here yet.", err: "Could not save. Please try again.",
+    songs: "Music lists", songsSub: "Share the play list and the do-not-play list with your DJ.", play: "Play list", avoid: "Do NOT play", songTitle: "Song", artist: "Artist (optional)",
+  },
 
 };
 export type Dict = typeof en;
@@ -152,7 +161,7 @@ export type Dict = typeof en;
 const el: Dict = {
   brand: { tagline: "Ψηφιακό Προσκλητήριο" },
   eventTypes: { eyebrow: "Όχι μόνο γάμοι", title: "Μία πλατφόρμα για κάθε γιορτή", items: [{ t: "Γάμοι", d: "Προσκλήσεις, RSVP, βιβλίο ευχών, λίστα γάμου και επαγγελματίες." }, { t: "Βαπτίσεις", d: "Νονοί, εκκλησία και δεξίωση, ευχές και φωτογραφίες." }, { t: "Παιδικά πάρτι", d: "Γρήγορες προσκλήσεις, παρουσίες και αλλεργίες για κάθε μικρό καλεσμένο." }, { t: "Εκδηλώσεις", d: "Αρραβώνες, επέτειοι και γιορτές με τα ίδια εργαλεία." }] },
-  nav: { features: "Λειτουργίες", pricing: "Τιμές", professionals: "Επαγγελματίες", getStarted: "Ξεκινήστε", language: "Γλώσσα", guests: "Καλεσμένοι", invitation: "Προσκλητήριο" },
+  nav: { features: "Λειτουργίες", pricing: "Τιμές", professionals: "Επαγγελματίες", getStarted: "Ξεκινήστε", language: "Γλώσσα", guests: "Καλεσμένοι", invitation: "Προσκλητήριο", day: "Ημέρα Γάμου" },
   hero: {
     eyebrow: "Η ολοκληρωμένη πλατφόρμα γάμου",
     subtitle: "Το πλήρες οικοσύστημα διαχείρισης εκδηλώσεων και καλεσμένων που ενώνει ζευγάρια, καλεσμένους και επαγγελματίες σε μία κομψή πλατφόρμα.",
@@ -276,6 +285,8 @@ const el: Dict = {
     delete: "Διαγραφή", deleteAll: "Διαγραφή όλων των δεδομένων καλεσμένων (GDPR)", deleteAllConfirm: "Μόνιμη διαγραφή όλων των καλεσμένων και των απαντήσεων RSVP; Η ενέργεια δεν αναιρείται.",
     err: "Κάτι πήγε στραβά. Δοκιμάστε ξανά.",
     confirmed: "επιβεβαιωμένοι", people: "άτομα",
+    remind: "Υπενθύμιση (WhatsApp)", remindMsg: "Γεια σας! Εδώ είναι ο προσωπικός σας σύνδεσμος για να επιβεβαιώσετε την παρουσία σας στον γάμο μας: {link}",
+    exportCatering: "Αναφορά catering & διατροφής (CSV)",
   },
   registry: {
     title: "Λίστα Γάμου", sub: "Προσθέστε το IBAN / IRIS σας ώστε οι καλεσμένοι να το βλέπουν αμέσως μετά την επιβεβαίωση της παρουσίας τους.",
@@ -287,13 +298,20 @@ const el: Dict = {
     print: "Εκτύπωση / Αποθήκευση ως PDF", qrHint: "Το QR ανοίγει τη σελίδα RSVP σας.", sideFront: "Μπροστινή όψη", sideBack: "Πίσω όψη",
   },
   notFound: { title: "Η σελίδα δεν βρέθηκε", body: "Η σελίδα που αναζητάτε δεν υπάρχει ή έχει μετακινηθεί.", home: "Αρχική" },
+  day: {
+    title: "Ημέρα Γάμου", sub: "Πλάνο τραπεζιών, έλεγχος εισόδου, πρόγραμμα ημέρας και λίστες μουσικής.",
+    seating: "Πλάνο Τραπεζιών", seatingSub: "Τοποθετήστε τους επιβεβαιωμένους καλεσμένους σας στα τραπέζια.", table: "Τραπέζι", unseated: "Χωρίς τραπέζι", seatedOf: "καλεσμένοι τοποθετημένοι",
+    checkin: "Έλεγχος εισόδου", checkinSub: "Σημειώστε τους καλεσμένους καθώς φτάνουν στη δεξίωση.", arrived: "Ήρθε", markIn: "Έφτασε", checkedInCount: "παρόντες",
+    timeline: "Πρόγραμμα Ημέρας", timelineSub: "Λεπτό προς λεπτό πρόγραμμα για τους συνεργάτες σας.", timePh: "Ώρα", event: "Στιγμή", add: "Προσθήκη", empty: "Δεν υπάρχει κάτι εδώ ακόμη.", err: "Δεν αποθηκεύτηκε. Δοκιμάστε ξανά.",
+    songs: "Λίστες Μουσικής", songsSub: "Μοιραστείτε με τον DJ τη λίστα επιθυμιών και ό,τι ΔΕΝ θέλετε να παίζει.", play: "Λίστα επιθυμιών", avoid: "ΔΕΝ παίζουμε", songTitle: "Τραγούδι", artist: "Καλλιτέχνης (προαιρετικά)",
+  },
 
 };
 
 const it: Dict = {
   brand: { tagline: "Partecipazione di Nozze" },
   eventTypes: { eyebrow: "Non solo matrimoni", title: "Una piattaforma per ogni festa", items: [{ t: "Matrimoni", d: "Inviti, RSVP, libro degli auguri, lista nozze e professionisti." }, { t: "Battesimi", d: "Padrini, chiesa e ricevimento, auguri e foto." }, { t: "Feste per bambini", d: "Inviti veloci, presenze e allergie per ogni piccolo ospite." }, { t: "Celebrazioni", d: "Fidanzamenti, anniversari e onomastici con gli stessi strumenti." }] },
-  nav: { features: "Funzionalità", pricing: "Prezzi", professionals: "Professionisti", getStarted: "Inizia", language: "Lingua", guests: "Invitati", invitation: "Partecipazione" },
+  nav: { features: "Funzionalità", pricing: "Prezzi", professionals: "Professionisti", getStarted: "Inizia", language: "Lingua", guests: "Invitati", invitation: "Partecipazione", day: "Giorno del Matrimonio" },
   hero: {
     eyebrow: "La piattaforma per matrimoni tutto-in-uno",
     subtitle: "L'ecosistema completo per la gestione di eventi e ospiti che unisce sposi, invitati e professionisti in un'unica elegante piattaforma.",
@@ -417,6 +435,8 @@ const it: Dict = {
     delete: "Elimina", deleteAll: "Elimina tutti i dati degli invitati (GDPR)", deleteAllConfirm: "Eliminare definitivamente tutti gli invitati e le risposte RSVP? L'operazione non è annullabile.",
     err: "Qualcosa è andato storto. Riprova.",
     confirmed: "confermati", people: "persone",
+    remind: "Promemoria (WhatsApp)", remindMsg: "Ciao! Ecco il tuo link personale per confermare la presenza al nostro matrimonio: {link}",
+    exportCatering: "Report catering & alimentare (CSV)",
   },
   registry: {
     title: "Lista Nozze", sub: "Aggiungi il tuo IBAN / IRIS così gli invitati lo vedono subito dopo la conferma della presenza.",
@@ -428,6 +448,13 @@ const it: Dict = {
     print: "Stampa / Salva in PDF", qrHint: "Il codice QR apre la tua pagina RSVP.", sideFront: "Fronte", sideBack: "Retro",
   },
   notFound: { title: "Pagina non trovata", body: "La pagina che cerchi non esiste o è stata spostata.", home: "Vai alla home" },
+  day: {
+    title: "Giorno del Matrimonio", sub: "Tableau dei tavoli, check-in all'ingresso, programma della giornata e liste musicali.",
+    seating: "Tableau dei tavoli", seatingSub: "Assegna gli invitati confermati ai tavoli.", table: "Tavolo", unseated: "Senza tavolo", seatedOf: "invitati assegnati",
+    checkin: "Check-in all'ingresso", checkinSub: "Segna gli invitati quando arrivano al ricevimento.", arrived: "Arrivato", markIn: "È arrivato", checkedInCount: "presenti",
+    timeline: "Programma della giornata", timelineSub: "Programma minuto per minuto per i tuoi fornitori.", timePh: "Ora", event: "Momento", add: "Aggiungi", empty: "Ancora niente qui.", err: "Salvataggio non riuscito. Riprova.",
+    songs: "Liste musicali", songsSub: "Condividi con il DJ la lista dei desideri e i brani da non suonare.", play: "Lista desideri", avoid: "Da NON suonare", songTitle: "Brano", artist: "Artista (facoltativo)",
+  },
 
 };
 
