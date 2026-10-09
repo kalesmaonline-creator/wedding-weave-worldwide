@@ -161,7 +161,7 @@ function SampleRequest({ vendorId, vendorName }: { vendorId: string; vendorName:
       setState('sent');
     } catch { setState('error'); }
   };
-  if (!session) return <div className="space-y-3"><Link to="/auth" className="btn-gold inline-block px-5 py-2.5 text-sm">{r.signIn}</Link><p className="text-xs text-muted-foreground">{c.commission}</p></div>;
+  if (!session) return <div className="space-y-3"><Link to="/auth" className="btn-gold inline-block px-5 py-2.5 text-sm">{r.signIn}</Link></div>;
   if (state === 'sent') return <div className="space-y-3"><p role="status" className="text-sm text-foreground">{r.sent}</p><Link to="/requests" className="text-sm text-gold underline">{r.mine}</Link></div>;
   return <form onSubmit={submit} className="space-y-4">
     <div className="grid grid-cols-2 gap-2">{(['quote', 'booking'] as const).map(k => <Button type="button" key={k} variant={kind === k ? 'default' : 'outline'} aria-pressed={kind === k} onClick={() => setKind(k)}>{k === 'quote' ? c.quote : c.booking}</Button>)}</div>
