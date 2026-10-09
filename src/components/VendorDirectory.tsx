@@ -17,18 +17,17 @@ const favLabel = { el: 'Αποθήκευση στα αγαπημένα', en: 'Sa
 /** Unified card for both approved real vendor profiles and the sample catalog. */
 type Card = {
   id: string; name: string; cats: number[]; location: string; description: string;
-  image: string | null; rating: number | null; real: boolean;
+  image: string | null; rating: number | string | null; real: boolean;
   priceFrom: number | null; packages: string | null; portfolioUrl: string | null;
   sample: SampleVendor | null;
 };
 
 type ProfileRow = {
   id: string; business_name: string; category: string | null; city: string | null;
-  description: string | null; price_from: number | null; packages: string | null;
-  portfolio_url: string | null; rating: number | null;
+  description: string | null; price_from: number | null; packages: string | null; portfolio_url: string | null;
 };
 
-const CATEGORY_IDS: Record<string, number> = { photography: 0, music: 1, venue: 2, catering: 3, flowers: 4, planning: 5 };
+const CATEGORY_IDS: Record<string, number> = { photography: 0, music: 1, venue: 2, catering: 3, flowers: 4, planning: 5, beauty: 6 };
 
 function toCard(p: ProfileRow, fallbackName: string, fallbackCat: string, fallbackDesc: string): Card {
   const catId = p.category ? CATEGORY_IDS[p.category] : undefined;
@@ -36,13 +35,13 @@ function toCard(p: ProfileRow, fallbackName: string, fallbackCat: string, fallba
     id: `v:${p.id}`, name: p.business_name || fallbackName,
     cats: [catId ?? 0], location: p.city || '', description: p.description || fallbackDesc,
     image: p.portfolio_url && /^https?:\/\//.test(p.portfolio_url) ? p.portfolio_url : null,
-    rating: p.rating ?? null, real: true, priceFrom: p.price_from, packages: p.packages,
+    rating: null, real: true, priceFrom: p.price_from, packages: p.packages,
     portfolioUrl: p.portfolio_url, sample: null,
   };
 }
 
 function sampleCard(v: SampleVendor, location: string, description: string): Card {
-  return { id: v.id, name: v.name, cats: v.categories, location, description, image: v.images[0], rating: v.rating, real: false, priceFrom: null, packages: null, portfolioUrl: null, sample: v };
+  return { id: v.id, name: v.name, cats: v.categories, location, description, image: v.images[0] ?? null, rating: v.rating, real: false, priceFrom: null, packages: null, portfolioUrl: null, sample: v };
 }
 
 export function VendorDirectory() {
