@@ -58,7 +58,7 @@ export const getAdminOverview = createServerFn({ method: "POST" })
 
 export const reviewVendorApplication = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((v: { id: string; status: Exclude<ApplicationStatus, "pending">; note?: string }) => v)
+  .inputValidator((v: { id: string; status: Exclude<ApplicationStatus, "pending">; note?: string | undefined }) => v)
   .handler(async ({ data, context }) => {
     await assertAdmin(context.supabase, context.userId);
     const { error } = await asAdminDb(context.supabase)
@@ -76,7 +76,7 @@ export const reviewVendorApplication = createServerFn({ method: "POST" })
 
 export const recordBooking = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((v: { coupleLabel: string; vendorName: string; category: string; eventDate: string; grossAmount: number; note?: string; status?: BookingStatus }) => v)
+  .inputValidator((v: { coupleLabel: string; vendorName: string; category: string; eventDate: string; grossAmount: number; note?: string | undefined; status?: BookingStatus | undefined }) => v)
   .handler(async ({ data, context }) => {
     await assertAdmin(context.supabase, context.userId);
     const coupleLabel = data.coupleLabel.trim().slice(0, 120);
@@ -145,7 +145,7 @@ export const getMyApplications = createServerFn({ method: "POST" })
 
 export const submitVendorApplication = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((v: { businessName: string; category: string; city: string; description: string; phone?: string; email?: string; website?: string; priceFrom?: number }) => v)
+  .inputValidator((v: { businessName: string; category: string; city: string; description: string; phone?: string | undefined; email?: string | undefined; website?: string | undefined; priceFrom?: number | undefined }) => v)
   .handler(async ({ data, context }) => {
     const businessName = data.businessName.trim().slice(0, 120);
     const city = data.city.trim().slice(0, 80);
