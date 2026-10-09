@@ -9,6 +9,7 @@ import {
   getAdminOverview,
   recordBooking,
   recordPurchase,
+  confirmPurchase,
   reviewVendorApplication,
   setBookingStatus,
 } from "@/lib/admin.functions";
