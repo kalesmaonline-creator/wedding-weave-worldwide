@@ -5,6 +5,7 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 export type GuestRow = {
   id: string; token: string; name: string; party_size: number;
   attending: boolean | null; meal: string | null; diet: string | null;
+  table_no: number | null; checked_in: boolean;
   created_at: string; responded_at: string | null;
 };
 export type RegistryRow = { iban: string | null; iris: string | null; note: string | null };

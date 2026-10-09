@@ -308,6 +308,7 @@ export type Database = {
       wedding_guests: {
         Row: {
           attending: boolean | null
+          checked_in: boolean
           created_at: string
           diet: string | null
           id: string
@@ -315,11 +316,13 @@ export type Database = {
           name: string
           party_size: number
           responded_at: string | null
+          table_no: number | null
           token: string
           user_id: string
         }
         Insert: {
           attending?: boolean | null
+          checked_in?: boolean
           created_at?: string
           diet?: string | null
           id?: string
@@ -327,11 +330,13 @@ export type Database = {
           name: string
           party_size?: number
           responded_at?: string | null
+          table_no?: number | null
           token: string
           user_id: string
         }
         Update: {
           attending?: boolean | null
+          checked_in?: boolean
           created_at?: string
           diet?: string | null
           id?: string
@@ -339,6 +344,7 @@ export type Database = {
           name?: string
           party_size?: number
           responded_at?: string | null
+          table_no?: number | null
           token?: string
           user_id?: string
         }
@@ -364,6 +370,60 @@ export type Database = {
           iris?: string | null
           note?: string | null
           updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      wedding_songs: {
+        Row: {
+          artist: string
+          created_at: string
+          id: string
+          list_kind: string
+          title: string
+          user_id: string
+        }
+        Insert: {
+          artist?: string
+          created_at?: string
+          id?: string
+          list_kind?: string
+          title: string
+          user_id: string
+        }
+        Update: {
+          artist?: string
+          created_at?: string
+          id?: string
+          list_kind?: string
+          title?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      wedding_timeline: {
+        Row: {
+          created_at: string
+          id: string
+          position: number
+          time: string
+          title: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          position?: number
+          time?: string
+          title: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          position?: number
+          time?: string
+          title?: string
           user_id?: string
         }
         Relationships: []

@@ -13,6 +13,7 @@
 - Sample professional interactions must explicitly remain previews, never claim delivery or confirmed bookings; real requests require a separately implemented persistence and recipient workflow.
 - Privileges live only in a dedicated roles table verified by server-side security-definer helpers — never in user-editable profile fields or browser storage. Why: prevents privilege escalation from the client.
 - Pages that belong to a signed-in account live under the shared authenticated route group so they all inherit one guard. Why: avoids a protected page being reachable while signed out.
+- Day-of tools (seating, door check-in, timeline, music lists) persist in wedding_guests columns and the wedding_timeline / wedding_songs tables, all scoped by the signed-in user's id. Why: every couple manages only their own event data.
 
 - Quote requests are routed to the Kalesma admin team, who reply on the professional's behalf; professionals never receive couple contact details before a confirmed booking. Why: protects the 5% commission (no disintermediation).
 - Paid plan purchases are recorded only by the verified payments webhook into event_purchases; only live purchases count toward the early-bird limit. Why: test checkouts must not consume real spots and clients cannot fake payments.

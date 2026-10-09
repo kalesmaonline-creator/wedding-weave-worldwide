@@ -90,6 +90,17 @@ function GuestsPage() {
   const confirmed = guestRows.filter((r) => r.attending === true);
   const people = confirmed.reduce((sum, r) => sum + r.party_size, 0);
 
+  const exportCsv = () => {
+    const esc = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const head = ["name", "people", "attending", "diet", "meal", "table"].join(",");
+    const lines = guestRows.map((r) => [r.name, r.party_size, r.attending === true ? "yes" : r.attending === false ? "no" : "awaiting", r.diet ?? "", r.meal ?? "", r.table_no ?? ""].map(esc).join(","));
+    const csv = "\uFEFF" + head + "\n" + lines.join("\n");
+    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = url; a.download = "kalesma-catering.csv"; a.click();
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <PageShell>
       <section className="mx-auto max-w-3xl px-6 py-12">
@@ -120,6 +131,9 @@ function GuestsPage() {
                 <p className="text-sm text-muted-foreground">
                   {confirmed.length} {g.confirmed} · {people} {g.people}
                 </p>
+                <button type="button" onClick={exportCsv} className="mt-3 inline-flex items-center gap-2 rounded-md border px-4 py-2 text-sm text-foreground hover:border-gold hover:text-gold">
+                  {g.exportCatering}
+                </button>
                 <ul className="mt-3 space-y-3">
                   {guestRows.map((r) => (
                     <li key={r.id} className="rounded-lg border bg-card p-4 shadow-soft">
@@ -138,6 +152,9 @@ function GuestsPage() {
                         <Link2 className="h-3.5 w-3.5" /> {g.privateLink}:
                         <code className="max-w-[12rem] truncate rounded bg-muted px-1.5 py-0.5">/rsvp/{r.token}</code>
                         <CopyBtn value={`${window.location.origin}/rsvp/${r.token}`} label={g.copy} />
+                        <a href={`https://wa.me/?text=${encodeURIComponent(t.guests.remindMsg.replace("{link}", `${window.location.origin}/rsvp/${r.token}`))}`} target="_blank" rel="noopener noreferrer" className="text-xs text-gold hover:underline">
+                          {g.remind}
+                        </a>
                       </p>
                       {r.attending === true && r.diet && <p className="mt-1 text-xs text-muted-foreground">{t.rsvp.diet}: {r.diet}</p>}
                     </li>

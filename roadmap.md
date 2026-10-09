@@ -1,8 +1,9 @@
 # Requested updates
-- [ ] Six-category professional directory with five sample profiles, galleries and quote/booking interaction.
-- [ ] Consistent 5% confirmed-booking commission note and updated Terms/Privacy in three languages.
-- [ ] Exact wedding and RSVP deadline details in three languages.
-- [ ] Verify navigation, filtering, gallery/dialog controls and translations.- [x] Digital guestbook with table QR, wishes and photo uploads (couple + guests).
+- [x] Professional directory (9 categories) with eight sample profiles, galleries and quote/booking interaction.
+- [x] Consistent 5% confirmed-booking commission note and updated Terms/Privacy in three languages.
+- [x] Exact wedding and RSVP deadline details in three languages.
+- [x] Verify navigation, filtering, gallery/dialog controls and translations.
+- [x] Digital guestbook with table QR, wishes and photo uploads (couple + guests).
 - [x] Double-sided invitation with RSVP QR + print-ready PDF (/invitation).
 - [x] Real guest list per couple, private per-guest secure links, delete-all-guest-data (/guests; wedding_guests + wedding_registry tables live).
 - [x] Gift registry card (IBAN/IRIS) with copy button on RSVP, shown only after guest confirms attendance — end-to-end tested with a real private link.
@@ -21,16 +22,16 @@
 - [x] Admin role for kalesmaonline@gmail.com too (applies on draft accept)
 
 ## Backlog (from latest full spec)
-- [ ] Seating chart + live door check-in list for venue staff
-- [ ] Catering & dietary report export (PDF/Excel)
-- [ ] Family RSVP (+1 & children) grouping
-- [ ] One-click RSVP reminder via Viber / WhatsApp / SMS
-- [ ] Day-of timeline (run of show)
-- [ ] DJ music wishlist + "Do NOT play" list
+- [x] Seating chart + live door check-in list for venue staff (/day; wedding_guests.table_no + checked_in)
+- [x] Catering & dietary report export (CSV, Excel-compatible) on /guests
+- [ ] Family RSVP (+1 & children) grouping — party size exists; child-level detail pending
+- [x] One-click RSVP reminder via WhatsApp share link per guest (SMS/Viber pending carrier setup)
+- [x] Day-of timeline (run of show) on /day (wedding_timeline)
+- [x] DJ music wishlist + "Do NOT play" list on /day (wedding_songs)
 - [ ] Vendor portal (portfolio, packages, offers); contacts unlock only after accepted offer
-- [ ] Vendor comparison side-by-side
+- [x] Vendor comparison side-by-side (favorites table on /planner)
 - [ ] Thank-you notes after the wedding
-- [ ] Hotels with discount code + shuttle schedule (editable per couple)
+- [ ] Hotels with discount code + shuttle schedule (editable per couple) — sample shown on RSVP
 - [x] Early-bird live badge on pricing (auto switch 0/149/299 after 50)
 - [x] Card payments: Standard/Premium one-time checkout, purchases recorded (live only counts toward first 50)
 - [x] SEO: sitemap.xml, robots.txt, H1s, localized image alt texts
