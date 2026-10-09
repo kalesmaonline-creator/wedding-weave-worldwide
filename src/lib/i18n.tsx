@@ -53,7 +53,7 @@ const en = {
       { name: "Premium", price: "149€", cta: "Go Premium", f: ["Unlimited guests", "Everything in Standard", "AI Photos", "Professional directory", "Priority support"] },
     ],
   },
-  footer: { terms: "Terms of Service", privacy: "Privacy" },
+  footer: { terms: "Terms of Service", privacy: "Privacy", refund: "Refund Policy" },
   guestbook: { eyebrow: "Digital Guestbook", title: "Leave your wishes", subtitle: "Scan the QR on your table, write a wish and share your photos with the couple.", name: "Your name", message: "Your wish", photo: "Add a photo (optional, up to 8MB)", send: "Send wish", sending: "Sending…", thanks: "Thank you! Your wish has been added.", empty: "Be the first to leave a wish.", nameReq: "Please enter your name and a wish.", tooBig: "The photo must be under 8MB.", failed: "Something went wrong. Please try again.", qr: "Table QR code", qrHint: "Print this and place it on the tables.", print: "Print QR", open: "Digital Guestbook", note: "Wishes and photos are visible to everyone with this link." },
   auth: {
     signIn: "Sign in", signUp: "Create account", email: "Email", password: "Password", name: "Full name",
@@ -71,20 +71,30 @@ const en = {
     demo: "Demo invitation", nameReq: "Please enter your name", change: "Change answer",
   },
   legal: {
-    termsTitle: "Terms of Service", privacyTitle: "Privacy Policy", updated: "Last updated: October 2026",
+    termsTitle: "Terms of Service", privacyTitle: "Privacy Policy", refundTitle: "Refund Policy", updated: "Last updated: October 2026",
     terms: [
+      "Kalesma is operated by Aggeliki Karbela (individual). Provider contact: kalesmaonline@gmail.com. These terms govern the use of the platform by couples, guests and professionals.",
       "Kalesma grants a personal right to use the platform for lawful event planning and management. Users must respect the rights and privacy of others.",
       "Professionals registering on the platform must provide accurate business and service information, keep their profiles up to date and have the permissions required to offer their services. Registration does not constitute endorsement by Kalesma.",
       "For every confirmed booking through the platform, a 5% service commission applies. A quote request alone is not a confirmed booking. The service, agreed amount and commission must be disclosed before confirmation.",
-      "Users are responsible for the wishes, photos and other content they upload. They must hold the necessary rights and permissions and must not upload unlawful, offensive or privacy-infringing content.",
+"Users are responsible for the wishes, photos and other content they upload. They must hold the necessary rights and permissions and must not upload unlawful, offensive or privacy-infringing content.",
+      "One-time package payments (Standard, VIP/Pro) are processed by our payment provider, which acts as merchant of record and handles VAT and receipts. The refund terms are set out in the Refund Policy.",
       "For questions about these terms, contact kalesmaonline@gmail.com."
+],
+    refund: [
+      "This refund policy applies to the one-time package purchases on the Kalesma platform (Standard and VIP/Pro), operated by Aggeliki Karbela (individual).",
+      "Payments are processed by our payment provider as merchant of record, which handles VAT and issues the receipts. The provider name shown on your receipt may therefore differ from Kalesma.",
+      "You may request a full refund within 14 days of purchase, provided you have not yet activated a paid feature of the package (invitation with guest list, RSVP links, guestbook, planning tools).",
+      "Once a paid feature has been activated or the associated event has taken place, the purchase is non-refundable, as the service has been fully provided.",
+      "Refund requests are sent to kalesmaonline@gmail.com with your purchase email and order reference. Approved refunds are returned to the original payment method within 14 business days.",
+      "The Free package costs nothing and involves no payment; these terms do not apply to it."
 ],
     privacy: [
       "RSVP responses, guest names, emails and wishes in the Guestbook are collected exclusively to manage the event.",
       "These data are not shared with third parties, sold or used for advertising or promotional purposes.",
       "Account information is used to provide access to the platform. Access to personal event data is restricted to the people authorized to manage that event.",
-      "Under the GDPR, you may request access, correction, export or deletion of your personal data by contacting kalesmaonline@gmail.com. Requests are handled in accordance with applicable law.",
-      "Only essential storage is used to maintain your sign-in and language preference."
+"Under the GDPR, you may request access, correction, export or deletion of your personal data by contacting kalesmaonline@gmail.com. Requests are handled in accordance with applicable law.",
+      "The data controller for the personal data processed through the platform is Aggeliki Karbela (individual). Only essential storage is used to maintain your sign-in and language preference."
 ],
   },
   admin: {
@@ -166,7 +176,7 @@ const el: Dict = {
       { name: "Premium", price: "149€", cta: "Επιλογή Premium", f: ["Απεριόριστοι καλεσμένοι", "Όλα του Standard", "AI Φωτογραφίες", "Κατάλογος επαγγελματιών", "Προτεραιότητα υποστήριξης"] },
     ],
   },
-  footer: { terms: "Όροι Χρήσης", privacy: "Απόρρητο" },
+  footer: { terms: "Όροι Χρήσης", privacy: "Απόρρητο", refund: "Πολιτική Επιστροφών" },
   guestbook: { eyebrow: "Ψηφιακό Βιβλίο Ευχών", title: "Αφήστε την ευχή σας", subtitle: "Σκανάρετε το QR στο τραπέζι σας, γράψτε μια ευχή και μοιραστείτε φωτογραφίες με το ζευγάρι.", name: "Το όνομά σας", message: "Η ευχή σας", photo: "Προσθέστε φωτογραφία (προαιρετικά, έως 8MB)", send: "Αποστολή ευχής", sending: "Αποστολή…", thanks: "Ευχαριστούμε! Η ευχή σας προστέθηκε.", empty: "Γίνετε οι πρώτοι που θα αφήσουν ευχή.", nameReq: "Συμπληρώστε όνομα και ευχή.", tooBig: "Η φωτογραφία πρέπει να είναι κάτω από 8MB.", failed: "Κάτι πήγε στραβά. Δοκιμάστε ξανά.", qr: "QR για τα τραπέζια", qrHint: "Εκτυπώστε το και τοποθετήστε το στα τραπέζια.", print: "Εκτύπωση QR", open: "Βιβλίο Ευχών", note: "Οι ευχές και οι φωτογραφίες είναι ορατές σε όσους έχουν τον σύνδεσμο." },
   auth: {
     signIn: "Σύνδεση", signUp: "Δημιουργία λογαριασμού", email: "Email", password: "Κωδικός", name: "Ονοματεπώνυμο",
@@ -184,20 +194,30 @@ const el: Dict = {
     demo: "Δοκιμαστική πρόσκληση", nameReq: "Εισάγετε το όνομά σας", change: "Αλλαγή απάντησης",
   },
   legal: {
-    termsTitle: "Όροι Χρήσης", privacyTitle: "Πολιτική Απορρήτου", updated: "Τελευταία ενημέρωση: Οκτώβριος 2026",
+    termsTitle: "Όροι Χρήσης", privacyTitle: "Πολιτική Απορρήτου", refundTitle: "Πολιτική Επιστροφών", updated: "Τελευταία ενημέρωση: Οκτώβριος 2026",
     terms: [
+      "Το Kalesma λειτουργεί από την Αγγελική Καρβέλα (ιδιώτης). Στοιχεία επικοινωνίας παρόχου: kalesmaonline@gmail.com. Οι παρόντες όροι διέπουν τη χρήση της πλατφόρμας από ζευγάρια, καλεσμένους και επαγγελματίες.",
       "Το Kalesma παρέχει προσωπικό δικαίωμα χρήσης της πλατφόρμας για νόμιμη οργάνωση και διαχείριση εκδηλώσεων. Οι χρήστες οφείλουν να σέβονται τα δικαιώματα και την ιδιωτικότητα των άλλων.",
       "Οι επαγγελματίες που εγγράφονται οφείλουν να παρέχουν ακριβή στοιχεία επιχείρησης και υπηρεσιών, να διατηρούν ενημερωμένο το προφίλ τους και να διαθέτουν τις απαραίτητες άδειες για τις υπηρεσίες τους. Η εγγραφή δεν αποτελεί εγγύηση ή έγκριση από το Kalesma.",
       "Για κάθε επιβεβαιωμένη κράτηση μέσω της πλατφόρμας, εφαρμόζεται προμήθεια υπηρεσίας 5%. Το αίτημα προσφοράς δεν αποτελεί από μόνο του επιβεβαιωμένη κράτηση. Η υπηρεσία, το συμφωνημένο ποσό και η προμήθεια γνωστοποιούνται πριν από την επιβεβαίωση.",
-      "Οι χρήστες είναι υπεύθυνοι για τις ευχές, τις φωτογραφίες και κάθε περιεχόμενο που ανεβάζουν. Πρέπει να διαθέτουν τα απαραίτητα δικαιώματα και άδειες και να μην αναρτούν παράνομο, προσβλητικό περιεχόμενο ή περιεχόμενο που παραβιάζει την ιδιωτικότητα.",
+"Οι χρήστες είναι υπεύθυνοι για τις ευχές, τις φωτογραφίες και κάθε περιεχόμενο που ανεβάζουν. Πρέπει να διαθέτουν τα απαραίτητα δικαιώματα και άδειες και να μην αναρτούν παράνομο, προσβλητικό περιεχόμενο ή περιεχόμενο που παραβιάζει την ιδιωτικότητα.",
+      "Οι εφάπαξ πληρωμές πακέτων (Standard, VIP/Pro) διεκπεραιώνονται από την υπηρεσία πληρωμών μας, η οποία λειτουργεί ως πωλητής (merchant of record) και αναλαμβάνει τον ΦΠΑ και τις αποδείξεις. Οι όροι επιστροφών περιγράφονται στην Πολιτική Επιστροφών.",
       "Για ερωτήσεις σχετικά με τους όρους, επικοινωνήστε στο kalesmaonline@gmail.com."
+],
+    refund: [
+      "Η παρούσα πολιτική επιστροφών ισχύει για τις εφάπαξ αγορές πακέτων της πλατφόρμας Kalesma (Standard και VIP/Pro), που λειτουργεί από την Αγγελική Καρβέλα (ιδιώτης).",
+      "Οι πληρωμές διεκπεραιώνονται από την υπηρεσία πληρωμών μας ως πωλητής (merchant of record), η οποία αναλαμβάνει τον ΦΠΑ και εκδίδει τις αποδείξεις. Γι' αυτό το όνομα που εμφανίζεται στην απόδειξή σας μπορεί να διαφέρει από το Kalesma.",
+      "Μπορείτε να ζητήσετε πλήρη επιστροφή μέσα σε 14 ημέρες από την αγορά, εφόσον δεν έχετε ενεργοποιήσει κανένα πληρωμένο χαρακτηριστικό του πακέτου (πρόσκληση με λίστα καλεσμένων, συνδέσμους RSVP, βιβλίο ευχών, εργαλεία οργάνωσης).",
+      "Αφού ενεργοποιηθεί πληρωμένο χαρακτηριστικό ή πραγματοποιηθεί η εκδήλωση, η αγορά δεν επιστρέφεται, καθώς η υπηρεσία έχει παρασχεθεί ολοκληρωμένα.",
+      "Τα αιτήματα επιστροφής στέλνονται στο kalesmaonline@gmail.com με το email αγοράς και τον κωδικό παραγγελίας. Οι εγκεκριμένες επιστροφές καταβάλλονται στον αρχικό τρόπο πληρωμής εντός 14 εργάσιμων ημερών.",
+      "Το πακέτο Free είναι δωρεάν και δεν περιλαμβάνει πληρωμή· οι όροι αυτοί δεν το αφορούν."
 ],
     privacy: [
       "Οι απαντήσεις RSVP, τα ονόματα προσκεκλημένων, τα emails και οι ευχές στο Βιβλίο Ευχών συλλέγονται αποκλειστικά για τη διαχείριση της εκδήλωσης.",
       "Τα δεδομένα αυτά δεν προωθούνται σε τρίτους, δεν πωλούνται και δεν χρησιμοποιούνται για διαφημιστικούς ή προωθητικούς σκοπούς.",
       "Τα στοιχεία λογαριασμού χρησιμοποιούνται για την πρόσβαση στην πλατφόρμα. Η πρόσβαση στα προσωπικά δεδομένα της εκδήλωσης περιορίζεται στα πρόσωπα που έχουν εξουσιοδότηση για τη διαχείρισή της.",
-      "Σύμφωνα με τον GDPR, μπορείτε να ζητήσετε πρόσβαση, διόρθωση, εξαγωγή ή διαγραφή των προσωπικών σας δεδομένων στο kalesmaonline@gmail.com. Τα αιτήματα εξετάζονται σύμφωνα με την ισχύουσα νομοθεσία.",
-      "Χρησιμοποιείται μόνο η απαραίτητη αποθήκευση για τη διατήρηση της σύνδεσης και της προτίμησης γλώσσας."
+"Σύμφωνα με τον GDPR, μπορείτε να ζητήσετε πρόσβαση, διόρθωση, εξαγωγή ή διαγραφή των προσωπικών σας δεδομένων στο kalesmaonline@gmail.com. Τα αιτήματα εξετάζονται σύμφωνα με την ισχύουσα νομοθεσία.",
+      "Υπεύθυνος επεξεργασίας των προσωπικών δεδομένων που επεξεργάζονται μέσω της πλατφόρμας είναι η Αγγελική Καρβέλα (ιδιώτης). Χρησιμοποιείται μόνο η απαραίτητη αποθήκευση για τη διατήρηση της σύνδεσης και της προτίμησης γλώσσας."
 ],
   },
   admin: {
@@ -278,7 +298,7 @@ const it: Dict = {
       { name: "Premium", price: "149€", cta: "Scegli Premium", f: ["Invitati illimitati", "Tutto del piano Standard", "Foto AI", "Elenco professionisti", "Supporto prioritario"] },
     ],
   },
-  footer: { terms: "Termini di Servizio", privacy: "Privacy" },
+  footer: { terms: "Termini di Servizio", privacy: "Privacy", refund: "Politica di Rimborso" },
   guestbook: { eyebrow: "Libro degli Auguri Digitale", title: "Lascia i tuoi auguri", subtitle: "Scansiona il QR sul tuo tavolo, scrivi un augurio e condividi le tue foto con gli sposi.", name: "Il tuo nome", message: "Il tuo augurio", photo: "Aggiungi una foto (facoltativa, max 8MB)", send: "Invia augurio", sending: "Invio…", thanks: "Grazie! Il tuo augurio è stato aggiunto.", empty: "Sii il primo a lasciare un augurio.", nameReq: "Inserisci nome e augurio.", tooBig: "La foto deve essere inferiore a 8MB.", failed: "Qualcosa è andato storto. Riprova.", qr: "QR per i tavoli", qrHint: "Stampalo e posizionalo sui tavoli.", print: "Stampa QR", open: "Libro degli Auguri", note: "Auguri e foto sono visibili a chiunque abbia questo link." },
   auth: {
     signIn: "Accedi", signUp: "Crea account", email: "Email", password: "Password", name: "Nome e cognome",
@@ -296,20 +316,30 @@ const it: Dict = {
     demo: "Invito dimostrativo", nameReq: "Inserisci il tuo nome", change: "Modifica risposta",
   },
   legal: {
-    termsTitle: "Termini di Servizio", privacyTitle: "Informativa sulla Privacy", updated: "Ultimo aggiornamento: ottobre 2026",
+    termsTitle: "Termini di Servizio", privacyTitle: "Informativa sulla Privacy", refundTitle: "Politica di Rimborso", updated: "Ultimo aggiornamento: ottobre 2026",
     terms: [
+      "Kalesma è gestita da Aggeliki Karbela (persona fisica). Contatti del fornitore: kalesmaonline@gmail.com. I presenti termini regolano l'uso della piattaforma da parte di coppie, ospiti e professionisti.",
       "Kalesma concede un diritto personale di utilizzo della piattaforma per organizzare e gestire eventi leciti. Gli utenti devono rispettare i diritti e la privacy altrui.",
       "I professionisti registrati devono fornire informazioni accurate sulla propria attività e sui servizi, mantenere aggiornato il profilo e possedere le autorizzazioni necessarie. La registrazione non costituisce una garanzia o approvazione da parte di Kalesma.",
       "Per ogni prenotazione confermata tramite la piattaforma si applica una commissione di servizio del 5%. Una richiesta di preventivo non è una prenotazione confermata. Il servizio, l'importo concordato e la commissione sono comunicati prima della conferma.",
-      "Gli utenti sono responsabili degli auguri, delle foto e degli altri contenuti caricati. Devono avere i diritti e i permessi necessari e non pubblicare contenuti illeciti, offensivi o che violino la privacy.",
+"Gli utenti sono responsabili degli auguri, delle foto e degli altri contenuti caricati. Devono avere i diritti e i permessi necessari e non pubblicare contenuti illeciti, offensivi o che violino la privacy.",
+      "I pagamenti una tantum dei pacchetti (Standard, VIP/Pro) sono elaborati dal nostro fornitore di pagamenti, che agisce come venditore (merchant of record) e gestisce l'IVA e le ricevute. Le condizioni di rimborso sono indicate nella Politica di Rimborso.",
       "Per domande sui termini, contatta kalesmaonline@gmail.com."
+],
+    refund: [
+      "La presente politica di rimborso si applica agli acquisti una tantum dei pacchetti della piattaforma Kalesma (Standard e VIP/Pro), gestita da Aggeliki Karbela (persona fisica).",
+      "I pagamenti sono elaborati dal nostro fornitore di pagamenti in qualità di venditore (merchant of record), che gestisce l'IVA e emette le ricevute. Per questo il nome indicato sulla ricevuta può differire da Kalesma.",
+      "Puoi richiedere un rimborso completo entro 14 giorni dall'acquisto, a condizione di non aver ancora attivato alcuna funzionalità a pagamento del pacchetto (invito con lista invitati, link RSVP, libro degli ospiti, strumenti di organizzazione).",
+      "Dopo l'attivazione di una funzionalità a pagamento o lo svolgimento dell'evento, l'acquisto non è rimborsabile, poiché il servizio è stato interamente fornito.",
+      "Le richieste di rimborso vanno inviate a kalesmaonline@gmail.com con l'email d'acquisto e il codice ordine. I rimborsi approvati vengono accreditati sul metodo di pagamento originale entro 14 giorni lavorativi.",
+      "Il pacchetto Free è gratuito e non prevede pagamenti; questi termini non lo riguardano."
 ],
     privacy: [
       "Le risposte RSVP, i nomi degli invitati, le email e gli auguri nel Libro degli Ospiti sono raccolti esclusivamente per gestire l'evento.",
       "Questi dati non sono condivisi con terzi, venduti o usati per pubblicità o promozioni.",
       "I dati dell'account consentono l'accesso alla piattaforma. L'accesso ai dati personali dell'evento è limitato alle persone autorizzate a gestirlo.",
-      "Ai sensi del GDPR, puoi richiedere accesso, rettifica, esportazione o cancellazione dei tuoi dati personali scrivendo a kalesmaonline@gmail.com. Le richieste sono gestite secondo la normativa vigente.",
-      "Utilizziamo solo la memorizzazione essenziale per mantenere l'accesso e la preferenza di lingua."
+"Ai sensi del GDPR, puoi richiedere accesso, rettifica, esportazione o cancellazione dei tuoi dati personali scrivendo a kalesmaonline@gmail.com. Le richieste sono gestite secondo la normativa vigente.",
+      "Il titolare del trattamento dei dati personali elaborati tramite la piattaforma è Aggeliki Karbela (persona fisica). Utilizziamo solo la memorizzazione essenziale per mantenere l'accesso e la preferenza di lingua."
 ],
   },
   admin: {
