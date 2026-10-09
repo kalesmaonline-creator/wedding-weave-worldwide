@@ -24,6 +24,7 @@ import { Route as AuthenticatedRequestsRouteImport } from './routes/_authenticat
 import { Route as AuthenticatedVendorApplyRouteImport } from './routes/_authenticated.vendor-apply'
 import { Route as GuestbookEventRouteImport } from './routes/guestbook.$event'
 import { Route as RsvpTokenRouteImport } from './routes/rsvp.$token'
+import { Route as ApiPublicGuestbookPhotoRouteImport } from './routes/api/public/guestbook-photo'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 
 const IndexRoute = IndexRouteImport.update({
@@ -101,6 +102,11 @@ const RsvpTokenRoute = RsvpTokenRouteImport.update({
   path: '/rsvp/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicGuestbookPhotoRoute = ApiPublicGuestbookPhotoRouteImport.update({
+  id: '/api/public/guestbook-photo',
+  path: '/api/public/guestbook-photo',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicPaymentsWebhookRoute =
   ApiPublicPaymentsWebhookRouteImport.update({
     id: '/api/public/payments/webhook',
@@ -123,6 +129,7 @@ export interface FileRoutesByFullPath {
   '/vendor-apply': typeof AuthenticatedVendorApplyRoute
   '/guestbook/$event': typeof GuestbookEventRoute
   '/rsvp/$token': typeof RsvpTokenRoute
+  '/api/public/guestbook-photo': typeof ApiPublicGuestbookPhotoRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesByTo {
@@ -140,6 +147,7 @@ export interface FileRoutesByTo {
   '/vendor-apply': typeof AuthenticatedVendorApplyRoute
   '/guestbook/$event': typeof GuestbookEventRoute
   '/rsvp/$token': typeof RsvpTokenRoute
+  '/api/public/guestbook-photo': typeof ApiPublicGuestbookPhotoRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesById {
@@ -159,6 +167,7 @@ export interface FileRoutesById {
   '/_authenticated/vendor-apply': typeof AuthenticatedVendorApplyRoute
   '/guestbook/$event': typeof GuestbookEventRoute
   '/rsvp/$token': typeof RsvpTokenRoute
+  '/api/public/guestbook-photo': typeof ApiPublicGuestbookPhotoRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRouteTypes {
@@ -178,6 +187,7 @@ export interface FileRouteTypes {
     | '/vendor-apply'
     | '/guestbook/$event'
     | '/rsvp/$token'
+    | '/api/public/guestbook-photo'
     | '/api/public/payments/webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -195,6 +205,7 @@ export interface FileRouteTypes {
     | '/vendor-apply'
     | '/guestbook/$event'
     | '/rsvp/$token'
+    | '/api/public/guestbook-photo'
     | '/api/public/payments/webhook'
   id:
     | '__root__'
@@ -213,6 +224,7 @@ export interface FileRouteTypes {
     | '/_authenticated/vendor-apply'
     | '/guestbook/$event'
     | '/rsvp/$token'
+    | '/api/public/guestbook-photo'
     | '/api/public/payments/webhook'
   fileRoutesById: FileRoutesById
 }
@@ -228,6 +240,7 @@ export interface RootRouteChildren {
   VendorsRoute: typeof VendorsRoute
   GuestbookEventRoute: typeof GuestbookEventRoute
   RsvpTokenRoute: typeof RsvpTokenRoute
+  ApiPublicGuestbookPhotoRoute: typeof ApiPublicGuestbookPhotoRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
 }
 
@@ -338,6 +351,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RsvpTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/guestbook-photo': {
+      id: '/api/public/guestbook-photo'
+      path: '/api/public/guestbook-photo'
+      fullPath: '/api/public/guestbook-photo'
+      preLoaderRoute: typeof ApiPublicGuestbookPhotoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/payments/webhook': {
       id: '/api/public/payments/webhook'
       path: '/api/public/payments/webhook'
@@ -377,6 +397,7 @@ const rootRouteChildren: RootRouteChildren = {
   VendorsRoute: VendorsRoute,
   GuestbookEventRoute: GuestbookEventRoute,
   RsvpTokenRoute: RsvpTokenRoute,
+  ApiPublicGuestbookPhotoRoute: ApiPublicGuestbookPhotoRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
 }
 export const routeTree = rootRouteImport
