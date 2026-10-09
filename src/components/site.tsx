@@ -111,7 +111,7 @@ function AccountMenu({ light = false }: { light?: boolean }) {
 }
 
 export function Header({ overlay = false }: { overlay?: boolean }) {
-  const { t } = useI18n();
+  const { t, lang, setLang } = useI18n();
   const { session } = useSession();
   const isAdmin = useIsAdmin(session?.user.id);
   const [open, setOpen] = useState(false);
@@ -149,14 +149,17 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
       </div>
 
       {open && (
-        <div id="kalesma-mobile-menu" className="border-t bg-card px-6 pb-6 pt-2 shadow-elegant md:hidden">
+        <div id="kalesma-mobile-menu" className="border-t bg-card px-6 pb-8 pt-4 shadow-elegant md:hidden">
           <nav className="flex flex-col" aria-label={t.nav.menu}>
+            <p className="px-3 pb-1 font-display text-xs uppercase tracking-[0.2em] text-muted-foreground">{t.footer.platform}</p>
             <Link to="/" hash="features" onClick={close} className={row}>{t.nav.features}</Link>
             <Link to="/" hash="pricing" onClick={close} className={row}>{t.nav.pricing}</Link>
             <Link to="/vendors" onClick={close} className={row}>{t.nav.professionals}</Link>
-            <span className="my-3 h-px bg-border" />
-            {session ? (
+
+            {session && (
               <>
+                <span className="my-3 h-px bg-border" />
+                <p className="px-3 pb-1 font-display text-xs uppercase tracking-[0.2em] text-muted-foreground">{t.auth.account}</p>
                 <Link to="/requests" onClick={close} className={row}>{t.nav.requests}</Link>
                 <Link to="/guests" onClick={close} className={row}>{t.nav.guests}</Link>
                 <Link to="/day" onClick={close} className={row}>{t.nav.day}</Link>
@@ -164,16 +167,41 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
                 <Link to="/planner" onClick={close} className={row}>{t.nav.aiPlanner}</Link>
                 <Link to="/vendor" onClick={close} className={row}>{t.nav.vendorPortal}</Link>
                 {isAdmin && <Link to="/admin" onClick={close} className={`${row} font-medium text-gold`}>{t.nav.admin}</Link>}
-                <Link to="/auth" onClick={close} className={row}>{t.auth.account}</Link>
               </>
-            ) : (
-              <Link to="/auth" onClick={close} className={row}>{t.nav.getStarted}</Link>
             )}
-            <span className="my-3 h-px bg-border" />
-            <Link to="/terms" onClick={close} className={row}>{t.footer.terms}</Link>
-            <Link to="/privacy" onClick={close} className={row}>{t.footer.privacy}</Link>
-            <Link to="/refund" onClick={close} className={row}>{t.footer.refund}</Link>
-            <a href="mailto:kalesmaonline@gmail.com" className={row}>{t.footer.contact}: kalesmaonline@gmail.com</a>
+
+            {!session && (
+              <Link
+                to="/auth"
+                onClick={close}
+                className="btn-gold mt-1 block rounded-md px-4 py-3 text-center text-sm font-semibold"
+              >
+                {t.nav.getStarted}
+              </Link>
+            )}
+
+            <span className="my-4 h-px bg-border" />
+            <div className="flex items-center justify-between px-3">
+              <p className="font-display text-xs uppercase tracking-[0.2em] text-muted-foreground">{t.footer.legal}</p>
+              <div className="flex items-center gap-1" role="group" aria-label={t.nav.language}>
+                {LANGS.map((l) => (
+                  <button
+                    key={l.code}
+                    type="button"
+                    onClick={() => setLang(l.code)}
+                    className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${l.code === lang ? "bg-gold/15 text-gold" : "text-muted-foreground hover:bg-muted"}`}
+                  >
+                    {l.short}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 px-3 text-sm text-muted-foreground">
+              <Link to="/terms" onClick={close} className="hover:text-foreground">{t.footer.terms}</Link>
+              <Link to="/privacy" onClick={close} className="hover:text-foreground">{t.footer.privacy}</Link>
+              <Link to="/refund" onClick={close} className="hover:text-foreground">{t.footer.refund}</Link>
+              <a href="mailto:kalesmaonline@gmail.com" className="hover:text-foreground">{t.footer.contact}</a>
+            </div>
           </nav>
         </div>
       )}
