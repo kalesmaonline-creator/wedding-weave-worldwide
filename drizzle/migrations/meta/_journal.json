@@ -29,6 +29,13 @@
       "when": 1791566048256,
       "tag": "0003_event_purchases_payments",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1791568597241,
+      "tag": "0004_tighten_guestbook_policies",
+      "breakpoints": true
     }
   ]
 }
