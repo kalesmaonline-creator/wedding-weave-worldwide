@@ -82,7 +82,36 @@ const en = {
       "Only essential storage is used to maintain your sign-in and language preference."
 ],
   },
+  admin: {
+    title: "Admin Panel",
+    sub: "Approve professionals, track the 5% commission and follow the first-50 counter.",
+    counterTitle: "First 50 couples", placesLeft: "places left", paidSignups: "paid sign-ups",
+    earlyActive: "Early-bird prices are active", regularActive: "Regular prices are active",
+    applicationsTitle: "Professional applications", applicationsNone: "No applications yet.",
+    approve: "Approve", reject: "Reject", pending: "Pending", approved: "Approved", rejected: "Rejected",
+    notePlaceholder: "Note for the professional (optional)",
+    ledgerTitle: "Confirmed bookings & 5% commission", ledgerNone: "No bookings recorded yet.",
+    couple: "Couple", professional: "Professional", category: "Category", date: "Date",
+    bookingValue: "Booking value", commission: "Commission 5%", status: "Status",
+    total: "Total", outstanding: "Commission outstanding", markedPaid: "Collected",
+    addBooking: "Record a confirmed booking", amount: "Amount (€)", note: "Note (optional)",
+    saveBooking: "Save booking",
+    paymentsTitle: "Payments", paymentsNone: "No payments recorded yet.", package: "Package",
+    savePayment: "Record payment", paymentsHint: "Card payments will fill this list automatically once payments are enabled.",
+    error: "Something went wrong. Please try again.", actions: "Actions",
+  },
+  vendorApply: {
+    title: "Join as a professional",
+    sub: "Tell us about your work. Every application is reviewed before it appears in the directory.",
+    business: "Business name", city: "City / area", description: "About your work",
+    phone: "Phone (not shown publicly)", email: "Email (not shown publicly)", website: "Website (optional)",
+    priceFrom: "Starting price (€)", submit: "Submit application", submitted: "Your application was sent for review.",
+    required: "Please complete the required fields (at least 20 characters about your work).",
+    privacy: "Contact details stay hidden until a booking is confirmed.",
+    statusTitle: "Your applications", statusNone: "You have not applied yet.",
+  },
   notFound: { title: "Page not found", body: "The page you're looking for doesn't exist or has been moved.", home: "Go home" },
+
 };
 export type Dict = typeof en;
 
@@ -161,7 +190,36 @@ const el: Dict = {
       "Χρησιμοποιείται μόνο η απαραίτητη αποθήκευση για τη διατήρηση της σύνδεσης και της προτίμησης γλώσσας."
 ],
   },
+  admin: {
+    title: "Admin Panel",
+    sub: "Εγκρίνετε επαγγελματίες, παρακολουθήστε την προμήθεια 5% και τον μετρητή των πρώτων 50.",
+    counterTitle: "Πρώτα 50 ζευγάρια", placesLeft: "θέσεις διαθέσιμες", paidSignups: "ολοκληρωμένες πληρωμές",
+    earlyActive: "Ισχύουν οι τιμές γνωριμίας", regularActive: "Ισχύουν οι κανονικές τιμές",
+    applicationsTitle: "Αιτήσεις επαγγελματιών", applicationsNone: "Δεν υπάρχουν αιτήσεις ακόμη.",
+    approve: "Έγκριση", reject: "Απόρριψη", pending: "Σε αναμονή", approved: "Εγκρίθηκε", rejected: "Απορρίφθηκε",
+    notePlaceholder: "Σημείωση για τον επαγγελματία (προαιρετικά)",
+    ledgerTitle: "Επιβεβαιωμένες κρατήσεις & προμήθεια 5%", ledgerNone: "Δεν έχουν καταχωρηθεί κρατήσεις.",
+    couple: "Ζευγάρι", professional: "Επαγγελματίας", category: "Κατηγορία", date: "Ημερομηνία",
+    bookingValue: "Αξία κράτησης", commission: "Προμήθεια 5%", status: "Κατάσταση",
+    total: "Σύνολο", outstanding: "Οφειλόμενη προμήθεια", markedPaid: "Εισπραχθείσα",
+    addBooking: "Καταγραφή επιβεβαιωμένης κράτησης", amount: "Ποσό (€)", note: "Σημείωση (προαιρετικά)",
+    saveBooking: "Αποθήκευση κράτησης",
+    paymentsTitle: "Πληρωμές", paymentsNone: "Δεν έχουν καταχωρηθεί πληρωμές.", package: "Πακέτο",
+    savePayment: "Καταγραφή πληρωμής", paymentsHint: "Οι πληρωμές με κάρτα θα συμπληρώνουν αυτή τη λίστα αυτόματα.",
+    error: "Κάτι πήγε στραβά. Δοκιμάστε ξανά.", actions: "Ενέργειες",
+  },
+  vendorApply: {
+    title: "Εγγραφή ως επαγγελματίας",
+    sub: "Περιγράψτε τη δουλειά σας. Κάθε αίτηση ελέγχεται πριν εμφανιστεί στον κατάλογο.",
+    business: "Επωνυμία", city: "Περιοχή", description: "Σχετικά με τη δουλειά σας",
+    phone: "Τηλέφωνο (δεν εμφανίζεται δημόσια)", email: "Email (δεν εμφανίζεται δημόσια)", website: "Ιστοσελίδα (προαιρετικά)",
+    priceFrom: "Αφετηρία τιμής (€)", submit: "Αποστολή αίτησης", submitted: "Η αίτησή σας στάλθηκε για έλεγχο.",
+    required: "Συμπληρώστε τα υποχρεωτικά πεδία (τουλάχιστον 20 χαρακτήρες για τη δουλειά σας).",
+    privacy: "Τα στοιχεία επικοινωνίας παραμένουν κρυφά έως την επιβεβαίωση της κράτησης.",
+    statusTitle: "Οι αιτήσεις σας", statusNone: "Δεν έχετε στείλει αίτηση ακόμη.",
+  },
   notFound: { title: "Η σελίδα δεν βρέθηκε", body: "Η σελίδα που αναζητάτε δεν υπάρχει ή έχει μετακινηθεί.", home: "Αρχική" },
+
 };
 
 const it: Dict = {
@@ -239,7 +297,36 @@ const it: Dict = {
       "Utilizziamo solo la memorizzazione essenziale per mantenere l'accesso e la preferenza di lingua."
 ],
   },
+  admin: {
+    title: "Admin Panel",
+    sub: "Approva i professionisti, segui la commissione del 5% e il contatore dei primi 50.",
+    counterTitle: "Primi 50 sposi", placesLeft: "posti disponibili", paidSignups: "pagamenti registrati",
+    earlyActive: "Sono attivi i prezzi di presentazione", regularActive: "Sono attivi i prezzi regolari",
+    applicationsTitle: "Candidature dei professionisti", applicationsNone: "Nessuna candidatura.",
+    approve: "Approva", reject: "Rifiuta", pending: "In attesa", approved: "Approvata", rejected: "Rifiutata",
+    notePlaceholder: "Nota per il professionista (facoltativa)",
+    ledgerTitle: "Prenotazioni confermate e commissione 5%", ledgerNone: "Nessuna prenotazione registrata.",
+    couple: "Coppia", professional: "Professionista", category: "Categoria", date: "Data",
+    bookingValue: "Valore prenotazione", commission: "Commissione 5%", status: "Stato",
+    total: "Totale", outstanding: "Commissione da riscuotere", markedPaid: "Incassata",
+    addBooking: "Registra una prenotazione confermata", amount: "Importo (€)", note: "Nota (facoltativa)",
+    saveBooking: "Salva prenotazione",
+    paymentsTitle: "Pagamenti", paymentsNone: "Nessun pagamento registrato.", package: "Pacchetto",
+    savePayment: "Registra pagamento", paymentsHint: "I pagamenti con carta compileranno questo elenco automaticamente.",
+    error: "Qualcosa è andato storto. Riprova.", actions: "Azioni",
+  },
+  vendorApply: {
+    title: "Iscriviti come professionista",
+    sub: "Descrivi il tuo lavoro. Ogni candidatura viene verificata prima di comparire nell'elenco.",
+    business: "Nome attività", city: "Città / zona", description: "Sul tuo lavoro",
+    phone: "Telefono (non visibile pubblicamente)", email: "Email (non visibile pubblicamente)", website: "Sito web (facoltativo)",
+    priceFrom: "Prezzo di partenza (€)", submit: "Invia candidatura", submitted: "La tua candidatura è stata inviata per la verifica.",
+    required: "Completa i campi obbligatori (almeno 20 caratteri sul tuo lavoro).",
+    privacy: "I contatti restano nascosti fino alla conferma di una prenotazione.",
+    statusTitle: "Le tue candidature", statusNone: "Non hai ancora inviato candidature.",
+  },
   notFound: { title: "Pagina non trovata", body: "La pagina che cerchi non esiste o è stata spostata.", home: "Vai alla home" },
+
 };
 
 export const dictionaries: Record<Lang, Dict> = { en, el, it };
