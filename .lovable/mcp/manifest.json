@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "sdk_version": "3.0.5",
+  "path": "/mcp",
+  "auth": {
+    "type": "oauth",
+    "issuer": "https://nqqrafkvqdzzhywfzkox.supabase.co/auth/v1",
+    "accepted_audiences": [
+      "authenticated"
+    ]
+  },
+  "mcp": {
+    "server": {
+      "name": "stable-foundations",
+      "version": "0.1.0",
+      "title": "Stable Foundations"
+    },
+    "tools": [
+      {
+        "name": "list_guests",
+        "title": "List wedding guests",
+        "description": "List the signed-in couple's wedding guests with RSVP status, party size, meal, diet and table.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "status": {
+              "description": "Filter by RSVP status (default all).",
+              "type": "string",
+              "enum": [
+                "all",
+                "attending",
+                "declined",
+                "pending"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_quote_requests",
+        "title": "List quote requests",
+        "description": "List the signed-in couple's quote requests to professionals and the replies received.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}
