@@ -14,7 +14,7 @@
 - [x] Admin Panel (/admin) + /vendor-apply: vendor approval, 5% commission ledger, first-50 counter — the database change applies when this draft is accepted.
 - [x] AI Planner & Favorites (/planner; favorites table applies on draft accept)
 - [x] Owner admin account invited; admin role applies on draft accept
-- [ ] Event types: christening, parties
+- [x] Event types: christening, parties
 - [x] Real quote requests: couple sends, admin replies, couple accepts (/requests; applies on draft accept)
 - [x] Accepted offer auto-creates booking with 5% commission
 - [x] Admin role for kalesmaonline@gmail.com too (applies on draft accept)

@@ -62,6 +62,18 @@ function Index() {
         </div>
       </section>
 
+      <section id="events" className="scroll-mt-8 bg-secondary px-6 py-24 md:px-12">
+        <SectionHead eyebrow={t.eventTypes.eyebrow} title={t.eventTypes.title} />
+        <div className="mx-auto mt-14 grid max-w-7xl gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {t.eventTypes.items.map((f, i) => (
+            <article key={i} className="card-elegant p-6">
+              <h3 className="font-display text-xl text-foreground">{f.t}</h3>
+              <p className="mt-2 text-sm text-muted-foreground">{f.d}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
       <section id="pricing" className="scroll-mt-8 bg-secondary px-6 py-24 md:px-12">
         <SectionHead eyebrow={t.pricing.eyebrow} title={t.pricing.title} />
         <div className="mt-6 flex justify-center">
