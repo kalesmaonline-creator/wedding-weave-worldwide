@@ -112,6 +112,9 @@ function AccountMenu({ light = false }: { light?: boolean }) {
 
 export function Header({ overlay = false }: { overlay?: boolean }) {
   const { t, lang, setLang } = useI18n();
+  const { session } = useSession();
+  const isAdmin = useIsAdmin(session?.user.id);
+  const [open, setOpen] = useState(false);
   const headRef = useRef<HTMLElement>(null);
   const close = () => setOpen(false);
   const href = useRouterState({ select: (s) => s.location.href });
