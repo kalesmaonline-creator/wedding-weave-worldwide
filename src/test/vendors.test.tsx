@@ -1,14 +1,21 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { VendorDirectory } from '@/components/VendorDirectory';
 import { I18nProvider, dictionaries, useI18n } from '@/lib/i18n';
 import { directoryCopy, sampleVendors } from '@/lib/vendors';
 
 afterEach(cleanup);
 
+const makeClient = () => new QueryClient({ defaultOptions: { queries: { retry: false } } });
+
 function Harness() {
   const { setLang } = useI18n();
   return <><button onClick={() => setLang('el')}>EL</button><button onClick={() => setLang('it')}>IT</button><VendorDirectory /></>;
+}
+
+function renderWithProviders(ui: React.ReactElement) {
+  return render(<QueryClientProvider client={makeClient()}>{ui}</QueryClientProvider>);
 }
 
 describe('Professional directory', () => {
@@ -28,7 +35,7 @@ describe('Professional directory', () => {
 
   it('filters all six categories and updates content in Greek and Italian', () => {
     localStorage.setItem('kalesma-lang', 'en');
-    render(<I18nProvider><Harness /></I18nProvider>);
+    renderWithProviders(<I18nProvider><Harness /></I18nProvider>);
     expect(screen.getAllByRole('article')).toHaveLength(8);
     dictionaries.en.vendors.cats.forEach((cat, i) => {
       fireEvent.click(screen.getByRole('button', { name: cat }));
@@ -45,7 +52,7 @@ describe('Professional directory', () => {
 
   it('opens galleries, advances images and validates a clearly labeled request preview', () => {
     localStorage.setItem('kalesma-lang', 'en');
-    render(<I18nProvider><VendorDirectory /></I18nProvider>);
+    renderWithProviders(<I18nProvider><VendorDirectory /></I18nProvider>);
     fireEvent.click(screen.getAllByRole('button', { name: 'Gallery' })[0]!);
     const dialog = within(screen.getByRole('dialog'));
     expect(dialog.getByText('1 / 3')).toBeInTheDocument();
