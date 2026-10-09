@@ -39,9 +39,9 @@ const en = {
   pricing: {
     eyebrow: "Simple pricing",
     title: "Packages for every wedding",
-    early: "Early Bird: Use code FIRST50 for 50% off",
+    early: "Early bird prices for the first 50 couples",
     popular: "Most popular",
-    note: "Prices after the first 50 users automatically increase to regular amounts (Standard €158, Premium €298).",
+    note: "Early-bird prices apply to the first 50 couples, then rise automatically to the regular amounts (Standard €149, Premium €299).",
     plans: [
       { name: "Free", price: "0€", cta: "Start Free", f: ["Up to 40 guests", "Guest list management", "Public RSVP page", "Google Maps integration"] },
       { name: "Standard", price: "79€", cta: "Choose Standard", f: ["Up to 150 guests", "Everything in Free", "Viber & SMS sending", "Seating planner", "PDF invitations"] },
@@ -82,7 +82,36 @@ const en = {
       "Only essential storage is used to maintain your sign-in and language preference."
 ],
   },
+  admin: {
+    title: "Admin Panel",
+    sub: "Approve professionals, track the 5% commission and follow the first-50 counter.",
+    counterTitle: "First 50 couples", placesLeft: "places left", paidSignups: "paid sign-ups",
+    earlyActive: "Early-bird prices are active", regularActive: "Regular prices are active",
+    applicationsTitle: "Professional applications", applicationsNone: "No applications yet.",
+    approve: "Approve", reject: "Reject", pending: "Pending", approved: "Approved", rejected: "Rejected",
+    notePlaceholder: "Note for the professional (optional)",
+    ledgerTitle: "Confirmed bookings & 5% commission", ledgerNone: "No bookings recorded yet.",
+    couple: "Couple", professional: "Professional", category: "Category", date: "Date",
+    bookingValue: "Booking value", commission: "Commission 5%", status: "Status",
+    total: "Total", outstanding: "Commission outstanding", markedPaid: "Collected",
+    addBooking: "Record a confirmed booking", amount: "Amount (€)", note: "Note (optional)",
+    saveBooking: "Save booking",
+    paymentsTitle: "Payments", paymentsNone: "No payments recorded yet.", package: "Package",
+    savePayment: "Record payment", paymentsHint: "Card payments will fill this list automatically once payments are enabled.",
+    error: "Something went wrong. Please try again.", actions: "Actions",
+  },
+  vendorApply: {
+    title: "Join as a professional",
+    sub: "Tell us about your work. Every application is reviewed before it appears in the directory.",
+    business: "Business name", city: "City / area", description: "About your work",
+    phone: "Phone (not shown publicly)", email: "Email (not shown publicly)", website: "Website (optional)",
+    priceFrom: "Starting price (€)", submit: "Submit application", submitted: "Your application was sent for review.",
+    required: "Please complete the required fields (at least 20 characters about your work).",
+    privacy: "Contact details stay hidden until a booking is confirmed.",
+    statusTitle: "Your applications", statusNone: "You have not applied yet.",
+  },
   notFound: { title: "Page not found", body: "The page you're looking for doesn't exist or has been moved.", home: "Go home" },
+
 };
 export type Dict = typeof en;
 
@@ -118,9 +147,9 @@ const el: Dict = {
   pricing: {
     eyebrow: "Απλές τιμές",
     title: "Πακέτα για κάθε γάμο",
-    early: "Early Bird: Χρησιμοποιήστε τον κωδικό FIRST50 για 50% έκπτωση",
+    early: "Τιμές γνωριμίας για τα πρώτα 50 ζευγάρια",
     popular: "Δημοφιλέστερο",
-    note: "Μετά τους πρώτους 50 χρήστες οι τιμές αυξάνονται αυτόματα στις κανονικές (Standard €158, Premium €298).",
+    note: "Οι τιμές γνωριμίας ισχύουν για τα πρώτα 50 ζευγάρια, στη συνέχεια ανεβαίνουν αυτόματα στις κανονικές τιμές (Standard €149, Premium €299).",
     plans: [
       { name: "Δωρεάν", price: "0€", cta: "Ξεκινήστε Δωρεάν", f: ["Έως 40 καλεσμένοι", "Διαχείριση λίστας καλεσμένων", "Δημόσια σελίδα RSVP", "Ενσωμάτωση Google Maps"] },
       { name: "Standard", price: "79€", cta: "Επιλογή Standard", f: ["Έως 150 καλεσμένοι", "Όλα του Δωρεάν", "Αποστολή Viber & SMS", "Πλάνο τραπεζιών", "Προσκλητήρια PDF"] },
@@ -161,7 +190,36 @@ const el: Dict = {
       "Χρησιμοποιείται μόνο η απαραίτητη αποθήκευση για τη διατήρηση της σύνδεσης και της προτίμησης γλώσσας."
 ],
   },
+  admin: {
+    title: "Admin Panel",
+    sub: "Εγκρίνετε επαγγελματίες, παρακολουθήστε την προμήθεια 5% και τον μετρητή των πρώτων 50.",
+    counterTitle: "Πρώτα 50 ζευγάρια", placesLeft: "θέσεις διαθέσιμες", paidSignups: "ολοκληρωμένες πληρωμές",
+    earlyActive: "Ισχύουν οι τιμές γνωριμίας", regularActive: "Ισχύουν οι κανονικές τιμές",
+    applicationsTitle: "Αιτήσεις επαγγελματιών", applicationsNone: "Δεν υπάρχουν αιτήσεις ακόμη.",
+    approve: "Έγκριση", reject: "Απόρριψη", pending: "Σε αναμονή", approved: "Εγκρίθηκε", rejected: "Απορρίφθηκε",
+    notePlaceholder: "Σημείωση για τον επαγγελματία (προαιρετικά)",
+    ledgerTitle: "Επιβεβαιωμένες κρατήσεις & προμήθεια 5%", ledgerNone: "Δεν έχουν καταχωρηθεί κρατήσεις.",
+    couple: "Ζευγάρι", professional: "Επαγγελματίας", category: "Κατηγορία", date: "Ημερομηνία",
+    bookingValue: "Αξία κράτησης", commission: "Προμήθεια 5%", status: "Κατάσταση",
+    total: "Σύνολο", outstanding: "Οφειλόμενη προμήθεια", markedPaid: "Εισπραχθείσα",
+    addBooking: "Καταγραφή επιβεβαιωμένης κράτησης", amount: "Ποσό (€)", note: "Σημείωση (προαιρετικά)",
+    saveBooking: "Αποθήκευση κράτησης",
+    paymentsTitle: "Πληρωμές", paymentsNone: "Δεν έχουν καταχωρηθεί πληρωμές.", package: "Πακέτο",
+    savePayment: "Καταγραφή πληρωμής", paymentsHint: "Οι πληρωμές με κάρτα θα συμπληρώνουν αυτή τη λίστα αυτόματα.",
+    error: "Κάτι πήγε στραβά. Δοκιμάστε ξανά.", actions: "Ενέργειες",
+  },
+  vendorApply: {
+    title: "Εγγραφή ως επαγγελματίας",
+    sub: "Περιγράψτε τη δουλειά σας. Κάθε αίτηση ελέγχεται πριν εμφανιστεί στον κατάλογο.",
+    business: "Επωνυμία", city: "Περιοχή", description: "Σχετικά με τη δουλειά σας",
+    phone: "Τηλέφωνο (δεν εμφανίζεται δημόσια)", email: "Email (δεν εμφανίζεται δημόσια)", website: "Ιστοσελίδα (προαιρετικά)",
+    priceFrom: "Αφετηρία τιμής (€)", submit: "Αποστολή αίτησης", submitted: "Η αίτησή σας στάλθηκε για έλεγχο.",
+    required: "Συμπληρώστε τα υποχρεωτικά πεδία (τουλάχιστον 20 χαρακτήρες για τη δουλειά σας).",
+    privacy: "Τα στοιχεία επικοινωνίας παραμένουν κρυφά έως την επιβεβαίωση της κράτησης.",
+    statusTitle: "Οι αιτήσεις σας", statusNone: "Δεν έχετε στείλει αίτηση ακόμη.",
+  },
   notFound: { title: "Η σελίδα δεν βρέθηκε", body: "Η σελίδα που αναζητάτε δεν υπάρχει ή έχει μετακινηθεί.", home: "Αρχική" },
+
 };
 
 const it: Dict = {
@@ -196,9 +254,9 @@ const it: Dict = {
   pricing: {
     eyebrow: "Prezzi semplici",
     title: "Pacchetti per ogni matrimonio",
-    early: "Early Bird: usa il codice FIRST50 per il 50% di sconto",
+    early: "Prezzi di presentazione per i primi 50 sposi",
     popular: "Il più scelto",
-    note: "Dopo i primi 50 utenti i prezzi aumentano automaticamente agli importi regolari (Standard €158, Premium €298).",
+    note: "I prezzi di presentazione valgono per i primi 50 sposi, poi salgono automaticamente agli importi regolari (Standard €149, Premium €299).",
     plans: [
       { name: "Gratis", price: "0€", cta: "Inizia Gratis", f: ["Fino a 40 invitati", "Gestione lista invitati", "Pagina RSVP pubblica", "Integrazione Google Maps"] },
       { name: "Standard", price: "79€", cta: "Scegli Standard", f: ["Fino a 150 invitati", "Tutto del piano Gratis", "Invio Viber & SMS", "Tableau dei tavoli", "Partecipazioni PDF"] },
@@ -239,7 +297,36 @@ const it: Dict = {
       "Utilizziamo solo la memorizzazione essenziale per mantenere l'accesso e la preferenza di lingua."
 ],
   },
+  admin: {
+    title: "Admin Panel",
+    sub: "Approva i professionisti, segui la commissione del 5% e il contatore dei primi 50.",
+    counterTitle: "Primi 50 sposi", placesLeft: "posti disponibili", paidSignups: "pagamenti registrati",
+    earlyActive: "Sono attivi i prezzi di presentazione", regularActive: "Sono attivi i prezzi regolari",
+    applicationsTitle: "Candidature dei professionisti", applicationsNone: "Nessuna candidatura.",
+    approve: "Approva", reject: "Rifiuta", pending: "In attesa", approved: "Approvata", rejected: "Rifiutata",
+    notePlaceholder: "Nota per il professionista (facoltativa)",
+    ledgerTitle: "Prenotazioni confermate e commissione 5%", ledgerNone: "Nessuna prenotazione registrata.",
+    couple: "Coppia", professional: "Professionista", category: "Categoria", date: "Data",
+    bookingValue: "Valore prenotazione", commission: "Commissione 5%", status: "Stato",
+    total: "Totale", outstanding: "Commissione da riscuotere", markedPaid: "Incassata",
+    addBooking: "Registra una prenotazione confermata", amount: "Importo (€)", note: "Nota (facoltativa)",
+    saveBooking: "Salva prenotazione",
+    paymentsTitle: "Pagamenti", paymentsNone: "Nessun pagamento registrato.", package: "Pacchetto",
+    savePayment: "Registra pagamento", paymentsHint: "I pagamenti con carta compileranno questo elenco automaticamente.",
+    error: "Qualcosa è andato storto. Riprova.", actions: "Azioni",
+  },
+  vendorApply: {
+    title: "Iscriviti come professionista",
+    sub: "Descrivi il tuo lavoro. Ogni candidatura viene verificata prima di comparire nell'elenco.",
+    business: "Nome attività", city: "Città / zona", description: "Sul tuo lavoro",
+    phone: "Telefono (non visibile pubblicamente)", email: "Email (non visibile pubblicamente)", website: "Sito web (facoltativo)",
+    priceFrom: "Prezzo di partenza (€)", submit: "Invia candidatura", submitted: "La tua candidatura è stata inviata per la verifica.",
+    required: "Completa i campi obbligatori (almeno 20 caratteri sul tuo lavoro).",
+    privacy: "I contatti restano nascosti fino alla conferma di una prenotazione.",
+    statusTitle: "Le tue candidature", statusNone: "Non hai ancora inviato candidature.",
+  },
   notFound: { title: "Pagina non trovata", body: "La pagina che cerchi non esiste o è stata spostata.", home: "Vai alla home" },
+
 };
 
 export const dictionaries: Record<Lang, Dict> = { en, el, it };
