@@ -6,6 +6,7 @@ import { Footer, Header, SectionHead } from "@/components/site";
 import { useI18n } from "@/lib/i18n";
 import { earlyBirdQueryOptions } from "@/lib/early-bird.functions";
 import { VendorDirectory } from "@/components/VendorDirectory";
+import { PlanButton } from "@/components/PlanButton";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -105,9 +106,12 @@ function Index() {
                     </li>
                   ))}
                 </ul>
-                <Link to="/auth" search={{ plan: ["free", "standard", "premium"][i] ?? "free" }} className={`mt-8 py-3 text-center ${featured ? "btn-gold" : "btn-outline-navy"}`}>
-                  {p.cta}
-                </Link>
+                <PlanButton
+                  plan={(["free", "standard", "premium"] as const)[i] ?? "free"}
+                  early={earlyBird.active}
+                  label={p.cta}
+                  className={`mt-8 py-3 text-center ${featured ? "btn-gold" : "btn-outline-navy"}`}
+                />
               </div>
             );
           })}

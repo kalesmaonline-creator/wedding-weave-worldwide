@@ -31,5 +31,5 @@
 - [ ] Thank-you notes after the wedding
 - [ ] Hotels with discount code + shuttle schedule (editable per couple)
 - [x] Early-bird live badge on pricing (auto switch 0/149/299 after 50)
-- [ ] Card payments — blocked: workspace plan upgrade needed
+- [x] Card payments: Standard/Premium one-time checkout, purchases recorded (live only counts toward first 50)
 - [x] SEO: sitemap.xml, robots.txt, H1s, localized image alt texts

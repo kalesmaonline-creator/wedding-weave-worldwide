@@ -15,3 +15,4 @@
 - Pages that belong to a signed-in account live under the shared authenticated route group so they all inherit one guard. Why: avoids a protected page being reachable while signed out.
 
 - Quote requests are routed to the Kalesma admin team, who reply on the professional's behalf; professionals never receive couple contact details before a confirmed booking. Why: protects the 5% commission (no disintermediation).
+- Paid plan purchases are recorded only by the verified payments webhook into event_purchases; only live purchases count toward the early-bird limit. Why: test checkouts must not consume real spots and clients cannot fake payments.
