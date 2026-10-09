@@ -1,6 +1,17 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+
+// The directory renders TanStack <Link>s inside dialogs; unit tests have no router
+// context, so stub the router bits the component uses.
+vi.mock('@tanstack/react-router', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@tanstack/react-router')>();
+  return {
+    ...actual,
+    Link: ({ children }: { children: React.ReactNode }) => <a>{children}</a>,
+    useNavigate: () => async () => undefined,
+  };
+});
 import { VendorDirectory } from '@/components/VendorDirectory';
 import { I18nProvider, dictionaries, useI18n } from '@/lib/i18n';
 import { directoryCopy, sampleVendors } from '@/lib/vendors';
