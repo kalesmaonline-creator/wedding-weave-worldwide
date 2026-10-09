@@ -3,6 +3,7 @@ import { Check, ChevronDown, Globe, Heart, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { LANGS, useI18n } from "@/lib/i18n";
 import { useIsAdmin, useSession } from "@/lib/auth";
+import { EVENT_PAGES, EVENT_SLUGS, EVENTS_LABEL } from "@/lib/event-pages";
 
 export function Logo({ light = false, tagline = true }: { light?: boolean; tagline?: boolean }) {
   const { t } = useI18n();
@@ -111,6 +112,34 @@ function AccountMenu({ light = false }: { light?: boolean }) {
   );
 }
 
+function EventsMenu({ className }: { className: string }) {
+  const { lang } = useI18n();
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const href = useRouterState({ select: (s) => s.location.href });
+  useEffect(() => {
+    if (!open) return;
+    const h = (e: MouseEvent) => { if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false); };
+    document.addEventListener("mousedown", h);
+    return () => document.removeEventListener("mousedown", h);
+  }, [open]);
+  useEffect(() => { setOpen(false); }, [href]);
+  return (
+    <div ref={ref} className="relative hidden md:block">
+      <button type="button" aria-expanded={open} aria-haspopup="menu" onClick={() => setOpen((o) => !o)} className={`flex items-center gap-1 text-sm ${className}`}>
+        {EVENTS_LABEL[lang]} <ChevronDown className="h-3.5 w-3.5" />
+      </button>
+      {open && (
+        <ul role="menu" className="absolute left-0 top-full z-50 mt-2 min-w-48 rounded-md border bg-card p-1 shadow-elegant">
+          {EVENT_SLUGS.map((s) => (
+            <li key={s}><Link role="menuitem" to="/events/$type" params={{ type: s }} className="block rounded px-3 py-2 text-sm text-foreground hover:bg-muted">{EVENT_PAGES[s].title[lang]}</Link></li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 export function Header({ overlay = false }: { overlay?: boolean }) {
   const { t, lang, setLang } = useI18n();
   const { session } = useSession();
@@ -130,9 +159,10 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-6 py-5 md:px-12">
         <Logo light={overlay} />
         <nav className="flex items-center gap-1 md:gap-4" aria-label={t.nav.menu}>
-          <Link to="/" hash="features" className={`hidden text-sm md:block ${subtle}`}>{t.nav.features}</Link>
+          <EventsMenu className={subtle} />
           <Link to="/" hash="pricing" className={`hidden text-sm md:block ${subtle}`}>{t.nav.pricing}</Link>
           <Link to="/vendors" className={`hidden text-sm md:block ${subtle}`}>{t.nav.professionals}</Link>
+          {isAdmin && <Link to="/admin" className="hidden text-sm font-medium text-gold md:block">{t.nav.admin}</Link>}
           <AccountMenu light={overlay} />
           <LanguageSwitcher light={overlay} />
           <Link to="/auth" className="btn-gold px-4 py-2.5 text-sm">{session ? t.auth.account : t.nav.getStarted}</Link>
@@ -152,6 +182,12 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
       {open && (
         <div id="kalesma-mobile-menu" className="border-t bg-card px-6 pb-8 pt-4 shadow-elegant md:hidden">
           <nav className="flex flex-col" aria-label={t.nav.menu}>
+            {isAdmin && <Link to="/admin" onClick={close} className="btn-gold mb-3 block rounded-md px-4 py-3 text-center text-sm font-semibold">{t.nav.admin}</Link>}
+            <p className="px-3 pb-1 font-display text-xs uppercase tracking-[0.2em] text-muted-foreground">{EVENTS_LABEL[lang]}</p>
+            {EVENT_SLUGS.map((s) => (
+              <Link key={s} to="/events/$type" params={{ type: s }} onClick={close} className={row}>{EVENT_PAGES[s].title[lang]}</Link>
+            ))}
+            <span className="my-3 h-px bg-border" />
             <p className="px-3 pb-1 font-display text-xs uppercase tracking-[0.2em] text-muted-foreground">{t.footer.platform}</p>
             <Link to="/" hash="features" onClick={close} className={row}>{t.nav.features}</Link>
             <Link to="/" hash="pricing" onClick={close} className={row}>{t.nav.pricing}</Link>
