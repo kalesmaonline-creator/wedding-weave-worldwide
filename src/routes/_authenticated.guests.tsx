@@ -184,7 +184,7 @@ function GuestsPage() {
             </label>
           </div>
           {err && <p className="mt-2 text-sm text-destructive">{err}</p>}
-          <button type="submit" className="btn-gold mt-4 px-6 py-2.5 text-sm">{g.add}</button>
+          <button type="submit" disabled={atCap} className="btn-gold mt-4 px-6 py-2.5 text-sm disabled:opacity-50">{g.add}</button>
         </form>
 
         <div className="mt-8">
