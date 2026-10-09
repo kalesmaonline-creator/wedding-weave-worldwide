@@ -11,3 +11,6 @@
 
 - Keep the sample vendor catalog and its localized copy in a browser-safe shared module; the public directory and home preview reuse it to avoid divergent data.
 - Sample professional interactions must explicitly remain previews, never claim delivery or confirmed bookings; real requests require a separately implemented persistence and recipient workflow.
+- Privileges live only in a dedicated roles table verified by server-side security-definer helpers — never in user-editable profile fields or browser storage. Why: prevents privilege escalation from the client.
+- Pages that belong to a signed-in account live under the shared authenticated route group so they all inherit one guard. Why: avoids a protected page being reachable while signed out.
+
