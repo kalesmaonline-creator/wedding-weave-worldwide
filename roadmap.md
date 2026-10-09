@@ -24,14 +24,14 @@
 ## Backlog (from latest full spec)
 - [x] Seating chart + live door check-in list for venue staff (/day; wedding_guests.table_no + checked_in)
 - [x] Catering & dietary report export (CSV, Excel-compatible) on /guests
-- [ ] Family RSVP (+1 & children) grouping — party size exists; child-level detail pending
+- [x] Family RSVP (+1 & children) grouping — companions per guest on RSVP, guest list and CSV
 - [x] One-click RSVP reminder via WhatsApp share link per guest (SMS/Viber pending carrier setup)
 - [x] Day-of timeline (run of show) on /day (wedding_timeline)
 - [x] DJ music wishlist + "Do NOT play" list on /day (wedding_songs)
-- [ ] Vendor portal (portfolio, packages, offers); contacts unlock only after accepted offer
+- [x] Vendor portal (profile, packages, portfolio, inquiries); couple contacts stay hidden until a confirmed booking
 - [x] Vendor comparison side-by-side (favorites table on /planner)
-- [ ] Thank-you notes after the wedding
-- [ ] Hotels with discount code + shuttle schedule (editable per couple) — sample shown on RSVP
+- [x] Thank-you notes after the wedding (mark as thanked + copy message per guest)
+- [x] Hotels with discount code + shuttle schedule (editable per couple, shown on guests' RSVP page)
 - [x] Early-bird live badge on pricing (auto switch 0/149/299 after 50)
 - [x] Card payments: Standard/Premium one-time checkout, purchases recorded (live only counts toward first 50)
 - [x] SEO: sitemap.xml, robots.txt, H1s, localized image alt texts
