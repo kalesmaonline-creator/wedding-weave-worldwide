@@ -64,7 +64,7 @@ export const answerQuoteRequest = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
-/** Couple accepts or declines an answered offer. Runs as admin-free update via a narrow check. */
+/** Couple accepts/declines an answered offer; ownership is verified before the privileged update. */
 export const respondToOffer = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((v: { id: string; accept: boolean }) => {
@@ -72,11 +72,33 @@ export const respondToOffer = createServerFn({ method: "POST" })
     return v;
   })
   .handler(async ({ data, context }) => {
-    const { data: row, error } = await qr(context.supabase).select("id,user_id,status").eq("id", data.id).maybeSingle();
-    if (error || !row || row.user_id !== context.userId || row.status !== "answered") throw new Error("Not allowed");
+    const { data: row, error } = await qr(context.supabase).select("*").eq("id", data.id).maybeSingle();
+    const req = row as QuoteRow | null;
+    if (error || !req || req.user_id !== context.userId || req.status !== "answered") throw new Error("Not allowed");
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error: upd } = await qr(supabaseAdmin as unknown as SupabaseClient)
-      .update({ status: data.accept ? "accepted" : "declined" }).eq("id", data.id).eq("user_id", context.userId);
+    const admin = supabaseAdmin as unknown as SupabaseClient;
+    const { error: upd } = await qr(admin)
+      .update({ status: data.accept ? "accepted" : "declined" }).eq("id", data.id).eq("user_id", context.userId).eq("status", "answered");
     if (upd) throw new Error(upd.message);
+    // Accepted offer → automatic booking in the 5% commission ledger.
+    if (data.accept && req.offer_amount !== null && req.event_date) {
+      const [{ sampleVendors }, { dictionaries }] = await Promise.all([import("@/lib/vendors"), import("@/lib/i18n")]);
+      const vendor = sampleVendors.find((v) => v.id === req.vendor_id);
+      const category = vendor ? vendor.categories.map((n) => dictionaries.el.vendors.cats[n]).join(" / ") : "—";
+      const { data: profile } = await admin.from("profiles").select("full_name,email").eq("id", context.userId).maybeSingle();
+      const p = profile as { full_name: string | null; email: string | null } | null;
+      const { error: bookErr } = await (admin as unknown as { from: (t: "bookings") => any }).from("bookings").insert({
+        couple_user_id: context.userId,
+        couple_label: p?.full_name || p?.email || "Couple",
+        vendor_name: req.vendor_name,
+        category,
+        event_date: req.event_date,
+        gross_amount: Number(req.offer_amount),
+        status: "confirmed",
+        note: `Auto from quote request ${req.id}`,
+        created_by: context.userId,
+      });
+      if (bookErr) throw new Error(bookErr.message);
+    }
     return { ok: true };
   });

@@ -16,3 +16,4 @@
 - [x] Owner admin account invited; admin role applies on draft accept
 - [ ] Event types: christening, parties
 - [x] Real quote requests: couple sends, admin replies, couple accepts (/requests; applies on draft accept)
+- [x] Accepted offer auto-creates booking with 5% commission
