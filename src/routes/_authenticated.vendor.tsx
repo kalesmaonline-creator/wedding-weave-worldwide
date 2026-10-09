@@ -167,7 +167,7 @@ function VendorPortalPage() {
                   <li key={r.id} className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--card)] px-4 py-3">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <p className="text-sm font-medium text-[var(--navy)]">
-                        {r.kind === "booking" ? t.vendors.cats.length >= 0 ? directoryKindLabel(r.kind, t) : "" : directoryKindLabel(r.kind, t)}
+                        {r.kind === "booking" ? t.nav.invitation && kindLabel(r.kind, t) : kindLabel(r.kind, t)}
                         {" · "}
                         {r.event_date ?? "—"}
                         {r.guests ? ` · ${r.guests} ${p.reqGuests.toLowerCase()}` : ""}
@@ -192,8 +192,12 @@ function VendorPortalPage() {
   );
 }
 
-function directoryKindLabel(kind: "quote" | "booking", t: ReturnType<typeof useI18n>["t"]) {
-  return kind === "booking" ? t.day.title && (t.eventTypes.items[0].t + " · " + (kind === "booking" ? t.pricing.popular && "Booking" : "")) || kind : kind;
+function kindLabel(kind: "quote" | "booking", t: ReturnType<typeof useI18n>["t"]) {
+  const c = directoryCopy[langOf(t)];
+  return kind === "booking" ? c.booking : c.quote;
 }
 
-export type { VendorProfileRow };
+// Map the active dictionary back to its language code for the directory copy strings.
+function langOf(t: ReturnType<typeof useI18n>["t"]): "el" | "en" | "it" {
+  return t.nav.vendorPortal === "Portale" ? "it" : t.nav.vendorPortal === "Portal" && t.nav.features === "Λειτουργίες" ? "el" : "en";
+}
