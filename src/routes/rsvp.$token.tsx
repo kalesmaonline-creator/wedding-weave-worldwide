@@ -75,9 +75,11 @@ function RsvpPage() {
   const [name, setName] = useState("");
   const [guests, setGuests] = useState(1);
   const [diet, setDiet] = useState("");
+  const [companions, setCompanions] = useState("");
   const [err, setErr] = useState("");
   const [sent, setSent] = useState(false);
   const [registry, setRegistry] = useState<Registry>(null);
+  const [logistics, setLogistics] = useState<Logistics>(null);
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
@@ -157,6 +159,9 @@ function RsvpPage() {
           {sent ? (
             <div className="text-center">
               <p className="font-display text-2xl text-foreground">{attend ? t.rsvp.thanksYes : t.rsvp.thanksNo}</p>
+              {attend && companions.trim() && (
+                <p className="mt-3 whitespace-pre-line text-sm text-muted-foreground">{t.guests.companions}: {companions}</p>
+              )}
               {attend && <AddToCalendar />}
               {attend && <RegistryCard registry={registry} />}
               <button type="button" onClick={() => setSent(false)} className="btn-outline-navy mt-6 px-6 py-2 text-sm">{t.rsvp.change}</button>
@@ -185,6 +190,10 @@ function RsvpPage() {
                         <span className="text-sm text-foreground">{t.rsvp.diet}</span>
                         <input value={diet} maxLength={200} onChange={(e) => setDiet(e.target.value)} className="input-elegant mt-1" />
                       </label>
+                      <label className="block">
+                        <span className="text-sm text-foreground">{t.rsvp.companions}</span>
+                        <textarea value={companions} maxLength={600} rows={3} placeholder={t.rsvp.companionsPh} onChange={(e) => setCompanions(e.target.value)} className="input-elegant mt-1" />
+                      </label>
                     </>
                   )}
                   <button type="submit" disabled={busy} className="btn-gold w-full py-3 disabled:opacity-60">{t.rsvp.send}</button>
@@ -193,7 +202,7 @@ function RsvpPage() {
             </form>
           )}
         </div>
-        <GuestInfo />
+        <GuestInfo logistics={logistics} />
       </div>
     </PageShell>
   );

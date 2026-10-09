@@ -56,10 +56,14 @@ export function AddToCalendar() {
   );
 }
 
-export function GuestInfo() {
-  const { lang } = useI18n();
+export function GuestInfo({ logistics }: { logistics?: { hotels: string | null; shuttle: string | null; discount_code: string | null } | null }) {
+  const { lang, t } = useI18n();
   const c = eventCopy[lang];
   const [open, setOpen] = useState<number | null>(null);
+  const hotels = (logistics?.hotels ?? "").trim();
+  const shuttle = (logistics?.shuttle ?? "").trim();
+  const discount = (logistics?.discount_code ?? "").trim();
+  const custom = Boolean(hotels || shuttle);
   return (
     <div className="mt-8 space-y-4 text-left">
       <section className="card-elegant p-5">
@@ -71,9 +75,23 @@ export function GuestInfo() {
       </section>
       <section className="card-elegant p-5">
         <h2 className="font-display text-xl text-foreground">{c.travelTitle}</h2>
-        <p className="mt-2 text-sm text-muted-foreground">{c.travelText}</p>
-        <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-foreground">{c.hotels.map((h) => <li key={h}>{h}</li>)}</ul>
-        <p className="mt-3 text-sm text-foreground">{c.shuttle}</p>
+        {custom ? (
+          <>
+            {hotels && (
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-foreground">{hotels.split("\n").filter(Boolean).map((h) => <li key={h}>{h}</li>)}</ul>
+            )}
+            {shuttle && <p className="mt-3 text-sm text-foreground">{shuttle}</p>}
+            {discount && (
+              <p className="mt-3 text-sm text-foreground">{t.guests.discount}: <span className="font-medium text-gold">{discount}</span></p>
+            )}
+          </>
+        ) : (
+          <>
+            <p className="mt-2 text-sm text-muted-foreground">{c.travelText}</p>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-foreground">{c.hotels.map((h) => <li key={h}>{h}</li>)}</ul>
+            <p className="mt-3 text-sm text-foreground">{c.shuttle}</p>
+          </>
+        )}
       </section>
       <section className="card-elegant p-5">
         <h2 className="font-display text-xl text-foreground">{c.faqTitle}</h2>
@@ -88,7 +106,7 @@ export function GuestInfo() {
           ))}
         </div>
       </section>
-      <p className="text-center text-xs text-muted-foreground">{c.sampleNote}</p>
+      {!custom && <p className="text-center text-xs text-muted-foreground">{c.sampleNote}</p>}
     </div>
   );
 }
