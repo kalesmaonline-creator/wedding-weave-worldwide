@@ -4,7 +4,9 @@ import { useServerFn } from "@tanstack/react-start";
 import { Check, Copy, Link2, Trash2 } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 import { PageShell } from "@/components/site";
-import { addGuest, deleteAllGuests, deleteGuest, getRegistry, listGuests, saveRegistry } from "@/lib/guests.functions";
+import {
+  addGuest, deleteAllGuests, deleteGuest, getLogistics, getRegistry, listGuests, saveLogistics, saveRegistry, setThanked,
+} from "@/lib/guests.functions";
 import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/_authenticated/guests")({
@@ -39,10 +41,14 @@ function GuestsPage() {
   const delAllFn = useServerFn(deleteAllGuests);
   const getRegFn = useServerFn(getRegistry);
   const saveRegFn = useServerFn(saveRegistry);
+  const getLogFn = useServerFn(getLogistics);
+  const saveLogFn = useServerFn(saveLogistics);
+  const thankedFn = useServerFn(setThanked);
   const qc = useQueryClient();
 
   const q = useQuery({ queryKey: ["guests", "mine"], queryFn: () => listFn(), retry: false });
   const rq = useQuery({ queryKey: ["registry", "mine"], queryFn: () => getRegFn(), retry: false });
+  const lq = useQuery({ queryKey: ["logistics", "mine"], queryFn: () => getLogFn(), retry: false });
 
   const [name, setName] = useState("");
   const [party, setParty] = useState(1);
@@ -53,6 +59,11 @@ function GuestsPage() {
   const [note, setNote] = useState("");
   const [regSaved, setRegSaved] = useState(false);
 
+  const [hotels, setHotels] = useState("");
+  const [shuttle, setShuttle] = useState("");
+  const [discount, setDiscount] = useState("");
+  const [logSaved, setLogSaved] = useState(false);
+
   useEffect(() => {
     if (!rq.data) return;
     setIban(rq.data.iban ?? "");
@@ -60,9 +71,17 @@ function GuestsPage() {
     setNote(rq.data.note ?? "");
   }, [rq.data]);
 
+  useEffect(() => {
+    if (!lq.data) return;
+    setHotels(lq.data.hotels ?? "");
+    setShuttle(lq.data.shuttle ?? "");
+    setDiscount(lq.data.discount_code ?? "");
+  }, [lq.data]);
+
   const invalidate = () => {
     qc.invalidateQueries({ queryKey: ["guests"] });
     qc.invalidateQueries({ queryKey: ["registry"] });
+    qc.invalidateQueries({ queryKey: ["logistics"] });
   };
 
   const add = async (e: FormEvent) => {
@@ -86,14 +105,37 @@ function GuestsPage() {
     } catch { setErr(g.err); }
   };
 
+  const saveLog = async () => {
+    setLogSaved(false);
+    try {
+      await saveLogFn({ data: { hotels, shuttle, discount } });
+      setLogSaved(true);
+      invalidate();
+      setTimeout(() => setLogSaved(false), 2000);
+    } catch { setErr(g.err); }
+  };
+
+  const thanks = useMutation({
+    mutationFn: (v: { id: string; thanked: boolean }) => thankedFn({ data: v }),
+    onSuccess: invalidate,
+  });
+
+  const copyThanks = (guestName: string) => {
+    const msg = g.thanksTemplate.replace("{name}", guestName);
+    try { navigator.clipboard.writeText(msg); } catch { /* ignore */ }
+  };
+
   const guestRows = q.data ?? [];
   const confirmed = guestRows.filter((r) => r.attending === true);
   const people = confirmed.reduce((sum, r) => sum + r.party_size, 0);
 
   const exportCsv = () => {
     const esc = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-    const head = ["name", "people", "attending", "diet", "meal", "table"].join(",");
-    const lines = guestRows.map((r) => [r.name, r.party_size, r.attending === true ? "yes" : r.attending === false ? "no" : "awaiting", r.diet ?? "", r.meal ?? "", r.table_no ?? ""].map(esc).join(","));
+    const head = ["name", "people", "attending", "companions", "diet", "meal", "table", "thanked"].join(",");
+    const lines = guestRows.map((r) => [
+      r.name, r.party_size, r.attending === true ? "yes" : r.attending === false ? "no" : "awaiting",
+      (r.companions ?? "").replace(/\r?\n/g, " | "), r.diet ?? "", r.meal ?? "", r.table_no ?? "", r.thanked ? "yes" : "no",
+    ].map(esc).join(","));
     const csv = "\uFEFF" + head + "\n" + lines.join("\n");
     const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
     const a = document.createElement("a");
@@ -140,7 +182,7 @@ function GuestsPage() {
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <p className="font-medium text-foreground">{r.name} <span className="text-sm text-muted-foreground">· {r.party_size} {g.people.toLowerCase()}</span></p>
                         <div className="flex items-center gap-3">
-                          <span className={`rounded-full border px-3 py-1 text-xs ${r.attending === true ? "border-gold text-gold" : r.attending === false ? "text-muted-foreground" : "text-muted-foreground"}`}>
+                          <span className={`rounded-full border px-3 py-1 text-xs ${r.attending === true ? "border-gold text-gold" : "text-muted-foreground"}`}>
                             {r.attending === true ? g.stYes : r.attending === false ? g.stNo : g.stWaiting}
                           </span>
                           <button type="button" aria-label={g.delete} onClick={async () => { await delFn({ data: { id: r.id } }); invalidate(); }} className="text-muted-foreground hover:text-destructive">
@@ -148,15 +190,26 @@ function GuestsPage() {
                           </button>
                         </div>
                       </div>
-                      <p className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
+                      {r.companions && (
+                        <p className="mt-2 whitespace-pre-line text-xs text-muted-foreground">{g.companions}: {r.companions}</p>
+                      )}
+                      <p className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                         <Link2 className="h-3.5 w-3.5" /> {g.privateLink}:
                         <code className="max-w-[12rem] truncate rounded bg-muted px-1.5 py-0.5">/rsvp/{r.token}</code>
                         <CopyBtn value={`${window.location.origin}/rsvp/${r.token}`} label={g.copy} />
-                        <a href={`https://wa.me/?text=${encodeURIComponent(t.guests.remindMsg.replace("{link}", `${window.location.origin}/rsvp/${r.token}`))}`} target="_blank" rel="noopener noreferrer" className="text-xs text-gold hover:underline">
+                        <a href={`https://wa.me/?text=${encodeURIComponent(t.guests.remindMsg.replace("{link}", `${window.location.origin}/rsvp/${r.token}`))}`} target="_blank" rel="noopener noreferrer" className="text-gold hover:underline">
                           {g.remind}
                         </a>
                       </p>
                       {r.attending === true && r.diet && <p className="mt-1 text-xs text-muted-foreground">{t.rsvp.diet}: {r.diet}</p>}
+                      {r.attending === true && (
+                        <p className="mt-2 flex flex-wrap items-center gap-3 text-xs">
+                          <button type="button" onClick={() => thanks.mutate({ id: r.id, thanked: !r.thanked })} className={r.thanked ? "font-medium text-gold" : "text-muted-foreground underline hover:text-gold"}>
+                            {r.thanked ? g.thanked : g.thanksMark}
+                          </button>
+                          <CopyBtn value={g.thanksTemplate.replace("{name}", r.name)} label={g.thanksCopy} />
+                        </p>
+                      )}
                     </li>
                   ))}
                 </ul>
@@ -188,6 +241,24 @@ function GuestsPage() {
           <p className="mt-4 text-xs text-muted-foreground">
             <Link to="/invitation" className="text-gold hover:underline">{t.nav.invitation} →</Link>
           </p>
+        </div>
+
+        <div className="card-elegant mt-8 p-6">
+          <h2 className="font-display text-xl text-foreground">{g.logisticsTitle}</h2>
+          <p className="mt-1 text-sm text-muted-foreground">{g.logisticsSub}</p>
+          <label className="mt-4 block">
+            <span className="text-sm text-foreground">{g.hotels}</span>
+            <textarea value={hotels} rows={3} maxLength={1000} placeholder={g.hotelsPh} onChange={(e) => setHotels(e.target.value)} className="input-elegant mt-1" />
+          </label>
+          <label className="mt-3 block">
+            <span className="text-sm text-foreground">{g.shuttle}</span>
+            <textarea value={shuttle} rows={2} maxLength={500} placeholder={g.shuttlePh} onChange={(e) => setShuttle(e.target.value)} className="input-elegant mt-1" />
+          </label>
+          <label className="mt-3 block">
+            <span className="text-sm text-foreground">{g.discount}</span>
+            <input value={discount} maxLength={60} onChange={(e) => setDiscount(e.target.value)} className="input-elegant mt-1" />
+          </label>
+          <button type="button" onClick={saveLog} className="btn-outline-navy mt-4 px-6 py-2.5 text-sm">{logSaved ? g.logisticsSaved : g.logisticsSave}</button>
         </div>
       </section>
     </PageShell>
