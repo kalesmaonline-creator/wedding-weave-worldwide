@@ -41,7 +41,7 @@ const en = {
     title: "Packages for every wedding",
     early: "Early bird prices for the first 50 couples",
     popular: "Most popular",
-    note: "Prices after the first 50 users automatically increase to regular amounts (Standard €158, Premium €298).",
+    note: "Early-bird prices apply to the first 50 couples, then rise automatically to the regular amounts (Standard €149, Premium €299).",
     plans: [
       { name: "Free", price: "0€", cta: "Start Free", f: ["Up to 40 guests", "Guest list management", "Public RSVP page", "Google Maps integration"] },
       { name: "Standard", price: "79€", cta: "Choose Standard", f: ["Up to 150 guests", "Everything in Free", "Viber & SMS sending", "Seating planner", "PDF invitations"] },
@@ -149,7 +149,7 @@ const el: Dict = {
     title: "Πακέτα για κάθε γάμο",
     early: "Τιμές γνωριμίας για τα πρώτα 50 ζευγάρια",
     popular: "Δημοφιλέστερο",
-    note: "Μετά τους πρώτους 50 χρήστες οι τιμές αυξάνονται αυτόματα στις κανονικές (Standard €158, Premium €298).",
+    note: "Οι τιμές γνωριμίας ισχύουν για τα πρώτα 50 ζευγάρια, στη συνέχεια ανεβαίνουν αυτόματα στις κανονικές τιμές (Standard €149, Premium €299).",
     plans: [
       { name: "Δωρεάν", price: "0€", cta: "Ξεκινήστε Δωρεάν", f: ["Έως 40 καλεσμένοι", "Διαχείριση λίστας καλεσμένων", "Δημόσια σελίδα RSVP", "Ενσωμάτωση Google Maps"] },
       { name: "Standard", price: "79€", cta: "Επιλογή Standard", f: ["Έως 150 καλεσμένοι", "Όλα του Δωρεάν", "Αποστολή Viber & SMS", "Πλάνο τραπεζιών", "Προσκλητήρια PDF"] },
@@ -256,7 +256,7 @@ const it: Dict = {
     title: "Pacchetti per ogni matrimonio",
     early: "Prezzi di presentazione per i primi 50 sposi",
     popular: "Il più scelto",
-    note: "Dopo i primi 50 utenti i prezzi aumentano automaticamente agli importi regolari (Standard €158, Premium €298).",
+    note: "I prezzi di presentazione valgono per i primi 50 sposi, poi salgono automaticamente agli importi regolari (Standard €149, Premium €299).",
     plans: [
       { name: "Gratis", price: "0€", cta: "Inizia Gratis", f: ["Fino a 40 invitati", "Gestione lista invitati", "Pagina RSVP pubblica", "Integrazione Google Maps"] },
       { name: "Standard", price: "79€", cta: "Scegli Standard", f: ["Fino a 150 invitati", "Tutto del piano Gratis", "Invio Viber & SMS", "Tableau dei tavoli", "Partecipazioni PDF"] },
