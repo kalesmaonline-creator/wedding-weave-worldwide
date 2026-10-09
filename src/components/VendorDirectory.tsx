@@ -1,13 +1,33 @@
 import { useState, type FormEvent } from 'react';
-import { ChevronLeft, ChevronRight, Images, MapPin, Star } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Heart, Images, MapPin, Star } from 'lucide-react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useNavigate } from '@tanstack/react-router';
+import { useServerFn } from '@tanstack/react-start';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { useI18n } from '@/lib/i18n';
+import { useSession } from '@/lib/auth';
+import { listFavorites, toggleFavorite } from '@/lib/planner.functions';
 import { directoryCopy, sampleVendors, type SampleVendor } from '@/lib/vendors';
+
+const favLabel = { el: 'Αποθήκευση στα αγαπημένα', en: 'Save to favorites', it: 'Salva nei preferiti' } as const;
 
 export function VendorDirectory() {
   const { t, lang } = useI18n();
   const c = directoryCopy[lang];
+  const { session } = useSession();
+  const navigate = useNavigate();
+  const qc = useQueryClient();
+  const listFn = useServerFn(listFavorites);
+  const toggleFn = useServerFn(toggleFavorite);
+  const favs = useQuery({ queryKey: ['favorites'], queryFn: () => listFn({ data: { scope: 'mine' } }), enabled: !!session, retry: false });
+  const toggleFav = async (id: string) => {
+    if (!session) { navigate({ to: '/auth' }); return; }
+    try {
+      await toggleFn({ data: { vendorId: id, on: !favs.data?.includes(id) } });
+      qc.invalidateQueries({ queryKey: ['favorites'] });
+    } catch { /* favorites become available after activation */ }
+  };
   const [category, setCategory] = useState<number | null>(null);
   const [selected, setSelected] = useState<SampleVendor | null>(null);
   const [mode, setMode] = useState<'gallery' | 'request'>('gallery');
@@ -24,6 +44,7 @@ export function VendorDirectory() {
         <div className="relative">
           <img src={v.images[0]} alt={`${v.name} — ${c.sample}`} width={1024} height={768} loading="lazy" className="aspect-[4/3] w-full object-cover" />
           <span className="absolute bottom-3 left-3 rounded bg-card px-2 py-1 text-xs text-foreground">{c.sample}</span>
+          <Button type="button" size="icon" variant="outline" className="absolute right-3 top-3 z-10 bg-card" aria-label={favLabel[lang]} title={favLabel[lang]} aria-pressed={!!favs.data?.includes(v.id)} onClick={() => toggleFav(v.id)}><Heart className={favs.data?.includes(v.id) ? 'fill-gold text-gold' : ''} /></Button>
         </div>
         <div className="flex flex-1 flex-col p-5">
           <p className="text-xs text-muted-foreground">{v.categories.map(n => t.vendors.cats[n]).join(' · ')}</p>
