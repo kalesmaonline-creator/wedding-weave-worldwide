@@ -9,7 +9,7 @@
 - [x] Card payments: Stripe checkout live, purchases recorded by verified webhook.
 
 ## Next (requested)
-- [ ] Connect custom domain (user asked 9 Oct)
+- [x] Custom domain kalesma.online connected (SSL setting up)
 - [x] Countdown, Add to Calendar (.ics + Google), GPS (Google/Apple/Waze), dress code, travel, FAQ on RSVP
 - [x] Sample vendors for bridal beauty, cakes/candy bar, favors
 - [x] Admin Panel (/admin) + /vendor-apply: vendor approval, 5% commission ledger, first-50 counter — the database change applies when this draft is accepted.
