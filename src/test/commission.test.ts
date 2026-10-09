@@ -16,6 +16,16 @@ describe("commission and early-bird rules", () => {
     expect(currentPrices(0)).toEqual({ standard: 149, premium: 299 });
   });
 
+  it("shows remaining-spots badge copy and regular 0/149/299 prices in all three languages", () => {
+    for (const lang of ["en", "el", "it"] as const) {
+      const p = dictionaries[lang].pricing;
+      expect(p.spotsLeft).toContain("{n}");
+      expect(p.regularPrices).toEqual(["0€", "149€", "299€"]);
+      expect(p.regularNote.length).toBeGreaterThan(10);
+      expect(p.earlyOver.length).toBeGreaterThan(10);
+    }
+  });
+
   it("ships admin and vendor application copy in all three languages", () => {
     for (const lang of ["en", "el", "it"] as const) {
       expect(dictionaries[lang].admin.approve.trim().length).toBeGreaterThan(1);
