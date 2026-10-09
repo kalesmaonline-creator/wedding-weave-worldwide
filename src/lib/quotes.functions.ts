@@ -35,6 +35,15 @@ export const createQuoteRequest = createServerFn({ method: "POST" })
       event_date: data.eventDate || null, guests: data.guests, message: data.message,
     });
     if (error) throw new Error(error.message);
+    // Best-effort email to the admin team; never blocks the request itself.
+    const { notifyAdmins } = await import("@/lib/email/resend.server");
+    const { data: profile } = await context.supabase.from("profiles").select("full_name,email").eq("id", context.userId).maybeSingle();
+    const couple = (profile as { full_name: string | null; email: string | null } | null)?.full_name
+      || (profile as { email: string | null } | null)?.email || "Ζευγάρι";
+    await notifyAdmins(
+      `Νέο αίτημα ${data.kind === "booking" ? "κράτησης" : "προσφοράς"} — ${data.vendorName}`,
+      `Ζευγάρι: ${couple}\nΕπαγγελματίας: ${data.vendorName}\nΗμερομηνία: ${data.eventDate || "—"}\nΚαλεσμένοι: ${data.guests ?? "—"}\n\nΜήνυμα:\n${data.message}`,
+    );
     return { ok: true };
   });
 
@@ -62,10 +71,23 @@ export const answerQuoteRequest = createServerFn({ method: "POST" })
     const { data: isAdmin } = await (context.supabase as unknown as { rpc: (f: string, a: object) => Promise<{ data: boolean }> })
       .rpc("has_role", { _user_id: context.userId, _role: "admin" });
     if (!isAdmin) throw new Error("Admin access is required for this area.");
+    const { data: row } = await qr(context.supabase).select("*").eq("id", data.id).maybeSingle();
+    const req = row as QuoteRow | null;
+    if (!req) throw new Error("Not allowed");
     const { error } = await qr(context.supabase)
       .update({ reply: data.reply.trim() || null, offer_amount: data.offerAmount, status: data.status, replied_at: new Date().toISOString() })
       .eq("id", data.id);
     if (error) throw new Error(error.message);
+    // Best-effort email to the couple so they learn about the reply without checking in.
+    if (data.status === "answered") {
+      const { notifyUser } = await import("@/lib/email/resend.server");
+      const amountLine = req.offer_amount !== null ? `Προσφερόμενο ποσό: ${req.offer_amount}€\n` : "";
+      await notifyUser(
+        req.user_id,
+        `Νέα απάντηση από ${req.vendor_name} — Kalesma`,
+        `Ο επαγγελματίας "${req.vendor_name}" απάντησε στο αίτημά σας.\n\n${amountLine}\nΑπάντηση:\n${data.reply.trim()}\n\nΔείτε την πλήρη συνομιλία στον λογαριασμό σας στο kalesma.online.`,
+      );
+    }
     return { ok: true };
   });
 
