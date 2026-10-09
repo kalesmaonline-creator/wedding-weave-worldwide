@@ -1,8 +1,10 @@
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Armchair, Camera, ClipboardList, Landmark, MapPin, Mail, Sparkles, Check } from "lucide-react";
 import hero from "@/assets/hero.jpg";
 import { Footer, Header, SectionHead } from "@/components/site";
 import { useI18n } from "@/lib/i18n";
+import { earlyBirdQueryOptions } from "@/lib/early-bird.functions";
 import { VendorDirectory } from "@/components/VendorDirectory";
 
 export const Route = createFileRoute("/")({
@@ -16,6 +18,9 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: "Guest lists, RSVPs, invitations, seating plans and photo galleries in one elegant platform." },
     ],
   }),
+  loader: ({ context }) => {
+    void context.queryClient.ensureQueryData(earlyBirdQueryOptions);
+  },
   component: Index,
 });
 
@@ -23,6 +28,7 @@ const featureIcons = [ClipboardList, Mail, Armchair, MapPin, Camera, Landmark];
 
 function Index() {
   const { t } = useI18n();
+  const { data: earlyBird } = useSuspenseQuery(earlyBirdQueryOptions);
   return (
     <div className="bg-background">
       <section className="relative isolate flex min-h-screen items-center justify-center overflow-hidden">
@@ -59,9 +65,18 @@ function Index() {
       <section id="pricing" className="scroll-mt-8 bg-secondary px-6 py-24 md:px-12">
         <SectionHead eyebrow={t.pricing.eyebrow} title={t.pricing.title} />
         <div className="mt-6 flex justify-center">
-          <span className="inline-flex items-center gap-2 rounded-full bg-muted px-4 py-2 text-sm text-foreground">
-            <Sparkles className="h-4 w-4" /> {t.pricing.early}
-          </span>
+          {earlyBird.active ? (
+            <span className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full bg-muted px-4 py-2 text-sm text-foreground">
+              <Sparkles className="h-4 w-4" /> {t.pricing.early}
+              {earlyBird.remaining < earlyBird.limit && (
+                <strong className="text-gold">{t.pricing.spotsLeft.replace("{n}", String(earlyBird.remaining))}</strong>
+              )}
+            </span>
+          ) : (
+            <span className="inline-flex items-center rounded-full bg-muted px-4 py-2 text-sm text-foreground">
+              {t.pricing.earlyOver}
+            </span>
+          )}
         </div>
         <div className="mx-auto mt-14 grid max-w-5xl items-center gap-6 md:grid-cols-3">
           {t.pricing.plans.map((p, i) => {
@@ -70,7 +85,7 @@ function Index() {
               <div key={i} className={`card-elegant flex flex-col p-8 ${featured ? "border-2 border-gold md:scale-105" : ""}`}>
                 {featured && <span className="mb-3 self-start rounded-full bg-gold/15 px-3 py-1 text-xs font-medium text-gold">{t.pricing.popular}</span>}
                 <h3 className="font-display text-2xl text-foreground">{p.name}</h3>
-                <p className="mt-2 font-display text-4xl font-semibold text-foreground">{p.price}</p>
+                <p className="mt-2 font-display text-4xl font-semibold text-foreground">{earlyBird.active ? p.price : t.pricing.regularPrices[i] ?? p.price}</p>
                 <ul className="mt-6 flex-1 space-y-3">
                   {p.f.map((x) => (
                     <li key={x} className="flex items-start gap-2 text-sm text-foreground">
@@ -85,7 +100,7 @@ function Index() {
             );
           })}
         </div>
-        <p className="mt-8 text-center text-xs text-muted-foreground">{t.pricing.note}</p>
+        <p className="mt-8 text-center text-xs text-muted-foreground">{earlyBird.active ? t.pricing.note : t.pricing.regularNote}</p>
       </section>
 
       <section id="vendors" className="scroll-mt-8 px-6 py-24 md:px-12">
