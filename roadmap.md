@@ -55,3 +55,4 @@
 
 - [x] Godparents (νονοί) page: invite instructions, table choice, wishes (/godparents)
 - [x] Final button/link audit after latest changes
+- [ ] Δείξε τι βλέπει ο επαγγελματίας μετά την εγγραφή (φωτογραφίες, logo, τιμές)

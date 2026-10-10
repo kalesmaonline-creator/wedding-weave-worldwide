@@ -45,7 +45,7 @@ function EventPage() {
                 <Link
                   to="/rsvp/$token"
                   params={{ token: DEMO_TOKENS[p.demo.kind] }}
-                  hash={p.demo.hash}
+                  {...(p.demo.hash ? { hash: p.demo.hash } : {})}
                   className="card-elegant flex h-full items-start gap-3 p-5 text-foreground transition-opacity hover:opacity-90"
                 >
                   <Check className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
