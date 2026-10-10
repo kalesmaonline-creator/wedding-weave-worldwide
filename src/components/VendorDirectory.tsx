@@ -108,7 +108,7 @@ export function VendorDirectory() {
         </div>
         <div className="flex flex-1 flex-col p-5">
           <p className="text-xs text-muted-foreground">{v.cats.map(n => t.vendors.cats[n]).join(' · ')}</p>
-          <h2 className="mt-2 font-display text-2xl text-foreground">{v.name}</h2>
+          <h2 className="mt-2 flex items-center gap-3 font-display text-2xl text-foreground">{v.logo && <img src={v.logo} alt="" width={40} height={40} loading="lazy" className="h-10 w-10 rounded-full border object-contain" />}{v.name}</h2>
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground">
             <span className="inline-flex items-center gap-1"><MapPin className="h-4 w-4" />{v.location}</span>
             {v.rating !== null && <span className="inline-flex items-center gap-1" title={c.rating}><Star className="h-4 w-4 text-gold" />{v.rating}</span>}
