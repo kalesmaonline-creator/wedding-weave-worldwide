@@ -84,7 +84,7 @@ export async function notifyUser(userId: string, subject: string, text: string, 
   try {
     const db = await adminDb();
     const { data: profile } = await db.from("profiles").select("email").eq("id", userId).maybeSingle();
-    if (profile?.email) await sendEmail(profile.email, rendered?.text ?? text, rendered?.html, undefined as never).catch(() => undefined) as never;
+    if (profile?.email) await sendEmail(profile.email, subject, rendered?.text ?? text, rendered?.html);
   } catch (err) {
     console.error("[email] user notify error:", err);
   }
