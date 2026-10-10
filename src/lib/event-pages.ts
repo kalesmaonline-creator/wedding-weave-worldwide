@@ -27,7 +27,7 @@ export const EVENT_PAGES: Record<EventSlug, { title: L; points: Point[] }> = {
   "kids-party": {
     title: { el: "Παιδικό πάρτι", en: "Kids party", it: "Festa per bambini" },
     points: [
-      { el: "Γρήγορη πρόσκληση μέσω WhatsApp", en: "Quick invitation via WhatsApp", it: "Invito rapido via WhatsApp", href: "/digital-invitations" },
+      { el: "Γρήγορη πρόσκληση μέσω WhatsApp", en: "Quick invitation via WhatsApp", it: "Invito rapido via WhatsApp", href: "/auth" },
       { el: "Παρουσίες και αλλεργίες για κάθε παιδί", en: "Attendance and allergies for every child", it: "Presenze e allergie per ogni bambino", href: "/auth" },
       { el: "Πρόγραμμα και λίστα μουσικής", en: "Timeline and music list", it: "Programma e playlist", href: "/auth" },
       { el: "Φωτογραφίες από τους γονείς", en: "Photos shared by parents", it: "Foto condivise dai genitori", href: "/auth" },
@@ -37,7 +37,7 @@ export const EVENT_PAGES: Record<EventSlug, { title: L; points: Point[] }> = {
     title: { el: "Εκδηλώσεις", en: "Celebrations", it: "Celebrazioni" },
     points: [
       { el: "Αρραβώνες, επέτειοι, γιορτές", en: "Engagements, anniversaries, name days", it: "Fidanzamenti, anniversari, onomastici", href: "/auth" },
-      { el: "Προσκλήσεις με QR και RSVP", en: "QR invitations and RSVP", it: "Inviti con QR e RSVP", href: "/digital-invitations" },
+      { el: "Προσκλήσεις με QR και RSVP", en: "QR invitations and RSVP", it: "Inviti con QR e RSVP", href: "/auth" },
       { el: "Πλάνο τραπεζιών και check-in", en: "Seating plan and check-in", it: "Tavoli e check-in", href: "/auth" },
       { el: "Επαγγελματίες για κάθε ανάγκη", en: "Professionals for every need", it: "Professionisti per ogni esigenza", href: "/vendors" },
     ],

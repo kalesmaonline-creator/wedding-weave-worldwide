@@ -31,7 +31,7 @@ function GodparentsPage() {
             const Icon = ICONS[i % ICONS.length] ?? Mail;
             return (
               <li key={i}>
-                {i === 0 ? (
+                {i !== 1 ? (
                 <Link to="/auth" className="card-elegant block h-full p-5 transition hover:shadow-md">
                   <Icon className="h-6 w-6 text-gold" />
                   <h2 className="mt-3 font-display text-xl text-foreground">{f.title[lang]}</h2>
