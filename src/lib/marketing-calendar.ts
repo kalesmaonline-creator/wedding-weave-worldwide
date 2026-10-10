@@ -123,7 +123,7 @@ export const MARKETING_POSTS: MarketingPost[] = [
     platform: "TikTok",
     topic: { el: "Πλάνο τραπεζιών", en: "Seating chart" },
     film: {
-      el: "Οθόνη: σύρε ένα όνομα σε άλλο τραπέζι. Δείξε μια αλλεργίαmarked με χρώμα. Κλείσε με το «Έτοιμο».",
+      el: "Οθόνη: σύρε ένα όνομα σε άλλο τραπέζι. Δείξε μια αλλεργία σημειωμένη με χρώμα. Κλείσε με το «Έτοιμο».",
       en: "Screen: drag a name onto another table. Show an allergy highlighted in colour. End on 'Done'.",
     },
     el: {
