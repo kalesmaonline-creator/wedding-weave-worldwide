@@ -315,8 +315,11 @@ export type Database = {
           description: string
           email: string | null
           id: string
+          logo_path: string | null
+          media_approved: boolean
           packages: string | null
           phone: string | null
+          photo_paths: string[]
           portfolio_url: string | null
           price_from: number | null
           updated_at: string
@@ -332,8 +335,11 @@ export type Database = {
           description?: string
           email?: string | null
           id?: string
+          logo_path?: string | null
+          media_approved?: boolean
           packages?: string | null
           phone?: string | null
+          photo_paths?: string[]
           portfolio_url?: string | null
           price_from?: number | null
           updated_at?: string
@@ -349,8 +355,11 @@ export type Database = {
           description?: string
           email?: string | null
           id?: string
+          logo_path?: string | null
+          media_approved?: boolean
           packages?: string | null
           phone?: string | null
+          photo_paths?: string[]
           portfolio_url?: string | null
           price_from?: number | null
           updated_at?: string

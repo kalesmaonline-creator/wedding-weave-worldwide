@@ -64,6 +64,13 @@
       "when": 1791575773419,
       "tag": "0008_iris_manual_payments",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1791603919250,
+      "tag": "0009_vendor_media",
+      "breakpoints": true
     }
   ]
 }
