@@ -1,8 +1,11 @@
+import { DEMO_TOKENS } from "@/lib/demo-events";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { BookHeart, Check, Mail, MapPin, Users } from "lucide-react";
 import { PageShell, SectionHead } from "@/components/site";
 import { useI18n } from "@/lib/i18n";
 import { GODPARENTS_PAGE } from "@/lib/godparents-page";
+
+const CARD_HASHES = ["", "tools", "guestbook", "maps"];
 
 export const Route = createFileRoute("/godparents")({
   head: () => ({
@@ -31,7 +34,7 @@ function GodparentsPage() {
             const Icon = ICONS[i % ICONS.length] ?? Mail;
             return (
               <li key={i}>
-                <Link to="/rsvp/$token" params={{ token: "demo-token" }} className="card-elegant block h-full p-5 transition hover:shadow-md">
+                <Link to="/rsvp/$token" params={{ token: DEMO_TOKENS.christening }} hash={CARD_HASHES[i] || undefined} className="card-elegant block h-full p-5 transition hover:shadow-md">
                   <Icon className="h-6 w-6 text-gold" />
                   <h2 className="mt-3 font-display text-xl text-foreground">{f.title[lang]}</h2>
                   <p className="mt-2 text-sm text-muted-foreground">{f.text[lang]}</p>
