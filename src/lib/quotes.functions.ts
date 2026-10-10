@@ -36,7 +36,7 @@ export const createQuoteRequest = createServerFn({ method: "POST" })
     });
     if (error) throw new Error(error.message);
     // Best-effort email to the admin team; never blocks the request itself.
-    const { notifyAdmins } = await import("@/lib/email/resend.server");
+    const { notifyAdmins } = await import("@/lib/email/send.server");
     const { tplAdminQuoteRequest } = await import("@/lib/email/templates");
     const { data: profile } = await context.supabase.from("profiles").select("full_name,email").eq("id", context.userId).maybeSingle();
     const couple = (profile as { full_name: string | null; email: string | null } | null)?.full_name
@@ -83,7 +83,7 @@ export const answerQuoteRequest = createServerFn({ method: "POST" })
     if (error) throw new Error(error.message);
     // Best-effort email to the couple so they learn about the reply without checking in.
     if (data.status === "answered") {
-      const { notifyUser } = await import("@/lib/email/resend.server");
+      const { notifyUser } = await import("@/lib/email/send.server");
       const { tplQuoteAnswered } = await import("@/lib/email/templates");
       const rendered = tplQuoteAnswered({ vendorName: req.vendor_name, offerAmount: req.offer_amount, reply: data.reply.trim() });
       await notifyUser(req.user_id, `Νέα απάντηση από ${req.vendor_name} — Kalesma`, rendered.text, rendered);

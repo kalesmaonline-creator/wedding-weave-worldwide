@@ -1,34 +1,51 @@
-// Server-only email sending through the Resend connection (Lovable connector gateway).
-// Never import this module from client components — it reads secrets from the
-// server runtime only. All functions are best-effort: they log failures and
-// never throw, so a mail outage can never break the user's action.
+// Server-only email sending through Lovable's managed email API
+// (@lovable.dev/email-js). Never import this module from client components —
+// it reads secrets from the server runtime only. All functions are
+// best-effort: they log failures and never throw, so a mail outage can never
+// break the user's action.
 
-const GATEWAY_URL = "https://connector-gateway.lovable.dev/resend";
+import { EmailAPIError, sendLovableEmail } from "@lovable.dev/email-js";
 
-// Real sending address; works once kalesma.online is verified in Resend.
-const VERIFIED_FROM = "Kalesma <notifications@kalesma.online>";
-// Test address: Resend delivers it only to the Resend account owner (the admin).
-const FALLBACK_FROM = "Kalesma <onboarding@resend.dev>";
+const SITE_NAME = "Kalesma";
+// SENDER_DOMAIN must match the subdomain delegated to Lovable's nameservers.
+const SENDER_DOMAIN = "notify.kalesma.online";
+const FROM_ADDRESS = `noreply@${SENDER_DOMAIN}`;
 
 type SendResult = { sent: boolean; reason?: string };
 
-async function postEmail(from: string, to: string[], subject: string, text: string, html?: string) {
-  const LOVABLE_API_KEY = process.env["LOVABLE_API_KEY"];
-  const RESEND_API_KEY = process.env["RESEND_API_KEY"];
-  if (!LOVABLE_API_KEY || !RESEND_API_KEY) {
+async function postEmail(to: string, subject: string, text: string, html?: string) {
+  const apiKey = process.env["LOVABLE_API_KEY"];
+  if (!apiKey) {
     return { ok: false as const, status: 0, body: "email credentials are not configured" };
   }
-  const res = await fetch(`${GATEWAY_URL}/emails`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${LOVABLE_API_KEY}`,
-      "X-Connection-Api-Key": RESEND_API_KEY,
-    },
-    body: JSON.stringify({ from, to, subject, text, ...(html ? { html } : {}) }),
-  });
-  const body = await res.text();
-  return { ok: res.ok as boolean, status: res.status, body };
+  try {
+    await sendLovableEmail(
+      {
+        to,
+        from: { name: SITE_NAME, address: FROM_ADDRESS },
+        sender_domain: SENDER_DOMAIN,
+        subject,
+        html: html ?? "",
+        text,
+        purpose: "transactional",
+        label: "app-notification",
+        idempotency_key: crypto.randomUUID(),
+      },
+      { apiKey, sendUrl: process.env["LOVABLE_SEND_URL"] }
+    );
+    return { ok: true as const, status: 200, body: "" };
+  } catch (err) {
+    if (err instanceof EmailAPIError) {
+      // A suppressed recipient (bounce/complaint/unsubscribe) is expected
+      // behavior, not a failure to retry.
+      if (err.code === "recipient_suppressed") {
+        console.error(`[email] recipient suppressed: ${to}`);
+        return { ok: false as const, status: 403, body: "recipient_suppressed" };
+      }
+      return { ok: false as const, status: err.status ?? 0, body: `${err.code}: ${err.message}` };
+    }
+    return { ok: false as const, status: 0, body: String(err) };
+  }
 }
 
 /** Send one email to one recipient. Never throws. */
@@ -36,13 +53,10 @@ export async function sendEmail(to: string, subject: string, text: string, html?
   const recipient = to.trim();
   if (!recipient || !recipient.includes("@") || recipient.length > 255) return { sent: false, reason: "invalid_recipient" };
   try {
-    // Prefer the real domain; while it is unverified Resend refuses it, so fall
-    // back to the test address (which only reaches the account owner).
-    let r = await postEmail(VERIFIED_FROM, [recipient], subject, text, html);
-    if (!r.ok) r = await postEmail(FALLBACK_FROM, [recipient], subject, text, html);
+    const r = await postEmail(recipient, subject, text, html);
     if (!r.ok) {
       console.error(`[email] send failed [${r.status}]: ${r.body}`);
-      return { sent: false, reason: `resend_${r.status || "no_creds"}` };
+      return { sent: false, reason: `email_${r.status || "no_creds"}` };
     }
     return { sent: true };
   } catch (err) {
