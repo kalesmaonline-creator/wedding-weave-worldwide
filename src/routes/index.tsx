@@ -28,6 +28,8 @@ export const Route = createFileRoute("/")({
 });
 
 const featureIcons = [ClipboardList, Mail, Armchair, MapPin, Camera, Landmark];
+// Where each feature card leads: live demo, invitations page, sign-up tools, vendor directory.
+const featureDests = ["/rsvp/$token", "/digital-invitations", "/auth", "/rsvp/$token", "/auth", "/vendors"] as const;
 
 function Index() {
   const { t } = useI18n();
