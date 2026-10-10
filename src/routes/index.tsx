@@ -72,7 +72,7 @@ function Index() {
             <Link
               key={i}
               to="/events/$type"
-              params={{ type: EVENT_SLUGS[i] }}
+              params={{ type: EVENT_SLUGS[i] ?? "wedding" }}
               className="card-elegant group flex h-full flex-col p-6 transition hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gold)]"
             >
               <h3 className="font-display text-xl text-foreground">{f.t}</h3>
