@@ -71,6 +71,13 @@
       "when": 1791603919250,
       "tag": "0009_vendor_media",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1791604332237,
+      "tag": "0010_vendor_media_auto_publish",
+      "breakpoints": true
     }
   ]
 }
