@@ -47,3 +47,8 @@
 - [x] Button audit: every clickable element on all public + signed-in pages hit-tested for overlap and click response (no overlays, no dead handlers, no console errors)
 - [x] AI Planner verified live: 80-guest Greece plan returned in ~16s, no console errors
 - [x] RSVP gift-registry gate verified live: IBAN/IRIS appear only after a "yes" reply; test guest and test bank values removed afterwards
+
+## Video + event pages (latest ask)
+- [x] First motion-graphics social video (day 1: paper invites) delivered to Files (videos/)
+- [ ] Event pages (/events/*): make feature list points clickable/functional, verify all CTAs respond
+- [ ] Social connectors after new Kalesma Google profile (backlog, waiting on user)
