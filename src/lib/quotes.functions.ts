@@ -37,12 +37,15 @@ export const createQuoteRequest = createServerFn({ method: "POST" })
     if (error) throw new Error(error.message);
     // Best-effort email to the admin team; never blocks the request itself.
     const { notifyAdmins } = await import("@/lib/email/resend.server");
+    const { tplAdminQuoteRequest } = await import("@/lib/email/templates");
     const { data: profile } = await context.supabase.from("profiles").select("full_name,email").eq("id", context.userId).maybeSingle();
     const couple = (profile as { full_name: string | null; email: string | null } | null)?.full_name
       || (profile as { email: string | null } | null)?.email || "Ζευγάρι";
+    const rendered = tplAdminQuoteRequest({ kind: data.kind, vendorName: data.vendorName, couple, eventDate: data.eventDate, guests: data.guests, message: data.message });
     await notifyAdmins(
       `Νέο αίτημα ${data.kind === "booking" ? "κράτησης" : "προσφοράς"} — ${data.vendorName}`,
-      `Ζευγάρι: ${couple}\nΕπαγγελματίας: ${data.vendorName}\nΗμερομηνία: ${data.eventDate || "—"}\nΚαλεσμένοι: ${data.guests ?? "—"}\n\nΜήνυμα:\n${data.message}`,
+      rendered.text,
+      rendered,
     );
     return { ok: true };
   });
@@ -81,12 +84,9 @@ export const answerQuoteRequest = createServerFn({ method: "POST" })
     // Best-effort email to the couple so they learn about the reply without checking in.
     if (data.status === "answered") {
       const { notifyUser } = await import("@/lib/email/resend.server");
-      const amountLine = req.offer_amount !== null ? `Προσφερόμενο ποσό: ${req.offer_amount}€\n` : "";
-      await notifyUser(
-        req.user_id,
-        `Νέα απάντηση από ${req.vendor_name} — Kalesma`,
-        `Ο επαγγελματίας "${req.vendor_name}" απάντησε στο αίτημά σας.\n\n${amountLine}\nΑπάντηση:\n${data.reply.trim()}\n\nΔείτε την πλήρη συνομιλία στον λογαριασμό σας στο kalesma.online.`,
-      );
+      const { tplQuoteAnswered } = await import("@/lib/email/templates");
+      const rendered = tplQuoteAnswered({ vendorName: req.vendor_name, offerAmount: req.offer_amount, reply: data.reply.trim() });
+      await notifyUser(req.user_id, `Νέα απάντηση από ${req.vendor_name} — Kalesma`, rendered.text, rendered);
     }
     return { ok: true };
   });
