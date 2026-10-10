@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { Check } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { PageShell, SectionHead } from "@/components/site";
 import { useI18n } from "@/lib/i18n";
 import { EVENT_PAGES, EVENT_SLUGS, START_LABEL, type EventSlug } from "@/lib/event-pages";
