@@ -4,6 +4,8 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { Database } from "@/integrations/supabase/types";
 import { asAdminDb, type PurchaseRow } from "@/lib/admin-db";
 import { planFromPurchases, type Plan } from "@/lib/entitlements";
+import { notifyAdmins } from "@/lib/email/resend.server";
+import { tplNewCustomerSignup } from "@/lib/email/templates";
 
 export type MyPlanInfo = {
   plan: Plan;
@@ -24,7 +26,34 @@ export async function resolveAccess(
     db.from("event_purchases").select("plan, status").eq("user_id", userId),
   ]);
   if (error) throw new Error(error.message);
+  if (!signupChecked.has(userId)) {
+    signupChecked.add(userId);
+    await maybeNotifyNewSignup(supabase, userId);
+  }
   return { plan: planFromPurchases(rows ?? []), isAdmin: Boolean(isAdmin) };
+}
+
+/** User ids whose signup notification was already checked in this isolate. */
+const signupChecked = new Set<string>();
+
+/** One-time admin email on a customer's first authenticated call. Never throws. */
+async function maybeNotifyNewSignup(supabase: SupabaseClient<Database>, userId: string): Promise<void> {
+  try {
+    const db = asAdminDb(supabase) as any;
+    const { data: profile } = await db
+      .from("profiles")
+      .select("full_name, email, signup_notified_at")
+      .eq("id", userId)
+      .maybeSingle();
+    if (!profile || profile.signup_notified_at) return;
+    const { error } = await db.from("profiles").update({ signup_notified_at: new Date().toISOString() }).eq("id", userId);
+    if (error) return;
+    const name = profile.full_name || profile.email || "Νέος πελάτης";
+    const rendered = tplNewCustomerSignup({ name, email: profile.email || "—" });
+    await notifyAdmins(`Νέα εγγραφή πελάτη — ${name}`, rendered.text, rendered);
+  } catch (err) {
+    console.error("[email] signup notify error:", err);
+  }
 }
 
 /** Plan + pending payment state for the account page and UI gating. */
