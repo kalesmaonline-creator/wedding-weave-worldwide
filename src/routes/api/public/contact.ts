@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 /**
  * Public contact form endpoint. No login required; validates input and
- * forwards the message to the Kalesma admin inbox via Resend (best-effort).
+ * forwards the message to the Kalesma admin inbox via the managed email system (best-effort).
  * Never returns private data.
  */
 

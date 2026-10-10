@@ -1,5 +1,5 @@
 // Branded HTML email templates for Kalesma notifications.
-// Server-only: used by resend.server.ts call sites. Emails are bilingual
+// Server-only: used by send.server.ts call sites. Emails are bilingual
 // (Greek primary, English secondary) because the recipient's UI language is
 // not known on the server.
 
