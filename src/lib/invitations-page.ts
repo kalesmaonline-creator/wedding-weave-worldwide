@@ -23,9 +23,9 @@ export const INV_PAGE: {
     it: "Inviti di Nozze Digitali con RSVP e QR — Kalesma",
   },
   metaDesc: {
-    el: "Στείλτε ψηφιακά προσκλητήρια γάμου με Viber και SMS, παρακολουθήστε τις απαντήσεις RSVP σε πραγματικό χρόνο και τυπώστε προσκλήσεις με QR. Δωρεάν έναρξη με το Kalesma.",
-    en: "Send digital wedding invitations via Viber and SMS, track RSVP replies in real time and print QR invitations. Start free with Kalesma.",
-    it: "Invia inviti di nozze digitali via Viber e SMS, segui le risposte RSVP in tempo reale e stampa inviti con QR. Inizia gratis con Kalesma.",
+    el: "Στείλτε ψηφιακά προσκλητήρια γάμου με WhatsApp και email, παρακολουθήστε τις απαντήσεις RSVP σε πραγματικό χρόνο και τυπώστε προσκλήσεις με QR. Δωρεάν έναρξη με το Kalesma.",
+    en: "Send digital wedding invitations via WhatsApp and email, track RSVP replies in real time and print QR invitations. Start free with Kalesma.",
+    it: "Invia inviti di nozze digitali via WhatsApp ed email, segui le risposte RSVP in tempo reale e stampa inviti con QR. Inizia gratis con Kalesma.",
   },
   eyebrow: { el: "Προσκλητήρια", en: "Invitations", it: "Inviti" },
   subtitle: {
@@ -35,11 +35,11 @@ export const INV_PAGE: {
   },
   features: [
     {
-      title: { el: "Αποστολή με Viber & SMS", en: "Viber & SMS delivery", it: "Invio con Viber e SMS" },
+      title: { el: "Αποστολή με WhatsApp & email", en: "WhatsApp & email delivery", it: "Invio con WhatsApp ed email" },
       text: {
-        el: "Κάθε καλεσμένος λαμβάνει το προσωπικό του σύνδεσμο με ένα κλικ — μέσω Viber, SMS ή WhatsApp.",
-        en: "Every guest receives their personal link in one click — via Viber, SMS or WhatsApp.",
-        it: "Ogni ospite riceve il proprio link personale con un clic — via Viber, SMS o WhatsApp.",
+        el: "Κάθε καλεσμένος λαμβάνει το προσωπικό του σύνδεσμο με ένα κλικ — μέσω WhatsApp ή email.",
+        en: "Every guest receives their personal link in one click — via WhatsApp or email.",
+        it: "Ogni ospite riceve il proprio link personale con un clic — via WhatsApp o email.",
       },
     },
     {

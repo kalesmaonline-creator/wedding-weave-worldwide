@@ -51,7 +51,7 @@ const en = {
     subtitle: "From guest lists to seating charts, invitations to photo galleries — Kalesma handles it all.",
     items: [
       { t: "Smart Guest List", d: "Track RSVPs, dietary preferences, and plus-ones in real time." },
-      { t: "Viber & SMS Invitations", d: "Send messages for free with automatic QR-coded PDFs." },
+      { t: "WhatsApp & Email Invitations", d: "Share invitations via WhatsApp or email with automatic QR-coded PDFs." },
       { t: "Visual Seating Planner", d: "Drag-and-drop table layout with one-click seating." },
       { t: "Google Maps Integration", d: "Ceremony & reception maps with one-tap GPS navigation." },
       { t: "AI Photos", d: "Live QR gallery where guests upload photos from the event." },
@@ -77,7 +77,7 @@ const en = {
     regularPrices: ["0€", "149€", "299€"],
     plans: [
       { name: "Free", price: "0€", cta: "Start Free", f: ["Up to 40 guests", "Guest list management", "Public RSVP page", "Google Maps integration"] },
-      { name: "Standard", price: "79€", cta: "Choose Standard", f: ["Up to 150 guests", "Everything in Free", "Viber & SMS sending", "Seating planner", "PDF invitations"] },
+      { name: "Standard", price: "79€", cta: "Choose Standard", f: ["Up to 150 guests", "Everything in Free", "WhatsApp & email sharing", "Seating planner", "PDF invitations"] },
       { name: "Premium", price: "149€", cta: "Go Premium", f: ["Unlimited guests", "Everything in Standard", "AI Photos", "Professional directory", "Priority support"] },
     ],
   },
@@ -256,7 +256,7 @@ const el: Dict = {
     subtitle: "Από λίστες καλεσμένων μέχρι πλάνα τραπεζιών, προσκλητήρια και γκαλερί φωτογραφιών — το Kalesma τα αναλαμβάνει όλα.",
     items: [
       { t: "Έξυπνη Λίστα Καλεσμένων", d: "Παρακολουθήστε RSVP, διατροφικές προτιμήσεις και συνοδούς σε πραγματικό χρόνο." },
-      { t: "Προσκλήσεις μέσω Viber & SMS", d: "Στείλτε μηνύματα δωρεάν με αυτόματα PDF με κωδικό QR." },
+      { t: "Προσκλήσεις μέσω WhatsApp & email", d: "Μοιραστείτε προσκλήσεις μέσω WhatsApp ή email με αυτόματα PDF με κωδικό QR." },
       { t: "Οπτικό Πλάνο Τραπεζιών", d: "Διάταξη τραπεζιών με μεταφορά και απόθεση και τοποθέτηση με ένα κλικ." },
       { t: "Ενσωμάτωση Google Maps", d: "Χάρτες τελετής και δεξίωσης με πλοήγηση GPS με ένα άγγιγμα." },
       { t: "AI Φωτογραφίες", d: "Ζωντανή γκαλερί QR όπου οι καλεσμένοι ανεβάζουν φωτογραφίες από την εκδήλωση." },
@@ -282,7 +282,7 @@ const el: Dict = {
     regularPrices: ["0€", "149€", "299€"],
     plans: [
       { name: "Δωρεάν", price: "0€", cta: "Ξεκινήστε Δωρεάν", f: ["Έως 40 καλεσμένοι", "Διαχείριση λίστας καλεσμένων", "Δημόσια σελίδα RSVP", "Ενσωμάτωση Google Maps"] },
-      { name: "Standard", price: "79€", cta: "Επιλογή Standard", f: ["Έως 150 καλεσμένοι", "Όλα του Δωρεάν", "Αποστολή Viber & SMS", "Πλάνο τραπεζιών", "Προσκλητήρια PDF"] },
+      { name: "Standard", price: "79€", cta: "Επιλογή Standard", f: ["Έως 150 καλεσμένοι", "Όλα του Δωρεάν", "Κοινοποίηση WhatsApp & email", "Πλάνο τραπεζιών", "Προσκλητήρια PDF"] },
       { name: "Premium", price: "149€", cta: "Επιλογή Premium", f: ["Απεριόριστοι καλεσμένοι", "Όλα του Standard", "AI Φωτογραφίες", "Κατάλογος επαγγελματιών", "Προτεραιότητα υποστήριξης"] },
     ],
   },
@@ -460,7 +460,7 @@ const it: Dict = {
     subtitle: "Dalle liste degli invitati ai tableau, dalle partecipazioni alle gallerie fotografiche — Kalesma pensa a tutto.",
     items: [
       { t: "Lista Invitati Intelligente", d: "Monitora RSVP, preferenze alimentari e accompagnatori in tempo reale." },
-      { t: "Inviti via Viber & SMS", d: "Invia messaggi gratuitamente con PDF automatici con codice QR." },
+      { t: "Inviti via WhatsApp & email", d: "Condividi gli inviti via WhatsApp o email con PDF automatici con codice QR." },
       { t: "Tableau Visivo", d: "Disposizione dei tavoli drag-and-drop con assegnazione in un clic." },
       { t: "Integrazione Google Maps", d: "Mappe di cerimonia e ricevimento con navigazione GPS in un tocco." },
       { t: "Foto AI", d: "Galleria QR dal vivo dove gli ospiti caricano le foto dell'evento." },
@@ -486,7 +486,7 @@ const it: Dict = {
     regularPrices: ["0€", "149€", "299€"],
     plans: [
       { name: "Gratis", price: "0€", cta: "Inizia Gratis", f: ["Fino a 40 invitati", "Gestione lista invitati", "Pagina RSVP pubblica", "Integrazione Google Maps"] },
-      { name: "Standard", price: "79€", cta: "Scegli Standard", f: ["Fino a 150 invitati", "Tutto del piano Gratis", "Invio Viber & SMS", "Tableau dei tavoli", "Partecipazioni PDF"] },
+      { name: "Standard", price: "79€", cta: "Scegli Standard", f: ["Fino a 150 invitati", "Tutto del piano Gratis", "Condivisione WhatsApp & email", "Tableau dei tavoli", "Partecipazioni PDF"] },
       { name: "Premium", price: "149€", cta: "Scegli Premium", f: ["Invitati illimitati", "Tutto del piano Standard", "Foto AI", "Elenco professionisti", "Supporto prioritario"] },
     ],
   },

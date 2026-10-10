@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DigitalChristeningInvitationsRouteImport } from './routes/digital-christening-invitations'
 import { Route as DigitalInvitationsRouteImport } from './routes/digital-invitations'
 import { Route as McpRouteImport } from './routes/mcp'
@@ -35,6 +36,7 @@ import { Route as EventsTypeRouteImport } from './routes/events.$type'
 import { Route as GuestbookEventRouteImport } from './routes/guestbook.$event'
 import { Route as RsvpTokenRouteImport } from './routes/rsvp.$token'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
+import { Route as ApiPublicContactRouteImport } from './routes/api/public/contact'
 import { Route as ApiPublicGuestbookPhotoRouteImport } from './routes/api/public/guestbook-photo'
 import { Route as ApiPublicRsvpRouteImport } from './routes/api/public/rsvp'
 
@@ -50,6 +52,11 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DigitalChristeningInvitationsRoute =
@@ -170,6 +177,11 @@ const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
   path: '/.lovable/oauth/consent',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicContactRoute = ApiPublicContactRouteImport.update({
+  id: '/api/public/contact',
+  path: '/api/public/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicGuestbookPhotoRoute = ApiPublicGuestbookPhotoRouteImport.update({
   id: '/api/public/guestbook-photo',
   path: '/api/public/guestbook-photo',
@@ -184,6 +196,7 @@ const ApiPublicRsvpRoute = ApiPublicRsvpRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/contact': typeof ContactRoute
   '/digital-christening-invitations': typeof DigitalChristeningInvitationsRoute
   '/digital-invitations': typeof DigitalInvitationsRoute
   '/mcp': typeof McpRoute
@@ -207,12 +220,14 @@ export interface FileRoutesByFullPath {
   '/guestbook/$event': typeof GuestbookEventRoute
   '/rsvp/$token': typeof RsvpTokenRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
+  '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/guestbook-photo': typeof ApiPublicGuestbookPhotoRoute
   '/api/public/rsvp': typeof ApiPublicRsvpRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/contact': typeof ContactRoute
   '/digital-christening-invitations': typeof DigitalChristeningInvitationsRoute
   '/digital-invitations': typeof DigitalInvitationsRoute
   '/mcp': typeof McpRoute
@@ -236,6 +251,7 @@ export interface FileRoutesByTo {
   '/guestbook/$event': typeof GuestbookEventRoute
   '/rsvp/$token': typeof RsvpTokenRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
+  '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/guestbook-photo': typeof ApiPublicGuestbookPhotoRoute
   '/api/public/rsvp': typeof ApiPublicRsvpRoute
 }
@@ -244,6 +260,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/contact': typeof ContactRoute
   '/digital-christening-invitations': typeof DigitalChristeningInvitationsRoute
   '/digital-invitations': typeof DigitalInvitationsRoute
   '/mcp': typeof McpRoute
@@ -267,6 +284,7 @@ export interface FileRoutesById {
   '/guestbook/$event': typeof GuestbookEventRoute
   '/rsvp/$token': typeof RsvpTokenRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
+  '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/guestbook-photo': typeof ApiPublicGuestbookPhotoRoute
   '/api/public/rsvp': typeof ApiPublicRsvpRoute
 }
@@ -275,6 +293,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/contact'
     | '/digital-christening-invitations'
     | '/digital-invitations'
     | '/mcp'
@@ -298,12 +317,14 @@ export interface FileRouteTypes {
     | '/guestbook/$event'
     | '/rsvp/$token'
     | '/.lovable/oauth/consent'
+    | '/api/public/contact'
     | '/api/public/guestbook-photo'
     | '/api/public/rsvp'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/auth'
+    | '/contact'
     | '/digital-christening-invitations'
     | '/digital-invitations'
     | '/mcp'
@@ -327,6 +348,7 @@ export interface FileRouteTypes {
     | '/guestbook/$event'
     | '/rsvp/$token'
     | '/.lovable/oauth/consent'
+    | '/api/public/contact'
     | '/api/public/guestbook-photo'
     | '/api/public/rsvp'
   id:
@@ -334,6 +356,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/contact'
     | '/digital-christening-invitations'
     | '/digital-invitations'
     | '/mcp'
@@ -357,6 +380,7 @@ export interface FileRouteTypes {
     | '/guestbook/$event'
     | '/rsvp/$token'
     | '/.lovable/oauth/consent'
+    | '/api/public/contact'
     | '/api/public/guestbook-photo'
     | '/api/public/rsvp'
   fileRoutesById: FileRoutesById
@@ -365,6 +389,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  ContactRoute: typeof ContactRoute
   DigitalChristeningInvitationsRoute: typeof DigitalChristeningInvitationsRoute
   DigitalInvitationsRoute: typeof DigitalInvitationsRoute
   McpRoute: typeof McpRoute
@@ -379,6 +404,7 @@ export interface RootRouteChildren {
   GuestbookEventRoute: typeof GuestbookEventRoute
   RsvpTokenRoute: typeof RsvpTokenRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
+  ApiPublicContactRoute: typeof ApiPublicContactRoute
   ApiPublicGuestbookPhotoRoute: typeof ApiPublicGuestbookPhotoRoute
   ApiPublicRsvpRoute: typeof ApiPublicRsvpRoute
 }
@@ -404,6 +430,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/digital-christening-invitations': {
@@ -567,6 +600,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DotlovableOauthConsentRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/contact': {
+      id: '/api/public/contact'
+      path: '/api/public/contact'
+      fullPath: '/api/public/contact'
+      preLoaderRoute: typeof ApiPublicContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/guestbook-photo': {
       id: '/api/public/guestbook-photo'
       path: '/api/public/guestbook-photo'
@@ -615,6 +655,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  ContactRoute: ContactRoute,
   DigitalChristeningInvitationsRoute: DigitalChristeningInvitationsRoute,
   DigitalInvitationsRoute: DigitalInvitationsRoute,
   McpRoute: McpRoute,
@@ -630,6 +671,7 @@ const rootRouteChildren: RootRouteChildren = {
   GuestbookEventRoute: GuestbookEventRoute,
   RsvpTokenRoute: RsvpTokenRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
+  ApiPublicContactRoute: ApiPublicContactRoute,
   ApiPublicGuestbookPhotoRoute: ApiPublicGuestbookPhotoRoute,
   ApiPublicRsvpRoute: ApiPublicRsvpRoute,
 }
