@@ -15,6 +15,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DigitalChristeningInvitationsRouteImport } from './routes/digital-christening-invitations'
 import { Route as DigitalInvitationsRouteImport } from './routes/digital-invitations'
+import { Route as GodparentsRouteImport } from './routes/godparents'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RefundRouteImport } from './routes/refund'
@@ -68,6 +69,11 @@ const DigitalChristeningInvitationsRoute =
 const DigitalInvitationsRoute = DigitalInvitationsRouteImport.update({
   id: '/digital-invitations',
   path: '/digital-invitations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GodparentsRoute = GodparentsRouteImport.update({
+  id: '/godparents',
+  path: '/godparents',
   getParentRoute: () => rootRouteImport,
 } as any)
 const McpRoute = McpRouteImport.update({
@@ -199,6 +205,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/digital-christening-invitations': typeof DigitalChristeningInvitationsRoute
   '/digital-invitations': typeof DigitalInvitationsRoute
+  '/godparents': typeof GodparentsRoute
   '/mcp': typeof McpRoute
   '/privacy': typeof PrivacyRoute
   '/refund': typeof RefundRoute
@@ -230,6 +237,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/digital-christening-invitations': typeof DigitalChristeningInvitationsRoute
   '/digital-invitations': typeof DigitalInvitationsRoute
+  '/godparents': typeof GodparentsRoute
   '/mcp': typeof McpRoute
   '/privacy': typeof PrivacyRoute
   '/refund': typeof RefundRoute
@@ -263,6 +271,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/digital-christening-invitations': typeof DigitalChristeningInvitationsRoute
   '/digital-invitations': typeof DigitalInvitationsRoute
+  '/godparents': typeof GodparentsRoute
   '/mcp': typeof McpRoute
   '/privacy': typeof PrivacyRoute
   '/refund': typeof RefundRoute
@@ -296,6 +305,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/digital-christening-invitations'
     | '/digital-invitations'
+    | '/godparents'
     | '/mcp'
     | '/privacy'
     | '/refund'
@@ -327,6 +337,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/digital-christening-invitations'
     | '/digital-invitations'
+    | '/godparents'
     | '/mcp'
     | '/privacy'
     | '/refund'
@@ -359,6 +370,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/digital-christening-invitations'
     | '/digital-invitations'
+    | '/godparents'
     | '/mcp'
     | '/privacy'
     | '/refund'
@@ -392,6 +404,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   DigitalChristeningInvitationsRoute: typeof DigitalChristeningInvitationsRoute
   DigitalInvitationsRoute: typeof DigitalInvitationsRoute
+  GodparentsRoute: typeof GodparentsRoute
   McpRoute: typeof McpRoute
   PrivacyRoute: typeof PrivacyRoute
   RefundRoute: typeof RefundRoute
@@ -451,6 +464,13 @@ declare module '@tanstack/react-router' {
       path: '/digital-invitations'
       fullPath: '/digital-invitations'
       preLoaderRoute: typeof DigitalInvitationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/godparents': {
+      id: '/godparents'
+      path: '/godparents'
+      fullPath: '/godparents'
+      preLoaderRoute: typeof GodparentsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mcp': {
@@ -658,6 +678,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   DigitalChristeningInvitationsRoute: DigitalChristeningInvitationsRoute,
   DigitalInvitationsRoute: DigitalInvitationsRoute,
+  GodparentsRoute: GodparentsRoute,
   McpRoute: McpRoute,
   PrivacyRoute: PrivacyRoute,
   RefundRoute: RefundRoute,
