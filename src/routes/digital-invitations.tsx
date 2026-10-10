@@ -1,8 +1,11 @@
+import { DEMO_TOKENS } from "@/lib/demo-events";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Check, Mail, QrCode, Send, Users } from "lucide-react";
 import { PageShell, SectionHead } from "@/components/site";
 import { useI18n } from "@/lib/i18n";
 import { INV_PAGE } from "@/lib/invitations-page";
+
+const CARD_HASHES = ["", "rsvp", "qr", "guestbook"];
 
 export const Route = createFileRoute("/digital-invitations")({
   head: () => ({
@@ -31,7 +34,7 @@ function DigitalInvitationsPage() {
             const Icon = ICONS[i % ICONS.length] ?? Send;
             return (
               <li key={i}>
-                <Link to="/rsvp/$token" params={{ token: "demo-token" }} className="card-elegant block h-full p-5 transition hover:shadow-md">
+                <Link to="/rsvp/$token" params={{ token: DEMO_TOKENS.wedding }} {...(CARD_HASHES[i] ? { hash: CARD_HASHES[i] } : {})} className="card-elegant block h-full p-5 transition hover:shadow-md">
                   <Icon className="h-6 w-6 text-gold" />
                   <h2 className="mt-3 font-display text-xl text-foreground">{f.title[lang]}</h2>
                   <p className="mt-2 text-sm text-muted-foreground">{f.text[lang]}</p>
