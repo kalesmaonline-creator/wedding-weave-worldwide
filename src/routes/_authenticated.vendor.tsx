@@ -6,6 +6,7 @@ import { PageShell } from "@/components/site";
 import { directoryCopy } from "@/lib/vendors";
 import { getVendorPortal, saveVendorProfile, type VendorInquiryRow } from "@/lib/vendor.functions";
 import { useI18n } from "@/lib/i18n";
+import { VendorMediaEditor } from "@/components/VendorMediaEditor";
 
 export const Route = createFileRoute("/_authenticated/vendor")({
   head: () => ({
@@ -157,6 +158,14 @@ function VendorPortalPage() {
               {save.isError && <p className="mt-3 text-sm text-destructive">{t.admin.error}</p>}
               <p className="mt-4 text-xs text-[var(--muted-foreground)]">{t.vendorApply.privacy}</p>
             </form>
+
+            <VendorMediaEditor
+              userId={profile.user_id}
+              logoPath={profile.logo_path ?? null}
+              photoPaths={profile.photo_paths ?? []}
+              approved={profile.media_approved === true}
+              onSaved={() => void qc.invalidateQueries({ queryKey: ["vendor-portal"] })}
+            />
 
             {/* Inquiries — couple contacts stay hidden until a confirmed booking */}
             <h2 className="mt-12 font-serif text-2xl text-[var(--navy)]">{p.inquiriesTitle}</h2>
