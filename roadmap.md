@@ -52,3 +52,6 @@
 - [x] First motion-graphics social video (day 1: paper invites) delivered to Files (videos/)
 - [x] Event pages (/events/*): feature list points clickable (invitations→digital-invitations, professionals→vendors, tools→auth), CTAs verified, no console errors
 - [ ] Social connectors after new Kalesma Google profile (backlog, waiting on user)
+
+- [ ] Godparents (νονοί) page: invite instructions, table choice, wishes (/godparents)
+- [ ] Final button/link audit after latest changes
