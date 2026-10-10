@@ -28,7 +28,7 @@ function DigitalInvitationsPage() {
         <SectionHead as="h1" eyebrow={INV_PAGE.eyebrow[lang]} title={INV_PAGE.title[lang]} subtitle={INV_PAGE.subtitle[lang]} />
         <ul className="mx-auto mt-12 grid max-w-4xl gap-4 sm:grid-cols-2">
           {INV_PAGE.features.map((f, i) => {
-            const Icon = ICONS[i % ICONS.length];
+            const Icon = ICONS[i % ICONS.length] ?? Send;
             return (
               <li key={i} className="card-elegant p-5">
                 <Icon className="h-6 w-6 text-gold" />
