@@ -62,7 +62,7 @@ async function adminDb(): Promise<any> {
 }
 
 /** Notify every server-verified admin (user_roles). Best effort, never throws. */
-export async function notifyAdmins(subject: string, text: string): Promise<void> {
+export async function notifyAdmins(subject: string, text: string, rendered?: { html: string; text: string }): Promise<void> {
   try {
     const db = await adminDb();
     const { data: roles, error } = await db.from("user_roles").select("user_id").eq("role", "admin");
@@ -73,18 +73,18 @@ export async function notifyAdmins(subject: string, text: string): Promise<void>
     const ids = roles.map((r: { user_id: string }) => r.user_id);
     const { data: profiles } = await db.from("profiles").select("email").in("id", ids);
     const emails = (profiles ?? []).map((p: { email: string | null }) => p.email).filter(Boolean);
-    for (const email of emails as string[]) await sendEmail(email, subject, text);
+    for (const email of emails as string[]) await sendEmail(email, subject, rendered?.text ?? text, rendered?.html);
   } catch (err) {
     console.error("[email] admin notify error:", err);
   }
 }
 
 /** Notify one app user by their profile email. Best effort, never throws. */
-export async function notifyUser(userId: string, subject: string, text: string): Promise<void> {
+export async function notifyUser(userId: string, subject: string, text: string, rendered?: { html: string; text: string }): Promise<void> {
   try {
     const db = await adminDb();
     const { data: profile } = await db.from("profiles").select("email").eq("id", userId).maybeSingle();
-    if (profile?.email) await sendEmail(profile.email, subject, text);
+    if (profile?.email) await sendEmail(profile.email, rendered?.text ?? text, rendered?.html, undefined as never).catch(() => undefined) as never;
   } catch (err) {
     console.error("[email] user notify error:", err);
   }
