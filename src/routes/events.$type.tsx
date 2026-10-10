@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { Check } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { PageShell, SectionHead } from "@/components/site";
 import { useI18n } from "@/lib/i18n";
 import { EVENT_PAGES, EVENT_SLUGS, START_LABEL, type EventSlug } from "@/lib/event-pages";
@@ -39,8 +39,15 @@ function EventPage() {
         <SectionHead as="h1" eyebrow={t.eventTypes.eyebrow} title={page.title[lang]} subtitle={item?.d ?? ""} />
         <ul className="mx-auto mt-12 grid max-w-3xl gap-4 sm:grid-cols-2">
           {page.points.map((p, i) => (
-            <li key={i} className="card-elegant flex items-start gap-3 p-5 text-foreground">
-              <Check className="mt-0.5 h-5 w-5 shrink-0 text-gold" /> {p[lang]}
+            <li key={i} className="group">
+              <Link
+                to={p.href}
+                className="card-elegant flex h-full items-start gap-3 p-5 text-foreground transition-opacity hover:opacity-90"
+              >
+                <Check className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
+                <span className="flex-1">{p[lang]}</span>
+                <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-gold opacity-60 transition-opacity group-hover:opacity-100" />
+              </Link>
             </li>
           ))}
         </ul>
