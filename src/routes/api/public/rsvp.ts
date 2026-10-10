@@ -65,11 +65,9 @@ export const Route = createFileRoute("/api/public/rsvp")({
         // Best-effort email to the couple about the new answer; never blocks the RSVP.
         try {
           const { notifyUser } = await import("@/lib/email/resend.server");
-          await notifyUser(
-            row.user_id,
-            "Νέα απάντηση RSVP — Kalesma",
-            `Ο/Η ${name} (${partySize} άτομα) απάντησε στην πρόσκλησή σας: ${attending ? "θα παρευρεθεί" : "δεν θα παρευρεθεί"}.${attending && meal ? `\nΓεύμα: ${meal}` : ""}${attending && diet ? `\nΔιατροφικές ανάγκες: ${diet}` : ""}\n\nΔείτε τη λίστα στο kalesma.online.`,
-          );
+          const { tplRsvpAnswer } = await import("@/lib/email/templates");
+          const rendered = tplRsvpAnswer({ name, partySize, attending, meal, diet });
+          await notifyUser(row.user_id, "Νέα απάντηση RSVP — Kalesma", rendered.text, rendered);
         } catch { /* email is best-effort */ }
 
         // Registry (IBAN/IRIS) is shown only after a "yes" reply.
