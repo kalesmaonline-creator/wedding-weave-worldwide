@@ -38,8 +38,8 @@
 - [x] Site menu: mobile hamburger with all sections + legal links, desktop account dropdown, footer columns (EL/EN/IT)
 
 ## Current task
-- [ ] Event-type cards (Γάμοι / Βαπτίσεις / Παιδικά πάρτι / Εκδηλώσεις) must be clickable and open their own page
-- [ ] Two-week content calendar visible in the admin panel (TikTok + Instagram, EL + EN)
+- [x] Event-type cards (Γάμοι / Βαπτίσεις / Παιδικά πάρτι / Εκδηλώσεις) must be clickable and open their own page
+- [x] Two-week content calendar visible in the admin panel (TikTok + Instagram, EL + EN)
 - [ ] Social connectors after the user creates a new Google profile for Kalesma (current Google account only lists Miraelia Jewelry)
 - [ ] When the new Kalesma Google profile exists: connect Google Business Profile (listing + reviews) and Google Calendar (14-day content calendar as events) to that same account
 - [x] Full audit of business logic (catalog, auth, payments, entitlements, account mgmt) + fix all gaps + test plan
