@@ -22,7 +22,7 @@ export const Route = createFileRoute("/api/public/contact")({
         if (!EMAIL_RE.test(email) || email.length > 255) return Response.json({ error: "email" }, { status: 400 });
         if (!message || message.length > 4000) return Response.json({ error: "message" }, { status: 400 });
 
-        const { sendEmail } = await import("@/lib/email/resend.server");
+        const { sendEmail } = await import("@/lib/email/send.server");
         const text = `New contact form message\n\nName: ${name}\nEmail: ${email}\n\n${message}`;
         const result = await sendEmail(ADMIN_INBOX, `Kalesma contact: ${name}`, text);
         if (!result.sent) return Response.json({ error: "send" }, { status: 502 });

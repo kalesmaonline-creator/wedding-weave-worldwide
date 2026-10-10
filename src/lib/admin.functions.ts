@@ -204,7 +204,7 @@ export const submitVendorApplication = createServerFn({ method: "POST" })
     });
     if (error) throw new Error(error.message);
     // Best-effort email to the admin team about the new application.
-    const { notifyAdmins } = await import("@/lib/email/resend.server");
+    const { notifyAdmins } = await import("@/lib/email/send.server");
     const { tplVendorApplication } = await import("@/lib/email/templates");
     const { data: profile } = await context.supabase.from("profiles").select("full_name,email").eq("id", context.userId).maybeSingle();
     const person = (profile as { full_name: string | null; email: string | null } | null)?.full_name
@@ -240,7 +240,7 @@ export const requestIrisPayment = createServerFn({ method: "POST" })
     });
     if (error) throw new Error(error.message);
     // Best-effort email to the admin team so the IRIS payment gets confirmed quickly.
-    const { notifyAdmins } = await import("@/lib/email/resend.server");
+    const { notifyAdmins } = await import("@/lib/email/send.server");
     const { tplIrisPaymentRequest } = await import("@/lib/email/templates");
     const { data: profile } = await context.supabase.from("profiles").select("full_name,email").eq("id", context.userId).maybeSingle();
     const person = (profile as { full_name: string | null; email: string | null } | null)?.full_name

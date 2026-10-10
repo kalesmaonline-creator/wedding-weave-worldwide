@@ -64,7 +64,7 @@ export const Route = createFileRoute("/api/public/rsvp")({
 
         // Best-effort email to the couple about the new answer; never blocks the RSVP.
         try {
-          const { notifyUser } = await import("@/lib/email/resend.server");
+          const { notifyUser } = await import("@/lib/email/send.server");
           const { tplRsvpAnswer } = await import("@/lib/email/templates");
           const rendered = tplRsvpAnswer({ name, partySize, attending, meal, diet });
           await notifyUser(row.user_id, "Νέα απάντηση RSVP — Kalesma", rendered.text, rendered);

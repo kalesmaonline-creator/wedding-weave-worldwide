@@ -4,7 +4,7 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { Database } from "@/integrations/supabase/types";
 import { asAdminDb, type PurchaseRow } from "@/lib/admin-db";
 import { planFromPurchases, type Plan } from "@/lib/entitlements";
-import { notifyAdmins } from "@/lib/email/resend.server";
+import { notifyAdmins } from "@/lib/email/send.server";
 import { tplNewCustomerSignup } from "@/lib/email/templates";
 
 export type MyPlanInfo = {
