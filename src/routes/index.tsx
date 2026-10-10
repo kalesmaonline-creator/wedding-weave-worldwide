@@ -28,6 +28,8 @@ export const Route = createFileRoute("/")({
 });
 
 const featureIcons = [ClipboardList, Mail, Armchair, MapPin, Camera, Landmark];
+// Where each feature card leads: live demo, invitations page, sign-up tools, vendor directory.
+const featureDests = ["/rsvp/$token", "/digital-invitations", "/auth", "/rsvp/$token", "/auth", "/vendors"] as const;
 
 function Index() {
   const { t } = useI18n();
@@ -54,12 +56,26 @@ function Index() {
         <div className="mx-auto mt-14 grid max-w-7xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {t.features.items.map((f, i) => {
             const Icon = featureIcons[i % featureIcons.length]!;
-            return (
-              <article key={i} className="card-elegant p-6">
+            const dest = featureDests[i % featureDests.length]!;
+            const card = (
+              <>
                 <Icon className="h-7 w-7 text-navy" strokeWidth={1.5} />
                 <h3 className="mt-5 font-display text-xl text-foreground">{f.t}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{f.d}</p>
-              </article>
+                <span className="mt-4 inline-flex items-center gap-1 text-sm text-gold group-hover:underline">
+                  {t.eventTypes.open} <span aria-hidden="true">→</span>
+                </span>
+              </>
+            );
+            const cls = "card-elegant group flex h-full flex-col p-6 transition hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gold)]";
+            return dest === "/rsvp/$token" ? (
+              <Link key={i} to="/rsvp/$token" params={{ token: "demo-token" }} className={cls}>{card}</Link>
+            ) : dest === "/digital-invitations" ? (
+              <Link key={i} to="/digital-invitations" className={cls}>{card}</Link>
+            ) : dest === "/vendors" ? (
+              <Link key={i} to="/vendors" className={cls}>{card}</Link>
+            ) : (
+              <Link key={i} to="/auth" className={cls}>{card}</Link>
             );
           })}
         </div>
