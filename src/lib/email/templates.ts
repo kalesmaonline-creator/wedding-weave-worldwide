@@ -150,3 +150,17 @@ export const tplRsvpAnswer = (p: { name: string; partySize: number; attending: b
     ctaLabel: "Δείτε τη λίστα καλεσμένων",
     ctaUrl: "https://kalesma.online/guests",
   });
+
+export const tplNewCustomerSignup = (p: { name: string; email: string }) =>
+  renderEmail({
+    title: "Νέα εγγραφή πελάτη",
+    titleEn: "New customer signup",
+    intro: "Ένας νέος πελάτης έκανε εγγραφή στο Kalesma.",
+    introEn: "A new customer has signed up on Kalesma.",
+    rows: [
+      { label: "Όνομα / Name", value: p.name },
+      { label: "Email", value: p.email },
+    ],
+    ctaLabel: "Άνοιγμα στο Admin",
+    ctaUrl: "https://kalesma.online/admin",
+  });
