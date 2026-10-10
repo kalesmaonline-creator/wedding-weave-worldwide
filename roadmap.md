@@ -56,5 +56,5 @@
 - [x] Godparents (νονοί) page: invite instructions, table choice, wishes (/godparents)
 - [x] Final button/link audit after latest changes
 - [x] Εξήγηση πύλης επαγγελματία
-- [ ] Ανέβασμα φωτογραφιών / logo στο προφίλ επαγγελματία (αναμένει έγκριση χρήστριας)
+- [x] Ανέβασμα φωτογραφιών / logo στο προφίλ επαγγελματία με έγκριση admin
 - [x] Κάρτες εκδηλώσεων → δείγμα πρόσκλησης ανά εκδήλωση (όχι εγγραφή)

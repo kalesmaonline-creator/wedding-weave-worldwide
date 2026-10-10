@@ -7,6 +7,7 @@ export type VendorProfileRow = {
   description: string; phone: string | null; email: string | null; website: string | null;
   price_from: number | null; packages: string | null; portfolio_url: string | null;
   approved: boolean; created_at: string; updated_at: string;
+  logo_path?: string | null; photo_paths?: string[] | null; media_approved?: boolean;
 };
 export type VendorApplicationLite = {
   id: string; business_name: string; status: "pending" | "approved" | "rejected";

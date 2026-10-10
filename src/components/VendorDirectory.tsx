@@ -17,7 +17,7 @@ const favLabel = { el: 'Αποθήκευση στα αγαπημένα', en: 'Sa
 /** Unified card for both approved real vendor profiles and the sample catalog. */
 type Card = {
   id: string; name: string; cats: number[]; location: string; description: string;
-  image: string | null; rating: number | string | null; real: boolean;
+  image: string | null; rating: number | string | null; real: boolean; images?: string[]; logo?: string | null;
   priceFrom: number | null; packages: string | null; portfolioUrl: string | null;
   sample: SampleVendor | null;
 };
@@ -25,16 +25,21 @@ type Card = {
 type ProfileRow = {
   id: string; business_name: string; category: string | null; city: string | null;
   description: string | null; price_from: number | null; packages: string | null; portfolio_url: string | null;
+  logo_path: string | null; photo_paths: string[] | null; media_approved: boolean;
 };
 
 const CATEGORY_IDS: Record<string, number> = { photography: 0, music: 1, venue: 2, catering: 3, flowers: 4, planning: 5, beauty: 6 };
 
 function toCard(p: ProfileRow, fallbackName: string, fallbackCat: string, fallbackDesc: string): Card {
   const catId = p.category ? CATEGORY_IDS[p.category] : undefined;
+  // Uploaded media shows only after admin approval (also enforced by the media endpoint).
+  const mediaUrl = (path: string) => `/api/public/vendor-media?id=${p.id}&path=${encodeURIComponent(path)}`;
+  const media = p.media_approved ? (p.photo_paths ?? []).map(mediaUrl) : [];
+  const logoUrl = p.media_approved && p.logo_path ? mediaUrl(p.logo_path) : null;
   return {
     id: `v:${p.id}`, name: p.business_name || fallbackName,
     cats: [catId ?? 0], location: p.city || '', description: p.description || fallbackDesc,
-    image: p.portfolio_url && /^https?:\/\//.test(p.portfolio_url) ? p.portfolio_url : null,
+    image: media[0] ?? null, images: media, logo: logoUrl,
     rating: null, real: true, priceFrom: p.price_from, packages: p.packages,
     portfolioUrl: p.portfolio_url, sample: null,
   };
@@ -67,7 +72,7 @@ export function VendorDirectory() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from('vendor_profiles')
-        .select('id,business_name,category,city,description,price_from,packages,portfolio_url')
+        .select('id,business_name,category,city,description,price_from,packages,portfolio_url,logo_path,photo_paths,media_approved')
         .eq('approved', true)
         .order('created_at', { ascending: false })
         .limit(50);
@@ -103,7 +108,7 @@ export function VendorDirectory() {
         </div>
         <div className="flex flex-1 flex-col p-5">
           <p className="text-xs text-muted-foreground">{v.cats.map(n => t.vendors.cats[n]).join(' · ')}</p>
-          <h2 className="mt-2 font-display text-2xl text-foreground">{v.name}</h2>
+          <h2 className="mt-2 flex items-center gap-3 font-display text-2xl text-foreground">{v.logo && <img src={v.logo} alt="" width={40} height={40} loading="lazy" className="h-10 w-10 rounded-full border object-contain" />}{v.name}</h2>
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground">
             <span className="inline-flex items-center gap-1"><MapPin className="h-4 w-4" />{v.location}</span>
             {v.rating !== null && <span className="inline-flex items-center gap-1" title={c.rating}><Star className="h-4 w-4 text-gold" />{v.rating}</span>}
@@ -123,7 +128,7 @@ export function VendorDirectory() {
         <DialogTitle className="pr-8 font-display text-2xl">{selected?.name}</DialogTitle>
         <DialogDescription>{selected?.real ? c.realNote : mode === 'gallery' ? c.sampleNote : c.demoForm}</DialogDescription>
         {selected && selected.image && mode === 'gallery' ? (() => {
-          const imgs = selected.sample ? selected.sample.images : [selected.image];
+          const imgs = selected.sample ? selected.sample.images : (selected.images?.length ? selected.images : [selected.image]);
           return <>
           <img src={imgs[image]} width={1024} height={768} alt={`${selected.name} — ${c.gallery} ${image + 1}`} className="aspect-[4/3] w-full rounded-md object-cover" />
           <div className="flex items-center justify-between">
