@@ -52,6 +52,14 @@ function AuthPage() {
         <div className="card-elegant p-8">
           {!ready ? (
             <p className="text-center text-muted-foreground">{t.auth.loading}</p>
+          ) : confirmed ? (
+            <div className="text-center">
+              <h1 className="font-display text-3xl text-foreground">{confirmCopy[lang].title}</h1>
+              <p className="mt-2 text-sm text-muted-foreground">{confirmCopy[lang].sub}</p>
+              <button type="button" onClick={() => setConfirmed(false)} className="btn-gold mt-6 inline-block px-6 py-3">
+                {confirmCopy[lang].cta}
+              </button>
+            </div>
           ) : session ? (
             <AccountPanel userId={session.user.id} email={session.user.email ?? ""} />
           ) : (
