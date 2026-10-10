@@ -209,7 +209,7 @@ export const submitVendorApplication = createServerFn({ method: "POST" })
     const { data: profile } = await context.supabase.from("profiles").select("full_name,email").eq("id", context.userId).maybeSingle();
     const person = (profile as { full_name: string | null; email: string | null } | null)?.full_name
       || (profile as { email: string | null } | null)?.email || "Επαγγελματίας";
-    const rendered = tplVendorApplication({ businessName, category: data.category, city, person, email: data.email, phone: data.phone, description });
+    const rendered = tplVendorApplication({ businessName, category: data.category, city, person, email: data.email ?? null, phone: data.phone ?? null, description });
     await notifyAdmins(`Νέα αίτηση επαγγελματία — ${businessName}`, rendered.text, rendered);
     return { ok: true };
   });
