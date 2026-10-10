@@ -25,7 +25,7 @@ export const EVENT_PAGES: Record<EventSlug, { title: L; points: L[] }> = {
   "kids-party": {
     title: { el: "Παιδικό πάρτι", en: "Kids party", it: "Festa per bambini" },
     points: [
-      { el: "Γρήγορη πρόσκληση μέσω WhatsApp/Viber", en: "Quick invitation via WhatsApp/Viber", it: "Invito rapido via WhatsApp/Viber" },
+      { el: "Γρήγορη πρόσκληση μέσω WhatsApp", en: "Quick invitation via WhatsApp", it: "Invito rapido via WhatsApp" },
       { el: "Παρουσίες και αλλεργίες για κάθε παιδί", en: "Attendance and allergies for every child", it: "Presenze e allergie per ogni bambino" },
       { el: "Πρόγραμμα και λίστα μουσικής", en: "Timeline and music list", it: "Programma e playlist" },
       { el: "Φωτογραφίες από τους γονείς", en: "Photos shared by parents", it: "Foto condivise dai genitori" },

@@ -15,7 +15,7 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { title: "Kalesma — All-in-one Wedding Platform" },
-      { name: "description", content: "Guest lists, RSVPs, Viber & SMS invitations, seating plans and photo galleries for your wedding." },
+      { name: "description", content: "Guest lists, RSVPs, WhatsApp invitations, seating plans and photo galleries for your wedding." },
       { property: "og:title", content: "Kalesma — All-in-one Wedding Platform" },
       { property: "og:description", content: "Guest lists, RSVPs, invitations, seating plans and photo galleries in one elegant platform." },
     ],

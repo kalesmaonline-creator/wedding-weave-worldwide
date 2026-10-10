@@ -23,9 +23,9 @@ export const CHR_INV_PAGE: {
     it: "Inviti di Battesimo Digitali con RSVP e QR — Kalesma",
   },
   metaDesc: {
-    el: "Στείλτε ψηφιακά προσκλητήρια βάπτισης με Viber και SMS, παρακολουθήστε τις απαντήσεις RSVP και μοιραστείτε χάρτες για την εκκλησία. Δωρεάν έναρξη με το Kalesma.",
-    en: "Send digital christening invitations via Viber and SMS, track RSVP replies and share maps to the church. Start free with Kalesma.",
-    it: "Invia inviti di battesimo digitali via Viber e SMS, segui le risposte RSVP e condividi le mappe per la chiesa. Inizia gratis con Kalesma.",
+    el: "Στείλτε ψηφιακά προσκλητήρια βάπτισης με WhatsApp και email, παρακολουθήστε τις απαντήσεις RSVP και μοιραστείτε χάρτες για την εκκλησία. Δωρεάν έναρξη με το Kalesma.",
+    en: "Send digital christening invitations via WhatsApp and email, track RSVP replies and share maps to the church. Start free with Kalesma.",
+    it: "Invia inviti di battesimo digitali via WhatsApp ed email, segui le risposte RSVP e condividi le mappe per la chiesa. Inizia gratis con Kalesma.",
   },
   eyebrow: { el: "Προσκλητήρια βάπτισης", en: "Christening invitations", it: "Inviti di battesimo" },
   subtitle: {
@@ -35,11 +35,11 @@ export const CHR_INV_PAGE: {
   },
   features: [
     {
-      title: { el: "Αποστολή με Viber & SMS", en: "Viber & SMS delivery", it: "Invio con Viber e SMS" },
+      title: { el: "Αποστολή με WhatsApp & email", en: "WhatsApp & email delivery", it: "Invio con WhatsApp ed email" },
       text: {
-        el: "Κάθε καλεσμένος λαμβάνει τον προσωπικό του σύνδεσμο με ένα κλικ — μέσω Viber, SMS ή WhatsApp.",
-        en: "Every guest receives their personal link in one click — via Viber, SMS or WhatsApp.",
-        it: "Ogni ospite riceve il proprio link personale con un clic — via Viber, SMS o WhatsApp.",
+        el: "Κάθε καλεσμένος λαμβάνει τον προσωπικό του σύνδεσμο με ένα κλικ — μέσω WhatsApp ή email.",
+        en: "Every guest receives their personal link in one click — via WhatsApp or email.",
+        it: "Ogni ospite riceve il proprio link personale con un clic — via WhatsApp o email.",
       },
     },
     {
