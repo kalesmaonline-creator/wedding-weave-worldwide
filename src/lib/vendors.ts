@@ -3,6 +3,7 @@ import flowers from '@/assets/vendor-flowers.jpg';
 import catering from '@/assets/vendor-catering.jpg';
 import music from '@/assets/vendor-music.jpg';
 import beauty from '@/assets/vendor-beauty.jpg';
+import hotel from '@/assets/vendor-hotel.jpg';
 import hero from '@/assets/hero.jpg';
 import type { Lang } from '@/lib/i18n';
 
@@ -64,5 +65,11 @@ export const sampleVendors = [
   { id: 'koufeto', name: 'Koufeto Favors Studio', categories: [8], rating: '4.7', images: [flowers, hero],
     location: { el: 'Πειραιάς, Αττική', en: 'Piraeus, Attica', it: 'Pireo, Attica' },
     description: { el: 'Χειροποίητες μπομπονιέρες γάμου και βάπτισης, premium κουφέτα και welcome bags για destination weddings με τοπικά προϊόντα. Δείγμα πριν την παραγγελία.', en: 'Handmade wedding and christening favors, premium sugared almonds and destination welcome bags with local products. Samples before ordering.', it: 'Bomboniere artigianali per matrimoni e battesimi, confetti premium e welcome bag per destination wedding con prodotti locali. Campione prima dell’ordine.' } },
+  { id: 'thalassa', name: 'Thalassa Boutique Hotel', categories: [9], rating: '4.9', images: [hotel, venue],
+    location: { el: 'Σαντορίνη, Κυκλάδες', en: 'Santorini, Cyclades', it: 'Santorini, Cicladi' },
+    description: { el: 'Boutique ξενοδοχείο με θέα στο Αιγαίο για destination γάμους και φιλοξενία καλεσμένων. Ομαδικές κρατήσεις δωματίων με ειδική τιμή, welcome dinner στην βεράντα και συντονισμός μετακινήσεων από το αεροδρόμιο.', en: 'A boutique hotel overlooking the Aegean for destination weddings and guest stays. Group room rates, a welcome dinner on the terrace and airport transfer coordination.', it: 'Boutique hotel con vista sull’Egeo per destination wedding e soggiorni degli ospiti. Tariffe di gruppo, cena di benvenuto in terrazza e coordinamento dei transfer dall’aeroporto.' } },
+  { id: 'attica-suites', name: 'Attica Grand Suites', categories: [9], rating: '4.6', images: [venue, hotel],
+    location: { el: 'Αθήνα, Κέντρο', en: 'Athens, City Centre', it: 'Atene, Centro' },
+    description: { el: 'Ξενοδοχείο στο κέντρο της Αθήνας με σουίτες για τη νύφη και οικογενειακά δωμάτια για τους καλεσμένους. Εκπτωτικός κωδικός για κρατήσεις γάμου, πρωινό μετά τη δεξίωση και late check-out.', en: 'A central Athens hotel with bridal suites and family rooms for guests. Wedding discount code, post-reception brunch and late check-out.', it: 'Hotel nel centro di Atene con suite per la sposa e camere familiari per gli ospiti. Codice sconto matrimonio, brunch post-ricevimento e late check-out.' } },
 ];
 export type SampleVendor = (typeof sampleVendors)[number];
