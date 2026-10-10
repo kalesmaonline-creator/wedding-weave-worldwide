@@ -278,6 +278,7 @@ export function Footer() {
         <div>
           <h2 className={head}>{t.footer.contact}</h2>
           <ul className="mt-4 space-y-2 text-sm">
+            <li><Link to="/contact" className={link}>{t.footer.contact}</Link></li>
             <li><a href="mailto:kalesmaonline@gmail.com" className={link}>kalesmaonline@gmail.com</a></li>
             <li className="text-navy-foreground/70">kalesma.online</li>
           </ul>
