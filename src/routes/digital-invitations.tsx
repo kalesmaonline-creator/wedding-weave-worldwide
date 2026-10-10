@@ -29,10 +29,17 @@ function DigitalInvitationsPage() {
         <ul className="mx-auto mt-12 grid max-w-4xl gap-4 sm:grid-cols-2">
           {INV_PAGE.features.map((f, i) => {
             const Icon = ICONS[i % ICONS.length] ?? Send;
-            const to = i === 0 ? "/auth" : "/demo";
             return (
               <li key={i}>
-                <Link to={to} className="card-elegant block h-full p-5 transition hover:shadow-md">
+                {i === 0 ? (
+                <Link to="/auth" className="card-elegant block h-full p-5 transition hover:shadow-md">
+                  <Icon className="h-6 w-6 text-gold" />
+                  <h2 className="mt-3 font-display text-xl text-foreground">{f.title[lang]}</h2>
+                  <p className="mt-2 text-sm text-muted-foreground">{f.text[lang]}</p>
+                  <span className="mt-3 inline-block text-xs font-medium text-gold">{t.eventTypes.open} →</span>
+                </Link>
+                ) : (
+                <Link to="/rsvp/$token" params={{ token: "demo-token" }} className="card-elegant block h-full p-5 transition hover:shadow-md">
                   <Icon className="h-6 w-6 text-gold" />
                   <h2 className="mt-3 font-display text-xl text-foreground">{f.title[lang]}</h2>
                   <p className="mt-2 text-sm text-muted-foreground">{f.text[lang]}</p>
