@@ -5,6 +5,8 @@ import { PageShell } from "@/components/site";
 import { useI18n } from "@/lib/i18n";
 import { mapLinks } from "@/lib/event-info";
 import { AddToCalendar, Countdown, GuestInfo } from "@/components/EventExtras";
+import { DemoHostTools } from "@/components/DemoHostTools";
+import { DEMO_EVENTS, demoKindFromToken } from "@/lib/demo-events";
 
 export const Route = createFileRoute("/rsvp/$token")({
   head: () => ({
@@ -69,7 +71,7 @@ function RegistryCard({ registry }: { registry: Registry }) {
 
 function RsvpPage() {
   const { token } = Route.useParams();
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const real = /^[a-f0-9]{32}$/.test(token);
   const [attend, setAttend] = useState<boolean | null>(null);
   const [name, setName] = useState("");
@@ -165,14 +167,14 @@ function RsvpPage() {
           ))}
         </div>
 
-        <div className="card-elegant mt-8 p-6 text-left">
+        <div id="rsvp" className="card-elegant mt-8 scroll-mt-24 p-6 text-left">
           {sent ? (
             <div className="text-center">
               <p className="font-display text-2xl text-foreground">{attend ? t.rsvp.thanksYes : t.rsvp.thanksNo}</p>
               {attend && companions.trim() && (
                 <p className="mt-3 whitespace-pre-line text-sm text-muted-foreground">{t.guests.companions}: {companions}</p>
               )}
-              {attend && <AddToCalendar />}
+              {attend && isWedding && <AddToCalendar />}
               {attend && <RegistryCard registry={registry} />}
               <button type="button" onClick={() => setSent(false)} className="btn-outline-navy mt-6 px-6 py-2 text-sm">{t.rsvp.change}</button>
             </div>
@@ -212,7 +214,8 @@ function RsvpPage() {
             </form>
           )}
         </div>
-        <GuestInfo logistics={logistics} />
+        {isWedding && <GuestInfo logistics={logistics} />}
+        {!real && <DemoHostTools kind={kind} />}
       </div>
     </PageShell>
   );
