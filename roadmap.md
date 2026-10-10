@@ -50,5 +50,5 @@
 
 ## Video + event pages (latest ask)
 - [x] First motion-graphics social video (day 1: paper invites) delivered to Files (videos/)
-- [ ] Event pages (/events/*): make feature list points clickable/functional, verify all CTAs respond
+- [x] Event pages (/events/*): feature list points clickable (invitations→digital-invitations, professionals→vendors, tools→auth), CTAs verified, no console errors
 - [ ] Social connectors after new Kalesma Google profile (backlog, waiting on user)
