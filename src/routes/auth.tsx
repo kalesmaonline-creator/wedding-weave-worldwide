@@ -25,11 +25,19 @@ export const Route = createFileRoute("/auth")({
   component: AuthPage,
 });
 
+const confirmCopy = {
+  el: { title: "Το email σας επιβεβαιώθηκε!", sub: "Ο λογαριασμός σας είναι πλέον ενεργός. Καλώς ήρθατε στο Kalesma.", cta: "Συνέχεια στον λογαριασμό μου" },
+  en: { title: "Your email is confirmed!", sub: "Your account is now active. Welcome to Kalesma.", cta: "Continue to my account" },
+  it: { title: "La tua email è confermata!", sub: "Il tuo account è ora attivo. Benvenuta/o su Kalesma.", cta: "Vai al mio account" },
+} as const;
+
 function AuthPage() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const { session, ready } = useSession();
   const navigate = useNavigate();
   const { next } = Route.useSearch();
+  // Signup-confirmation links land here with #access_token=...&type=signup.
+  const [confirmed, setConfirmed] = useState(() => typeof window !== "undefined" && /type=signup/.test(window.location.hash));
   useEffect(() => {
     // Return to the agent-connection approval page after signing in.
     if (ready && session && next) window.location.assign(oauthReturnPath(next));
