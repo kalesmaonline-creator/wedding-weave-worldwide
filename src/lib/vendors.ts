@@ -2,6 +2,7 @@ import venue from '@/assets/vendor-venue.jpg';
 import flowers from '@/assets/vendor-flowers.jpg';
 import catering from '@/assets/vendor-catering.jpg';
 import music from '@/assets/vendor-music.jpg';
+import beauty from '@/assets/vendor-beauty.jpg';
 import hero from '@/assets/hero.jpg';
 import type { Lang } from '@/lib/i18n';
 
