@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as DigitalChristeningInvitationsRouteImport } from './routes/digital-christening-invitations'
 import { Route as DigitalInvitationsRouteImport } from './routes/digital-invitations'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as PrivacyRouteImport } from './routes/privacy'
@@ -51,6 +52,12 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DigitalChristeningInvitationsRoute =
+  DigitalChristeningInvitationsRouteImport.update({
+    id: '/digital-christening-invitations',
+    path: '/digital-christening-invitations',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const DigitalInvitationsRoute = DigitalInvitationsRouteImport.update({
   id: '/digital-invitations',
   path: '/digital-invitations',
@@ -177,6 +184,7 @@ const ApiPublicRsvpRoute = ApiPublicRsvpRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/digital-christening-invitations': typeof DigitalChristeningInvitationsRoute
   '/digital-invitations': typeof DigitalInvitationsRoute
   '/mcp': typeof McpRoute
   '/privacy': typeof PrivacyRoute
@@ -205,6 +213,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/digital-christening-invitations': typeof DigitalChristeningInvitationsRoute
   '/digital-invitations': typeof DigitalInvitationsRoute
   '/mcp': typeof McpRoute
   '/privacy': typeof PrivacyRoute
@@ -235,6 +244,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/digital-christening-invitations': typeof DigitalChristeningInvitationsRoute
   '/digital-invitations': typeof DigitalInvitationsRoute
   '/mcp': typeof McpRoute
   '/privacy': typeof PrivacyRoute
@@ -265,6 +275,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/digital-christening-invitations'
     | '/digital-invitations'
     | '/mcp'
     | '/privacy'
@@ -293,6 +304,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
+    | '/digital-christening-invitations'
     | '/digital-invitations'
     | '/mcp'
     | '/privacy'
@@ -322,6 +334,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/digital-christening-invitations'
     | '/digital-invitations'
     | '/mcp'
     | '/privacy'
@@ -352,6 +365,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  DigitalChristeningInvitationsRoute: typeof DigitalChristeningInvitationsRoute
   DigitalInvitationsRoute: typeof DigitalInvitationsRoute
   McpRoute: typeof McpRoute
   PrivacyRoute: typeof PrivacyRoute
@@ -390,6 +404,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/digital-christening-invitations': {
+      id: '/digital-christening-invitations'
+      path: '/digital-christening-invitations'
+      fullPath: '/digital-christening-invitations'
+      preLoaderRoute: typeof DigitalChristeningInvitationsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/digital-invitations': {
@@ -594,6 +615,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  DigitalChristeningInvitationsRoute: DigitalChristeningInvitationsRoute,
   DigitalInvitationsRoute: DigitalInvitationsRoute,
   McpRoute: McpRoute,
   PrivacyRoute: PrivacyRoute,
