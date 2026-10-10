@@ -8,6 +8,7 @@ import { useI18n } from "@/lib/i18n";
 import { earlyBirdQueryOptions } from "@/lib/early-bird.functions";
 import { VendorDirectory } from "@/components/VendorDirectory";
 import { PlanButton } from "@/components/PlanButton";
+import { EVENT_SLUGS } from "@/lib/event-pages";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -68,10 +69,18 @@ function Index() {
         <SectionHead eyebrow={t.eventTypes.eyebrow} title={t.eventTypes.title} />
         <div className="mx-auto mt-14 grid max-w-7xl gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {t.eventTypes.items.map((f, i) => (
-            <article key={i} className="card-elegant p-6">
+            <Link
+              key={i}
+              to="/events/$type"
+              params={{ type: EVENT_SLUGS[i] ?? "wedding" }}
+              className="card-elegant group flex h-full flex-col p-6 transition hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gold)]"
+            >
               <h3 className="font-display text-xl text-foreground">{f.t}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{f.d}</p>
-            </article>
+              <span className="mt-4 inline-flex items-center gap-1 text-sm text-gold group-hover:underline">
+                {t.eventTypes.open} <span aria-hidden="true">→</span>
+              </span>
+            </Link>
           ))}
         </div>
       </section>
