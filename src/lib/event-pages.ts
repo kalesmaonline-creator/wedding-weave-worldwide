@@ -18,6 +18,7 @@ export const EVENT_PAGES: Record<EventSlug, { title: L; points: Point[] }> = {
     title: { el: "Βάπτιση", en: "Christening", it: "Battesimo" },
     points: [
       { el: "Πρόσκληση με στοιχεία νονών, εκκλησίας και δεξίωσης", en: "Invitation with godparents, church and reception", it: "Invito con padrini, chiesa e ricevimento", href: "/digital-christening-invitations" },
+      { el: "Οδηγός για νονούς: πρόσκληση, τραπέζι και ευχές", en: "Godparents guide: invitation, table and wishes", it: "Guida per i padrini: invito, tavolo e auguri", href: "/godparents" },
       { el: "RSVP και λίστα καλεσμένων", en: "RSVP and guest list", it: "RSVP e lista ospiti", href: "/auth" },
       { el: "Χάρτες Google/Apple/Waze για την εκκλησία", en: "Google/Apple/Waze maps to the church", it: "Mappe Google/Apple/Waze per la chiesa", href: "/auth" },
       { el: "Ευχές και φωτογραφίες καλεσμένων", en: "Guest wishes and photos", it: "Auguri e foto degli ospiti", href: "/auth" },
