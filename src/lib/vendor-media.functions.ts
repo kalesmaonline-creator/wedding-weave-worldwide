@@ -38,8 +38,8 @@ export const listPendingVendorMedia = createServerFn({ method: "POST" })
       .from("vendor_profiles")
       .select("id, business_name, logo_path, photo_paths, media_approved")
       .eq("approved", true)
-      .eq("media_approved", false)
-      .limit(50);
+      .order("updated_at", { ascending: false })
+      .limit(20);
     if (error) throw new Error(error.message);
     const rows = (data ?? []).filter((r) => r.logo_path || (r.photo_paths ?? []).length);
     const sign = async (p: string) => (await supabaseAdmin.storage.from("vendor-media").createSignedUrl(p, 3600)).data?.signedUrl ?? "";

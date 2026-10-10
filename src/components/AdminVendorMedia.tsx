@@ -5,9 +5,9 @@ import { useI18n } from "@/lib/i18n";
 import { listPendingVendorMedia, reviewVendorMedia } from "@/lib/vendor-media.functions";
 
 const COPY = {
-  el: { title: "Φωτογραφίες επαγγελματιών προς έγκριση", none: "Δεν υπάρχουν νέες φωτογραφίες για έλεγχο.", approve: "Έγκριση", reject: "Απόρριψη", logo: "Λογότυπο", error: "Κάτι πήγε στραβά." },
-  en: { title: "Professional photos awaiting approval", none: "No new photos to review.", approve: "Approve", reject: "Reject", logo: "Logo", error: "Something went wrong." },
-  it: { title: "Foto dei professionisti da approvare", none: "Nessuna nuova foto da controllare.", approve: "Approva", reject: "Rifiuta", logo: "Logo", error: "Qualcosa è andato storto." },
+  el: { title: "Πρόσφατες φωτογραφίες επαγγελματιών", none: "Δεν υπάρχουν φωτογραφίες ακόμα.", approve: "Έγκριση", reject: "Αφαίρεση", logo: "Λογότυπο", error: "Κάτι πήγε στραβά." },
+  en: { title: "Recent professional photos", none: "No photos yet.", approve: "Approve", reject: "Remove", logo: "Logo", error: "Something went wrong." },
+  it: { title: "Foto recenti dei professionisti", none: "Nessuna foto ancora.", approve: "Approva", reject: "Rimuovi", logo: "Logo", error: "Qualcosa è andato storto." },
 };
 
 export function AdminVendorMedia() {
@@ -38,7 +38,6 @@ export function AdminVendorMedia() {
               {m.photos.map((u) => <img key={u} src={u} alt="" className="h-20 w-28 rounded-md object-cover" />)}
             </div>
             <div className="mt-3 flex gap-2">
-              <button disabled={busy} onClick={() => void act(m.id, true)} className="rounded-full bg-[var(--navy)] px-4 py-2 text-sm text-[var(--navy-foreground)] disabled:opacity-60">{c.approve}</button>
               <button disabled={busy} onClick={() => void act(m.id, false)} className="rounded-full border border-[var(--border)] px-4 py-2 text-sm text-[var(--foreground)] disabled:opacity-60">{c.reject}</button>
             </div>
           </li>
