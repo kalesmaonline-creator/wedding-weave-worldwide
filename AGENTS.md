@@ -20,3 +20,4 @@
 - Guest RSVP is authorized by the 32-hex per-guest token alone (validated in /api/public/rsvp), not by sign-in; the gift registry (IBAN/IRIS) is returned only after the guest answers "yes". Why: guests have no accounts, and bank details must not leak to non-attendees.
 
 - MCP server: tools live in src/lib/mcp/tools (one per file), OAuth-protected via the backend issuer, queries run as the caller through src/lib/mcp/supabase.ts. Why: per-couple data must stay behind row-level security.
+- Vendor logos/photos live in the private vendor-media bucket and are served only via /api/public/vendor-media after an admin approves them; a database trigger resets approval on any media change and blocks self-approval. Why: unreviewed images must never appear publicly.
