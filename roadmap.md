@@ -1,7 +1,7 @@
 # Requested updates
-- [ ] Update /vendors to free registration for all, no recurring fee, 5% confirmed bookings only.
-- [ ] Verify role-protected Super Admin links in footer and /auth.
-- [ ] Remove trial invitation headings in EL/EN/IT while keeping sample RSVP non-delivery disclosures.
+- [x] Update /vendors to free registration for all, no recurring fee, 5% confirmed bookings only.
+- [x] Verify role-protected Super Admin links in footer and /auth (signed-in owner, navigation to /admin, no page errors).
+- [x] Remove trial invitation headings in EL/EN/IT while keeping sample RSVP non-delivery disclosures.
 - [x] Professional directory (9 categories) with eight sample profiles, galleries and quote/booking interaction.
 - [x] Consistent 5% confirmed-booking commission note and updated Terms/Privacy in three languages.
 - [x] Exact wedding and RSVP deadline details in three languages.
