@@ -15,15 +15,15 @@ export const Route = createFileRoute('/vendors')({
   component: VendorsPage,
 });
 
-const earlyCopy = {
-  el: { text: 'Δωρεάν εγγραφή για τους πρώτους επαγγελματίες — καταχώρηση χωρίς χρέωση, 5% μόνο σε επιβεβαιωμένη κράτηση.', cta: 'Δωρεάν Εγγραφή Επαγγελματία' },
-  en: { text: 'Free sign-up for the first professionals — no listing fee, 5% only on confirmed bookings.', cta: 'Free Professional Sign-up' },
-  it: { text: 'Iscrizione gratuita per i primi professionisti — nessun costo, 5% solo sulle prenotazioni confermate.', cta: 'Iscrizione Gratuita' },
+const registrationCopy = {
+  el: { badge: 'Δωρεάν για όλους', text: 'Δωρεάν εγγραφή για όλους τους επαγγελματίες. Δωρεάν καταχώριση χωρίς πάγιο, με προμήθεια 5% μόνο σε επιβεβαιωμένη κράτηση.', cta: 'Δωρεάν Εγγραφή Επαγγελματία' },
+  en: { badge: 'Free for everyone', text: 'Free registration for all professionals. Free listing with no recurring fee, and a 5% commission only on confirmed bookings.', cta: 'Free Professional Sign-up' },
+  it: { badge: 'Gratis per tutti', text: 'Iscrizione gratuita per tutti i professionisti. Inserimento gratuito senza canone, con una commissione del 5% solo sulle prenotazioni confermate.', cta: 'Iscrizione Gratuita' },
 } as const;
 
 function VendorsPage() {
   const { t, lang } = useI18n();
-  const e = earlyCopy[lang];
+  const e = registrationCopy[lang];
   return <PageShell><section className="mx-auto max-w-7xl px-6 py-14 md:px-12"><SectionHead eyebrow={t.vendors.eyebrow} title={t.vendors.title} subtitle={t.vendors.subtitle} as="h1" />
-  <div className="card-elegant mt-10 flex flex-col items-center gap-4 border-2 border-gold p-6 text-center md:flex-row md:text-left"><span className="rounded-full bg-gold/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.15em] text-gold">Early Bird</span><p className="flex-1 text-foreground">{e.text}</p><Link to="/vendor-apply" className="btn-gold px-6 py-3">{e.cta}</Link></div><div className="mt-10"><VendorDirectory /></div></section></PageShell>;
+  <div className="card-elegant mt-10 flex flex-col items-center gap-4 border-2 border-gold p-6 text-center md:flex-row md:text-left"><span className="shrink-0 rounded-full bg-gold/15 px-3 py-1 text-xs font-semibold text-gold">{e.badge}</span><p className="flex-1 text-foreground">{e.text}</p><Link to="/vendor-apply" className="btn-gold px-6 py-3">{e.cta}</Link></div><div className="mt-10"><VendorDirectory /></div></section></PageShell>;
 }
