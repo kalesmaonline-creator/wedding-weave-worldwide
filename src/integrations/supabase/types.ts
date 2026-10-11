@@ -425,6 +425,48 @@ export type Database = {
         }
         Relationships: []
       }
+      wedding_invitations: {
+        Row: {
+          ceremony: string | null
+          event_date: string | null
+          event_time: string | null
+          message: string | null
+          names: string
+          photo: string | null
+          reception: string | null
+          rsvp_deadline: string | null
+          theme: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          ceremony?: string | null
+          event_date?: string | null
+          event_time?: string | null
+          message?: string | null
+          names?: string
+          photo?: string | null
+          reception?: string | null
+          rsvp_deadline?: string | null
+          theme?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          ceremony?: string | null
+          event_date?: string | null
+          event_time?: string | null
+          message?: string | null
+          names?: string
+          photo?: string | null
+          reception?: string | null
+          rsvp_deadline?: string | null
+          theme?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       wedding_logistics: {
         Row: {
           discount_code: string | null
