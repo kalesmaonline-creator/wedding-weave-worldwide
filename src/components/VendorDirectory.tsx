@@ -6,7 +6,7 @@ import { useServerFn } from '@tanstack/react-start';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { supabase } from '@/integrations/supabase/client';
-import { useI18n } from '@/lib/i18n';
+import { dictionaries, useI18n } from '@/lib/i18n';
 import { useSession } from '@/lib/auth';
 import { listFavorites, toggleFavorite } from '@/lib/planner.functions';
 import { createQuoteRequest } from '@/lib/quotes.functions';
@@ -28,10 +28,12 @@ type ProfileRow = {
   logo_path: string | null; photo_paths: string[] | null; media_approved: boolean;
 };
 
-const CATEGORY_IDS: Record<string, number> = { photography: 0, music: 1, venue: 2, catering: 3, flowers: 4, planning: 5, beauty: 6 };
+const CATEGORY_IDS: Record<string, number> = { photography: 0, music: 1, venue: 2, catering: 3, flowers: 4, planning: 5, beauty: 6, cakes: 7, favors: 8, hotel: 9, stationery: 10, bridal: 11, jewelry: 12 };
+// Applications store the localized label; map it back to its category index in any language.
+const catIndex = (v: string) => CATEGORY_IDS[v] ?? (['en', 'el', 'it'] as const).map((l) => dictionaries[l].vendors.cats.indexOf(v)).find((i) => i >= 0);
 
 function toCard(p: ProfileRow, fallbackName: string, fallbackCat: string, fallbackDesc: string): Card {
-  const catId = p.category ? CATEGORY_IDS[p.category] : undefined;
+  const catId = p.category ? catIndex(p.category) : undefined;
   // Uploaded media shows only after admin approval (also enforced by the media endpoint).
   const mediaUrl = (path: string) => `/api/public/vendor-media?id=${p.id}&path=${encodeURIComponent(path)}`;
   const media = p.media_approved ? (p.photo_paths ?? []).map(mediaUrl) : [];
@@ -52,7 +54,7 @@ function sampleCard(v: SampleVendor, location: string, description: string): Car
   return { id: v.id, name: v.name, cats: v.categories, location, description, image: v.images[0] ?? null, rating: v.rating, real: false, priceFrom: null, packages: null, portfolioUrl: null, sample: v };
 }
 
-export function VendorDirectory() {
+export function VendorDirectory({ initialCategory }: { initialCategory?: number } = {}) {
   const { t, lang } = useI18n();
   const c = directoryCopy[lang];
   const { session } = useSession();
@@ -89,7 +91,7 @@ export function VendorDirectory() {
     ...(profiles.data ?? []).map((p) => toCard(p, c.realName, t.vendors.cats[0] ?? '', c.realNote)),
     ...sampleVendors.map((v) => sampleCard(v, v.location[lang] ?? '', v.description[lang] ?? '')),
   ];
-  const [category, setCategory] = useState<number | null>(null);
+  const [category, setCategory] = useState<number | null>(initialCategory ?? null);
   const [selected, setSelected] = useState<Card | null>(null);
   const [mode, setMode] = useState<'gallery' | 'request'>('gallery');
   const [image, setImage] = useState(0);
