@@ -39,7 +39,7 @@ function VendorPortalPage() {
 
   const [form, setForm] = useState({
     businessName: "", category: "", city: "", description: "",
-    website: "", priceFrom: "", packages: "", portfolioUrl: "",
+    website: "", socialUrl: "", priceFrom: "", packages: "", portfolioUrl: "",
   });
   useEffect(() => {
     if (!profile) return;
@@ -48,7 +48,7 @@ function VendorPortalPage() {
       category: profile.category ?? "",
       city: profile.city ?? "",
       description: profile.description ?? "",
-      website: profile.website ?? "",
+      website: profile.website ?? "", socialUrl: profile.social_url ?? "",
       priceFrom: profile.price_from === null || profile.price_from === undefined ? "" : String(profile.price_from),
       packages: profile.packages ?? "",
       portfolioUrl: profile.portfolio_url ?? "",
@@ -60,7 +60,7 @@ function VendorPortalPage() {
       saveFn({
         data: {
           businessName: form.businessName, category: form.category, city: form.city,
-          description: form.description, website: form.website || undefined,
+          description: form.description, website: form.website || undefined, socialUrl: form.socialUrl || undefined,
           priceFrom: form.priceFrom === "" ? null : Number(form.priceFrom),
           packages: form.packages || undefined, portfolioUrl: form.portfolioUrl || undefined,
         },
@@ -149,7 +149,11 @@ function VendorPortalPage() {
                 </label>
                 <label className="block">
                   <span className="mb-1 block text-xs uppercase tracking-[0.15em] text-[var(--muted-foreground)]">{p.website}</span>
-                  <input value={form.website} maxLength={200} onChange={(e) => setForm({ ...form, website: e.target.value })} className={inputClass} />
+                  <input value={form.website} maxLength={200} placeholder="https://…" onChange={(e) => setForm({ ...form, website: e.target.value })} className={inputClass} />
+                </label>
+                <label className="block">
+                  <span className="mb-1 block text-xs uppercase tracking-[0.15em] text-[var(--muted-foreground)]">Instagram / Facebook / TikTok</span>
+                  <input value={form.socialUrl} maxLength={300} placeholder="https://instagram.com/…" onChange={(e) => setForm({ ...form, socialUrl: e.target.value })} className={inputClass} />
                 </label>
               </div>
               <button type="submit" disabled={save.isPending} className="mt-5 rounded-full bg-[var(--gold)] px-6 py-2.5 text-sm text-[var(--gold-foreground)] disabled:opacity-60">

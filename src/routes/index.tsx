@@ -31,8 +31,10 @@ const featureIcons = [ClipboardList, Mail, Armchair, MapPin, Camera, Landmark];
 // Where each feature card leads: live demo, invitations page, sign-up tools, vendor directory.
 const featureDests = ["/rsvp/$token", "/digital-invitations", "/auth", "/rsvp/$token", "/auth", "/vendors"] as const;
 
+const oneOff = { el: "Εφάπαξ χρέωση ανά γάμο", en: "One-off charge per wedding", it: "Pagamento unico per matrimonio" } as const;
+
 function Index() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const { data: earlyBird } = useSuspenseQuery(earlyBirdQueryOptions);
   return (
     <div className="bg-background">
@@ -46,7 +48,7 @@ function Index() {
           <p className="mt-6 text-lg text-hero-foreground/90 md:text-xl">{t.hero.subtitle}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Link to="/auth" className="btn-gold px-8 py-4">{t.hero.plan}</Link>
-            <Link to="/rsvp/$token" params={{ token: "demo-token" }} className="btn-ghost-light px-8 py-4">{t.hero.demo}</Link>
+            <Link to="/rsvp/$token" params={{ token: "demo-token" }} className="btn-ghost-light px-8 py-4 font-semibold">▶ {t.hero.demo}</Link>
           </div>
         </div>
       </section>
@@ -125,6 +127,7 @@ function Index() {
                 {featured && <span className="mb-3 self-start rounded-full bg-gold/15 px-3 py-1 text-xs font-medium text-gold">{t.pricing.popular}</span>}
                 <h3 className="font-display text-2xl text-foreground">{p.name}</h3>
                 <p className="mt-2 font-display text-4xl font-semibold text-foreground">{earlyBird.active ? p.price : t.pricing.regularPrices[i] ?? p.price}</p>
+                {i > 0 && <p className="mt-1 text-xs font-medium uppercase tracking-[0.15em] text-gold">{oneOff[lang]}</p>}
                 <ul className="mt-6 flex-1 space-y-3">
                   {p.f.map((x) => (
                     <li key={x} className="flex items-start gap-2 text-sm text-foreground">

@@ -4,7 +4,7 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 export type VendorProfileRow = {
   id: string; user_id: string; business_name: string; category: string; city: string;
-  description: string; phone: string | null; email: string | null; website: string | null;
+  description: string; phone: string | null; email: string | null; website: string | null; social_url?: string | null;
   price_from: number | null; packages: string | null; portfolio_url: string | null;
   approved: boolean; created_at: string; updated_at: string;
   logo_path?: string | null; photo_paths?: string[] | null; media_approved?: boolean;
@@ -63,7 +63,7 @@ export const saveVendorProfile = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((v: {
     businessName: string; category: string; city: string; description: string;
-    website?: string | undefined; priceFrom?: number | null | undefined;
+    website?: string | undefined; socialUrl?: string | undefined; priceFrom?: number | null | undefined;
     packages?: string | undefined; portfolioUrl?: string | undefined;
   }) => {
     const businessName = v.businessName.trim();
@@ -72,13 +72,16 @@ export const saveVendorProfile = createServerFn({ method: "POST" })
     const description = v.description.trim().slice(0, 2000);
     const category = v.category.trim().slice(0, 80);
     const website = v.website?.trim().slice(0, 200) || null;
+    const urlOk = (u: string | null) => { if (u && !/^https?:\/\/.+/i.test(u)) throw new Error("Links must start with https://"); return u; };
+    urlOk(website);
+    const socialUrl = urlOk(v.socialUrl?.trim().slice(0, 300) || null);
     const packages = v.packages?.trim().slice(0, 1000) || null;
     const portfolioUrl = v.portfolioUrl?.trim() || null;
     if (portfolioUrl && !/^https:\/\/.+/i.test(portfolioUrl.slice(0, 300))) throw new Error("Portfolio link must start with https://");
     const priceFrom = v.priceFrom === null || v.priceFrom === undefined || Number.isNaN(Number(v.priceFrom))
       ? null
       : Math.max(0, Number(v.priceFrom));
-    return { businessName, category, city, description, website, priceFrom, packages, portfolioUrl };
+    return { businessName, category, city, description, website, socialUrl, priceFrom, packages, portfolioUrl };
   })
   .handler(async ({ data, context }) => {
     // RLS limits the update to the owner's own row; approved stays untouched.
@@ -89,6 +92,7 @@ export const saveVendorProfile = createServerFn({ method: "POST" })
         city: data.city,
         description: data.description,
         website: data.website,
+        social_url: data.socialUrl,
         price_from: data.priceFrom,
         packages: data.packages,
         portfolio_url: data.portfolioUrl,

@@ -49,6 +49,8 @@ function InvitationPage() {
           <button type="button" onClick={() => window.print()} className="btn-gold inline-flex items-center gap-2 px-6 py-2.5 text-sm">
             <Printer className="h-4 w-4" /> {inv.print}
           </button>
+          <a href={`viber://forward?text=${encodeURIComponent(qr ? window.location.origin + "/rsvp/demo" : "")}`} className="btn-outline-navy px-6 py-2.5 text-sm">Viber</a>
+          <a href={`https://wa.me/?text=${encodeURIComponent(qr ? window.location.origin + "/rsvp/demo" : "")}`} target="_blank" rel="noopener noreferrer" className="btn-outline-navy px-6 py-2.5 text-sm">WhatsApp</a>
           <p className="text-xs text-muted-foreground">{inv.qrHint}</p>
         </div>
 
