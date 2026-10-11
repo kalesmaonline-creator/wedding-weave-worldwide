@@ -5,6 +5,9 @@ import music from '@/assets/vendor-music.jpg';
 import beauty from '@/assets/vendor-beauty.jpg';
 import hotel from '@/assets/vendor-hotel.jpg';
 import hero from '@/assets/hero.jpg';
+import stationery from '@/assets/vendor-stationery.jpg';
+import bridal from '@/assets/vendor-bridal.jpg';
+import rings from '@/assets/vendor-rings.jpg';
 import type { Lang } from '@/lib/i18n';
 
 export const directoryCopy = {
@@ -71,5 +74,14 @@ export const sampleVendors = [
   { id: 'attica-suites', name: 'Attica Grand Suites', categories: [9], rating: '4.6', images: [venue, hotel],
     location: { el: 'Αθήνα, Κέντρο', en: 'Athens, City Centre', it: 'Atene, Centro' },
     description: { el: 'Ξενοδοχείο στο κέντρο της Αθήνας με σουίτες για τη νύφη και οικογενειακά δωμάτια για τους καλεσμένους. Εκπτωτικός κωδικός για κρατήσεις γάμου, πρωινό μετά τη δεξίωση και late check-out.', en: 'A central Athens hotel with bridal suites and family rooms for guests. Wedding discount code, post-reception brunch and late check-out.', it: 'Hotel nel centro di Atene con suite per la sposa e camere familiari per gli ospiti. Codice sconto matrimonio, brunch post-ricevimento e late check-out.' } },
+  { id: 'charti', name: 'Charti Letterpress Studio', categories: [10], rating: '4.9', images: [stationery, flowers],
+    location: { el: 'Θεσσαλονίκη', en: 'Thessaloniki', it: 'Salonicco' },
+    description: { el: 'Τυπογραφείο και σχεδιαστές προσκλητηρίων γάμου και βάπτισης: βαμβακερό χαρτί, χρυσοτυπία, letterpress, βουλοκέρι και φάκελοι. Εκτυπώνουμε και το προσκλητήριο που φτιάξατε στο Kalesma, μαζί με κάρτες τραπεζιών, place cards και μενού στο ίδιο design.', en: 'Wedding and christening stationery designers and printers: cotton paper, gold foil, letterpress, wax seals and envelopes. We also print the invitation you designed on Kalesma, plus matching table cards, place cards and menus.', it: 'Designer e tipografia di partecipazioni per matrimoni e battesimi: carta di cotone, lamina oro, letterpress, ceralacca e buste. Stampiamo anche l’invito creato su Kalesma, con segnatavoli, segnaposto e menu coordinati.' } },
+  { id: 'lefko', name: 'Lefko Bridal Atelier', categories: [11], rating: '4.8', images: [bridal, hero],
+    location: { el: 'Αθήνα, Κολωνάκι', en: 'Athens, Kolonaki', it: 'Atene, Kolonaki' },
+    description: { el: 'Οίκος νυφικών και γαμπριάτικων κοστουμιών: συλλογές σχεδιαστών, νυφικά κατά παραγγελία, μεταποιήσεις και πρόβες με ραντεβού. Κοστούμια για γαμπρό, κουμπάρους και παράνυμφους.', en: 'Bridal gowns and groom suits: designer collections, made-to-measure dresses, alterations and fittings by appointment. Suits for the groom, best men and groomsmen.', it: 'Abiti da sposa e completi da sposo: collezioni firmate, abiti su misura, modifiche e prove su appuntamento. Completi per sposo, testimoni e amici dello sposo.' } },
+  { id: 'chrysos', name: 'Chrysos Jewelry Workshop', categories: [12], rating: '4.9', images: [rings, flowers],
+    location: { el: 'Πάτρα', en: 'Patras', it: 'Patrasso' },
+    description: { el: 'Εργαστήριο κοσμημάτων για βέρες και μονόπετρα: χρυσός 14Κ/18Κ, λευκόχρυσος, χάραξη ονομάτων και ημερομηνίας, μεγέθυνση δωρεάν. Δοκιμή στο εργαστήριο κατόπιν ραντεβού.', en: 'A jewelry workshop for wedding bands and engagement rings: 14K/18K gold, white gold, name and date engraving and free resizing. Try-ons in the workshop by appointment.', it: 'Laboratorio orafo per fedi e anelli di fidanzamento: oro 14K/18K, oro bianco, incisione di nomi e data e ridimensionamento gratuito. Prove in laboratorio su appuntamento.' } },
 ];
 export type SampleVendor = (typeof sampleVendors)[number];

@@ -240,10 +240,37 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
               <Link to="/refund" onClick={close} className="hover:text-foreground">{t.footer.refund}</Link>
               <a href="mailto:kalesmaonline@gmail.com" className="hover:text-foreground">{t.footer.contact}</a>
             </div>
+            <SocialLinks className="mt-4 px-3 text-sm" linkClass="text-muted-foreground hover:text-gold" />
           </nav>
         </div>
       )}
     </header>
+  );
+}
+
+export const SOCIAL = [
+  { name: "Instagram", handle: "@kalesma.online", href: "https://www.instagram.com/kalesma.online" },
+  { name: "TikTok", handle: "@kalesma.online", href: "https://www.tiktok.com/@kalesma.online" },
+] as const;
+
+function SocialIcon({ name }: { name: string }) {
+  return name === "Instagram" ? (
+    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" /></svg>
+  ) : (
+    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6Z" /></svg>
+  );
+}
+
+/** Official Kalesma social accounts (icon + handle). */
+export function SocialLinks({ className = "", linkClass = "" }: { className?: string; linkClass?: string }) {
+  return (
+    <div className={`flex flex-wrap gap-4 ${className}`}>
+      {SOCIAL.map((x) => (
+        <a key={x.name} href={x.href} target="_blank" rel="noopener noreferrer" aria-label={`${x.name} ${x.handle}`} className={`inline-flex items-center gap-2 ${linkClass}`}>
+          <SocialIcon name={x.name} /> <span>{x.name}</span>
+        </a>
+      ))}
+    </div>
   );
 }
 
@@ -285,6 +312,7 @@ export function Footer() {
             <li><a href="mailto:kalesmaonline@gmail.com" className={link}>kalesmaonline@gmail.com</a></li>
             <li className="text-navy-foreground/70">kalesma.online</li>
           </ul>
+          <SocialLinks className="mt-4 text-sm" linkClass={link} />
         </div>
       </div>
       <div className="border-t border-navy-foreground/10 px-6 py-5 text-center text-xs text-navy-foreground/60 md:px-12">
