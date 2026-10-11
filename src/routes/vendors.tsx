@@ -6,7 +6,7 @@ import { useI18n } from '@/lib/i18n';
 const CAT_SLUGS: Record<string, number> = { stationery: 10, bridal: 11, jewelry: 12 };
 
 export const Route = createFileRoute('/vendors')({
-  validateSearch: (s: Record<string, unknown>): { cat?: string } => (typeof s.cat === 'string' && s.cat in CAT_SLUGS ? { cat: s.cat } : {}),
+  validateSearch: (s: Record<string, unknown>): { cat?: string } => (typeof s['cat'] === 'string' && s['cat'] in CAT_SLUGS ? { cat: s['cat'] } : {}),
   head: () => ({ meta: [
     { title: 'Wedding Professionals — Kalesma' },
     { name: 'description', content: 'Browse photographers, DJs, venues, catering, floral styling, decor, invitations & printing, bridal gowns and wedding rings on Kalesma. Request quotes and compare offers in one place.' },

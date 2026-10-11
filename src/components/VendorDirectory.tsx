@@ -54,7 +54,7 @@ function sampleCard(v: SampleVendor, location: string, description: string): Car
   return { id: v.id, name: v.name, cats: v.categories, location, description, image: v.images[0] ?? null, rating: v.rating, real: false, priceFrom: null, packages: null, portfolioUrl: null, sample: v };
 }
 
-export function VendorDirectory({ initialCategory }: { initialCategory?: number } = {}) {
+export function VendorDirectory({ initialCategory }: { initialCategory?: number | undefined } = {}) {
   const { t, lang } = useI18n();
   const c = directoryCopy[lang];
   const { session } = useSession();
