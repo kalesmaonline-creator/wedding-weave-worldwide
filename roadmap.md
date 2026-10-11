@@ -61,3 +61,7 @@
 - [x] Εξήγηση πύλης επαγγελματία
 - [x] Ανέβασμα φωτογραφιών / logo στο προφίλ επαγγελματία με έγκριση admin
 - [x] Κάρτες εκδηλώσεων → δείγμα πρόσκλησης ανά εκδήλωση (όχι εγγραφή)
+- [x] Early-bird counter (couples benefited / spots left) on pricing, EL/EN/IT
+- [x] TikTok & Instagram @kalesma.online in footer, contact page, mobile menu
+- [x] Invitation Studio: own details, 5 styles, photo, live preview, double-sided PDF, per-guest QR, print-studio cross-sell
+- [x] New categories: Invitations & printing, Bridal gowns & suits, Rings & jewelry (+ sitemap)
