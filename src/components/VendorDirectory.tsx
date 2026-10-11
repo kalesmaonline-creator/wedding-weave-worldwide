@@ -18,13 +18,13 @@ const favLabel = { el: 'Αποθήκευση στα αγαπημένα', en: 'Sa
 type Card = {
   id: string; name: string; cats: number[]; location: string; description: string;
   image: string | null; rating: number | string | null; real: boolean; images?: string[]; logo?: string | null;
-  priceFrom: number | null; packages: string | null; portfolioUrl: string | null;
+  priceFrom: number | null; packages: string | null; portfolioUrl: string | null; website?: string | null; social?: string | null;
   sample: SampleVendor | null;
 };
 
 type ProfileRow = {
   id: string; business_name: string; category: string | null; city: string | null;
-  description: string | null; price_from: number | null; packages: string | null; portfolio_url: string | null;
+  description: string | null; price_from: number | null; packages: string | null; portfolio_url: string | null; website?: string | null; social_url?: string | null;
   logo_path: string | null; photo_paths: string[] | null; media_approved: boolean;
 };
 
@@ -41,9 +41,12 @@ function toCard(p: ProfileRow, fallbackName: string, fallbackCat: string, fallba
     cats: [catId ?? 0], location: p.city || '', description: p.description || fallbackDesc,
     image: media[0] ?? null, images: media, logo: logoUrl,
     rating: null, real: true, priceFrom: p.price_from, packages: p.packages,
-    portfolioUrl: p.portfolio_url, sample: null,
+    portfolioUrl: p.portfolio_url, website: safeUrl(p.website), social: safeUrl(p.social_url), sample: null,
   };
 }
+
+const safeUrl = (u?: string | null) => (u && /^https?:\/\//i.test(u) ? u : null);
+const visitCopy = { el: 'Επίσκεψη στην ιστοσελίδα', en: 'Visit website', it: 'Visita il sito' } as const;
 
 function sampleCard(v: SampleVendor, location: string, description: string): Card {
   return { id: v.id, name: v.name, cats: v.categories, location, description, image: v.images[0] ?? null, rating: v.rating, real: false, priceFrom: null, packages: null, portfolioUrl: null, sample: v };
@@ -72,7 +75,7 @@ export function VendorDirectory() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from('vendor_profiles')
-        .select('id,business_name,category,city,description,price_from,packages,portfolio_url,logo_path,photo_paths,media_approved')
+        .select('id,business_name,category,city,description,price_from,packages,portfolio_url,website,social_url,logo_path,photo_paths,media_approved')
         .eq('approved', true)
         .order('created_at', { ascending: false })
         .limit(50);
@@ -117,6 +120,8 @@ export function VendorDirectory() {
           <p className="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground">{v.description}</p>
           <div className="mt-5 flex flex-col gap-2">
             {v.image && <Button variant="outline" onClick={() => open(v, 'gallery')}><Images />{v.real ? c.portfolio : c.gallery}</Button>}
+            {v.website && <Button asChild variant="outline"><a href={v.website} target="_blank" rel="noopener noreferrer">{visitCopy[lang]} ↗</a></Button>}
+            {v.social && <Button asChild variant="outline"><a href={v.social} target="_blank" rel="noopener noreferrer">Social ↗</a></Button>}
             <Button className="h-auto min-h-11 whitespace-normal bg-gold text-gold-foreground hover:bg-gold/90" onClick={() => open(v, 'request')}>{c.request}</Button>
           </div>
         </div>

@@ -3,7 +3,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { z } from "zod";
 import { PageShell } from "@/components/site";
 import { useI18n } from "@/lib/i18n";
-import { useSession } from "@/lib/auth";
+import { useIsAdmin, useSession } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
 import { oauthReturnPath } from "@/lib/oauth-return-path";
 
@@ -34,6 +34,7 @@ const confirmCopy = {
 function AuthPage() {
   const { t, lang } = useI18n();
   const { session, ready } = useSession();
+  const isAdmin = useIsAdmin(session?.user.id);
   const navigate = useNavigate();
   const { next } = Route.useSearch();
   // Signup-confirmation links land here with #access_token=...&type=signup.
@@ -49,6 +50,7 @@ function AuthPage() {
   return (
     <PageShell>
       <div className="mx-auto max-w-md px-6 py-20">
+        {isAdmin && <Link to="/admin" className="btn-gold mb-4 block px-6 py-3 text-center">Super Admin →</Link>}
         <div className="card-elegant p-8">
           {!ready ? (
             <p className="text-center text-muted-foreground">{t.auth.loading}</p>

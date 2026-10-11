@@ -78,6 +78,13 @@
       "when": 1791604332237,
       "tag": "0010_vendor_media_auto_publish",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1791688631887,
+      "tag": "0011_vendor_social_url",
+      "breakpoints": true
     }
   ]
 }
