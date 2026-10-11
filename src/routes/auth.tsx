@@ -50,7 +50,7 @@ function AuthPage() {
   return (
     <PageShell>
       <div className="mx-auto max-w-md px-6 py-20">
-        {isAdmin && <Link to="/admin" className="btn-gold mb-4 block px-6 py-3 text-center">Super Admin →</Link>}
+        {isAdmin && <Link to="/admin" className="btn-gold mb-4 block px-6 py-3 text-center">{t.nav.admin} →</Link>}
         <div className="card-elegant p-8">
           {!ready ? (
             <p className="text-center text-muted-foreground">{t.auth.loading}</p>

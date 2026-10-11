@@ -96,7 +96,7 @@ const en = {
     directions: "Directions", question: "Will you attend?", yes: "Joyfully accept", no: "Regretfully decline",
     guests: "Number of guests", diet: "Dietary preferences (optional)", send: "Send RSVP", name: "Your name",
     thanksYes: "Thank you! We can't wait to celebrate with you.", thanksNo: "Thank you for letting us know. You will be missed.",
-    demo: "Demo invitation", nameReq: "Please enter your name", change: "Change answer",
+    demo: "Digital invitation", previewNotice: "Invitation preview — answers are not saved or sent to the hosts.", nameReq: "Please enter your name", change: "Change answer",
     companions: "Companions / children (one name per line)", companionsPh: "e.g. Maria\nGiorgos (child)",
   },
   legal: {
@@ -311,7 +311,7 @@ const el: Dict = {
     directions: "Οδηγίες", question: "Θα παρευρεθείτε;", yes: "Με χαρά θα έρθω", no: "Δυστυχώς δεν μπορώ",
     guests: "Αριθμός ατόμων", diet: "Διατροφικές προτιμήσεις (προαιρετικά)", send: "Αποστολή RSVP", name: "Το όνομά σας",
     thanksYes: "Ευχαριστούμε! Ανυπομονούμε να γιορτάσουμε μαζί σας.", thanksNo: "Ευχαριστούμε που μας ενημερώσατε. Θα μας λείψετε.",
-    demo: "Δοκιμαστική πρόσκληση", nameReq: "Εισάγετε το όνομά σας", change: "Αλλαγή απάντησης",
+    demo: "Ψηφιακή πρόσκληση", previewNotice: "Προεπισκόπηση πρόσκλησης — οι απαντήσεις δεν αποθηκεύονται ούτε αποστέλλονται στους διοργανωτές.", nameReq: "Εισάγετε το όνομά σας", change: "Αλλαγή απάντησης",
     companions: "Συνοδοί / παιδιά (ένα όνομα ανά γραμμή)", companionsPh: "π.χ. Μαρία\nΓιώργος (παιδί)",
   },
   legal: {
@@ -525,7 +525,7 @@ const it: Dict = {
     directions: "Indicazioni", question: "Parteciperai?", yes: "Accetto con gioia", no: "Purtroppo non posso",
     guests: "Numero di ospiti", diet: "Preferenze alimentari (facoltativo)", send: "Invia RSVP", name: "Il tuo nome",
     thanksYes: "Grazie! Non vediamo l'ora di festeggiare con te.", thanksNo: "Grazie per avercelo fatto sapere. Ci mancherai.",
-    demo: "Invito dimostrativo", nameReq: "Inserisci il tuo nome", change: "Modifica risposta",
+    demo: "Invito digitale", previewNotice: "Anteprima dell’invito — le risposte non vengono salvate né inviate agli organizzatori.", nameReq: "Inserisci il tuo nome", change: "Modifica risposta",
     companions: "Accompagnatori / bambini (un nome per riga)", companionsPh: "es. Maria\nGiorgio (bambino)",
   },
   legal: {

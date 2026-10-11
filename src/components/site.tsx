@@ -249,6 +249,8 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
 
 export function Footer() {
   const { t } = useI18n();
+  const { session } = useSession();
+  const isAdmin = useIsAdmin(session?.user.id);
   const link = "text-navy-foreground/70 transition-colors hover:text-gold";
   const head = "font-display text-sm uppercase tracking-[0.2em] text-gold";
   return (
@@ -265,6 +267,7 @@ export function Footer() {
             <li><Link to="/" hash="pricing" className={link}>{t.nav.pricing}</Link></li>
             <li><Link to="/vendors" className={link}>{t.footer.professionals}</Link></li>
             <li><Link to="/auth" className={link}>{t.nav.getStarted}</Link></li>
+            {isAdmin && <li><Link to="/admin" className="font-medium text-gold hover:underline">{t.nav.admin}</Link></li>}
           </ul>
         </nav>
         <nav aria-label={t.footer.legal}>

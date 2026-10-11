@@ -168,6 +168,7 @@ function RsvpPage() {
         </div>
 
         <div id="rsvp" className="card-elegant mt-8 scroll-mt-24 p-6 text-left">
+          {!real && <p className="mb-4 text-center text-sm text-muted-foreground">{t.rsvp.previewNotice}</p>}
           {sent ? (
             <div className="text-center">
               <p className="font-display text-2xl text-foreground">{attend ? t.rsvp.thanksYes : t.rsvp.thanksNo}</p>
