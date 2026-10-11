@@ -1,0 +1,1 @@
+ALTER TABLE public.vendor_profiles ADD COLUMN IF NOT EXISTS social_url text;

@@ -325,6 +325,7 @@ export type Database = {
           photo_paths: string[]
           portfolio_url: string | null
           price_from: number | null
+          social_url: string | null
           updated_at: string
           user_id: string
           website: string | null
@@ -345,6 +346,7 @@ export type Database = {
           photo_paths?: string[]
           portfolio_url?: string | null
           price_from?: number | null
+          social_url?: string | null
           updated_at?: string
           user_id: string
           website?: string | null
@@ -365,6 +367,7 @@ export type Database = {
           photo_paths?: string[]
           portfolio_url?: string | null
           price_from?: number | null
+          social_url?: string | null
           updated_at?: string
           user_id?: string
           website?: string | null
