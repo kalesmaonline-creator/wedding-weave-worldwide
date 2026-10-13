@@ -133,7 +133,7 @@ async function downloadStory(_k: string, names: string, date: string, photo: str
   ctx.font = "italic 64px Georgia, serif"; ctx.fillText(headline, W / 2, top);
   ctx.fillStyle = th.fg; ctx.font = "96px Georgia, serif";
   const parts = names.split("&").map((s) => s.trim()).filter(Boolean);
-  if (parts.length === 2) { ctx.fillText(parts[0], W / 2, top + 150); ctx.fillStyle = th.accent; ctx.fillText("&", W / 2, top + 260); ctx.fillStyle = th.fg; ctx.fillText(parts[1], W / 2, top + 370); }
+  if (parts.length === 2) { ctx.fillText(parts[0]!, W / 2, top + 150); ctx.fillStyle = th.accent; ctx.fillText("&", W / 2, top + 260); ctx.fillStyle = th.fg; ctx.fillText(parts[1]!, W / 2, top + 370); }
   else ctx.fillText(names, W / 2, top + 180);
   ctx.font = "44px Georgia, serif"; ctx.fillStyle = th.fg; if (date) ctx.fillText(date, W / 2, top + 500);
   ctx.font = "32px Georgia, serif"; ctx.fillStyle = th.accent; ctx.fillText("kalesma.online", W / 2, H - 110);
