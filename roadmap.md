@@ -1,8 +1,9 @@
 # Requested updates
-- [ ] Clarify RSVP labels/examples and preview QR onboarding in EL/EN/IT.
-- [ ] Add one-click downloadable wedding story images from invitation details in EL/EN/IT.
-- [ ] Remove Kalesma TikTok links and marketing targets; retain Instagram.
-- [ ] Add print quote requests handled only by Kalesma, with quantity/contact/PDF link and requested 15% discount.
+- [x] Auth page: signup tab default, clear tabs, quick tool buttons after sign-in.
+- [x] Clarify RSVP labels/examples and preview QR onboarding in EL/EN/IT.
+- [x] One-click 9:16 story PNG in Invitation Studio (EL/EN/IT).
+- [x] TikTok link kept; only video plans dropped.
+- [x] Print orders postponed until a partner print studio exists (PDF download only).
 - [ ] Verify new public and signed-in flows.
 - [x] Update /vendors to free registration for all, no recurring fee, 5% confirmed bookings only.
 - [x] Verify role-protected Super Admin links in footer and /auth (signed-in owner, navigation to /admin, no page errors).

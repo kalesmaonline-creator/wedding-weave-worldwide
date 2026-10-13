@@ -95,6 +95,7 @@ function AccountPanel({ userId, email }: { userId: string; email: string }) {
     <div>
       <h1 className="text-center font-display text-3xl text-foreground">{t.auth.account}</h1>
       <p className="mt-2 text-center text-sm text-muted-foreground">{t.auth.signedIn} <strong className="text-foreground">{email}</strong></p>
+      <QuickTools />
       <form onSubmit={save} className="mt-8 space-y-4">
         <label className="block">
           <span className="text-sm text-foreground">{t.auth.name}</span>
@@ -120,9 +121,38 @@ const resetCopy = {
   it: { forgot: "Password dimenticata o mai impostata? Imposta password", needEmail: "Inserisci prima la tua email.", sent: "Ti abbiamo inviato un link per impostare la password.", setPw: "Imposta / cambia password" },
 } as const;
 
+const AUTH_HINT = {
+  el: { up: "Δημιουργήστε δωρεάν λογαριασμό σε 30 δευτερόλεπτα — χωρίς κάρτα.", in: "Έχετε ήδη λογαριασμό; Συνδεθείτε με το email και τον κωδικό σας." },
+  en: { up: "Create your free account in 30 seconds — no card needed.", in: "Already have an account? Sign in with your email and password." },
+  it: { up: "Crea il tuo account gratuito in 30 secondi — senza carta.", in: "Hai già un account? Accedi con email e password." },
+} as const;
+
+const TOOLS = {
+  el: { title: "Από πού θέλετε να ξεκινήσετε;", inv: "Δημιουργία προσκλητηρίου", guests: "Λίστα καλεσμένων & RSVP", planner: "Πλάνο & προϋπολογισμός", vendors: "Επαγγελματίες" },
+  en: { title: "Where would you like to start?", inv: "Create your invitation", guests: "Guest list & RSVP", planner: "Plan & budget", vendors: "Professionals" },
+  it: { title: "Da dove vuoi iniziare?", inv: "Crea il tuo invito", guests: "Lista ospiti & RSVP", planner: "Piano & budget", vendors: "Professionisti" },
+} as const;
+
+function QuickTools() {
+  const { lang } = useI18n();
+  const c = TOOLS[lang];
+  const cls = "card-elegant block p-4 text-center text-sm font-medium text-foreground hover:border-gold hover:text-gold";
+  return (
+    <div className="mt-6">
+      <p className="text-center text-sm text-muted-foreground">{c.title}</p>
+      <div className="mt-3 grid grid-cols-2 gap-3">
+        <Link to="/invitation" className={cls}>💌 {c.inv}</Link>
+        <Link to="/guests" className={cls}>👥 {c.guests}</Link>
+        <Link to="/planner" className={cls}>📋 {c.planner}</Link>
+        <Link to="/vendors" className={cls}>💍 {c.vendors}</Link>
+      </div>
+    </div>
+  );
+}
+
 function AuthForm() {
   const { t, lang } = useI18n();
-  const [mode, setMode] = useState<"in" | "up">("in");
+  const [mode, setMode] = useState<"in" | "up">("up");
   const [form, setForm] = useState({ name: "", email: "", password: "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
@@ -194,10 +224,20 @@ function AuthForm() {
     </label>
   );
 
+  const tab = (m: "in" | "up", label: string) => (
+    <button type="button" role="tab" aria-selected={mode === m} onClick={() => { setMode(m); setErrors({}); }}
+      className={`flex-1 rounded-md py-2.5 text-sm font-medium transition-colors ${mode === m ? "bg-gold/15 text-gold" : "text-muted-foreground hover:text-foreground"}`}>
+      {label}
+    </button>
+  );
   return (
     <>
+      <div role="tablist" className="mb-6 flex gap-1 rounded-lg border p-1">
+        {tab("up", t.auth.submitUp)}
+        {tab("in", t.auth.submitIn)}
+      </div>
       <h1 className="text-center font-display text-3xl text-foreground">{t.auth.welcome}</h1>
-      <p className="mt-2 text-center text-sm text-muted-foreground">{t.auth.sub}</p>
+      <p className="mt-2 text-center text-sm text-muted-foreground">{mode === "up" ? AUTH_HINT[lang].up : AUTH_HINT[lang].in}</p>
       {sentTo ? (
         <div className="mt-8 text-center">
           <p className="text-foreground">{t.auth.checkEmail} <strong>{sentTo}</strong>.</p>

@@ -69,6 +69,30 @@ function RegistryCard({ registry }: { registry: Registry }) {
   );
 }
 
+const FIELD_HELP = {
+  el: {
+    name: "Ονοματεπώνυμο", namePh: "π.χ. Μαρία Παπαδοπούλου",
+    guests: "Πόσα άτομα θα έρθετε συνολικά (μαζί με εσάς);", guestsHint: "π.χ. 2 αν έρχεστε με τον/τη σύντροφό σας",
+    diet: "Διατροφικές προτιμήσεις ή αλλεργίες", dietPh: "π.χ. χορτοφαγικό, χωρίς γλουτένη ή «καμία»",
+    demoQr: "Το QR και η φόρμα αυτής της σελίδας είναι μόνο δείγμα. Για αληθινό QR: 1) δημιουργήστε δωρεάν λογαριασμό, 2) προσθέστε τον πρώτο καλεσμένο στη Λίστα Καλεσμένων.",
+    demoCta: "Φτιάξτε τη δική σας πρόσκληση δωρεάν",
+  },
+  en: {
+    name: "Full name", namePh: "e.g. Maria Papadopoulou",
+    guests: "How many people in total (including you)?", guestsHint: "e.g. 2 if you come with your partner",
+    diet: "Dietary preferences or allergies", dietPh: "e.g. vegetarian, gluten-free or “none”",
+    demoQr: "The QR and form on this page are only a sample. For a real QR: 1) create a free account, 2) add your first guest to the Guest List.",
+    demoCta: "Create your own invitation for free",
+  },
+  it: {
+    name: "Nome e cognome", namePh: "es. Maria Rossi",
+    guests: "Quante persone in totale (te compreso/a)?", guestsHint: "es. 2 se vieni con il/la partner",
+    diet: "Preferenze alimentari o allergie", dietPh: "es. vegetariano, senza glutine o «nessuna»",
+    demoQr: "Il QR e il modulo di questa pagina sono solo un esempio. Per un QR reale: 1) crea un account gratuito, 2) aggiungi il primo ospite alla Lista ospiti.",
+    demoCta: "Crea il tuo invito gratis",
+  },
+} as const;
+
 function RsvpPage() {
   const { token } = Route.useParams();
   const { t, lang } = useI18n();
@@ -168,7 +192,13 @@ function RsvpPage() {
         </div>
 
         <div id="rsvp" className="card-elegant mt-8 scroll-mt-24 p-6 text-left">
-          {!real && <p className="mb-4 text-center text-sm text-muted-foreground">{t.rsvp.previewNotice}</p>}
+          {!real && (
+            <div className="mb-5 rounded-lg border border-gold/40 bg-gold/5 p-4 text-center text-sm">
+              <p className="text-foreground">{t.rsvp.previewNotice}</p>
+              <p className="mt-2 text-muted-foreground">{FIELD_HELP[lang].demoQr}</p>
+              <Link to="/auth" className="btn-gold mt-3 inline-block px-5 py-2 text-sm">{FIELD_HELP[lang].demoCta}</Link>
+            </div>
+          )}
           {sent ? (
             <div className="text-center">
               <p className="font-display text-2xl text-foreground">{attend ? t.rsvp.thanksYes : t.rsvp.thanksNo}</p>
@@ -189,19 +219,20 @@ function RsvpPage() {
               {attend !== null && (
                 <>
                   <label className="block">
-                    <span className="text-sm text-foreground">{t.rsvp.name}</span>
-                    <input value={name} maxLength={100} onChange={(e) => setName(e.target.value)} className="input-elegant mt-1" />
+                    <span className="text-sm font-medium text-foreground">{FIELD_HELP[lang].name}</span>
+                    <input value={name} maxLength={100} placeholder={FIELD_HELP[lang].namePh} onChange={(e) => setName(e.target.value)} className="input-elegant mt-1" />
                     {err && <span className="mt-1 block text-xs text-destructive">{err}</span>}
                   </label>
                   {attend && (
                     <>
                       <label className="block">
-                        <span className="text-sm text-foreground">{t.rsvp.guests}</span>
+                        <span className="text-sm font-medium text-foreground">{FIELD_HELP[lang].guests}</span>
                         <input type="number" min={1} max={10} value={guests} onChange={(e) => setGuests(Math.min(10, Math.max(1, Number(e.target.value) || 1)))} className="input-elegant mt-1" />
+                        <span className="mt-1 block text-xs text-muted-foreground">{FIELD_HELP[lang].guestsHint}</span>
                       </label>
                       <label className="block">
-                        <span className="text-sm text-foreground">{t.rsvp.diet}</span>
-                        <input value={diet} maxLength={200} onChange={(e) => setDiet(e.target.value)} className="input-elegant mt-1" />
+                        <span className="text-sm font-medium text-foreground">{FIELD_HELP[lang].diet}</span>
+                        <input value={diet} maxLength={200} placeholder={FIELD_HELP[lang].dietPh} onChange={(e) => setDiet(e.target.value)} className="input-elegant mt-1" />
                       </label>
                       <label className="block">
                         <span className="text-sm text-foreground">{t.rsvp.companions}</span>
