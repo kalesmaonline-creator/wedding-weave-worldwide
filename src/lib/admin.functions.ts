@@ -247,6 +247,17 @@ export const requestIrisPayment = createServerFn({ method: "POST" })
       || (profile as { email: string | null } | null)?.email || "Ζευγάρι";
     const rendered = tplIrisPaymentRequest({ person, plan: data.plan, amount });
     await notifyAdmins(`Νέο αίτημα πληρωμής ${amount}€ — ${data.plan}`, rendered.text, rendered);
+    // Best-effort: send the couple their payment instructions too.
+    const email = (profile as { email: string | null } | null)?.email;
+    if (email) {
+      const { sendTemplate } = await import("@/lib/email/send.server");
+      const { tplPaymentInstructions } = await import("@/lib/email/templates");
+      const { PAYEE } = await import("@/lib/payee");
+      await sendTemplate(email, `Οδηγίες πληρωμής ${amount}€ — Kalesma`, tplPaymentInstructions({
+        plan: data.plan, amount, payeeName: PAYEE.name, iban: PAYEE.iban, iris: PAYEE.iris,
+        reference: `Kalesma ${data.plan} — ${email}`,
+      })).catch(() => undefined);
+    }
     return { ok: true, amount };
   });
 
@@ -274,5 +285,15 @@ export const confirmPurchase = createServerFn({ method: "POST" })
       .update({ status: "paid", paid_at: new Date().toISOString() })
       .eq("id", data.id);
     if (error) throw new Error(error.message);
+    // Best-effort: tell the couple their plan is active.
+    const { data: row } = await asAdminDb(context.supabase)
+      .from("event_purchases").select("user_id,plan,amount").eq("id", data.id).maybeSingle();
+    if (row) {
+      const { notifyUser } = await import("@/lib/email/send.server");
+      const { tplPaymentConfirmed } = await import("@/lib/email/templates");
+      const r = row as { user_id: string; plan: string; amount: number };
+      const rendered = tplPaymentConfirmed({ plan: r.plan, amount: Number(r.amount) });
+      await notifyUser(r.user_id, "Η πληρωμή σας επιβεβαιώθηκε — Kalesma", rendered.text, rendered).catch(() => undefined);
+    }
     return { ok: true };
   });

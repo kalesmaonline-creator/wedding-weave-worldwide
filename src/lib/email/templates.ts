@@ -164,3 +164,33 @@ export const tplNewCustomerSignup = (p: { name: string; email: string }) =>
     ctaLabel: "Άνοιγμα στο Admin",
     ctaUrl: "https://kalesma.online/admin",
   });
+
+/** Sent to the couple right after they request a paid plan: how to pay by IRIS / bank transfer. */
+export const tplPaymentInstructions = (p: { plan: string; amount: number; payeeName: string; iban: string; iris: string; reference: string }) =>
+  renderEmail({
+    title: `Οδηγίες πληρωμής — ${p.amount}€`,
+    titleEn: `Payment instructions — €${p.amount}`,
+    intro: "Λάβαμε το αίτημά σας. Ολοκληρώστε την πληρωμή με IRIS ή τραπεζική μεταφορά. Θα ενεργοποιήσουμε το πακέτο μόλις επιβεβαιωθεί η πληρωμή.",
+    introEn: "We received your request. Please pay by IRIS or bank transfer; your plan is activated as soon as the payment is confirmed.",
+    rows: [
+      { label: "Πακέτο / Plan", value: p.plan },
+      { label: "Ποσό / Amount", value: `${p.amount}€` },
+      { label: "Δικαιούχος / Payee", value: p.payeeName },
+      { label: "IBAN", value: p.iban },
+      { label: "IRIS (κινητό)", value: p.iris },
+      { label: "Αιτιολογία / Reference", value: p.reference },
+    ],
+    ctaLabel: "Ο λογαριασμός μου",
+    ctaUrl: "https://kalesma.online/account",
+  });
+
+/** Sent to the couple when an admin confirms their payment. */
+export const tplPaymentConfirmed = (p: { plan: string; amount: number }) =>
+  renderEmail({
+    title: "Η πληρωμή σας επιβεβαιώθηκε!",
+    titleEn: "Your payment is confirmed!",
+    intro: `Το πακέτο ${p.plan} (${p.amount}€) είναι πλέον ενεργό. Ευχαριστούμε που επιλέξατε το Kalesma.`,
+    introEn: `Your ${p.plan} plan (€${p.amount}) is now active. Thank you for choosing Kalesma.`,
+    ctaLabel: "Ξεκινήστε το προσκλητήριο",
+    ctaUrl: "https://kalesma.online/invitation",
+  });
