@@ -41,7 +41,8 @@ const en = {
   },
   hero: {
     eyebrow: "All-in-one wedding platform",
-    subtitle: "The complete event & guest management ecosystem that connects couples, guests, and professionals in one elegant platform.",
+    title: "Your digital wedding invitation and wedding plan, ready in 10 minutes.",
+    subtitle: "Create your own wedding today. Send invitations with one click and organize your RSVPs and seating easily and quickly.",
     plan: "Plan Your Wedding",
     demo: "See it in 10 seconds",
   },
@@ -256,7 +257,8 @@ const el: Dict = {
   },
   hero: {
     eyebrow: "Η ολοκληρωμένη πλατφόρμα γάμου",
-    subtitle: "Το πλήρες οικοσύστημα διαχείρισης εκδηλώσεων και καλεσμένων που ενώνει ζευγάρια, καλεσμένους και επαγγελματίες σε μία κομψή πλατφόρμα.",
+    title: "Το ψηφιακό προσκλητήριο και το πλάνο του γάμου σας, έτοιμα σε 10 λεπτά.",
+    subtitle: "Δημιουργήστε τον δικό σας γάμο σήμερα. Στείλτε προσκλητήρια με ένα κλικ και οργανώστε τα RSVP και τα τραπέζια σας εύκολα και γρήγορα.",
     plan: "Οργανώστε τον Γάμο σας",
     demo: "Δες το σε 10 δευτερόλεπτα",
   },
@@ -470,7 +472,8 @@ const it: Dict = {
   },
   hero: {
     eyebrow: "La piattaforma per matrimoni tutto-in-uno",
-    subtitle: "L'ecosistema completo per la gestione di eventi e ospiti che unisce sposi, invitati e professionisti in un'unica elegante piattaforma.",
+    title: "La vostra partecipazione digitale e il piano del matrimonio, pronti in 10 minuti.",
+    subtitle: "Create il vostro matrimonio oggi. Inviate le partecipazioni con un clic e organizzate gli RSVP e i tavoli in modo facile e veloce.",
     plan: "Organizza il tuo Matrimonio",
     demo: "Guardalo in 10 secondi",
   },
