@@ -150,6 +150,12 @@ function QuickTools() {
   );
 }
 
+const PW_TOGGLE = {
+  el: { show: "Εμφάνιση", hide: "Απόκρυψη", hint: "Γράψτε τον δικό σας κωδικό. Αν ο browser προτείνει «ισχυρό κωδικό», μην τον επιλέξετε εδώ — ισχύει μόνο για νέο λογαριασμό." },
+  en: { show: "Show", hide: "Hide", hint: "Type your own password. If your browser suggests a “strong password”, don't pick it here — that's only for new accounts." },
+  it: { show: "Mostra", hide: "Nascondi", hint: "Inserisci la tua password. Se il browser suggerisce una “password sicura”, non sceglierla qui: vale solo per i nuovi account." },
+} as const;
+
 function AuthForm() {
   const { t, lang } = useI18n();
   const [mode, setMode] = useState<"in" | "up">("up");
@@ -158,6 +164,15 @@ function AuthForm() {
   const [busy, setBusy] = useState(false);
   const [sentTo, setSentTo] = useState<string | null>(null);
   const [resetSent, setResetSent] = useState(false);
+  const [showPw, setShowPw] = useState(false);
+  // Switching tabs clears the password so a browser-generated "strong password"
+  // from the signup tab is never submitted as a sign-in password.
+  const switchMode = (m: "in" | "up") => {
+    setMode(m);
+    setErrors({});
+    setForm((f) => ({ ...f, password: "" }));
+    setShowPw(false);
+  };
   const sendReset = async () => {
     const email = form.email.trim();
     if (!email) { setErrors({ form: resetCopy[lang].needEmail }); return; }
@@ -213,19 +228,28 @@ function AuthForm() {
   const field = (key: "name" | "email" | "password", label: string, type = "text") => (
     <label className="block">
       <span className="text-sm text-foreground">{label}</span>
-      <input
-        type={type}
-        value={form[key]}
-        onChange={(e) => setForm({ ...form, [key]: e.target.value })}
-        className="input-elegant mt-1"
-        autoComplete={key === "password" ? (mode === "up" ? "new-password" : "current-password") : key}
-      />
+      <div className="relative">
+        <input
+          type={key === "password" && showPw ? "text" : type}
+          name={key === "password" ? (mode === "up" ? "new-password" : "current-password") : key}
+          value={form[key]}
+          onChange={(e) => setForm({ ...form, [key]: e.target.value })}
+          className={`input-elegant mt-1 ${key === "password" ? "pr-20" : ""}`}
+          autoComplete={key === "password" ? (mode === "up" ? "new-password" : "current-password") : key}
+        />
+        {key === "password" && (
+          <button type="button" onClick={() => setShowPw(!showPw)}
+            className="absolute right-3 top-1/2 mt-0.5 -translate-y-1/2 text-xs font-medium text-gold hover:underline">
+            {showPw ? PW_TOGGLE[lang].hide : PW_TOGGLE[lang].show}
+          </button>
+        )}
+      </div>
       {errors[key] && <span className="mt-1 block text-xs text-destructive">{errors[key]}</span>}
     </label>
   );
 
   const tab = (m: "in" | "up", label: string) => (
-    <button type="button" role="tab" aria-selected={mode === m} onClick={() => { setMode(m); setErrors({}); }}
+    <button type="button" role="tab" aria-selected={mode === m} onClick={() => switchMode(m)}
       className={`flex-1 rounded-md py-2.5 text-sm font-medium transition-colors ${mode === m ? "bg-gold/15 text-gold" : "text-muted-foreground hover:text-foreground"}`}>
       {label}
     </button>
@@ -244,15 +268,16 @@ function AuthForm() {
           <Link to="/" className="btn-gold mt-6 inline-block px-6 py-3">{t.auth.back}</Link>
         </div>
       ) : (
-        <form onSubmit={submit} className="mt-8 space-y-4" noValidate>
+        <form key={mode} onSubmit={submit} className="mt-8 space-y-4" noValidate>
           {mode === "up" && field("name", t.auth.name)}
           {field("email", t.auth.email, "email")}
           {field("password", t.auth.password, "password")}
+          {mode === "in" && <p className="text-xs text-muted-foreground">{PW_TOGGLE[lang].hint}</p>}
           {errors["form"] && <p className="text-center text-sm text-destructive">{errors["form"]}</p>}
           <button type="submit" disabled={busy} className="btn-gold w-full py-3">
             {busy ? t.auth.loading : mode === "up" ? t.auth.submitUp : t.auth.submitIn}
           </button>
-          <button type="button" onClick={() => { setMode(mode === "up" ? "in" : "up"); setErrors({}); }} className="w-full text-sm text-muted-foreground hover:text-foreground">
+          <button type="button" onClick={() => switchMode(mode === "up" ? "in" : "up")} className="w-full text-sm text-muted-foreground hover:text-foreground">
             {mode === "up" ? t.auth.switchToIn : t.auth.switchToUp}
           </button>
           <button type="button" onClick={sendReset} className="w-full text-sm text-gold hover:underline">{resetCopy[lang].forgot}</button>
