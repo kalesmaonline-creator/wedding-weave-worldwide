@@ -100,6 +100,47 @@ function resizePhoto(file: File): Promise<string> {
   });
 }
 
+const STORY = {
+  el: { title: "Story για Instagram & Facebook", sub: "Κατεβάστε με ένα κλικ κάθετη εικόνα 9:16 με τα στοιχεία σας.", dl: "Λήψη Story", save: "Save the Date", married: "Παντρευόμαστε!" },
+  en: { title: "Instagram & Facebook Story", sub: "Download a vertical 9:16 image with your details in one click.", dl: "Download Story", save: "Save the Date", married: "We're getting married!" },
+  it: { title: "Story per Instagram & Facebook", sub: "Scarica con un clic un’immagine verticale 9:16 con i tuoi dati.", dl: "Scarica Story", save: "Save the Date", married: "Ci sposiamo!" },
+} as const;
+
+type Theme = { bg: string; fg: string; accent: string; border: string };
+/** Draws a 1080×1920 story card on a canvas and downloads it as PNG. */
+async function downloadStory(_k: string, names: string, date: string, photo: string | null, th: Theme, headline: string) {
+  const W = 1080, H = 1920;
+  const cv = document.createElement("canvas");
+  cv.width = W; cv.height = H;
+  const ctx = cv.getContext("2d");
+  if (!ctx) return;
+  ctx.fillStyle = th.bg; ctx.fillRect(0, 0, W, H);
+  if (photo) {
+    const img = new Image();
+    await new Promise<void>((r) => { img.onload = () => r(); img.onerror = () => r(); img.src = photo; });
+    if (img.width) {
+      const s = Math.max(W / img.width, 1100 / img.height);
+      const w = img.width * s, h = img.height * s;
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, 1100); ctx.clip();
+      ctx.drawImage(img, (W - w) / 2, (1100 - h) / 2, w, h); ctx.restore();
+      const g = ctx.createLinearGradient(0, 800, 0, 1100); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, th.bg);
+      ctx.fillStyle = g; ctx.fillRect(0, 800, W, 300);
+    }
+  }
+  ctx.strokeStyle = th.accent; ctx.lineWidth = 4; ctx.strokeRect(50, 50, W - 100, H - 100);
+  ctx.textAlign = "center"; ctx.fillStyle = th.accent;
+  const top = photo ? 1220 : 760;
+  ctx.font = "italic 64px Georgia, serif"; ctx.fillText(headline, W / 2, top);
+  ctx.fillStyle = th.fg; ctx.font = "96px Georgia, serif";
+  const parts = names.split("&").map((s) => s.trim()).filter(Boolean);
+  if (parts.length === 2) { ctx.fillText(parts[0], W / 2, top + 150); ctx.fillStyle = th.accent; ctx.fillText("&", W / 2, top + 260); ctx.fillStyle = th.fg; ctx.fillText(parts[1], W / 2, top + 370); }
+  else ctx.fillText(names, W / 2, top + 180);
+  ctx.font = "44px Georgia, serif"; ctx.fillStyle = th.fg; if (date) ctx.fillText(date, W / 2, top + 500);
+  ctx.font = "32px Georgia, serif"; ctx.fillStyle = th.accent; ctx.fillText("kalesma.online", W / 2, H - 110);
+  const a = document.createElement("a");
+  a.href = cv.toDataURL("image/png"); a.download = "kalesma-story.png"; a.click();
+}
+
 function InvitationPage() {
   const { t, lang } = useI18n();
   const c = COPY[lang];
@@ -228,6 +269,17 @@ function InvitationPage() {
             <div className="flex flex-wrap gap-3 text-sm">
               <a href={`viber://forward?text=${encodeURIComponent(rsvpUrl)}`} className="text-gold hover:underline">Viber</a>
               <a href={`https://wa.me/?text=${encodeURIComponent(rsvpUrl)}`} target="_blank" rel="noopener noreferrer" className="text-gold hover:underline">WhatsApp</a>
+              <a href={`mailto:?subject=${encodeURIComponent(names)}&body=${encodeURIComponent(rsvpUrl)}`} className="text-gold hover:underline">Email</a>
+            </div>
+            <div className="rounded-lg border p-4 text-sm">
+              <p className="font-medium text-foreground">{STORY[lang].title}</p>
+              <p className="mt-1 text-xs text-muted-foreground">{STORY[lang].sub}</p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {(["save", "married"] as const).map((k) => (
+                  <button key={k} type="button" onClick={() => downloadStory(k, names, fmtDate(form.event_date, lang), form.photo, th, STORY[lang][k])}
+                    className="btn-outline-navy px-4 py-2 text-xs">{STORY[lang].dl} · {STORY[lang][k]}</button>
+                ))}
+              </div>
             </div>
             <div className="rounded-lg border border-gold/40 bg-gold/5 p-4 text-sm">
               <p className="text-foreground">{c.printTitle}</p>
