@@ -128,9 +128,33 @@ const AUTH_HINT = {
 } as const;
 
 const TOOLS = {
-  el: { title: "Από πού θέλετε να ξεκινήσετε;", inv: "Δημιουργία προσκλητηρίου", guests: "Λίστα καλεσμένων & RSVP", planner: "Πλάνο & προϋπολογισμός", vendors: "Επαγγελματίες" },
-  en: { title: "Where would you like to start?", inv: "Create your invitation", guests: "Guest list & RSVP", planner: "Plan & budget", vendors: "Professionals" },
-  it: { title: "Da dove vuoi iniziare?", inv: "Crea il tuo invito", guests: "Lista ospiti & RSVP", planner: "Piano & budget", vendors: "Professionisti" },
+  el: {
+    title: "Από πού θέλετε να ξεκινήσετε;",
+    step1: "Βήμα 1: Δημιουργήστε το Προσκλητήριό σας",
+    step1Sub: "Έτοιμο σε 10 λεπτά με ζωντανή προεπισκόπηση και QR",
+    next: "Επόμενα βήματα",
+    guests: "Λίστα καλεσμένων & RSVP",
+    planner: "Πλάνο & προϋπολογισμός",
+    vendors: "Επαγγελματίες",
+  },
+  en: {
+    title: "Where would you like to start?",
+    step1: "Step 1: Create your Invitation",
+    step1Sub: "Ready in 10 minutes with live preview and QR",
+    next: "Next steps",
+    guests: "Guest list & RSVP",
+    planner: "Plan & budget",
+    vendors: "Professionals",
+  },
+  it: {
+    title: "Da dove vuoi iniziare?",
+    step1: "Passo 1: Crea il tuo Invito",
+    step1Sub: "Pronto in 10 minuti con anteprima live e QR",
+    next: "Prossimi passi",
+    guests: "Lista ospiti & RSVP",
+    planner: "Piano & budget",
+    vendors: "Professionisti",
+  },
 } as const;
 
 function QuickTools() {
@@ -140,8 +164,12 @@ function QuickTools() {
   return (
     <div className="mt-6">
       <p className="text-center text-sm text-muted-foreground">{c.title}</p>
-      <div className="mt-3 grid grid-cols-2 gap-3">
-        <Link to="/invitation" className={cls}>💌 {c.inv}</Link>
+      <Link to="/invitation" className="btn-gold mt-4 block px-6 py-5 text-center">
+        <span className="block font-display text-lg">💌 {c.step1}</span>
+        <span className="mt-1 block text-xs font-normal opacity-90">{c.step1Sub}</span>
+      </Link>
+      <p className="mt-5 text-center text-xs text-muted-foreground">{c.next}</p>
+      <div className="mt-2 grid grid-cols-3 gap-2">
         <Link to="/guests" className={cls}>👥 {c.guests}</Link>
         <Link to="/planner" className={cls}>📋 {c.planner}</Link>
         <Link to="/vendors" className={cls}>💍 {c.vendors}</Link>
