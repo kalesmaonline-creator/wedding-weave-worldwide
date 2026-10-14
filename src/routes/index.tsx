@@ -128,7 +128,7 @@ function Index() {
             </span>
           )}
         </div>
-        <div className="mx-auto mt-14 grid max-w-5xl items-center gap-6 md:grid-cols-3">
+        <div className="mx-auto mt-14 grid max-w-4xl items-center gap-6 md:grid-cols-2">
           {t.pricing.plans.map((p, i) => {
             const featured = i === 1;
             return (
@@ -136,7 +136,7 @@ function Index() {
                 {featured && <span className="mb-3 self-start rounded-full bg-gold/15 px-3 py-1 text-xs font-medium text-gold">{t.pricing.popular}</span>}
                 <h3 className="font-display text-2xl text-foreground">{p.name}</h3>
                 <p className="mt-2 font-display text-4xl font-semibold text-foreground">{earlyBird.active ? p.price : t.pricing.regularPrices[i] ?? p.price}</p>
-                {i > 0 && <p className="mt-1 text-xs font-medium uppercase tracking-[0.15em] text-gold">{oneOff[lang]}</p>}
+                {<p className="mt-1 text-xs font-medium uppercase tracking-[0.15em] text-gold">{oneOff[lang]}</p>}
                 <ul className="mt-6 flex-1 space-y-3">
                   {p.f.map((x) => (
                     <li key={x} className="flex items-start gap-2 text-sm text-foreground">
@@ -145,9 +145,9 @@ function Index() {
                   ))}
                 </ul>
                 <PlanButton
-                  plan={(["free", "standard", "premium"] as const)[i] ?? "free"}
+                  plan={i === 0 ? "standard" : "premium"}
                   early={earlyBird.active}
-                  amount={i === 0 ? undefined : (earlyBird.active ? PRICES.earlyBird : PRICES.regular)[i === 1 ? "standard" : "premium"]}
+                  amount={(earlyBird.active ? PRICES.earlyBird : PRICES.regular)[i === 0 ? "standard" : "premium"]}
                   label={p.cta}
                   className={`mt-8 py-3 text-center ${featured ? "btn-gold" : "btn-outline-navy"}`}
                 />
@@ -161,7 +161,8 @@ function Index() {
       <section id="vendors" className="scroll-mt-8 px-6 py-24 md:px-12">
         <SectionHead eyebrow={t.vendors.eyebrow} title={t.vendors.title} subtitle={t.vendors.subtitle} />
         <div className="mx-auto mt-12 max-w-7xl"><VendorDirectory /></div>
-        <div className="mt-10 flex justify-center">
+        <p className="mx-auto mt-10 max-w-2xl rounded-full bg-gold/15 px-6 py-3 text-center text-sm font-semibold text-foreground">{t.pricing.vendorsFree}</p>
+        <div className="mt-6 flex justify-center">
           <Link to="/auth" search={{ plan: "professional" }} className="btn-outline-navy px-8 py-3">{t.vendors.cta}</Link>
         </div>
       </section>
