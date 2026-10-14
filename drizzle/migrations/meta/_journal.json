@@ -92,6 +92,13 @@
       "when": 1791733651822,
       "tag": "0012_wedding_invitations",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1791944758522,
+      "tag": "0013_guestbook_per_event_read",
+      "breakpoints": true
     }
   ]
 }

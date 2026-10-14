@@ -41,7 +41,8 @@ function GuestbookPage() {
   useEffect(() => setUrl(window.location.href), []);
 
   const load = useCallback(async () => {
-    const { data } = await db.from("guestbook_entries").select("id,author_name,message,photo_path,created_at").eq("event_slug", event).order("created_at", { ascending: false }).limit(100);
+    // Reads only this event's wishes via a server-side function; the table itself is not publicly listable.
+    const { data } = await (supabase as unknown as { rpc: (f: string, a: object) => Promise<{ data: unknown }> }).rpc("get_guestbook_entries", { _event_slug: event });
     const rows = (data ?? []) as Entry[];
     rows.forEach((r) => {
       if (r.photo_path) r.url = `/api/public/guestbook-photo?event=${encodeURIComponent(event)}&path=${encodeURIComponent(r.photo_path)}`;
