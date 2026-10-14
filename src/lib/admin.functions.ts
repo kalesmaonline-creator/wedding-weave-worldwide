@@ -297,3 +297,37 @@ export const confirmPurchase = createServerFn({ method: "POST" })
     }
     return { ok: true };
   });
+
+/** Admin list of vendor profiles (active and suspended) for freeze/restore. */
+export const listVendorProfilesAdmin = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((v: { scope: "vendors" }) => v)
+  .handler(async ({ context }) => {
+    await assertAdmin(context.supabase, context.userId);
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data, error } = await (supabaseAdmin as any)
+      .from("vendor_profiles")
+      .select("id, business_name, category, city, approved")
+      .order("business_name", { ascending: true })
+      .limit(500);
+    if (error) throw new Error(error.message);
+    return (data ?? []) as Array<{ id: string; business_name: string; category: string; city: string; approved: boolean }>;
+  });
+
+/** Suspend (hide from /vendors) or restore a vendor profile. Admin-only. */
+export const setVendorSuspended = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((v: { id: string; suspended: boolean }) => {
+    if (!/^[0-9a-f-]{36}$/i.test(v.id)) throw new Error("Invalid id");
+    return { id: v.id, suspended: Boolean(v.suspended) };
+  })
+  .handler(async ({ data, context }) => {
+    await assertAdmin(context.supabase, context.userId);
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { error } = await (supabaseAdmin as any)
+      .from("vendor_profiles")
+      .update({ approved: !data.suspended, updated_at: new Date().toISOString() })
+      .eq("id", data.id);
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  });
