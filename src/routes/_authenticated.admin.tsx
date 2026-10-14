@@ -1,6 +1,7 @@
 import { AdminQuotes } from "@/components/AdminQuotes";
 import { AdminMarketing } from "@/components/AdminMarketing";
 import { AdminVendorMedia } from "@/components/AdminVendorMedia";
+import { AdminVendorSuspend } from "@/components/AdminVendorSuspend";
 import { queryOptions, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent, type ReactNode } from "react";
@@ -332,6 +333,7 @@ function AdminPage() {
         </Card>
         <AdminMarketing />
         <AdminVendorMedia />
+        <AdminVendorSuspend />
         <AdminQuotes />
       </div>
     </PageShell>
