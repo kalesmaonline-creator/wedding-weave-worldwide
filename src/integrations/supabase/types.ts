@@ -576,6 +576,16 @@ export type Database = {
     Functions: {
       early_bird_remaining: { Args: never; Returns: number }
       early_bird_taken: { Args: never; Returns: number }
+      get_guestbook_entries: {
+        Args: { _event_slug: string }
+        Returns: {
+          author_name: string
+          created_at: string
+          id: string
+          message: string
+          photo_path: string
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

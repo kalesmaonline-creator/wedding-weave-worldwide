@@ -6,8 +6,8 @@ export const COMMISSION_LABEL = "5%";
 export const EARLY_BIRD_LIMIT = 50;
 
 export const PRICES = {
-  earlyBird: { standard: 79, premium: 149 },
-  regular: { standard: 149, premium: 299 },
+  earlyBird: { standard: 59, premium: 119 },
+  regular: { standard: 119, premium: 239 },
 } as const;
 
 export type PriceSet = { standard: number; premium: number };

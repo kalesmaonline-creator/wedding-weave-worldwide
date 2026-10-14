@@ -308,8 +308,8 @@ function AdminPage() {
           </ul>
           <form onSubmit={addPayment} className="mt-5 flex flex-wrap gap-3">
             <select value={payment.plan} onChange={(e) => setPayment({ ...payment, plan: e.target.value })} className={inputClass}>
-              <option value="standard">{t.pricing.plans[1]?.name}</option>
-              <option value="premium">{t.pricing.plans[2]?.name}</option>
+              <option value="standard">{t.pricing.plans[0]?.name}</option>
+              <option value="premium">{t.pricing.plans[1]?.name}</option>
 
             </select>
             <input

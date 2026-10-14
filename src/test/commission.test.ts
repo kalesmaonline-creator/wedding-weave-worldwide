@@ -12,15 +12,17 @@ describe("commission and early-bird rules", () => {
 
   it("switches to regular prices automatically after the first 50 couples", () => {
     expect(EARLY_BIRD_LIMIT).toBe(50);
-    expect(currentPrices(1)).toEqual({ standard: 79, premium: 149 });
-    expect(currentPrices(0)).toEqual({ standard: 149, premium: 299 });
+    expect(currentPrices(1)).toEqual({ standard: 59, premium: 119 });
+    expect(currentPrices(0)).toEqual({ standard: 119, premium: 239 });
   });
 
-  it("shows remaining-spots badge copy and regular 0/149/299 prices in all three languages", () => {
+  it("shows remaining-spots badge copy and Basic/Premium 59/119 early and 119/239 regular prices in all three languages", () => {
     for (const lang of ["en", "el", "it"] as const) {
       const p = dictionaries[lang].pricing;
       expect(p.spotsLeft).toContain("{n}");
-      expect(p.regularPrices).toEqual(["0€", "149€", "299€"]);
+      expect(p.regularPrices).toEqual(["119€", "239€"]);
+      expect(p.plans.map((x) => x.price)).toEqual(["59€", "119€"]);
+      expect(p.vendorsFree).toContain("5%");
       expect(p.regularNote.length).toBeGreaterThan(10);
       expect(p.earlyOver.length).toBeGreaterThan(10);
     }
