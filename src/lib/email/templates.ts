@@ -1,6 +1,6 @@
 // Branded HTML email templates for Kalesma notifications.
 // Server-only: used by send.server.ts call sites. Emails are bilingual
-// (Greek primary, English secondary) because the recipient's UI language is
+// (Greek primary, English and Italian secondary) because the recipient's UI language is
 // not known on the server.
 
 export type EmailRow = { label: string; value: string };
@@ -8,8 +8,10 @@ export type EmailRow = { label: string; value: string };
 type TemplateInput = {
   title: string;
   titleEn: string;
+  titleIt?: string;
   intro?: string;
   introEn?: string;
+  introIt?: string;
   rows?: EmailRow[];
   body?: string;
   ctaLabel?: string;
@@ -50,15 +52,16 @@ export function renderEmail(t: TemplateInput): { html: string; text: string } {
     </div>
     <div style="background:#ffffff;border:1px solid #efe3e0;border-radius:16px;padding:32px 28px;">
       <h1 style="margin:0 0 4px;font-size:22px;color:${INK};font-weight:600;">${esc(t.title)}</h1>
-      <p style="margin:0 0 20px;font-size:13px;color:#a08a85;font-style:italic;">${esc(t.titleEn)}</p>
+      <p style="margin:0 0 20px;font-size:13px;color:#a08a85;font-style:italic;">${esc(t.titleEn)}${t.titleIt ? ` · ${esc(t.titleIt)}` : ""}</p>
       ${t.intro ? `<p style="margin:0 0 4px;font-size:15px;line-height:1.6;color:${INK};">${esc(t.intro)}</p>` : ""}
       ${t.introEn ? `<p style="margin:0 0 16px;font-size:13px;line-height:1.6;color:#a08a85;">${esc(t.introEn)}</p>` : ""}
+      ${t.introIt ? `<p style="margin:0 0 16px;font-size:13px;line-height:1.6;color:#a08a85;">${esc(t.introIt)}</p>` : ""}
       ${rowsHtml ? `<table role="presentation" style="width:100%;border-collapse:collapse;margin:8px 0 4px;border-top:1px solid #f3e9e6;">${rowsHtml}</table>` : ""}
       ${t.body ? `<div style="margin:16px 0 0;padding:14px 16px;background:#faf6f4;border-radius:10px;font-size:14px;line-height:1.7;color:${INK};white-space:pre-wrap;">${esc(t.body)}</div>` : ""}
       ${ctaHtml}
     </div>
     <p style="text-align:center;font-size:11px;color:#b9a5a0;margin:20px 0 0;line-height:1.6;">
-      Kalesma — Ψηφιακές προσκλήσεις &amp; οργάνωση εκδηλώσεων · Digital invitations &amp; event planning<br>
+      Kalesma — Ψηφιακές προσκλήσεις &amp; οργάνωση εκδηλώσεων · Digital invitations &amp; event planning · Inviti digitali &amp; organizzazione eventi<br>
       <a href="https://kalesma.online" style="color:${BRAND};text-decoration:none;">kalesma.online</a>
     </p>
   </div>
@@ -98,6 +101,8 @@ export const tplQuoteAnswered = (p: { vendorName: string; offerAmount: number | 
     titleEn: `New reply from ${p.vendorName}`,
     intro: "Ο επαγγελματίας απάντησε στο αίτημά σας.",
     introEn: "The professional has replied to your request.",
+    titleIt: `Nuova risposta da ${p.vendorName}`,
+    introIt: "Il professionista ha risposto alla vostra richiesta.",
     rows: p.offerAmount !== null ? [{ label: "Προσφορά / Offer", value: `${p.offerAmount}€` }] : [],
     body: p.reply,
     ctaLabel: "Δείτε την απάντηση",
@@ -141,6 +146,8 @@ export const tplRsvpAnswer = (p: { name: string; partySize: number; attending: b
     titleEn: "New RSVP response",
     intro: `Ο/Η ${p.name} απάντησε στην πρόσκλησή σας.`,
     introEn: `${p.name} has responded to your invitation.`,
+    titleIt: "Nuova risposta RSVP",
+    introIt: `${p.name} ha risposto al vostro invito.`,
     rows: [
       { label: "Άτομα / Party size", value: String(p.partySize) },
       { label: "Παρουσία / Attending", value: p.attending ? "Ναι / Yes" : "Όχι / No" },
@@ -172,6 +179,8 @@ export const tplPaymentInstructions = (p: { plan: string; amount: number; payeeN
     titleEn: `Payment instructions — €${p.amount}`,
     intro: "Λάβαμε το αίτημά σας. Ολοκληρώστε την πληρωμή με IRIS ή τραπεζική μεταφορά. Θα ενεργοποιήσουμε το πακέτο μόλις επιβεβαιωθεί η πληρωμή.",
     introEn: "We received your request. Please pay by IRIS or bank transfer; your plan is activated as soon as the payment is confirmed.",
+    titleIt: `Istruzioni di pagamento — €${p.amount}`,
+    introIt: "Abbiamo ricevuto la vostra richiesta. Pagate tramite IRIS o bonifico bancario; il pacchetto verrà attivato appena il pagamento sarà confermato.",
     rows: [
       { label: "Πακέτο / Plan", value: p.plan },
       { label: "Ποσό / Amount", value: `${p.amount}€` },
@@ -191,6 +200,8 @@ export const tplPaymentConfirmed = (p: { plan: string; amount: number }) =>
     titleEn: "Your payment is confirmed!",
     intro: `Το πακέτο ${p.plan} (${p.amount}€) είναι πλέον ενεργό. Ευχαριστούμε που επιλέξατε το Kalesma.`,
     introEn: `Your ${p.plan} plan (€${p.amount}) is now active. Thank you for choosing Kalesma.`,
+    titleIt: "Il vostro pagamento è confermato!",
+    introIt: `Il pacchetto ${p.plan} (€${p.amount}) è ora attivo. Grazie per aver scelto Kalesma.`,
     ctaLabel: "Ξεκινήστε το προσκλητήριο",
     ctaUrl: "https://kalesma.online/invitation",
   });
