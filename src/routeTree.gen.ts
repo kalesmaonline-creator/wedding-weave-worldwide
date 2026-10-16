@@ -33,6 +33,8 @@ import { Route as AuthenticatedPlannerRouteImport } from './routes/_authenticate
 import { Route as AuthenticatedRequestsRouteImport } from './routes/_authenticated.requests'
 import { Route as AuthenticatedVendorRouteImport } from './routes/_authenticated.vendor'
 import { Route as AuthenticatedVendorApplyRouteImport } from './routes/_authenticated.vendor-apply'
+import { Route as BlogIndexRouteImport } from './routes/blog.index'
+import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as EventsTypeRouteImport } from './routes/events.$type'
 import { Route as GuestbookEventRouteImport } from './routes/guestbook.$event'
 import { Route as RsvpTokenRouteImport } from './routes/rsvp.$token'
@@ -167,6 +169,16 @@ const AuthenticatedVendorApplyRoute =
     path: '/vendor-apply',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EventsTypeRoute = EventsTypeRouteImport.update({
   id: '/events/$type',
   path: '/events/$type',
@@ -248,9 +260,11 @@ export interface FileRoutesByFullPath {
   '/requests': typeof AuthenticatedRequestsRoute
   '/vendor': typeof AuthenticatedVendorRoute
   '/vendor-apply': typeof AuthenticatedVendorApplyRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/events/$type': typeof EventsTypeRoute
   '/guestbook/$event': typeof GuestbookEventRoute
   '/rsvp/$token': typeof RsvpTokenRoute
+  '/blog/': typeof BlogIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/guestbook-photo': typeof ApiPublicGuestbookPhotoRoute
@@ -284,9 +298,11 @@ export interface FileRoutesByTo {
   '/requests': typeof AuthenticatedRequestsRoute
   '/vendor': typeof AuthenticatedVendorRoute
   '/vendor-apply': typeof AuthenticatedVendorApplyRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/events/$type': typeof EventsTypeRoute
   '/guestbook/$event': typeof GuestbookEventRoute
   '/rsvp/$token': typeof RsvpTokenRoute
+  '/blog': typeof BlogIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/guestbook-photo': typeof ApiPublicGuestbookPhotoRoute
@@ -322,9 +338,11 @@ export interface FileRoutesById {
   '/_authenticated/requests': typeof AuthenticatedRequestsRoute
   '/_authenticated/vendor': typeof AuthenticatedVendorRoute
   '/_authenticated/vendor-apply': typeof AuthenticatedVendorApplyRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/events/$type': typeof EventsTypeRoute
   '/guestbook/$event': typeof GuestbookEventRoute
   '/rsvp/$token': typeof RsvpTokenRoute
+  '/blog/': typeof BlogIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/guestbook-photo': typeof ApiPublicGuestbookPhotoRoute
@@ -360,9 +378,11 @@ export interface FileRouteTypes {
     | '/requests'
     | '/vendor'
     | '/vendor-apply'
+    | '/blog/$slug'
     | '/events/$type'
     | '/guestbook/$event'
     | '/rsvp/$token'
+    | '/blog/'
     | '/.lovable/oauth/consent'
     | '/api/public/contact'
     | '/api/public/guestbook-photo'
@@ -396,9 +416,11 @@ export interface FileRouteTypes {
     | '/requests'
     | '/vendor'
     | '/vendor-apply'
+    | '/blog/$slug'
     | '/events/$type'
     | '/guestbook/$event'
     | '/rsvp/$token'
+    | '/blog'
     | '/.lovable/oauth/consent'
     | '/api/public/contact'
     | '/api/public/guestbook-photo'
@@ -433,9 +455,11 @@ export interface FileRouteTypes {
     | '/_authenticated/requests'
     | '/_authenticated/vendor'
     | '/_authenticated/vendor-apply'
+    | '/blog/$slug'
     | '/events/$type'
     | '/guestbook/$event'
     | '/rsvp/$token'
+    | '/blog/'
     | '/.lovable/oauth/consent'
     | '/api/public/contact'
     | '/api/public/guestbook-photo'
@@ -462,9 +486,11 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   VendorsRoute: typeof VendorsRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  BlogSlugRoute: typeof BlogSlugRoute
   EventsTypeRoute: typeof EventsTypeRoute
   GuestbookEventRoute: typeof GuestbookEventRoute
   RsvpTokenRoute: typeof RsvpTokenRoute
+  BlogIndexRoute: typeof BlogIndexRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   ApiPublicContactRoute: typeof ApiPublicContactRoute
   ApiPublicGuestbookPhotoRoute: typeof ApiPublicGuestbookPhotoRoute
@@ -645,6 +671,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedVendorApplyRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/events/$type': {
       id: '/events/$type'
       path: '/events/$type'
@@ -769,9 +809,11 @@ const rootRouteChildren: RootRouteChildren = {
   VendorsRoute: VendorsRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
+  BlogSlugRoute: BlogSlugRoute,
   EventsTypeRoute: EventsTypeRoute,
   GuestbookEventRoute: GuestbookEventRoute,
   RsvpTokenRoute: RsvpTokenRoute,
+  BlogIndexRoute: BlogIndexRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   ApiPublicContactRoute: ApiPublicContactRoute,
   ApiPublicGuestbookPhotoRoute: ApiPublicGuestbookPhotoRoute,

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode, type RefObject } from "rea
 import { LANGS, useI18n } from "@/lib/i18n";
 import { useIsAdmin, useSession } from "@/lib/auth";
 import { EVENT_PAGES, EVENT_SLUGS, EVENTS_LABEL } from "@/lib/event-pages";
+import { BLOG_LABEL } from "@/lib/blog-data";
 
 export function Logo({ light = false, tagline = true }: { light?: boolean; tagline?: boolean }) {
   const { t } = useI18n();
@@ -162,6 +163,7 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
           <EventsMenu className={subtle} />
           <Link to="/" hash="pricing" className={`hidden text-sm md:block ${subtle}`}>{t.nav.pricing}</Link>
           <Link to="/vendors" className={`hidden text-sm md:block ${subtle}`}>{t.nav.professionals}</Link>
+          <Link to="/blog" className={`hidden text-sm md:block ${subtle}`}>{BLOG_LABEL[lang]}</Link>
           {isAdmin && <Link to="/admin" className="hidden text-sm font-medium text-gold md:block">{t.nav.admin}</Link>}
           <AccountMenu light={overlay} />
           <LanguageSwitcher light={overlay} />
@@ -192,6 +194,7 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
             <Link to="/" hash="features" onClick={close} className={row}>{t.nav.features}</Link>
             <Link to="/" hash="pricing" onClick={close} className={row}>{t.nav.pricing}</Link>
             <Link to="/vendors" onClick={close} className={row}>{t.nav.professionals}</Link>
+            <Link to="/blog" onClick={close} className={row}>{BLOG_LABEL[lang]}</Link>
 
             {session && (
               <>
@@ -293,6 +296,7 @@ export function Footer() {
             <li><Link to="/" hash="features" className={link}>{t.nav.features}</Link></li>
             <li><Link to="/" hash="pricing" className={link}>{t.nav.pricing}</Link></li>
             <li><Link to="/vendors" className={link}>{t.footer.professionals}</Link></li>
+            <li><Link to="/blog" className={link}>{BLOG_LABEL[lang]}</Link></li>
             <li><Link to="/auth" className={link}>{t.nav.getStarted}</Link></li>
             {isAdmin && <li><Link to="/admin" className="font-medium text-gold hover:underline">{t.nav.admin}</Link></li>}
           </ul>

@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { BLOG_POSTS } from "@/lib/blog-data";
 
 const ORIGIN = "https://kalesma.online";
-const PAGES = ["/", "/vendors", "/digital-invitations", "/digital-christening-invitations", "/events/wedding", "/events/christening", "/events/kids-party", "/events/celebration", "/godparents", "/terms", "/refund", "/privacy", "/contact", "/vendors?cat=stationery", "/vendors?cat=bridal", "/vendors?cat=jewelry"];
+const PAGES = ["/", "/vendors", "/digital-invitations", "/digital-christening-invitations", "/events/wedding", "/events/christening", "/events/kids-party", "/events/celebration", "/godparents", "/terms", "/refund", "/privacy", "/contact", "/vendors?cat=stationery", "/vendors?cat=bridal", "/vendors?cat=jewelry", "/blog", ...BLOG_POSTS.map((p) => `/blog/${p.slug}`)];
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
