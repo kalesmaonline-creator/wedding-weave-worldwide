@@ -278,7 +278,7 @@ export function SocialLinks({ className = "", linkClass = "" }: { className?: st
 }
 
 export function Footer() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const { session } = useSession();
   const isAdmin = useIsAdmin(session?.user.id);
   const link = "text-navy-foreground/70 transition-colors hover:text-gold";
