@@ -99,6 +99,13 @@
       "when": 1791944758522,
       "tag": "0013_guestbook_per_event_read",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1792205553006,
+      "tag": "0014_vendor_applications_public_form",
+      "breakpoints": true
     }
   ]
 }

@@ -263,13 +263,15 @@ export type Database = {
           description: string
           email: string | null
           id: string
+          instagram: string | null
           phone: string | null
           price_from: number | null
           review_note: string | null
           reviewed_at: string | null
           reviewed_by: string | null
+          source: string
           status: string
-          user_id: string
+          user_id: string | null
           website: string | null
         }
         Insert: {
@@ -280,13 +282,15 @@ export type Database = {
           description: string
           email?: string | null
           id?: string
+          instagram?: string | null
           phone?: string | null
           price_from?: number | null
           review_note?: string | null
           reviewed_at?: string | null
           reviewed_by?: string | null
+          source?: string
           status?: string
-          user_id: string
+          user_id?: string | null
           website?: string | null
         }
         Update: {
@@ -297,13 +301,15 @@ export type Database = {
           description?: string
           email?: string | null
           id?: string
+          instagram?: string | null
           phone?: string | null
           price_from?: number | null
           review_note?: string | null
           reviewed_at?: string | null
           reviewed_by?: string | null
+          source?: string
           status?: string
-          user_id?: string
+          user_id?: string | null
           website?: string | null
         }
         Relationships: []
