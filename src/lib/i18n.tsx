@@ -88,7 +88,7 @@ const en = {
   auth: {
     signIn: "Sign in", signUp: "Create account", email: "Email", password: "Password", name: "Full name",
     submitIn: "Sign in", submitUp: "Create account", switchToUp: "No account yet? Create one", switchToIn: "Already have an account? Sign in",
-    welcome: "Welcome to Kalesma", sub: "Plan every detail of your big day in one place.",
+    welcome: "Create your free account", sub: "Plan every detail of your big day in one place.", submitUpCta: "Continue to the Invitation →",
     invalidEmail: "Please enter a valid email", shortPw: "Password must be at least 6 characters", nameReq: "Please enter your name",
     checkEmail: "Almost done! We sent a confirmation link to", signedIn: "You are signed in as", logout: "Sign out", account: "My account", save: "Save", saved: "Saved", badLogin: "Wrong email or password", exists: "This email is already registered", unconfirmed: "Please confirm your email first", genericErr: "Something went wrong. Please try again", loading: "Please wait…", soon: "Accounts are coming soon. We saved your request and will contact you at", back: "Back to home",
   },
@@ -305,7 +305,7 @@ const el: Dict = {
   auth: {
     signIn: "Σύνδεση", signUp: "Δημιουργία λογαριασμού", email: "Email", password: "Κωδικός", name: "Ονοματεπώνυμο",
     submitIn: "Σύνδεση", submitUp: "Δημιουργία λογαριασμού", switchToUp: "Δεν έχετε λογαριασμό; Δημιουργήστε έναν", switchToIn: "Έχετε ήδη λογαριασμό; Συνδεθείτε",
-    welcome: "Καλώς ήρθατε στο Kalesma", sub: "Οργανώστε κάθε λεπτομέρεια της μεγάλης σας μέρας σε ένα μέρος.",
+    welcome: "Δημιουργήστε τον δωρεάν λογαριασμό σας", sub: "Οργανώστε κάθε λεπτομέρεια της μεγάλης σας μέρας σε ένα μέρος.", submitUpCta: "Συνέχεια στο Προσκλητήριο →",
     invalidEmail: "Εισάγετε ένα έγκυρο email", shortPw: "Ο κωδικός πρέπει να έχει τουλάχιστον 6 χαρακτήρες", nameReq: "Εισάγετε το όνομά σας",
     checkEmail: "Σχεδόν έτοιμο! Στείλαμε σύνδεσμο επιβεβαίωσης στο", signedIn: "Έχετε συνδεθεί ως", logout: "Αποσύνδεση", account: "Ο λογαριασμός μου", save: "Αποθήκευση", saved: "Αποθηκεύτηκε", badLogin: "Λάθος email ή κωδικός", exists: "Αυτό το email είναι ήδη εγγεγραμμένο", unconfirmed: "Επιβεβαιώστε πρώτα το email σας", genericErr: "Κάτι πήγε στραβά. Δοκιμάστε ξανά", loading: "Παρακαλώ περιμένετε…", soon: "Οι λογαριασμοί έρχονται σύντομα. Καταχωρήσαμε το αίτημά σας και θα επικοινωνήσουμε στο", back: "Επιστροφή στην αρχική",
   },
@@ -521,7 +521,7 @@ const it: Dict = {
   auth: {
     signIn: "Accedi", signUp: "Crea account", email: "Email", password: "Password", name: "Nome e cognome",
     submitIn: "Accedi", submitUp: "Crea account", switchToUp: "Non hai un account? Creane uno", switchToIn: "Hai già un account? Accedi",
-    welcome: "Benvenuti su Kalesma", sub: "Organizza ogni dettaglio del tuo grande giorno in un unico posto.",
+    welcome: "Crea il tuo account gratuito", sub: "Organizza ogni dettaglio del tuo grande giorno in un unico posto.", submitUpCta: "Continua all'Invito →",
     invalidEmail: "Inserisci un'email valida", shortPw: "La password deve avere almeno 6 caratteri", nameReq: "Inserisci il tuo nome",
     checkEmail: "Quasi fatto! Abbiamo inviato un link di conferma a", signedIn: "Hai effettuato l'accesso come", logout: "Esci", account: "Il mio account", save: "Salva", saved: "Salvato", badLogin: "Email o password errati", exists: "Questa email è già registrata", unconfirmed: "Conferma prima la tua email", genericErr: "Qualcosa è andato storto. Riprova", loading: "Attendere…", soon: "Gli account arriveranno presto. Abbiamo registrato la tua richiesta e ti contatteremo a", back: "Torna alla home",
   },

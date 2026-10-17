@@ -122,9 +122,9 @@ const resetCopy = {
 } as const;
 
 const AUTH_HINT = {
-  el: { up: "Δημιουργήστε δωρεάν λογαριασμό σε 30 δευτερόλεπτα — χωρίς κάρτα.", in: "Έχετε ήδη λογαριασμό; Συνδεθείτε με το email και τον κωδικό σας." },
-  en: { up: "Create your free account in 30 seconds — no card needed.", in: "Already have an account? Sign in with your email and password." },
-  it: { up: "Crea il tuo account gratuito in 30 secondi — senza carta.", in: "Hai già un account? Accedi con email e password." },
+  el: { up: "Χρειάζονται μόνο 30 δευτερόλεπτα για να ξεκινήσετε το προσκλητήριο και τη λίστα των καλεσμένων σας.", in: "Έχετε ήδη λογαριασμό; Συνδεθείτε με το email και τον κωδικό σας." },
+  en: { up: "It only takes 30 seconds to start your invitation and guest list.", in: "Already have an account? Sign in with your email and password." },
+  it: { up: "Bastano 30 secondi per iniziare il tuo invito e la lista degli invitati.", in: "Hai già un account? Accedi con email e password." },
 } as const;
 
 const TOOLS = {
@@ -303,7 +303,7 @@ function AuthForm() {
           {mode === "in" && <p className="text-xs text-muted-foreground">{PW_TOGGLE[lang].hint}</p>}
           {errors["form"] && <p className="text-center text-sm text-destructive">{errors["form"]}</p>}
           <button type="submit" disabled={busy} className="btn-gold w-full py-3">
-            {busy ? t.auth.loading : mode === "up" ? t.auth.submitUp : t.auth.submitIn}
+            {busy ? t.auth.loading : mode === "up" ? t.auth.submitUpCta : t.auth.submitIn}
           </button>
           <button type="button" onClick={() => switchMode(mode === "up" ? "in" : "up")} className="w-full text-sm text-muted-foreground hover:text-foreground">
             {mode === "up" ? t.auth.switchToIn : t.auth.switchToUp}
