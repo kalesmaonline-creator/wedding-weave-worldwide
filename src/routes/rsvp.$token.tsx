@@ -85,7 +85,6 @@ const FIELD_HELP = {
     diet: "Dietary preferences or allergies", dietPh: "e.g. vegetarian, gluten-free or “none”",
     demoQr: "The QR and form on this page are only a sample. For a real QR: 1) create a free account, 2) add your first guest to the Guest List.",
     banner: "Live invitation sample. Would you like to create your own?",
-    banner: "Esempio di invito dal vivo. Vuoi creare il tuo?",
     demoCta: "Create your own invitation for free",
   },
   it: {

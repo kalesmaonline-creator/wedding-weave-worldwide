@@ -52,8 +52,8 @@ function VendorApplyPage() {
       const result = await submitApplication({ data: parsed.data });
       if (!result.ok) { setError(t.auth.genericErr); return; }
       setMessage(c.submitted);
-        } catch (err) {
-      setError(err instanceof Error ? err.message : t.admin.error);
+    } catch {
+      setError(t.auth.genericErr);
     } finally {
       setBusy(false);
     }
@@ -114,6 +114,7 @@ function VendorApplyPage() {
             <textarea
               required
               minLength={20}
+              maxLength={2000}
               rows={5}
               value={form.description}
               onChange={(e) => setForm({ ...form, description: e.target.value })}
@@ -145,12 +146,6 @@ function VendorApplyPage() {
             {c.submit}
           </Button>
         </form>}
-      </div>
-                {a.review_note && <p className="mt-1 text-sm text-[var(--muted-foreground)]">{a.review_note}</p>}
-              </li>
-            ))}
-          </ul>
-        )}
       </div>
     </PageShell>
   );
