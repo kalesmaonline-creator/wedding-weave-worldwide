@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { MapPin } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
+import { Button } from "@/components/ui/button";
 import { PageShell } from "@/components/site";
 import { useI18n } from "@/lib/i18n";
 import { mapLinks } from "@/lib/event-info";
@@ -75,6 +76,7 @@ const FIELD_HELP = {
     guests: "Πόσα άτομα θα έρθετε συνολικά (μαζί με εσάς);", guestsHint: "π.χ. 2 αν έρχεστε με τον/τη σύντροφό σας",
     diet: "Διατροφικές προτιμήσεις ή αλλεργίες", dietPh: "π.χ. χορτοφαγικό, χωρίς γλουτένη ή «καμία»",
     demoQr: "Το QR και η φόρμα αυτής της σελίδας είναι μόνο δείγμα. Για αληθινό QR: 1) δημιουργήστε δωρεάν λογαριασμό, 2) προσθέστε τον πρώτο καλεσμένο στη Λίστα Καλεσμένων.",
+    banner: "Ζωντανό δείγμα προσκλητηρίου. Θέλετε να φτιάξετε το δικό σας;",
     demoCta: "Φτιάξτε τη δική σας πρόσκληση δωρεάν",
   },
   en: {
@@ -82,6 +84,8 @@ const FIELD_HELP = {
     guests: "How many people in total (including you)?", guestsHint: "e.g. 2 if you come with your partner",
     diet: "Dietary preferences or allergies", dietPh: "e.g. vegetarian, gluten-free or “none”",
     demoQr: "The QR and form on this page are only a sample. For a real QR: 1) create a free account, 2) add your first guest to the Guest List.",
+    banner: "Live invitation sample. Would you like to create your own?",
+    banner: "Esempio di invito dal vivo. Vuoi creare il tuo?",
     demoCta: "Create your own invitation for free",
   },
   it: {
@@ -89,6 +93,7 @@ const FIELD_HELP = {
     guests: "Quante persone in totale (te compreso/a)?", guestsHint: "es. 2 se vieni con il/la partner",
     diet: "Preferenze alimentari o allergie", dietPh: "es. vegetariano, senza glutine o «nessuna»",
     demoQr: "Il QR e il modulo di questa pagina sono solo un esempio. Per un QR reale: 1) crea un account gratuito, 2) aggiungi il primo ospite alla Lista ospiti.",
+    banner: "Esempio di invito dal vivo. Vuoi creare il tuo?",
     demoCta: "Crea il tuo invito gratis",
   },
 } as const;
@@ -163,6 +168,14 @@ function RsvpPage() {
 
   return (
     <PageShell>
+      {!real && (
+        <aside className="border-b border-gold/20 bg-gold/5 px-6 py-3">
+          <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-3 text-center">
+            <p className="text-sm text-foreground">{FIELD_HELP[lang].banner}</p>
+            <Button asChild className="btn-gold h-auto whitespace-normal px-5 py-2"><Link to="/auth">{FIELD_HELP[lang].demoCta}</Link></Button>
+          </div>
+        </aside>
+      )}
       <div className="mx-auto max-w-xl px-6 py-16 text-center">
         {!real && <span className="rounded-full bg-gold/15 px-3 py-1 text-xs text-gold">{t.rsvp.demo}</span>}
         <p className="mt-6 text-muted-foreground">{demo.invited?.[lang] ?? t.rsvp.invited}</p>
