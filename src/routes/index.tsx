@@ -44,14 +44,14 @@ function Index() {
   const { data: earlyBird } = useSuspenseQuery(earlyBirdQueryOptions);
   return (
     <div className="bg-background">
-      <section className="relative isolate flex min-h-screen items-center justify-center overflow-hidden">
+      <section className="relative isolate flex min-h-[min(760px,calc(100svh-48px))] items-center justify-center overflow-hidden">
         <img src={hero} alt={t.hero.subtitle} width={1920} height={1280} className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover" />
         <div className="hero-overlay pointer-events-none absolute inset-0 -z-10" />
         <Header overlay />
-        <div className="relative z-10 mx-auto max-w-3xl px-6 pt-32 text-center">
-          <p className="eyebrow tracking-[0.4em]">{t.hero.eyebrow}</p>
-          <h1 className="mt-4 font-display text-6xl text-hero-foreground md:text-7xl">{t.hero.title}</h1>
-          <p className="mt-6 text-lg text-hero-foreground/90 md:text-xl">{t.hero.subtitle}</p>
+        <div className="relative z-10 mx-auto max-w-3xl px-6 pb-14 pt-28 text-center">
+          <p className="eyebrow">{t.hero.eyebrow}</p>
+          <h1 className="mt-4 font-display text-[32px] leading-[1.15] text-hero-foreground sm:text-5xl md:text-6xl">{t.hero.title}</h1>
+          <p className="mt-5 text-base text-hero-foreground/90 md:text-lg">{t.hero.subtitle}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Link to="/auth" className="btn-gold px-8 py-4">{t.hero.plan}</Link>
             <Link to="/rsvp/$token" params={{ token: "demo-token" }} className="btn-ghost-light px-8 py-4 font-semibold">▶ {t.hero.demo}</Link>
@@ -64,8 +64,8 @@ function Index() {
         <SectionHead eyebrow={t.features.eyebrow} title={t.features.title} subtitle={t.features.subtitle} />
         <div className="mx-auto mt-14 grid max-w-7xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {t.features.items.map((f, i) => {
-            const Icon = featureIcons[i % featureIcons.length]!;
-            const dest = featureDests[i % featureDests.length]!;
+            const Icon = featureIcons[i % featureIcons.length] ?? ClipboardList;
+            const dest = featureDests[i % featureDests.length] ?? "/auth";
             const card = (
               <>
                 <Icon className="h-7 w-7 text-navy" strokeWidth={1.5} />

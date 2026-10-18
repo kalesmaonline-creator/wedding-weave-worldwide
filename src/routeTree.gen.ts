@@ -22,6 +22,7 @@ import { Route as RefundRouteImport } from './routes/refund'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as VendorApplyRouteImport } from './routes/vendor-apply'
 import { Route as VendorsRouteImport } from './routes/vendors'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated.account'
@@ -32,7 +33,6 @@ import { Route as AuthenticatedInvitationRouteImport } from './routes/_authentic
 import { Route as AuthenticatedPlannerRouteImport } from './routes/_authenticated.planner'
 import { Route as AuthenticatedRequestsRouteImport } from './routes/_authenticated.requests'
 import { Route as AuthenticatedVendorRouteImport } from './routes/_authenticated.vendor'
-import { Route as AuthenticatedVendorApplyRouteImport } from './routes/_authenticated.vendor-apply'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as EventsTypeRouteImport } from './routes/events.$type'
@@ -112,6 +112,11 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VendorApplyRoute = VendorApplyRouteImport.update({
+  id: '/vendor-apply',
+  path: '/vendor-apply',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VendorsRoute = VendorsRouteImport.update({
   id: '/vendors',
   path: '/vendors',
@@ -163,12 +168,6 @@ const AuthenticatedVendorRoute = AuthenticatedVendorRouteImport.update({
   path: '/vendor',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedVendorApplyRoute =
-  AuthenticatedVendorApplyRouteImport.update({
-    id: '/vendor-apply',
-    path: '/vendor-apply',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
   id: '/blog/',
   path: '/blog/',
@@ -249,6 +248,7 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/vendor-apply': typeof VendorApplyRoute
   '/vendors': typeof VendorsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/account': typeof AuthenticatedAccountRoute
@@ -259,7 +259,6 @@ export interface FileRoutesByFullPath {
   '/planner': typeof AuthenticatedPlannerRoute
   '/requests': typeof AuthenticatedRequestsRoute
   '/vendor': typeof AuthenticatedVendorRoute
-  '/vendor-apply': typeof AuthenticatedVendorApplyRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/events/$type': typeof EventsTypeRoute
   '/guestbook/$event': typeof GuestbookEventRoute
@@ -287,6 +286,7 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/vendor-apply': typeof VendorApplyRoute
   '/vendors': typeof VendorsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/account': typeof AuthenticatedAccountRoute
@@ -297,7 +297,6 @@ export interface FileRoutesByTo {
   '/planner': typeof AuthenticatedPlannerRoute
   '/requests': typeof AuthenticatedRequestsRoute
   '/vendor': typeof AuthenticatedVendorRoute
-  '/vendor-apply': typeof AuthenticatedVendorApplyRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/events/$type': typeof EventsTypeRoute
   '/guestbook/$event': typeof GuestbookEventRoute
@@ -327,6 +326,7 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/vendor-apply': typeof VendorApplyRoute
   '/vendors': typeof VendorsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
@@ -337,7 +337,6 @@ export interface FileRoutesById {
   '/_authenticated/planner': typeof AuthenticatedPlannerRoute
   '/_authenticated/requests': typeof AuthenticatedRequestsRoute
   '/_authenticated/vendor': typeof AuthenticatedVendorRoute
-  '/_authenticated/vendor-apply': typeof AuthenticatedVendorApplyRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/events/$type': typeof EventsTypeRoute
   '/guestbook/$event': typeof GuestbookEventRoute
@@ -367,6 +366,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/sitemap.xml'
     | '/terms'
+    | '/vendor-apply'
     | '/vendors'
     | '/.well-known/oauth-protected-resource'
     | '/account'
@@ -377,7 +377,6 @@ export interface FileRouteTypes {
     | '/planner'
     | '/requests'
     | '/vendor'
-    | '/vendor-apply'
     | '/blog/$slug'
     | '/events/$type'
     | '/guestbook/$event'
@@ -405,6 +404,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/sitemap.xml'
     | '/terms'
+    | '/vendor-apply'
     | '/vendors'
     | '/.well-known/oauth-protected-resource'
     | '/account'
@@ -415,7 +415,6 @@ export interface FileRouteTypes {
     | '/planner'
     | '/requests'
     | '/vendor'
-    | '/vendor-apply'
     | '/blog/$slug'
     | '/events/$type'
     | '/guestbook/$event'
@@ -444,6 +443,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/sitemap.xml'
     | '/terms'
+    | '/vendor-apply'
     | '/vendors'
     | '/.well-known/oauth-protected-resource'
     | '/_authenticated/account'
@@ -454,7 +454,6 @@ export interface FileRouteTypes {
     | '/_authenticated/planner'
     | '/_authenticated/requests'
     | '/_authenticated/vendor'
-    | '/_authenticated/vendor-apply'
     | '/blog/$slug'
     | '/events/$type'
     | '/guestbook/$event'
@@ -484,6 +483,7 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
+  VendorApplyRoute: typeof VendorApplyRoute
   VendorsRoute: typeof VendorsRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   BlogSlugRoute: typeof BlogSlugRoute
@@ -594,6 +594,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/vendor-apply': {
+      id: '/vendor-apply'
+      path: '/vendor-apply'
+      fullPath: '/vendor-apply'
+      preLoaderRoute: typeof VendorApplyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/vendors': {
       id: '/vendors'
       path: '/vendors'
@@ -662,13 +669,6 @@ declare module '@tanstack/react-router' {
       path: '/vendor'
       fullPath: '/vendor'
       preLoaderRoute: typeof AuthenticatedVendorRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/vendor-apply': {
-      id: '/_authenticated/vendor-apply'
-      path: '/vendor-apply'
-      fullPath: '/vendor-apply'
-      preLoaderRoute: typeof AuthenticatedVendorApplyRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/blog/': {
@@ -774,7 +774,6 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedPlannerRoute: typeof AuthenticatedPlannerRoute
   AuthenticatedRequestsRoute: typeof AuthenticatedRequestsRoute
   AuthenticatedVendorRoute: typeof AuthenticatedVendorRoute
-  AuthenticatedVendorApplyRoute: typeof AuthenticatedVendorApplyRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -786,7 +785,6 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedPlannerRoute: AuthenticatedPlannerRoute,
   AuthenticatedRequestsRoute: AuthenticatedRequestsRoute,
   AuthenticatedVendorRoute: AuthenticatedVendorRoute,
-  AuthenticatedVendorApplyRoute: AuthenticatedVendorApplyRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
@@ -806,6 +804,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
+  VendorApplyRoute: VendorApplyRoute,
   VendorsRoute: VendorsRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,

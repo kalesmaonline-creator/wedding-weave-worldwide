@@ -71,3 +71,9 @@
 - [x] TikTok & Instagram @kalesma.online in footer, contact page, mobile menu
 - [x] Invitation Studio: own details, 5 styles, photo, live preview, double-sided PDF, per-guest QR, print-studio cross-sell
 - [x] New categories: Invitations & printing, Bridal gowns & suits, Rings & jewelry (+ sitemap)
+
+## Approved October updates
+- [x] Elegant localized home copy and smaller mobile heading.
+- [x] Demo invitation banner and signup wording in three languages.
+- [ ] Public vendor application with persistence and admin review.
+- [ ] Verify requested public flows and mobile buttons.

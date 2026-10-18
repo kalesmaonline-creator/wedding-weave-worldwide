@@ -7,6 +7,12 @@ import { routeTree } from "@/routeTree.gen";
 // Match routes without running loaders or rendering: loaders may need a server or
 // network the test run lacks, and jsdom never loads the stylesheets React waits on.
 describe("App routing", () => {
+  it("keeps vendor applications outside the signed-in route group", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    const matches = router.matchRoutes("/vendor-apply");
+    expect(matches.at(-1)?.routeId).toBe("/vendor-apply");
+    expect(matches.some((match) => match.routeId.includes("_authenticated"))).toBe(false);
+  });
   it.each(["/vendors", "/terms", "/privacy", "/rsvp/demo-token"])("matches %s", (path) => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     expect(router.matchRoutes(path).at(-1)?.routeId).not.toBe(rootRouteId);

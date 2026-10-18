@@ -88,7 +88,7 @@ export const reviewVendorApplication = createServerFn({ method: "POST" })
         .select("user_id, business_name, category, city, description, phone, email, website, price_from")
         .eq("id", data.id)
         .maybeSingle();
-      if (app) {
+      if (app?.user_id) {
         const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
         const { error: profErr } = await (supabaseAdmin as any).from("vendor_profiles").upsert(
           {

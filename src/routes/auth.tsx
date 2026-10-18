@@ -288,7 +288,7 @@ function AuthForm() {
         {tab("up", t.auth.submitUp)}
         {tab("in", t.auth.submitIn)}
       </div>
-      <h1 className="text-center font-display text-3xl text-foreground">{t.auth.welcome}</h1>
+      <h1 className="text-center font-display text-3xl text-foreground">{mode === "up" ? t.auth.welcome : t.auth.signIn}</h1>
       <p className="mt-2 text-center text-sm text-muted-foreground">{mode === "up" ? AUTH_HINT[lang].up : AUTH_HINT[lang].in}</p>
       {sentTo ? (
         <div className="mt-8 text-center">
