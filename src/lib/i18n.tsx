@@ -162,6 +162,7 @@ const en = {
   },
   vendorApply: {
     title: "Join as a professional",
+    unlinked: "Public application without an account. Approval records the review; a linked account is required to publish a profile.",
     sub: "Tell us about your work. Every application is reviewed before it appears in the directory.",
     free: "Listing for professionals is 100% free — a 5% commission applies only to confirmed bookings.",
     business: "Business name", city: "City / area", description: "About your work (optional)",
@@ -382,6 +383,7 @@ const el: Dict = {
   },
   vendorApply: {
     title: "Εγγραφή ως επαγγελματίας",
+    unlinked: "Δημόσια αίτηση χωρίς λογαριασμό. Η έγκριση καταγράφει τον έλεγχο· για δημοσίευση προφίλ χρειάζεται σύνδεση με λογαριασμό.",
     sub: "Περιγράψτε τη δουλειά σας. Κάθε αίτηση ελέγχεται πριν εμφανιστεί στον κατάλογο.",
     free: "Η καταχώριση επαγγελματιών είναι 100% δωρεάν — προμήθεια 5% μόνο σε επιβεβαιωμένη κράτηση.",
     business: "Επωνυμία", city: "Περιοχή", description: "Σχετικά με τη δουλειά σας (προαιρετικά)",
@@ -601,6 +603,7 @@ const it: Dict = {
   },
   vendorApply: {
     title: "Iscriviti come professionista",
+    unlinked: "Candidatura pubblica senza account. L'approvazione registra la verifica; per pubblicare il profilo serve un account collegato.",
     sub: "Descrivi il tuo lavoro. Ogni candidatura viene verificata prima di comparire nell'elenco.",
     free: "L'iscrizione per i professionisti è 100% gratuita — commissione del 5% solo su prenotazioni confermate.",
     business: "Nome attività", city: "Città / zona", description: "Sul tuo lavoro (facoltativo)",

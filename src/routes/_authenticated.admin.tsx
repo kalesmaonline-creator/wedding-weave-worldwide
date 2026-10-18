@@ -142,6 +142,8 @@ function AdminPage() {
                 <p className="mt-1 text-sm text-[var(--muted-foreground)]">
                   {a.city} · {a.description}
                 </p>
+                <p className="mt-2 break-all text-sm text-muted-foreground">{[a.email, a.phone, a.instagram].filter(Boolean).join(" · ")}</p>
+                {!a.user_id && <p className="mt-1 text-xs text-muted-foreground">{t.vendorApply.unlinked}</p>}
                 <div className="mt-3 flex flex-wrap gap-2">
                   <input
                     value={notes[a.id] ?? ""}
