@@ -254,6 +254,24 @@ export type Database = {
         }
         Relationships: []
       }
+      vendor_application_limits: {
+        Row: {
+          attempts: number
+          key_hash: string
+          window_start: string
+        }
+        Insert: {
+          attempts?: number
+          key_hash: string
+          window_start?: string
+        }
+        Update: {
+          attempts?: number
+          key_hash?: string
+          window_start?: string
+        }
+        Relationships: []
+      }
       vendor_applications: {
         Row: {
           business_name: string
@@ -580,6 +598,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      consume_vendor_application_limit: {
+        Args: { _key: string }
+        Returns: boolean
+      }
       early_bird_remaining: { Args: never; Returns: number }
       early_bird_taken: { Args: never; Returns: number }
       get_guestbook_entries: {
