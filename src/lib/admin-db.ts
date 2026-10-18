@@ -13,7 +13,9 @@ export type UserRoleRow = { id: string; user_id: string; role: AppRole; created_
 
 export type VendorApplicationRow = {
   id: string;
-  user_id: string;
+  user_id: string | null;
+  source: string;
+  instagram: string | null;
   business_name: string;
   category: string;
   city: string;

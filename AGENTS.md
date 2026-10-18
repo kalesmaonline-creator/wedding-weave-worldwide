@@ -21,3 +21,4 @@
 
 - MCP server: tools live in src/lib/mcp/tools (one per file), OAuth-protected via the backend issuer, queries run as the caller through src/lib/mcp/supabase.ts. Why: per-couple data must stay behind row-level security.
 - Vendor logos/photos live in the private vendor-media bucket and are served via /api/public/vendor-media; they publish automatically and admins can remove them, while a database trigger blocks vendors from self-approving their profile. Why: the owner does not want to review every photo.
+- Public vendor intake uses a validated, durably throttled server function; unlinked applications can be reviewed but only linked accounts receive profiles and roles. Why: public applicants must never obtain privileges or expose private application data.

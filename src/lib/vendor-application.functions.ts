@@ -1,0 +1,32 @@
+import { createServerFn } from "@tanstack/react-start";
+import { getRequest } from "@tanstack/react-start/server";
+import { vendorApplicationSchema } from "@/lib/vendor-application-schema";
+
+export const submitPublicVendorApplication = createServerFn({ method: "POST" })
+  .inputValidator((input: unknown) => vendorApplicationSchema.parse(input))
+  .handler(async ({ data }) => {
+    // Public intake is intentionally privileged, narrowly validated, and throttled.
+    // Never accept ownership, approval, recipients, or role values from the caller.
+    const request = getRequest();
+    const origin = request.headers.get("origin");
+    if (origin && origin !== new URL(request.url).origin) return { ok: false, error: "invalid" };
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const ip = request.headers.get("cf-connecting-ip");
+    const identity = ip ? `ip:${ip}` : `email:${data.email}`;
+    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(identity));
+    const key = Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
+    const { data: allowed, error: limitError } = await supabaseAdmin.rpc("consume_vendor_application_limit", { _key: key });
+    if (limitError || !allowed) return { ok: false, error: "limit" };
+    const { error } = await supabaseAdmin.from("vendor_applications").insert({
+      user_id: null, source: "public", status: "pending",
+      business_name: data.businessName, category: data.category, city: data.city,
+      description: data.description, email: data.email, phone: data.phone || null,
+      website: data.website || null, instagram: data.instagram || null, price_from: data.priceFrom ?? null,
+    });
+    if (error) return { ok: false, error: "save" };
+    const { notifyAdmins } = await import("@/lib/email/send.server");
+    const { tplVendorApplication } = await import("@/lib/email/templates");
+    const rendered = tplVendorApplication({ businessName: data.businessName, category: data.category, city: data.city, person: data.businessName, email: data.email, phone: data.phone || null, description: data.description });
+    await notifyAdmins(`Νέα δημόσια αίτηση επαγγελματία — ${data.businessName}`, rendered.text, rendered);
+    return { ok: true, error: null };
+  });
