@@ -341,6 +341,9 @@ export type Database = {
           created_at: string
           description: string
           email: string | null
+          founding_partner_awarded_at: string | null
+          founding_partner_considered: boolean
+          founding_partner_until: string | null
           id: string
           logo_path: string | null
           media_approved: boolean
@@ -362,6 +365,9 @@ export type Database = {
           created_at?: string
           description?: string
           email?: string | null
+          founding_partner_awarded_at?: string | null
+          founding_partner_considered?: boolean
+          founding_partner_until?: string | null
           id?: string
           logo_path?: string | null
           media_approved?: boolean
@@ -383,6 +389,9 @@ export type Database = {
           created_at?: string
           description?: string
           email?: string | null
+          founding_partner_awarded_at?: string | null
+          founding_partner_considered?: boolean
+          founding_partner_until?: string | null
           id?: string
           logo_path?: string | null
           media_approved?: boolean

@@ -31,12 +31,6 @@ const featureIcons = [ClipboardList, Mail, Armchair, MapPin, Camera, Landmark];
 // Where each feature card leads: live demo, invitations page, sign-up tools, vendor directory.
 const featureDests = ["/rsvp/$token", "/digital-invitations", "/auth", "/rsvp/$token", "/auth", "/vendors"] as const;
 
-const counterCopy = {
-  el: (taken: number, left: number) => `${taken} ζευγάρια έχουν ήδη επωφεληθεί — Απομένουν ${left} θέσεις με έως 50% έκπτωση!`,
-  en: (taken: number, left: number) => `${taken} couples have already benefited — ${left} spots left at up to 50% off!`,
-  it: (taken: number, left: number) => `${taken} coppie ne hanno già approfittato — Restano ${left} posti con fino al 50% di sconto!`,
-} as const;
-
 const oneOff = { el: "Εφάπαξ χρέωση ανά γάμο", en: "One-off charge per wedding", it: "Pagamento unico per matrimonio" } as const;
 
 function Index() {
@@ -118,10 +112,6 @@ function Index() {
               <span className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full bg-muted px-4 py-2 text-sm text-foreground">
                 <Sparkles className="h-4 w-4" /> {t.pricing.early}
               </span>
-              <p className="font-display text-lg text-foreground" aria-live="polite"><strong className="text-gold">{counterCopy[lang](earlyBird.taken, earlyBird.remaining)}</strong></p>
-              <div className="h-2 w-full overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuemin={0} aria-valuemax={earlyBird.limit} aria-valuenow={earlyBird.taken}>
-                <div className="h-full bg-gold" style={{ width: `${Math.min(100, (earlyBird.taken / earlyBird.limit) * 100)}%` }} />
-              </div>
             </div>
           ) : (
             <span className="inline-flex items-center rounded-full bg-muted px-4 py-2 text-sm text-foreground">

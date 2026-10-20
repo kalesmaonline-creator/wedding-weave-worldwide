@@ -77,3 +77,15 @@
 - [x] Demo invitation banner and signup wording in three languages.
 - [ ] Public vendor application with persistence and admin review.
 - [ ] Verify requested public flows and mobile buttons.
+
+## Nine approved updates — 20 October
+- [ ] 1. Hide public early-bird counts; keep admin counts and prices.
+- [ ] 2. First 30 founding partners: three calendar months at 0%, protected expiry editing and badges.
+- [ ] 3. Show Free 0€/40 guests; align paid plan descriptions with entitlements.
+- [ ] 4. Browser language defaults with remembered manual choice.
+- [ ] 5. Celebration pricing title and event coverage line.
+- [ ] 6. Free/Standard watermark on real RSVP, PDF and story; omit Premium.
+- [ ] 7. Remove sample ratings and real request submissions; approved profiles first.
+- [ ] 8. Greek invitation/event metadata and sitemap.
+- [ ] 9. Localized trust line on pricing and signup.
+- [ ] Verify each group for browser errors and final requested flows.
