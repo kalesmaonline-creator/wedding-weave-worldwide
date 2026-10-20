@@ -7,6 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useSession } from "@/lib/auth";
 import { getRegistry } from "@/lib/guests.functions";
 import { useI18n, type Lang } from "@/lib/i18n";
+import { launchCopy } from "@/lib/launch-copy";
 
 export const Route = createFileRoute("/_authenticated/invitation")({
   head: () => ({ meta: [{ title: "Invitation Studio — Kalesma" }, { name: "robots", content: "noindex, nofollow" }] }),
@@ -210,6 +211,14 @@ function InvitationPage() {
       <section className="mx-auto max-w-6xl px-6 py-12">
         <h1 className="font-display text-4xl text-foreground">{c.title}</h1>
         <p className="mt-2 text-muted-foreground">{c.sub}</p>
+        <p className="mt-4 rounded-md border border-gold/40 bg-gold/5 px-4 py-3 text-sm text-foreground">{launchCopy[lang].welcome}</p>
+        <ol className="mt-4 grid gap-2 sm:grid-cols-3">
+          {launchCopy[lang].steps.map((s, i) => (
+            <li key={s} className="card-elegant flex items-center gap-3 px-4 py-3 text-sm text-foreground">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gold/15 font-display text-gold">{i + 1}</span>{s}
+            </li>
+          ))}
+        </ol>
 
         <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
           {/* Editor */}
