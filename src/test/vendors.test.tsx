@@ -1,3 +1,4 @@
+import { launchCopy } from '@/lib/launch-copy';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -73,10 +74,9 @@ describe('Professional directory', () => {
     fireEvent.click(dialog.getByRole('button', { name: 'Previous image' }));
     expect(dialog.getByText('1 / 3')).toBeInTheDocument();
     fireEvent.click(dialog.getByRole('button', { name: directoryCopy.en.request }));
-    // Sample interactions must stay clearly labeled as previews, never as delivery.
-    expect(dialog.getByText(directoryCopy.en.demoForm)).toBeInTheDocument();
-    expect(dialog.getByLabelText('Event date')).toBeRequired();
-    expect(dialog.getByLabelText('Tell us what you need')).toBeRequired();
+    // Sample profiles never accept a real request: only an informational message.
+    expect(dialog.getByText(launchCopy.en.sampleRequest)).toBeInTheDocument();
+    expect(dialog.queryByLabelText('Tell us what you need')).toBeNull();
     expect(screen.queryByRole('dialog')).not.toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Close' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
