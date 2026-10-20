@@ -209,6 +209,54 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "doro-gamou-se-logariasmo",
+    date: "2026-10-20",
+    minutes: 4,
+    tag: { el: "Δώρα", en: "Gifts", it: "Regali" },
+    title: {
+      el: "Λίστα γάμου και δώρο σε λογαριασμό: κομψές φράσεις και συμβουλές",
+      en: "Wedding registry and bank transfer gifts: elegant wording and tips",
+      it: "Lista nozze e regalo su conto corrente: frasi eleganti e consigli",
+    },
+    desc: {
+      el: "Πώς να ζητήσετε δώρο σε τραπεζικό λογαριασμό ή IRIS χωρίς αμηχανία, με έτοιμες φράσεις για το προσκλητήριο.",
+      en: "How to ask for a bank transfer or IRIS gift without awkwardness, with ready-to-use invitation wording.",
+      it: "Come chiedere un regalo su conto corrente senza imbarazzo, con frasi pronte per la partecipazione.",
+    },
+    sections: [
+      {
+        h: { el: "Γιατί προτιμούν όλο και περισσότερα ζευγάρια το δώρο σε λογαριασμό", en: "Why more couples prefer bank transfer gifts", it: "Perché sempre più coppie preferiscono il regalo su conto" },
+        p: [
+          {
+            el: "Πολλά ζευγάρια έχουν ήδη σπίτι ή σχεδιάζουν ταξίδι μέλιτος. Ένα χρηματικό δώρο τους βοηθά πραγματικά και γλιτώνει τους καλεσμένους από την αναζήτηση.",
+            en: "Many couples already have a home or are planning a honeymoon. A money gift truly helps and saves guests from searching for presents.",
+            it: "Molte coppie hanno già casa o stanno pianificando il viaggio di nozze. Un regalo in denaro aiuta davvero e risparmia agli invitati la ricerca.",
+          },
+        ],
+      },
+      {
+        h: { el: "Κομψές φράσεις για το προσκλητήριο", en: "Elegant wording for your invitation", it: "Frasi eleganti per la partecipazione" },
+        p: [
+          {
+            el: "«Η παρουσία σας είναι το πιο όμορφο δώρο. Αν επιθυμείτε να μας ευχηθείτε διαφορετικά, θα χαρούμε μια συμβολή στο ταξίδι μας.»",
+            en: "“Your presence is the greatest gift. Should you wish to celebrate us in another way, a contribution to our honeymoon would be warmly appreciated.”",
+            it: "«La vostra presenza è il regalo più bello. Se desiderate farci un pensiero, un contributo al nostro viaggio di nozze sarà molto gradito.»",
+          },
+        ],
+      },
+      {
+        h: { el: "Προστασία των στοιχείων σας", en: "Protecting your details", it: "Proteggere i vostri dati" },
+        p: [
+          {
+            el: "Στο Kalesma ο λογαριασμός (IBAN ή IRIS) εμφανίζεται μόνο σε όσους απαντήσουν «Ναι, θα έρθω», οπότε τα τραπεζικά σας στοιχεία δεν φτάνουν σε όποιον δει απλώς τον σύνδεσμο.",
+            en: "On Kalesma your account (IBAN or IRIS) is shown only to guests who answer “Yes, I'll attend”, so your bank details don't reach anyone who merely sees the link.",
+            it: "Su Kalesma il conto (IBAN o IRIS) viene mostrato solo a chi risponde «Sì, ci sarò», così i vostri dati bancari non arrivano a chi vede soltanto il link.",
+          },
+        ],
+      },
+    ],
+  },
 ];
 
 export const getPost = (slug: string) => BLOG_POSTS.find((p) => p.slug === slug);
