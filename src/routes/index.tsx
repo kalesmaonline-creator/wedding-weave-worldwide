@@ -9,6 +9,8 @@ import { earlyBirdQueryOptions } from "@/lib/early-bird.functions";
 import { VendorDirectory } from "@/components/VendorDirectory";
 import { PlanButton } from "@/components/PlanButton";
 import { EVENT_SLUGS } from "@/lib/event-pages";
+import { TrustLine } from "@/components/TrustLine";
+import { launchCopy } from "@/lib/launch-copy";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -105,7 +107,7 @@ function Index() {
       </section>
 
       <section id="pricing" className="scroll-mt-8 bg-secondary px-6 py-24 md:px-12">
-        <SectionHead eyebrow={t.pricing.eyebrow} title={t.pricing.title} />
+        <SectionHead eyebrow={t.pricing.eyebrow} title={launchCopy[lang].pricingTitle} subtitle={launchCopy[lang].celebrations} />
         <div className="mt-6 flex justify-center">
           {earlyBird.active ? (
             <div className="flex w-full max-w-xl flex-col items-center gap-3 text-center">
@@ -119,7 +121,17 @@ function Index() {
             </span>
           )}
         </div>
-        <div className="mx-auto mt-14 grid max-w-4xl items-center gap-6 md:grid-cols-2">
+        <div className="mx-auto mt-14 grid max-w-6xl items-center gap-6 md:grid-cols-3">
+          <div className="card-elegant flex flex-col p-8">
+            <h3 className="font-display text-2xl text-foreground">{launchCopy[lang].free.name}</h3>
+            <p className="mt-2 font-display text-4xl font-semibold text-foreground">0€</p>
+            <ul className="mt-6 flex-1 space-y-3">
+              {launchCopy[lang].free.features.map((x) => (
+                <li key={x} className="flex items-start gap-2 text-sm text-foreground"><Check className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" /> {x}</li>
+              ))}
+            </ul>
+            <Link to="/auth" className="btn-outline-navy mt-8 py-3 text-center">{launchCopy[lang].free.cta}</Link>
+          </div>
           {t.pricing.plans.map((p, i) => {
             const featured = i === 1;
             return (
@@ -147,12 +159,13 @@ function Index() {
           })}
         </div>
         <p className="mt-8 text-center text-xs text-muted-foreground">{earlyBird.active ? t.pricing.note : t.pricing.regularNote}</p>
+        <TrustLine />
       </section>
 
       <section id="vendors" className="scroll-mt-8 px-6 py-24 md:px-12">
         <SectionHead eyebrow={t.vendors.eyebrow} title={t.vendors.title} subtitle={t.vendors.subtitle} />
         <div className="mx-auto mt-12 max-w-7xl"><VendorDirectory /></div>
-        <p className="mx-auto mt-10 max-w-2xl rounded-full bg-gold/15 px-6 py-3 text-center text-sm font-semibold text-foreground">{t.pricing.vendorsFree}</p>
+        <p className="mx-auto mt-10 max-w-2xl rounded-full bg-gold/15 px-6 py-3 text-center text-sm font-semibold text-foreground">{launchCopy[lang].professionalOffer}</p>
         <div className="mt-6 flex justify-center">
           <Link to="/auth" search={{ plan: "professional" }} className="btn-outline-navy px-8 py-3">{t.vendors.cta}</Link>
         </div>

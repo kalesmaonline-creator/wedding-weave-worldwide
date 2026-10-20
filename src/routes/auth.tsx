@@ -6,6 +6,7 @@ import { useI18n } from "@/lib/i18n";
 import { useIsAdmin, useSession } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
 import { oauthReturnPath } from "@/lib/oauth-return-path";
+import { TrustLine } from "@/components/TrustLine";
 
 export const Route = createFileRoute("/auth")({
   validateSearch: (s: Record<string, unknown>): { plan?: string; next?: string } => ({
@@ -43,6 +44,15 @@ function AuthPage() {
     // Return to the agent-connection approval page after signing in.
     if (ready && session && next) window.location.assign(oauthReturnPath(next));
   }, [ready, session, next]);
+  // New sign-ups go straight to the first step: the Invitation Studio.
+  const [justSignedIn, setJustSignedIn] = useState(false);
+  useEffect(() => {
+    const { data } = supabase.auth.onAuthStateChange((event) => { if (event === "SIGNED_IN") setJustSignedIn(true); });
+    return () => data.subscription.unsubscribe();
+  }, []);
+  useEffect(() => {
+    if (ready && session && !next && (justSignedIn || confirmed)) navigate({ to: "/invitation", search: { welcome: "1" } as never });
+  }, [ready, session, next, justSignedIn, confirmed, navigate]);
   useEffect(() => {
     // Recovery/invite links that land here go straight to the set-password page.
     if (/type=(recovery|invite)/.test(window.location.hash)) navigate({ to: "/reset-password" });
@@ -68,6 +78,7 @@ function AuthPage() {
             <AuthForm />
           )}
         </div>
+        {ready && !session && <TrustLine />}
       </div>
     </PageShell>
   );

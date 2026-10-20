@@ -10,6 +10,7 @@ import { dictionaries, useI18n } from '@/lib/i18n';
 import { useSession } from '@/lib/auth';
 import { listFavorites, toggleFavorite } from '@/lib/planner.functions';
 import { createQuoteRequest } from '@/lib/quotes.functions';
+import { launchCopy } from '@/lib/launch-copy';
 import { directoryCopy, sampleVendors, type SampleVendor } from '@/lib/vendors';
 
 const favLabel = { el: 'Αποθήκευση στα αγαπημένα', en: 'Save to favorites', it: 'Salva nei preferiti' } as const;
@@ -51,7 +52,7 @@ const safeUrl = (u?: string | null) => (u && /^https?:\/\//i.test(u) ? u : null)
 const visitCopy = { el: 'Επίσκεψη στην ιστοσελίδα', en: 'Visit website', it: 'Visita il sito' } as const;
 
 function sampleCard(v: SampleVendor, location: string, description: string): Card {
-  return { id: v.id, name: v.name, cats: v.categories, location, description, image: v.images[0] ?? null, rating: v.rating, real: false, priceFrom: null, packages: null, portfolioUrl: null, sample: v };
+  return { id: v.id, name: v.name, cats: v.categories, location, description, image: v.images[0] ?? null, rating: null, real: false, priceFrom: null, packages: null, portfolioUrl: null, sample: v };
 }
 
 export function VendorDirectory({ initialCategory }: { initialCategory?: number | undefined } = {}) {
@@ -145,7 +146,7 @@ export function VendorDirectory({ initialCategory }: { initialCategory?: number 
           </div>
           <Button className="h-auto min-h-10 whitespace-normal" onClick={() => setMode('request')}>{c.request}</Button>
         </>;
-        })() : selected ? <SampleRequest key={selected.id} vendorId={selected.id} vendorName={selected.name} /> : null}
+        })() : selected ? (selected.real ? <SampleRequest key={selected.id} vendorId={selected.id} vendorName={selected.name} /> : <SampleInfo />) : null}
       </DialogContent>
     </Dialog>
   </>;
@@ -184,4 +185,11 @@ function SampleRequest({ vendorId, vendorName }: { vendorId: string; vendorName:
     <Button type="submit" disabled={state === 'busy'} className="h-auto min-h-10 w-full whitespace-normal">{state === 'busy' ? r.busy : r.send}</Button>
     {state === 'error' && <p role="alert" className="text-sm text-destructive">{r.err}</p>}
   </form>;
+}
+
+function SampleInfo() {
+  const { lang } = useI18n();
+  const l = launchCopy[lang];
+  return <div className="space-y-4"><p role="status" className="text-sm text-foreground">{l.sampleRequest}</p>
+    <div className="flex flex-wrap gap-2"><Link to="/vendor-apply" className="btn-gold px-5 py-2.5 text-sm">{l.join}</Link><Link to="/auth" className="btn-outline-navy px-5 py-2.5 text-sm">{l.free.cta}</Link></div></div>;
 }
