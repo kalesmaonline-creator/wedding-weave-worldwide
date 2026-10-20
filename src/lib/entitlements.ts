@@ -14,6 +14,10 @@ export function guestCap(plan: Plan): number {
   return GUEST_CAPS[plan];
 }
 
+export function invitationHasWatermark(plan: Plan): boolean {
+  return plan !== "premium";
+}
+
 /** Highest paid plan wins; only confirmed (paid) purchases count. */
 export function planFromPurchases(rows: Array<{ plan: string; status: string }>): Plan {
   const paid = rows.filter((r) => r.status === "paid");

@@ -3,7 +3,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { Database } from "@/integrations/supabase/types";
 import { asAdminDb, type ApplicationStatus, type BookingStatus, type PlanName } from "@/lib/admin-db";
-import { COMMISSION_RATE, EARLY_BIRD_LIMIT, commissionFor, currentPrices } from "@/lib/commission";
+import { EARLY_BIRD_LIMIT, currentPrices } from "@/lib/commission";
 
 /** Admin rights come from public.user_roles only — never from the browser. */
 async function assertAdmin(supabase: SupabaseClient<Database>, userId: string) {
@@ -114,7 +114,7 @@ export const reviewVendorApplication = createServerFn({ method: "POST" })
 
 export const recordBooking = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((v: { coupleLabel: string; vendorName: string; category: string; eventDate: string; grossAmount: number; note?: string | undefined; status?: BookingStatus | undefined }) => v)
+  .inputValidator((v: { coupleLabel: string; vendorName: string; vendorProfileId?: string; category: string; eventDate: string; grossAmount: number; note?: string | undefined; status?: BookingStatus | undefined }) => v)
   .handler(async ({ data, context }) => {
     await assertAdmin(context.supabase, context.userId);
     const coupleLabel = data.coupleLabel.trim().slice(0, 120);
@@ -123,19 +123,27 @@ export const recordBooking = createServerFn({ method: "POST" })
     if (coupleLabel.length < 2 || vendorName.length < 2) throw new Error("Please enter the couple and the professional.");
     if (!/^\d{4}-\d{2}-\d{2}$/.test(data.eventDate)) throw new Error("Please choose the event date.");
     if (!Number.isFinite(gross) || gross < 0) throw new Error("Please enter a valid amount.");
+    let vendorUserId: string | null = null;
+    let verifiedName = vendorName;
+    if (data.vendorProfileId) {
+      const { data: vendor, error: vendorError } = await context.supabase.from("vendor_profiles").select("user_id,business_name").eq("id", data.vendorProfileId).maybeSingle();
+      if (vendorError || !vendor) throw new Error("Invalid professional");
+      vendorUserId = vendor.user_id;
+      verifiedName = vendor.business_name;
+    }
     const { error } = await asAdminDb(context.supabase).from("bookings").insert({
       couple_label: coupleLabel,
-      vendor_name: vendorName,
+      vendor_name: verifiedName,
+      vendor_user_id: vendorUserId,
       category: data.category,
       event_date: data.eventDate,
       gross_amount: gross,
-      commission_rate: COMMISSION_RATE,
       status: data.status ?? "confirmed",
       note: data.note?.trim().slice(0, 500) || null,
       created_by: context.userId,
     });
     if (error) throw new Error(error.message);
-    return { ok: true, commission: commissionFor(gross) };
+    return { ok: true };
   });
 
 export const setBookingStatus = createServerFn({ method: "POST" })
@@ -307,11 +315,25 @@ export const listVendorProfilesAdmin = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data, error } = await (supabaseAdmin as any)
       .from("vendor_profiles")
-      .select("id, business_name, category, city, approved")
+      .select("id, business_name, category, city, approved, founding_partner_until, founding_partner_awarded_at")
       .order("business_name", { ascending: true })
-      .limit(500);
     if (error) throw new Error(error.message);
-    return (data ?? []) as Array<{ id: string; business_name: string; category: string; city: string; approved: boolean }>;
+    return (data ?? []) as Array<{ id: string; business_name: string; category: string; city: string; approved: boolean; founding_partner_until: string | null; founding_partner_awarded_at: string | null }>;
+  });
+
+export const setFoundingPartnerExpiry = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((v: { id: string; until: string | null }) => {
+    if (!/^[0-9a-f-]{36}$/i.test(v.id)) throw new Error("Invalid id");
+    if (v.until && (!/^\d{4}-\d{2}-\d{2}$/.test(v.until) || Number.isNaN(Date.parse(v.until)))) throw new Error("Invalid date");
+    return v;
+  })
+  .handler(async ({ data, context }) => {
+    await assertAdmin(context.supabase, context.userId);
+    const { error } = await context.supabase.from("vendor_profiles")
+      .update({ founding_partner_until: data.until }).eq("id", data.id).not("founding_partner_awarded_at", "is", null);
+    if (error) throw new Error(error.message);
+    return { ok: true };
   });
 
 /** Suspend (hide from /vendors) or restore a vendor profile. Admin-only. */

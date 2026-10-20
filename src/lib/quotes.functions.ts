@@ -17,21 +17,24 @@ const qr = (s: SupabaseClient) => (s as unknown as { from: (t: "quote_requests")
 export const createQuoteRequest = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((v: { vendorId: string; vendorName: string; kind: "quote" | "booking"; eventDate: string; guests: number | null; message: string }) => {
-    if (!/^[a-z0-9-]{1,40}$/.test(v.vendorId)) throw new Error("Invalid vendor");
+    const vendorId = v.vendorId.replace(/^v:/, "");
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(vendorId)) throw new Error("Sample profiles cannot receive requests");
     if (!v.vendorName || v.vendorName.length > 120) throw new Error("Invalid vendor");
     if (v.kind !== "quote" && v.kind !== "booking") throw new Error("Invalid kind");
     if (v.eventDate && !/^\d{4}-\d{2}-\d{2}$/.test(v.eventDate)) throw new Error("Invalid date");
     if (v.guests !== null && !(v.guests > 0 && v.guests <= 2000)) throw new Error("Invalid guests");
     const message = v.message.trim();
     if (!message || message.length > 2000) throw new Error("Invalid message");
-    return { ...v, message };
+    return { ...v, vendorId, message };
   })
   .handler(async ({ data, context }) => {
     // Contacting professionals requires Standard or Premium (admins bypass).
     const { plan, isAdmin } = await resolveAccess(context.supabase, context.userId);
     if (!isAdmin && !planAllows(plan, "standard")) throw new Error("PLAN_REQUIRED:standard");
+    const { data: vendor, error: vendorError } = await context.supabase.from("vendor_profiles").select("id,business_name").eq("id", data.vendorId).eq("approved", true).maybeSingle();
+    if (vendorError || !vendor) throw new Error("Invalid professional");
     const { error } = await qr(context.supabase).insert({
-      user_id: context.userId, vendor_id: data.vendorId, vendor_name: data.vendorName, kind: data.kind,
+      user_id: context.userId, vendor_id: vendor.id, vendor_name: vendor.business_name, kind: data.kind,
       event_date: data.eventDate || null, guests: data.guests, message: data.message,
     });
     if (error) throw new Error(error.message);
@@ -109,15 +112,16 @@ export const respondToOffer = createServerFn({ method: "POST" })
     if (upd) throw new Error(upd.message);
     // Accepted offer → automatic booking in the 5% commission ledger.
     if (data.accept && req.offer_amount !== null && req.event_date) {
-      const [{ sampleVendors }, { dictionaries }] = await Promise.all([import("@/lib/vendors"), import("@/lib/i18n")]);
-      const vendor = sampleVendors.find((v) => v.id === req.vendor_id);
-      const category = vendor ? vendor.categories.map((n) => dictionaries.el.vendors.cats[n]).join(" / ") : "—";
+      const { data: vendor } = await admin.from("vendor_profiles").select("user_id,business_name,category").eq("id", req.vendor_id.replace(/^v:/, "")).maybeSingle();
+      if (!vendor) throw new Error("Invalid professional");
+      const category = vendor.category;
       const { data: profile } = await admin.from("profiles").select("full_name,email").eq("id", context.userId).maybeSingle();
       const p = profile as { full_name: string | null; email: string | null } | null;
       const { error: bookErr } = await (admin as unknown as { from: (t: "bookings") => any }).from("bookings").insert({
         couple_user_id: context.userId,
         couple_label: p?.full_name || p?.email || "Couple",
-        vendor_name: req.vendor_name,
+        vendor_name: vendor.business_name,
+        vendor_user_id: vendor.user_id,
         category,
         event_date: req.event_date,
         gross_amount: Number(req.offer_amount),
