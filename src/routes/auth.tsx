@@ -51,7 +51,7 @@ function AuthPage() {
     return () => data.subscription.unsubscribe();
   }, []);
   useEffect(() => {
-    if (ready && session && !next && (justSignedIn || confirmed)) navigate({ to: "/invitation" });
+    if (ready && session && !next && (justSignedIn || confirmed)) navigate({ to: "/space" });
   }, [ready, session, next, justSignedIn, confirmed, navigate]);
   useEffect(() => {
     // Recovery/invite links that land here go straight to the set-password page.
