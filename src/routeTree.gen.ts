@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CreateRouteImport } from './routes/create'
 import { Route as DigitalChristeningInvitationsRouteImport } from './routes/digital-christening-invitations'
 import { Route as DigitalInvitationsRouteImport } from './routes/digital-invitations'
 import { Route as GodparentsRouteImport } from './routes/godparents'
@@ -32,6 +33,7 @@ import { Route as AuthenticatedGuestsRouteImport } from './routes/_authenticated
 import { Route as AuthenticatedInvitationRouteImport } from './routes/_authenticated.invitation'
 import { Route as AuthenticatedPlannerRouteImport } from './routes/_authenticated.planner'
 import { Route as AuthenticatedRequestsRouteImport } from './routes/_authenticated.requests'
+import { Route as AuthenticatedSpaceRouteImport } from './routes/_authenticated.space'
 import { Route as AuthenticatedVendorRouteImport } from './routes/_authenticated.vendor'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
@@ -64,6 +66,11 @@ const AuthRoute = AuthRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CreateRoute = CreateRouteImport.update({
+  id: '/create',
+  path: '/create',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DigitalChristeningInvitationsRoute =
@@ -163,6 +170,11 @@ const AuthenticatedRequestsRoute = AuthenticatedRequestsRouteImport.update({
   path: '/requests',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedSpaceRoute = AuthenticatedSpaceRouteImport.update({
+  id: '/space',
+  path: '/space',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedVendorRoute = AuthenticatedVendorRouteImport.update({
   id: '/vendor',
   path: '/vendor',
@@ -239,6 +251,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
+  '/create': typeof CreateRoute
   '/digital-christening-invitations': typeof DigitalChristeningInvitationsRoute
   '/digital-invitations': typeof DigitalInvitationsRoute
   '/godparents': typeof GodparentsRoute
@@ -258,6 +271,7 @@ export interface FileRoutesByFullPath {
   '/invitation': typeof AuthenticatedInvitationRoute
   '/planner': typeof AuthenticatedPlannerRoute
   '/requests': typeof AuthenticatedRequestsRoute
+  '/space': typeof AuthenticatedSpaceRoute
   '/vendor': typeof AuthenticatedVendorRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/events/$type': typeof EventsTypeRoute
@@ -277,6 +291,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
+  '/create': typeof CreateRoute
   '/digital-christening-invitations': typeof DigitalChristeningInvitationsRoute
   '/digital-invitations': typeof DigitalInvitationsRoute
   '/godparents': typeof GodparentsRoute
@@ -296,6 +311,7 @@ export interface FileRoutesByTo {
   '/invitation': typeof AuthenticatedInvitationRoute
   '/planner': typeof AuthenticatedPlannerRoute
   '/requests': typeof AuthenticatedRequestsRoute
+  '/space': typeof AuthenticatedSpaceRoute
   '/vendor': typeof AuthenticatedVendorRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/events/$type': typeof EventsTypeRoute
@@ -317,6 +333,7 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
+  '/create': typeof CreateRoute
   '/digital-christening-invitations': typeof DigitalChristeningInvitationsRoute
   '/digital-invitations': typeof DigitalInvitationsRoute
   '/godparents': typeof GodparentsRoute
@@ -336,6 +353,7 @@ export interface FileRoutesById {
   '/_authenticated/invitation': typeof AuthenticatedInvitationRoute
   '/_authenticated/planner': typeof AuthenticatedPlannerRoute
   '/_authenticated/requests': typeof AuthenticatedRequestsRoute
+  '/_authenticated/space': typeof AuthenticatedSpaceRoute
   '/_authenticated/vendor': typeof AuthenticatedVendorRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/events/$type': typeof EventsTypeRoute
@@ -357,6 +375,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/contact'
+    | '/create'
     | '/digital-christening-invitations'
     | '/digital-invitations'
     | '/godparents'
@@ -376,6 +395,7 @@ export interface FileRouteTypes {
     | '/invitation'
     | '/planner'
     | '/requests'
+    | '/space'
     | '/vendor'
     | '/blog/$slug'
     | '/events/$type'
@@ -395,6 +415,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/contact'
+    | '/create'
     | '/digital-christening-invitations'
     | '/digital-invitations'
     | '/godparents'
@@ -414,6 +435,7 @@ export interface FileRouteTypes {
     | '/invitation'
     | '/planner'
     | '/requests'
+    | '/space'
     | '/vendor'
     | '/blog/$slug'
     | '/events/$type'
@@ -434,6 +456,7 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/auth'
     | '/contact'
+    | '/create'
     | '/digital-christening-invitations'
     | '/digital-invitations'
     | '/godparents'
@@ -453,6 +476,7 @@ export interface FileRouteTypes {
     | '/_authenticated/invitation'
     | '/_authenticated/planner'
     | '/_authenticated/requests'
+    | '/_authenticated/space'
     | '/_authenticated/vendor'
     | '/blog/$slug'
     | '/events/$type'
@@ -474,6 +498,7 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
   ContactRoute: typeof ContactRoute
+  CreateRoute: typeof CreateRoute
   DigitalChristeningInvitationsRoute: typeof DigitalChristeningInvitationsRoute
   DigitalInvitationsRoute: typeof DigitalInvitationsRoute
   GodparentsRoute: typeof GodparentsRoute
@@ -529,6 +554,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/create': {
+      id: '/create'
+      path: '/create'
+      fullPath: '/create'
+      preLoaderRoute: typeof CreateRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/digital-christening-invitations': {
@@ -664,6 +696,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRequestsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/space': {
+      id: '/_authenticated/space'
+      path: '/space'
+      fullPath: '/space'
+      preLoaderRoute: typeof AuthenticatedSpaceRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/vendor': {
       id: '/_authenticated/vendor'
       path: '/vendor'
@@ -773,6 +812,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedInvitationRoute: typeof AuthenticatedInvitationRoute
   AuthenticatedPlannerRoute: typeof AuthenticatedPlannerRoute
   AuthenticatedRequestsRoute: typeof AuthenticatedRequestsRoute
+  AuthenticatedSpaceRoute: typeof AuthenticatedSpaceRoute
   AuthenticatedVendorRoute: typeof AuthenticatedVendorRoute
 }
 
@@ -784,6 +824,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedInvitationRoute: AuthenticatedInvitationRoute,
   AuthenticatedPlannerRoute: AuthenticatedPlannerRoute,
   AuthenticatedRequestsRoute: AuthenticatedRequestsRoute,
+  AuthenticatedSpaceRoute: AuthenticatedSpaceRoute,
   AuthenticatedVendorRoute: AuthenticatedVendorRoute,
 }
 
@@ -795,6 +836,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
   ContactRoute: ContactRoute,
+  CreateRoute: CreateRoute,
   DigitalChristeningInvitationsRoute: DigitalChristeningInvitationsRoute,
   DigitalInvitationsRoute: DigitalInvitationsRoute,
   GodparentsRoute: GodparentsRoute,

@@ -99,6 +99,7 @@ function AccountMenu({ light = false }: { light?: boolean }) {
       </button>
       {open && (
         <ul role="menu" className="absolute right-0 mt-2 w-56 overflow-hidden rounded-lg border bg-popover py-1 text-popover-foreground shadow-elegant">
+          <li><Link role="menuitem" to="/space" onClick={close} className={`${item} font-medium`}>Kalesma ✦</Link></li>
           <li><Link role="menuitem" to="/account" onClick={close} className={item}>{t.nav.account}</Link></li>
           <li><Link role="menuitem" to="/requests" onClick={close} className={item}>{t.nav.requests}</Link></li>
           <li><Link role="menuitem" to="/guests" onClick={close} className={item}>{t.nav.guests}</Link></li>
