@@ -80,6 +80,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "google-site-verification", content: "SZ3RKfD25gyUIG3876KrM4HmiHVW8SEuI9f9lfn1YZA" },
       { title: "Kalesma — Wedding Invitation" },
       { name: "description", content: "The all-in-one wedding & guest management platform." },
       { property: "og:type", content: "website" },
