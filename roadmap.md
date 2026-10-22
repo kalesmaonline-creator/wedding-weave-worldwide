@@ -1,4 +1,11 @@
 # Requested updates
+## Ενιαία ολοκλήρωση — 22 Οκτωβρίου
+- [ ] Φόντο από το PDF μόνο στην κεφαλίδα και την πρώτη ενότητα, κάτω από 150 KB.
+- [ ] Ελαφριά αρχική με λειτουργικό μενού, συνοπτικές υπάρχουσες τιμές, επαγγελματίες, εκδηλώσεις και άρθρα σε τρεις γλώσσες.
+- [ ] Ορατή προσφορά πρώτων 30 επαγγελματιών και απευθείας αίτηση.
+- [ ] Προσθήκη κωδικού επαλήθευσης αναζήτησης Google, εφόσον ανακτηθεί.
+- [ ] Έλεγχος πραγματικής πλοήγησης και κουμπιών σε κινητό και στις τρεις γλώσσες.
+
 - [x] Auth page: signup tab default, clear tabs, quick tool buttons after sign-in.
 - [x] Clarify RSVP labels/examples and preview QR onboarding in EL/EN/IT.
 - [x] One-click 9:16 story PNG in Invitation Studio (EL/EN/IT).
