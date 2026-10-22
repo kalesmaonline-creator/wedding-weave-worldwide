@@ -2,6 +2,8 @@ import { createFileRoute, Link } from '@tanstack/react-router';
 import { PageShell, SectionHead } from '@/components/site';
 import { VendorDirectory } from '@/components/VendorDirectory';
 import { useI18n } from '@/lib/i18n';
+import { launchCopy } from '@/lib/launch-copy';
+import { Button } from '@/components/ui/button';
 
 const CAT_SLUGS: Record<string, number> = { stationery: 10, bridal: 11, jewelry: 12 };
 
@@ -29,5 +31,5 @@ function VendorsPage() {
   const e = registrationCopy[lang];
   const { cat } = Route.useSearch();
   return <PageShell><section className="mx-auto max-w-7xl px-6 py-14 md:px-12"><SectionHead eyebrow={t.vendors.eyebrow} title={t.vendors.title} subtitle={t.vendors.subtitle} as="h1" />
-  <div className="card-elegant mt-10 flex flex-col items-center gap-4 border-2 border-gold p-6 text-center md:flex-row md:text-left"><span className="shrink-0 rounded-full bg-gold/15 px-3 py-1 text-xs font-semibold text-gold">{e.badge}</span><p className="flex-1 text-foreground">{e.text}</p><Link to="/vendor-apply" className="btn-gold px-6 py-3">{e.cta}</Link></div><div className="mt-10"><VendorDirectory key={cat ?? 'all'} initialCategory={cat ? CAT_SLUGS[cat] : undefined} /></div></section></PageShell>;
+  <div className="mt-10 flex flex-col items-center gap-4 border-y border-gold py-6 text-center md:flex-row md:text-left"><span className="shrink-0 text-sm font-semibold text-gold">{e.badge}</span><p className="flex-1 text-foreground">{launchCopy[lang].professionalOffer}</p><Button asChild className="btn-gold h-auto min-h-12 whitespace-normal px-6 py-3"><Link to="/vendor-apply">{e.cta}</Link></Button></div><div className="mt-10"><VendorDirectory key={cat ?? 'all'} initialCategory={cat ? CAT_SLUGS[cat] : undefined} /></div></section></PageShell>;
 }

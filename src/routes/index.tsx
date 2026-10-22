@@ -1,15 +1,25 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { PenLine, Send, UserCheck } from "lucide-react";
+import { ArrowRight, BookOpen, Check, Globe, Menu, PenLine, Send, UserCheck } from "lucide-react";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
-import { LanguageSwitcher, Logo } from "@/components/site";
+import { Logo, SocialLinks } from "@/components/site";
+import { Button } from "@/components/ui/button";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { LANGS } from "@/lib/i18n";
+import { earlyBirdQueryOptions } from "@/lib/early-bird.functions";
+import { currentPrices, money } from "@/lib/commission";
+import { launchCopy } from "@/lib/launch-copy";
+import { PlanButton } from "@/components/PlanButton";
+import heroAsset from "@/assets/home-pattern.webp.asset.json";
 import { PhonePreview } from "@/components/PhonePreview";
 import { useI18n, type Lang } from "@/lib/i18n";
 import { EMPTY_DRAFT, loadDraft, saveDraft, track } from "@/lib/draft";
 
 export const Route = createFileRoute("/")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(earlyBirdQueryOptions),
   head: () => ({
     meta: [
-      { title: "Kalesma — Ψηφιακό προσκλητήριο γάμου σε 2 λεπτά" },
+      { title: "Kalesma — Το προσκλητήριό σας, έτοιμο σε 2 λεπτά" },
       { name: "description", content: "Φτιάξτε δωρεάν το ψηφιακό σας προσκλητήριο χωρίς εγγραφή και στείλτε το σε Viber/WhatsApp. Δείτε ποιος έρχεται με RSVP." },
       { property: "og:title", content: "Kalesma — Ψηφιακό προσκλητήριο σε 2 λεπτά" },
       { property: "og:description", content: "Χωρίς εγγραφή, χωρίς κωδικό. Αποστολή σε Viber/WhatsApp και RSVP." },
@@ -25,21 +35,21 @@ export const HOME_COPY: Record<Lang, {
   steps: [string, string][]; demo: string; demoCta: string; pro: string; other: string; stepsTitle: string;
 }> = {
   el: {
-    how: "Πώς δουλεύει", login: "Σύνδεση", title: "Φτιάξτε το ψηφιακό σας προσκλητήριο σε 2 λεπτά", ph: "Μαρία & Νίκος",
+    how: "Πώς δουλεύει", login: "Σύνδεση", title: "Το προσκλητήριό σας, έτοιμο σε 2 λεπτά", ph: "Μαρία & Νίκος",
     cta: "Δείτε το προσκλητήριό σας", trust: "Χωρίς εγγραφή · Χωρίς κωδικό · Αποστολή σε Viber/WhatsApp", head: "Παντρευόμαστε", rsvp: "Θα έρθω",
     stepsTitle: "Πώς δουλεύει",
     steps: [["Φτιάξτε", "Ονόματα, ημερομηνία, χώρος."], ["Στείλτε", "Με ένα link σε Viber ή WhatsApp."], ["Δείτε ποιος έρχεται", "Οι απαντήσεις έρχονται αυτόματα."]],
     demo: "Δείτε τι βλέπει ο καλεσμένος", demoCta: "Δοκιμάστε το δείγμα RSVP", pro: "Είστε επαγγελματίας;", other: "Άλλη εκδήλωση;",
   },
   en: {
-    how: "How it works", login: "Sign in", title: "Create your digital invitation in 2 minutes", ph: "Maria & Nikos",
+    how: "How it works", login: "Sign in", title: "Your invitation, ready in 2 minutes", ph: "Maria & Nikos",
     cta: "See your invitation", trust: "No sign-up · No password · Send via Viber/WhatsApp", head: "We're getting married", rsvp: "I'll be there",
     stepsTitle: "How it works",
     steps: [["Create", "Names, date, venue."], ["Send", "One link via Viber or WhatsApp."], ["See who's coming", "Replies arrive automatically."]],
     demo: "See what your guests see", demoCta: "Try the sample RSVP", pro: "Are you a professional?", other: "Another event?",
   },
   it: {
-    how: "Come funziona", login: "Accedi", title: "Crea la tua partecipazione digitale in 2 minuti", ph: "Maria & Nikos",
+    how: "Come funziona", login: "Accedi", title: "Il vostro invito, pronto in 2 minuti", ph: "Maria & Nikos",
     cta: "Guarda la tua partecipazione", trust: "Senza registrazione · Senza password · Invio su Viber/WhatsApp", head: "Ci sposiamo", rsvp: "Ci sarò",
     stepsTitle: "Come funziona",
     steps: [["Crea", "Nomi, data, luogo."], ["Invia", "Un link su Viber o WhatsApp."], ["Scopri chi viene", "Le risposte arrivano da sole."]],
@@ -48,10 +58,19 @@ export const HOME_COPY: Record<Lang, {
 };
 
 const ICONS = [PenLine, Send, UserCheck];
+const EXTRA = {
+  el: { names: "Τα ονόματά σας", category: "Ψηφιακό προσκλητήριο γάμου", tools: "Όλα τα εργαλεία οργάνωσης", pricing: "Ξεκινήστε δωρεάν. Προσθέστε όσα χρειάζεστε, όταν τα χρειαστείτε.", once: "Εφάπαξ, ανά εκδήλωση", basic: "Έως 150 καλεσμένοι · προσκλητήριο & απαντήσεις", premium: "Απεριόριστοι καλεσμένοι · πλήρης οργάνωση", pro: "Είστε επαγγελματίας γάμου;", apply: "Εγγραφείτε εδώ — δωρεάν", events: "Κάθε ξεχωριστή στιγμή", christening: "Βάπτιση", party: "Παιδικό πάρτι", celebration: "Εκδηλώσεις", blog: "Άρθρα & ιδέες", blogSub: "Μικρές ιδέες για τη μεγάλη σας μέρα.", blogCta: "Διαβάστε τα άρθρα" },
+  en: { names: "Your names", category: "Digital wedding invitation", tools: "All planning tools", pricing: "Start free. Add what you need, when you need it.", once: "One payment, per event", basic: "Up to 150 guests · invitation & replies", premium: "Unlimited guests · complete planning", pro: "Are you a wedding professional?", apply: "Join here — free", events: "Every special moment", christening: "Christening", party: "Kids’ party", celebration: "Celebrations", blog: "Articles & ideas", blogSub: "Little ideas for your big day.", blogCta: "Read the articles" },
+  it: { names: "I vostri nomi", category: "Invito digitale di matrimonio", tools: "Tutti gli strumenti", pricing: "Iniziate gratis. Aggiungete ciò che serve, quando serve.", once: "Un solo pagamento, per evento", basic: "Fino a 150 invitati · invito e risposte", premium: "Invitati illimitati · organizzazione completa", pro: "Siete professionisti del matrimonio?", apply: "Registratevi qui — gratis", events: "Ogni momento speciale", christening: "Battesimo", party: "Festa per bambini", celebration: "Celebrazioni", blog: "Articoli e idee", blogSub: "Piccole idee per il vostro grande giorno.", blogCta: "Leggete gli articoli" },
+} as const;
 
 function Index() {
-  const { lang } = useI18n();
+  const { lang, setLang, t } = useI18n();
   const c = HOME_COPY[lang];
+  const x = EXTRA[lang];
+  const launch = launchCopy[lang];
+  const { data: early } = useSuspenseQuery(earlyBirdQueryOptions);
+  const prices = currentPrices(early.remaining);
   const navigate = useNavigate();
   const [names, setNames] = useState("");
   const typed = useRef(false);
@@ -69,32 +88,47 @@ function Index() {
 
   return (
     <div className="min-h-svh bg-background text-foreground">
+      <div className="relative isolate overflow-hidden">
+      <img src={heroAsset.url} alt="" fetchPriority="high" loading="eager" decoding="async" width={1440} height={883} className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-center" />
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-home-overlay/80" />
       <header className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-3">
         <Logo tagline={false} />
         <nav className="flex items-center gap-1 text-sm font-medium">
-          <a href="#how" className="flex min-h-12 items-center px-3">{c.how}</a>
-          <Link to="/auth" className="flex min-h-12 items-center px-3">{c.login}</Link>
-          <LanguageSwitcher />
+          <a href="#how" className="hidden min-h-12 items-center px-3 sm:flex">{c.how}</a>
+          <Link to="/auth" className="flex min-h-12 items-center px-2">{c.login}</Link>
+          <DropdownMenu><DropdownMenuTrigger asChild><Button variant="ghost" className="h-12 w-12 p-0" aria-label={t.nav.language}><Globe /></Button></DropdownMenuTrigger><DropdownMenuContent align="end">{LANGS.map((l) => <DropdownMenuItem key={l.code} onSelect={() => setLang(l.code)} className="min-h-12">{l.label}{lang === l.code && <Check className="ml-auto" />}</DropdownMenuItem>)}</DropdownMenuContent></DropdownMenu>
+          <DropdownMenu><DropdownMenuTrigger asChild><Button variant="ghost" className="h-12 w-12 p-0" aria-label={t.nav.menu}><Menu /></Button></DropdownMenuTrigger><DropdownMenuContent align="end" className="w-64">
+            <DropdownMenuItem asChild className="min-h-12"><a href="#how">{c.how}</a></DropdownMenuItem>
+            <DropdownMenuItem asChild className="min-h-12"><a href="#pricing">{t.nav.pricing}</a></DropdownMenuItem>
+            <DropdownMenuItem asChild className="min-h-12"><Link to="/vendors">{t.nav.professionals}</Link></DropdownMenuItem>
+            <DropdownMenuItem asChild className="min-h-12"><Link to="/vendor-apply">{launch.join}</Link></DropdownMenuItem>
+            <DropdownMenuItem asChild className="min-h-12"><Link to="/events/$type" params={{ type: "christening" }}>{x.christening}</Link></DropdownMenuItem>
+            <DropdownMenuItem asChild className="min-h-12"><a href="#events">{x.celebration}</a></DropdownMenuItem>
+            <DropdownMenuItem asChild className="min-h-12"><Link to="/blog">{x.blog}</Link></DropdownMenuItem>
+            <DropdownMenuItem asChild className="min-h-12"><Link to="/space">{x.tools}</Link></DropdownMenuItem>
+          </DropdownMenuContent></DropdownMenu>
         </nav>
       </header>
 
-      <main>
-        <section className="mx-auto grid max-w-5xl items-center gap-10 px-5 pb-16 pt-8 md:grid-cols-2">
+        <section className="mx-auto grid max-w-5xl items-center gap-8 px-5 pb-10 pt-6 md:grid-cols-2 md:py-12">
           <div>
+            <p className="mb-3 text-xs font-medium text-gold">Kalesma · {x.category}</p>
             <h1 className="font-display text-[34px] leading-[1.1] md:text-5xl">{c.title}</h1>
-            <form className="mt-8 space-y-3" onSubmit={(e) => { e.preventDefault(); go(); }}>
+            <form className="mt-6 space-y-3" onSubmit={(e) => { e.preventDefault(); go(); }}>
+              <label htmlFor="couple-names" className="block text-sm">{x.names}</label>
               <input
-                value={names} onChange={(e) => onType(e.target.value)} placeholder={c.ph} aria-label={c.ph} maxLength={120}
-                className="h-14 w-full rounded-xl border border-input bg-background px-4 text-lg outline-none focus:border-gold"
+                id="couple-names" value={names} onChange={(e) => onType(e.target.value)} placeholder={c.ph} aria-label={c.ph} maxLength={120}
+                className="h-14 w-full rounded-lg border border-input bg-card px-4 text-lg outline-none focus:border-gold"
               />
-              <button type="submit" className="btn-gold min-h-14 w-full px-6 text-base">{c.cta}</button>
+              <Button type="submit" className="btn-gold min-h-14 w-full whitespace-normal px-6 text-base">{c.cta}</Button>
             </form>
             <p className="mt-4 text-center text-sm text-muted-foreground md:text-left">{c.trust}</p>
           </div>
-          <PhonePreview d={{ names }} placeholder={c.ph} headline={c.head} rsvp={c.rsvp} />
+          <PhonePreview d={{ names }} placeholder={c.ph} headline={c.head} rsvp={c.rsvp} onRsvp={() => navigate({ to: "/rsvp/$token", params: { token: "demo-token" } })} />
         </section>
-
-        <section id="how" className="scroll-mt-4 bg-secondary px-5 py-16">
+      </div>
+      <main>
+        <section id="how" className="scroll-mt-4 bg-card px-5 py-12">
           <h2 className="text-center font-display text-3xl">{c.stepsTitle}</h2>
           <ol className="mx-auto mt-10 grid max-w-4xl gap-8 sm:grid-cols-3">
             {c.steps.map(([t, d], i) => {
@@ -108,20 +142,40 @@ function Index() {
               );
             })}
           </ol>
+          <div id="features" className="mt-6 text-center"><Button asChild variant="link" className="min-h-12 whitespace-normal"><Link to="/space">{x.tools}<ArrowRight /></Link></Button></div>
         </section>
 
         <section className="px-5 py-16 text-center">
           <h2 className="font-display text-2xl">{c.demo}</h2>
-          <Link to="/rsvp/$token" params={{ token: "demo-token" }} className="btn-gold mt-6 inline-flex min-h-12 items-center px-8">{c.demoCta}</Link>
+          <Button asChild className="btn-gold mt-6 min-h-12 whitespace-normal px-8"><Link to="/rsvp/$token" params={{ token: "demo-token" }}>{c.demoCta}</Link></Button>
         </section>
+        <section id="pricing" className="scroll-mt-4 border-y bg-card px-5 py-12">
+          <div className="mx-auto max-w-5xl">
+            <h2 className="text-center font-display text-3xl">{launch.pricingTitle}</h2>
+            <p className="mt-3 text-center text-sm text-muted-foreground">{x.pricing}</p>
+            <p className="mt-3 text-center text-sm text-gold">{early.active ? t.pricing.early : t.pricing.earlyOver}</p>
+            <div className="mt-8 grid gap-4 sm:grid-cols-3">
+              <article className="flex flex-col rounded-lg border p-5"><h3 className="font-display text-2xl">{launch.free.name}</h3><p className="my-3 font-display text-4xl">0€</p><p className="mb-5 text-sm text-muted-foreground">{launch.free.features[0]} · {launch.free.features[1]}</p><Button asChild className="btn-gold mt-auto min-h-12 whitespace-normal"><Link to="/create">{launch.free.cta}</Link></Button></article>
+              {t.pricing.plans.map((p, i) => { const plan = i === 0 ? "standard" : "premium"; const amount = prices[plan]; return <article key={plan} className="flex flex-col rounded-lg border p-5"><h3 className="font-display text-2xl">{p.name}</h3><p className="my-3 font-display text-4xl">{money(amount)}</p><p className="mb-5 text-sm text-muted-foreground">{i === 0 ? x.basic : x.premium}</p><PlanButton plan={plan} early={early.active} amount={amount} label={p.cta} className="btn-gold mt-auto flex min-h-12 items-center justify-center px-3 py-3 text-center text-sm" /></article>; })}
+            </div>
+            <p className="mt-5 text-center text-xs text-muted-foreground">{x.once} · {launch.celebrations}</p>
+            <p className="mt-2 text-center text-xs text-muted-foreground">{launch.trust[0]}</p>
+          </div>
+        </section>
+        <section id="professionals" className="px-5 py-12"><div className="mx-auto max-w-3xl text-center"><h2 className="font-display text-3xl">{x.pro}</h2><p className="mt-4 text-sm leading-relaxed text-muted-foreground">{launch.professionalOffer}</p><div className="mt-6 flex flex-wrap justify-center gap-3"><Button asChild className="btn-gold min-h-12 whitespace-normal px-6"><Link to="/vendor-apply">{x.apply}</Link></Button><Button asChild variant="outline" className="min-h-12 whitespace-normal"><Link to="/vendors">{launch.browse}<ArrowRight /></Link></Button></div></div></section>
+        <section id="events" className="border-y bg-card px-5 py-12"><div className="mx-auto max-w-4xl text-center"><h2 className="font-display text-3xl">{x.events}</h2><div className="mt-6 flex flex-wrap justify-center gap-3">{([['christening', x.christening], ['kids-party', x.party], ['celebration', x.celebration]] as const).map(([type, label]) => <Button key={type} asChild variant="outline" className="min-h-12"><Link to="/events/$type" params={{ type }}>{label}<ArrowRight /></Link></Button>)}</div></div></section>
+        <section className="px-5 py-12 text-center"><BookOpen className="mx-auto mb-3 h-6 w-6 text-gold" /><h2 className="font-display text-3xl">{x.blog}</h2><p className="mt-3 text-sm text-muted-foreground">{x.blogSub}</p><Button asChild variant="link" className="mt-3 min-h-12"><Link to="/blog">{x.blogCta}<ArrowRight /></Link></Button></section>
       </main>
 
       <footer className="border-t px-5 py-8 text-sm text-muted-foreground">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-6 gap-y-2">
           <Link to="/vendors" className="flex min-h-12 items-center">{c.pro}</Link>
           <Link to="/events/$type" params={{ type: "christening" }} className="flex min-h-12 items-center">{c.other}</Link>
-          <Link to="/privacy" className="flex min-h-12 items-center">Privacy</Link>
-          <Link to="/terms" className="flex min-h-12 items-center">Terms</Link>
+          <Link to="/privacy" className="flex min-h-12 items-center">{t.footer.privacy}</Link>
+          <Link to="/terms" className="flex min-h-12 items-center">{t.footer.terms}</Link>
+          <Link to="/refund" className="flex min-h-12 items-center">{t.footer.refund}</Link>
+          <Link to="/contact" className="flex min-h-12 items-center">{t.footer.contact}</Link>
+          <SocialLinks />
         </div>
       </footer>
     </div>
