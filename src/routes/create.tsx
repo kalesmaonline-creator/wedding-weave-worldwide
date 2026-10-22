@@ -21,17 +21,17 @@ export const Route = createFileRoute("/create")({
   component: CreatePage,
 });
 
-const C: Record<Lang, Record<string, string>> = {
+const C = {
   el: { title: "Το προσκλητήριό σας", names: "Ονόματα", date: "Ημερομηνία", time: "Ώρα", ceremony: "Εκκλησία / Τελετή", reception: "Δεξίωση", message: "Μήνυμα", saved: "Αποθηκεύεται αυτόματα σε αυτή τη συσκευή.", send: "Αποθήκευση & Αποστολή", email: "Το email σας", emailHint: "Σας στέλνουμε σύνδεσμο εισόδου. Χωρίς κωδικό.", sendLink: "Στείλτε μου τον σύνδεσμο", sent: "Ελέγξτε το email σας και πατήστε τον σύνδεσμο. Το προσκλητήριο θα σας περιμένει.", err: "Κάτι πήγε στραβά. Δοκιμάστε ξανά.", back: "Πίσω" },
   en: { title: "Your invitation", names: "Names", date: "Date", time: "Time", ceremony: "Church / Ceremony", reception: "Reception", message: "Message", saved: "Saved automatically on this device.", send: "Save & Send", email: "Your email", emailHint: "We'll email you a sign-in link. No password.", sendLink: "Send me the link", sent: "Check your email and tap the link. Your invitation will be waiting.", err: "Something went wrong. Please try again.", back: "Back" },
   it: { title: "La tua partecipazione", names: "Nomi", date: "Data", time: "Ora", ceremony: "Chiesa / Cerimonia", reception: "Ricevimento", message: "Messaggio", saved: "Salvata automaticamente su questo dispositivo.", send: "Salva e invia", email: "La tua email", emailHint: "Ti inviamo un link di accesso. Senza password.", sendLink: "Inviami il link", sent: "Controlla la tua email e tocca il link. La partecipazione ti aspetta.", err: "Qualcosa è andato storto. Riprova.", back: "Indietro" },
-};
+} satisfies Record<Lang, Record<string, string>>;
 
 const FIELDS: { k: keyof Draft; type: string }[] = [
   { k: "names", type: "text" }, { k: "event_date", type: "date" }, { k: "event_time", type: "time" },
   { k: "ceremony", type: "text" }, { k: "reception", type: "text" }, { k: "message", type: "text" },
 ];
-const LABEL: Record<keyof Draft, string> = { names: "names", event_date: "date", event_time: "time", ceremony: "ceremony", reception: "reception", message: "message" };
+const LABEL: Record<keyof Draft, keyof typeof C.el> = { names: "names", event_date: "date", event_time: "time", ceremony: "ceremony", reception: "reception", message: "message" };
 
 function CreatePage() {
   const { lang } = useI18n();
