@@ -2,7 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, BookOpen, Check, Globe, Menu, PenLine, Send, UserCheck } from "lucide-react";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
-import { Logo, SocialLinks } from "@/components/site";
+import { LegalLine, Logo, SocialLinks } from "@/components/site";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { LANGS } from "@/lib/i18n";
@@ -12,7 +12,6 @@ import { launchCopy } from "@/lib/launch-copy";
 import { PlanButton } from "@/components/PlanButton";
 import heroAsset from "@/assets/home-pattern.webp.asset.json";
 import newlyweds from "@/assets/newlyweds.webp";
-import { LegalLine } from "@/components/site";
 import { useI18n, type Lang } from "@/lib/i18n";
 import { EMPTY_DRAFT, loadDraft, saveDraft, track } from "@/lib/draft";
 

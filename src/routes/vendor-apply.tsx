@@ -21,8 +21,15 @@ export const Route = createFileRoute("/vendor-apply")({
   component: VendorApplyPage,
 });
 
+const CONSENT = {
+  el: "Συμφωνώ να επικοινωνήσει μαζί μου η ομάδα Kalesma για την αίτησή μου.",
+  en: "I agree that the Kalesma team may contact me about my application.",
+  it: "Accetto di essere contattato dal team Kalesma per la mia candidatura.",
+} as const;
+
 function VendorApplyPage() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
+  const [consent, setConsent] = useState(false);
   const c = t.vendorApply;
   const submitApplication = useServerFn(submitPublicVendorApplication);
   const [busy, setBusy] = useState(false);
@@ -138,9 +145,10 @@ function VendorApplyPage() {
             <input maxLength={200} value={form.instagram} onChange={(e) => setForm({ ...form, instagram: e.target.value })} className={inputClass} />
           </label>
           <div hidden aria-hidden="true"><input tabIndex={-1} autoComplete="off" name="contact" value={form.contact} onChange={(e) => setForm({ ...form, contact: e.target.value })} /></div>
+          <label className="flex items-start gap-3 text-sm sm:col-span-2"><input type="checkbox" required checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 h-5 w-5 accent-[var(--gold)]" /><span>{CONSENT[lang]}</span></label>
           <p className="text-xs text-[var(--muted-foreground)] sm:col-span-2">{c.privacy}</p>
           <Button type="submit"
-            disabled={busy}
+            disabled={busy || !consent}
             className="btn-gold h-auto justify-self-start px-6 py-2.5"
           >
             {c.submit}
