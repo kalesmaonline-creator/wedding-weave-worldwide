@@ -124,7 +124,11 @@ function Index() {
             </form>
             <p className="mt-4 text-center text-sm text-muted-foreground md:text-left">{c.trust}</p>
           </div>
-          <PhonePreview d={{ names }} placeholder={c.ph} headline={c.head} rsvp={c.rsvp} onRsvp={() => navigate({ to: "/rsvp/$token", params: { token: "demo-token" } })} />
+          <figure className="mx-auto w-full max-w-[320px] md:max-w-[360px]">
+            <div className="rounded-t-full border border-gold p-2">
+              <img src={newlyweds} alt={x.photoAlt} width={768} height={1024} fetchPriority="high" decoding="async" className="aspect-[3/4] w-full rounded-t-full object-cover object-center" />
+            </div>
+          </figure>
         </section>
       </div>
       <main>
