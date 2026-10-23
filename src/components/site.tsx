@@ -321,6 +321,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-navy-foreground/10 px-6 py-5 text-center text-xs text-navy-foreground/60 md:px-12">
+        <LegalLine className="mb-2" />
         © 2026 Kalesma.online — {t.footer.rights}
       </div>
     </footer>
@@ -345,4 +346,18 @@ export function SectionHead({ eyebrow, title, subtitle, as: H = "h2" }: { eyebro
       {subtitle && <p className="mt-4 text-muted-foreground">{subtitle}</p>}
     </div>
   );
+}
+
+const LEGAL_LABELS = {
+  el: { name: "Επωνυμία", address: "Διεύθυνση", email: "Email" },
+  en: { name: "Legal name", address: "Address", email: "Email" },
+  it: { name: "Ragione sociale", address: "Indirizzo", email: "Email" },
+} as const;
+// TODO: replace the placeholders below with the real legal business details.
+const LEGAL = { name: "TODO: Νόμιμη επωνυμία επιχείρησης", address: "TODO: Διεύθυνση έδρας", email: "TODO: email επικοινωνίας" };
+
+export function LegalLine({ className = "" }: { className?: string }) {
+  const { lang } = useI18n();
+  const l = LEGAL_LABELS[lang];
+  return <p className={className}>{l.name}: {LEGAL.name} · {l.address}: {LEGAL.address} · {l.email}: {LEGAL.email}</p>;
 }
