@@ -2,7 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, BookOpen, Check, Globe, Menu, PenLine, Send, UserCheck } from "lucide-react";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
-import { Logo, SocialLinks } from "@/components/site";
+import { LegalLine, Logo, SocialLinks } from "@/components/site";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { LANGS } from "@/lib/i18n";
@@ -11,7 +11,7 @@ import { currentPrices, money } from "@/lib/commission";
 import { launchCopy } from "@/lib/launch-copy";
 import { PlanButton } from "@/components/PlanButton";
 import heroAsset from "@/assets/home-pattern.webp.asset.json";
-import { PhonePreview } from "@/components/PhonePreview";
+import newlyweds from "@/assets/newlyweds.webp";
 import { useI18n, type Lang } from "@/lib/i18n";
 import { EMPTY_DRAFT, loadDraft, saveDraft, track } from "@/lib/draft";
 
@@ -20,9 +20,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Kalesma — Το προσκλητήριό σας, έτοιμο σε 2 λεπτά" },
-      { name: "description", content: "Φτιάξτε δωρεάν το ψηφιακό σας προσκλητήριο χωρίς εγγραφή και στείλτε το σε Viber/WhatsApp. Δείτε ποιος έρχεται με RSVP." },
+      { name: "description", content: "Φτιάξτε δωρεάν το ψηφιακό σας προσκλητήριο και στείλτε το σε WhatsApp ή email. Δείτε ποιος έρχεται με RSVP." },
       { property: "og:title", content: "Kalesma — Ψηφιακό προσκλητήριο σε 2 λεπτά" },
-      { property: "og:description", content: "Χωρίς εγγραφή, χωρίς κωδικό. Αποστολή σε Viber/WhatsApp και RSVP." },
+      { property: "og:description", content: "Χωρίς πιστωτική κάρτα · Δωρεάν έναρξη. Αποστολή σε WhatsApp/email και RSVP." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -36,32 +36,32 @@ export const HOME_COPY: Record<Lang, {
 }> = {
   el: {
     how: "Πώς δουλεύει", login: "Σύνδεση", title: "Το προσκλητήριό σας, έτοιμο σε 2 λεπτά", ph: "Μαρία & Νίκος",
-    cta: "Δείτε το προσκλητήριό σας", trust: "Χωρίς εγγραφή · Χωρίς κωδικό · Αποστολή σε Viber/WhatsApp", head: "Παντρευόμαστε", rsvp: "Θα έρθω",
+    cta: "Δείτε το προσκλητήριό σας", trust: "Χωρίς πιστωτική κάρτα · Δωρεάν έναρξη", head: "Παντρευόμαστε", rsvp: "Θα έρθω",
     stepsTitle: "Πώς δουλεύει",
-    steps: [["Φτιάξτε", "Ονόματα, ημερομηνία, χώρος."], ["Στείλτε", "Με ένα link σε Viber ή WhatsApp."], ["Δείτε ποιος έρχεται", "Οι απαντήσεις έρχονται αυτόματα."]],
+    steps: [["Φτιάξτε", "Ονόματα, ημερομηνία, χώρος."], ["Στείλτε", "Με ένα link σε WhatsApp ή email."], ["Δείτε ποιος έρχεται", "Οι απαντήσεις έρχονται αυτόματα."]],
     demo: "Δείτε τι βλέπει ο καλεσμένος", demoCta: "Δοκιμάστε το δείγμα RSVP", pro: "Είστε επαγγελματίας;", other: "Άλλη εκδήλωση;",
   },
   en: {
     how: "How it works", login: "Sign in", title: "Your invitation, ready in 2 minutes", ph: "Maria & Nikos",
-    cta: "See your invitation", trust: "No sign-up · No password · Send via Viber/WhatsApp", head: "We're getting married", rsvp: "I'll be there",
+    cta: "See your invitation", trust: "No credit card · Free to start", head: "We're getting married", rsvp: "I'll be there",
     stepsTitle: "How it works",
-    steps: [["Create", "Names, date, venue."], ["Send", "One link via Viber or WhatsApp."], ["See who's coming", "Replies arrive automatically."]],
+    steps: [["Create", "Names, date, venue."], ["Send", "One link via WhatsApp or email."], ["See who's coming", "Replies arrive automatically."]],
     demo: "See what your guests see", demoCta: "Try the sample RSVP", pro: "Are you a professional?", other: "Another event?",
   },
   it: {
     how: "Come funziona", login: "Accedi", title: "Il vostro invito, pronto in 2 minuti", ph: "Maria & Nikos",
-    cta: "Guarda la tua partecipazione", trust: "Senza registrazione · Senza password · Invio su Viber/WhatsApp", head: "Ci sposiamo", rsvp: "Ci sarò",
+    cta: "Guarda la tua partecipazione", trust: "Nessuna carta di credito · Inizio gratuito", head: "Ci sposiamo", rsvp: "Ci sarò",
     stepsTitle: "Come funziona",
-    steps: [["Crea", "Nomi, data, luogo."], ["Invia", "Un link su Viber o WhatsApp."], ["Scopri chi viene", "Le risposte arrivano da sole."]],
+    steps: [["Crea", "Nomi, data, luogo."], ["Invia", "Un link su WhatsApp o email."], ["Scopri chi viene", "Le risposte arrivano da sole."]],
     demo: "Guarda cosa vedono gli ospiti", demoCta: "Prova l’RSVP di esempio", pro: "Sei un professionista?", other: "Un altro evento?",
   },
 };
 
 const ICONS = [PenLine, Send, UserCheck];
 const EXTRA = {
-  el: { names: "Τα ονόματά σας", category: "Ψηφιακό προσκλητήριο γάμου", tools: "Όλα τα εργαλεία οργάνωσης", pricing: "Ξεκινήστε δωρεάν. Προσθέστε όσα χρειάζεστε, όταν τα χρειαστείτε.", once: "Εφάπαξ, ανά εκδήλωση", basic: "Έως 150 καλεσμένοι · προσκλητήριο & απαντήσεις", premium: "Απεριόριστοι καλεσμένοι · πλήρης οργάνωση", pro: "Είστε επαγγελματίας γάμου;", apply: "Εγγραφείτε εδώ — δωρεάν", events: "Κάθε ξεχωριστή στιγμή", christening: "Βάπτιση", party: "Παιδικό πάρτι", celebration: "Εκδηλώσεις", blog: "Άρθρα & ιδέες", blogSub: "Μικρές ιδέες για τη μεγάλη σας μέρα.", blogCta: "Διαβάστε τα άρθρα" },
-  en: { names: "Your names", category: "Digital wedding invitation", tools: "All planning tools", pricing: "Start free. Add what you need, when you need it.", once: "One payment, per event", basic: "Up to 150 guests · invitation & replies", premium: "Unlimited guests · complete planning", pro: "Are you a wedding professional?", apply: "Join here — free", events: "Every special moment", christening: "Christening", party: "Kids’ party", celebration: "Celebrations", blog: "Articles & ideas", blogSub: "Little ideas for your big day.", blogCta: "Read the articles" },
-  it: { names: "I vostri nomi", category: "Invito digitale di matrimonio", tools: "Tutti gli strumenti", pricing: "Iniziate gratis. Aggiungete ciò che serve, quando serve.", once: "Un solo pagamento, per evento", basic: "Fino a 150 invitati · invito e risposte", premium: "Invitati illimitati · organizzazione completa", pro: "Siete professionisti del matrimonio?", apply: "Registratevi qui — gratis", events: "Ogni momento speciale", christening: "Battesimo", party: "Festa per bambini", celebration: "Celebrazioni", blog: "Articoli e idee", blogSub: "Piccole idee per il vostro grande giorno.", blogCta: "Leggete gli articoli" },
+  el: { names: "Τα ονόματά σας", category: "Ψηφιακό προσκλητήριο γάμου", tools: "Όλα τα εργαλεία οργάνωσης", pricing: "Ξεκινήστε δωρεάν. Προσθέστε όσα χρειάζεστε, όταν τα χρειαστείτε.", once: "Εφάπαξ, ανά εκδήλωση", basic: "Έως 150 καλεσμένοι · προσκλητήριο & απαντήσεις", premium: "Απεριόριστοι καλεσμένοι · πλήρης οργάνωση", pro: "Είστε επαγγελματίας γάμου;", apply: "Εγγραφείτε εδώ — δωρεάν", events: "Κάθε ξεχωριστή στιγμή", christening: "Βάπτιση", party: "Παιδικό πάρτι", celebration: "Εκδηλώσεις", blog: "Άρθρα & ιδέες", blogSub: "Μικρές ιδέες για τη μεγάλη σας μέρα.", blogCta: "Διαβάστε τα άρθρα", photoAlt: "Νεόνυμφοι αγκαλιασμένοι ανάμεσα σε ροζ τριαντάφυλλα", early: "Early bird: πρώτα 50 ζευγάρια" },
+  en: { names: "Your names", category: "Digital wedding invitation", tools: "All planning tools", pricing: "Start free. Add what you need, when you need it.", once: "One payment, per event", basic: "Up to 150 guests · invitation & replies", premium: "Unlimited guests · complete planning", pro: "Are you a wedding professional?", apply: "Join here — free", events: "Every special moment", christening: "Christening", party: "Kids’ party", celebration: "Celebrations", blog: "Articles & ideas", blogSub: "Little ideas for your big day.", blogCta: "Read the articles", photoAlt: "Newlyweds embracing among blush roses", early: "Early bird: first 50 couples" },
+  it: { names: "I vostri nomi", category: "Invito digitale di matrimonio", tools: "Tutti gli strumenti", pricing: "Iniziate gratis. Aggiungete ciò che serve, quando serve.", once: "Un solo pagamento, per evento", basic: "Fino a 150 invitati · invito e risposte", premium: "Invitati illimitati · organizzazione completa", pro: "Siete professionisti del matrimonio?", apply: "Registratevi qui — gratis", events: "Ogni momento speciale", christening: "Battesimo", party: "Festa per bambini", celebration: "Celebrazioni", blog: "Articoli e idee", blogSub: "Piccole idee per il vostro grande giorno.", blogCta: "Leggete gli articoli", photoAlt: "Sposi abbracciati tra rose rosa", early: "Early bird: prime 50 coppie" },
 } as const;
 
 function Index() {
@@ -124,7 +124,11 @@ function Index() {
             </form>
             <p className="mt-4 text-center text-sm text-muted-foreground md:text-left">{c.trust}</p>
           </div>
-          <PhonePreview d={{ names }} placeholder={c.ph} headline={c.head} rsvp={c.rsvp} onRsvp={() => navigate({ to: "/rsvp/$token", params: { token: "demo-token" } })} />
+          <figure className="mx-auto w-full max-w-[320px] md:max-w-[360px]">
+            <div className="rounded-t-full border border-gold p-2">
+              <img src={newlyweds} alt={x.photoAlt} width={768} height={1024} fetchPriority="high" decoding="async" className="aspect-[3/4] w-full rounded-t-full object-cover object-center" />
+            </div>
+          </figure>
         </section>
       </div>
       <main>
@@ -153,7 +157,8 @@ function Index() {
           <div className="mx-auto max-w-5xl">
             <h2 className="text-center font-display text-3xl">{launch.pricingTitle}</h2>
             <p className="mt-3 text-center text-sm text-muted-foreground">{x.pricing}</p>
-            <p className="mt-3 text-center text-sm text-gold">{early.active ? t.pricing.early : t.pricing.earlyOver}</p>
+            <p className="mt-3 text-center text-sm text-gold">{x.early} · {Math.min(early.taken, early.limit)} / {early.limit}</p>
+            {!early.active && <p className="mt-1 text-center text-xs text-muted-foreground">{t.pricing.earlyOver}</p>}
             <div className="mt-8 grid gap-4 sm:grid-cols-3">
               <article className="flex flex-col rounded-lg border p-5"><h3 className="font-display text-2xl">{launch.free.name}</h3><p className="my-3 font-display text-4xl">0€</p><p className="mb-5 text-sm text-muted-foreground">{launch.free.features[0]} · {launch.free.features[1]}</p><Button asChild className="btn-gold mt-auto min-h-12 whitespace-normal"><Link to="/create">{launch.free.cta}</Link></Button></article>
               {t.pricing.plans.map((p, i) => { const plan = i === 0 ? "standard" : "premium"; const amount = prices[plan]; return <article key={plan} className="flex flex-col rounded-lg border p-5"><h3 className="font-display text-2xl">{p.name}</h3><p className="my-3 font-display text-4xl">{money(amount)}</p><p className="mb-5 text-sm text-muted-foreground">{i === 0 ? x.basic : x.premium}</p><PlanButton plan={plan} early={early.active} amount={amount} label={p.cta} className="btn-gold mt-auto flex min-h-12 items-center justify-center px-3 py-3 text-center text-sm" /></article>; })}
@@ -177,6 +182,7 @@ function Index() {
           <Link to="/contact" className="flex min-h-12 items-center">{t.footer.contact}</Link>
           <SocialLinks />
         </div>
+        <LegalLine className="mt-4 text-center text-xs" />
       </footer>
     </div>
   );

@@ -222,7 +222,6 @@ function GuestsPage() {
                         <a href={`https://wa.me/?text=${encodeURIComponent(t.guests.remindMsg.replace("{link}", `${window.location.origin}/rsvp/${r.token}`))}`} target="_blank" rel="noopener noreferrer" className="text-gold hover:underline">
                           {g.remind}
                         </a>
-                        <a href={`viber://forward?text=${encodeURIComponent(t.guests.remindMsg.replace("{link}", `${window.location.origin}/rsvp/${r.token}`))}`} className="text-gold hover:underline">Viber</a>
                       </p>
                       {r.attending === true && r.diet && <p className="mt-1 text-xs text-muted-foreground">{t.rsvp.diet}: {r.diet}</p>}
                       {r.attending === true && (

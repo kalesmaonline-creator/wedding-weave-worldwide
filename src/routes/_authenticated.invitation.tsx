@@ -276,7 +276,6 @@ function InvitationPage() {
               {status === "err" && <span className="text-sm text-destructive">{c.saveErr}</span>}
             </div>
             <div className="flex flex-wrap gap-3 text-sm">
-              <a href={`viber://forward?text=${encodeURIComponent(rsvpUrl)}`} className="text-gold hover:underline">Viber</a>
               <a href={`https://wa.me/?text=${encodeURIComponent(rsvpUrl)}`} target="_blank" rel="noopener noreferrer" className="text-gold hover:underline">WhatsApp</a>
               <a href={`mailto:?subject=${encodeURIComponent(names)}&body=${encodeURIComponent(rsvpUrl)}`} className="text-gold hover:underline">Email</a>
             </div>
