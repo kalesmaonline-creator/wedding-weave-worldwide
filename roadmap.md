@@ -97,3 +97,10 @@
 - [x] 9. Localized trust line on pricing and signup.
 - [ ] Verify each group for browser errors and final requested flows.
 - [x] Onboarding: after signup go straight to Invitation Studio with 3 clear steps; IRIS-only trust copy (Stripe not connected).
+
+## 23 Οκτωβρίου
+- [x] Hero με φωτογραφία νεόνυμφων αντί για κινητό.
+- [x] Live γκαλερί QR, «Χωρίς πιστωτική κάρτα · Δωρεάν έναρξη», χωρίς Viber.
+- [x] Συναίνεση και μήνυμα ευχαριστίας στη φόρμα επαγγελματιών.
+- [x] Μετρητής early bird Χ/50 και στοιχεία επιχείρησης (TODO) στο υποσέλιδο.
+- [ ] Πραγματική επωνυμία, διεύθυνση και email επιχείρησης (αναμένονται από τη χρήστρια).
