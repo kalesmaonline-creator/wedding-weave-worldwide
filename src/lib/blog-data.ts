@@ -65,9 +65,9 @@ export const BLOG_POSTS: BlogPost[] = [
         h: { el: "Ταχύτητα και αλλαγές", en: "Speed and changes", it: "Velocità e modifiche" },
         p: [
           {
-            el: "Αν αλλάξει η ώρα ή ο χώρος, το έντυπο πρέπει να ξανατυπωθεί. Το ψηφιακό ενημερώνεται αμέσως και όλοι βλέπουν τη σωστή πληροφορία. Στέλνεται με WhatsApp, Viber ή email μέσα σε λίγα λεπτά.",
-            en: "If the time or venue changes, printed cards must be reprinted. A digital invitation updates instantly so everyone sees the right details. It can be sent by WhatsApp, Viber or email in minutes.",
-            it: "Se cambia l'orario o il luogo, le cartacee vanno ristampate. Quella digitale si aggiorna subito e tutti vedono le informazioni corrette. Si invia via WhatsApp, Viber o email in pochi minuti.",
+            el: "Αν αλλάξει η ώρα ή ο χώρος, το έντυπο πρέπει να ξανατυπωθεί. Το ψηφιακό ενημερώνεται αμέσως και όλοι βλέπουν τη σωστή πληροφορία. Στέλνεται με WhatsApp ή email μέσα σε λίγα λεπτά.",
+            en: "If the time or venue changes, printed cards must be reprinted. A digital invitation updates instantly so everyone sees the right details. It can be sent by WhatsApp or email in minutes.",
+            it: "Se cambia l'orario o il luogo, le cartacee vanno ristampate. Quella digitale si aggiorna subito e tutti vedono le informazioni corrette. Si invia via WhatsApp o email in pochi minuti.",
           },
         ],
       },

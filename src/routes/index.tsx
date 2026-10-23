@@ -20,9 +20,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Kalesma — Το προσκλητήριό σας, έτοιμο σε 2 λεπτά" },
-      { name: "description", content: "Φτιάξτε δωρεάν το ψηφιακό σας προσκλητήριο χωρίς εγγραφή και στείλτε το σε Viber/WhatsApp. Δείτε ποιος έρχεται με RSVP." },
+      { name: "description", content: "Φτιάξτε δωρεάν το ψηφιακό σας προσκλητήριο και στείλτε το σε WhatsApp ή email. Δείτε ποιος έρχεται με RSVP." },
       { property: "og:title", content: "Kalesma — Ψηφιακό προσκλητήριο σε 2 λεπτά" },
-      { property: "og:description", content: "Χωρίς εγγραφή, χωρίς κωδικό. Αποστολή σε Viber/WhatsApp και RSVP." },
+      { property: "og:description", content: "Χωρίς πιστωτική κάρτα · Δωρεάν έναρξη. Αποστολή σε WhatsApp/email και RSVP." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -36,23 +36,23 @@ export const HOME_COPY: Record<Lang, {
 }> = {
   el: {
     how: "Πώς δουλεύει", login: "Σύνδεση", title: "Το προσκλητήριό σας, έτοιμο σε 2 λεπτά", ph: "Μαρία & Νίκος",
-    cta: "Δείτε το προσκλητήριό σας", trust: "Χωρίς εγγραφή · Χωρίς κωδικό · Αποστολή σε Viber/WhatsApp", head: "Παντρευόμαστε", rsvp: "Θα έρθω",
+    cta: "Δείτε το προσκλητήριό σας", trust: "Χωρίς πιστωτική κάρτα · Δωρεάν έναρξη", head: "Παντρευόμαστε", rsvp: "Θα έρθω",
     stepsTitle: "Πώς δουλεύει",
-    steps: [["Φτιάξτε", "Ονόματα, ημερομηνία, χώρος."], ["Στείλτε", "Με ένα link σε Viber ή WhatsApp."], ["Δείτε ποιος έρχεται", "Οι απαντήσεις έρχονται αυτόματα."]],
+    steps: [["Φτιάξτε", "Ονόματα, ημερομηνία, χώρος."], ["Στείλτε", "Με ένα link σε WhatsApp ή email."], ["Δείτε ποιος έρχεται", "Οι απαντήσεις έρχονται αυτόματα."]],
     demo: "Δείτε τι βλέπει ο καλεσμένος", demoCta: "Δοκιμάστε το δείγμα RSVP", pro: "Είστε επαγγελματίας;", other: "Άλλη εκδήλωση;",
   },
   en: {
     how: "How it works", login: "Sign in", title: "Your invitation, ready in 2 minutes", ph: "Maria & Nikos",
-    cta: "See your invitation", trust: "No sign-up · No password · Send via Viber/WhatsApp", head: "We're getting married", rsvp: "I'll be there",
+    cta: "See your invitation", trust: "No credit card · Free to start", head: "We're getting married", rsvp: "I'll be there",
     stepsTitle: "How it works",
-    steps: [["Create", "Names, date, venue."], ["Send", "One link via Viber or WhatsApp."], ["See who's coming", "Replies arrive automatically."]],
+    steps: [["Create", "Names, date, venue."], ["Send", "One link via WhatsApp or email."], ["See who's coming", "Replies arrive automatically."]],
     demo: "See what your guests see", demoCta: "Try the sample RSVP", pro: "Are you a professional?", other: "Another event?",
   },
   it: {
     how: "Come funziona", login: "Accedi", title: "Il vostro invito, pronto in 2 minuti", ph: "Maria & Nikos",
-    cta: "Guarda la tua partecipazione", trust: "Senza registrazione · Senza password · Invio su Viber/WhatsApp", head: "Ci sposiamo", rsvp: "Ci sarò",
+    cta: "Guarda la tua partecipazione", trust: "Nessuna carta di credito · Inizio gratuito", head: "Ci sposiamo", rsvp: "Ci sarò",
     stepsTitle: "Come funziona",
-    steps: [["Crea", "Nomi, data, luogo."], ["Invia", "Un link su Viber o WhatsApp."], ["Scopri chi viene", "Le risposte arrivano da sole."]],
+    steps: [["Crea", "Nomi, data, luogo."], ["Invia", "Un link su WhatsApp o email."], ["Scopri chi viene", "Le risposte arrivano da sole."]],
     demo: "Guarda cosa vedono gli ospiti", demoCta: "Prova l’RSVP di esempio", pro: "Sei un professionista?", other: "Un altro evento?",
   },
 };

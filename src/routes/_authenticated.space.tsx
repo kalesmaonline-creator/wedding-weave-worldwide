@@ -15,7 +15,7 @@ type To = "/invitation" | "/guests" | "/planner" | "/vendors" | "/day" | "/reque
 type Tool = { to: To; t: string; d: string };
 const P: Record<Lang, { step: string; of: string; next: string; phases: { t: string; tools: Tool[] }[] }> = {
   el: { step: "Βήμα", of: "από 4", next: "Επόμενο βήμα", phases: [
-    { t: "Προσκλητήριο", tools: [{ to: "/invitation", t: "Προσκλητήριο", d: "Σχέδιο, αποστολή σε Viber/WhatsApp, QR & PDF." }] },
+    { t: "Προσκλητήριο", tools: [{ to: "/invitation", t: "Προσκλητήριο", d: "Σχέδιο, αποστολή σε WhatsApp/email, QR & PDF." }] },
     { t: "Καλεσμένοι & RSVP", tools: [{ to: "/guests", t: "Καλεσμένοι", d: "Λίστα, προσωπικά links και απαντήσεις." }] },
     { t: "Οργάνωση", tools: [
       { to: "/day", t: "Θέσεις τραπεζιών", d: "Τοποθετήστε τους καλεσμένους στα τραπέζια." },
@@ -25,7 +25,7 @@ const P: Record<Lang, { step: string; of: string; next: string; phases: { t: str
     { t: "Η μέρα του γάμου", tools: [{ to: "/day", t: "Check-in, DJ & catering", d: "Είσοδος, μουσική λίστα και εξαγωγή μενού." }] },
   ] },
   en: { step: "Step", of: "of 4", next: "Next step", phases: [
-    { t: "Invitation", tools: [{ to: "/invitation", t: "Invitation", d: "Design, send via Viber/WhatsApp, QR & PDF." }] },
+    { t: "Invitation", tools: [{ to: "/invitation", t: "Invitation", d: "Design, send via WhatsApp/email, QR & PDF." }] },
     { t: "Guests & RSVP", tools: [{ to: "/guests", t: "Guests", d: "List, personal links and replies." }] },
     { t: "Planning", tools: [
       { to: "/day", t: "Seating", d: "Place your guests at tables." },
@@ -35,7 +35,7 @@ const P: Record<Lang, { step: string; of: string; next: string; phases: { t: str
     { t: "The wedding day", tools: [{ to: "/day", t: "Check-in, DJ & catering", d: "Door list, music lists and menu export." }] },
   ] },
   it: { step: "Passo", of: "di 4", next: "Passo successivo", phases: [
-    { t: "Partecipazione", tools: [{ to: "/invitation", t: "Partecipazione", d: "Design, invio su Viber/WhatsApp, QR e PDF." }] },
+    { t: "Partecipazione", tools: [{ to: "/invitation", t: "Partecipazione", d: "Design, invio su WhatsApp/email, QR e PDF." }] },
     { t: "Ospiti e RSVP", tools: [{ to: "/guests", t: "Ospiti", d: "Lista, link personali e risposte." }] },
     { t: "Organizzazione", tools: [
       { to: "/day", t: "Tavoli", d: "Assegna gli ospiti ai tavoli." },
