@@ -5,7 +5,7 @@ import { useI18n } from '@/lib/i18n';
 import { launchCopy } from '@/lib/launch-copy';
 import { Button } from '@/components/ui/button';
 
-const CAT_SLUGS: Record<string, number> = { stationery: 10, bridal: 11, jewelry: 12 };
+const CAT_SLUGS: Record<string, number> = { stationery: 10, bridal: 11, jewelry: 12, 'photo-booth': 13, 'wedding-planner': 14, 'mobile-bar': 15, 'wedding-transport': 16, 'live-music': 17, fireworks: 18 };
 
 export const Route = createFileRoute('/vendors')({
   validateSearch: (s: Record<string, unknown>): { cat?: string } => (typeof s['cat'] === 'string' && s['cat'] in CAT_SLUGS ? { cat: s['cat'] } : {}),
@@ -13,7 +13,7 @@ export const Route = createFileRoute('/vendors')({
     { title: 'Wedding Professionals — Kalesma' },
     { name: 'description', content: 'Browse photographers, DJs, venues, catering, floral styling, decor, invitations & printing, bridal gowns and wedding rings on Kalesma. Request quotes and compare offers in one place.' },
     { property: 'og:title', content: 'Wedding Professionals — Kalesma' },
-    { property: 'og:description', content: 'Explore wedding professional profiles and sample galleries across thirteen categories.' },
+    { property: 'og:description', content: 'Explore wedding professional profiles and sample galleries across nineteen categories, including photo booths, wedding planners, bars, transport, live music and special effects.' },
     { property: 'og:type', content: 'website' },
     { name: 'twitter:card', content: 'summary' },
   ] }),

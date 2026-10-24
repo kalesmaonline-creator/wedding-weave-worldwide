@@ -29,7 +29,7 @@ type ProfileRow = {
   logo_path: string | null; photo_paths: string[] | null; media_approved: boolean;
 };
 
-const CATEGORY_IDS: Record<string, number> = { photography: 0, music: 1, venue: 2, catering: 3, flowers: 4, planning: 5, beauty: 6, cakes: 7, favors: 8, hotel: 9, stationery: 10, bridal: 11, jewelry: 12 };
+const CATEGORY_IDS: Record<string, number> = { photography: 0, music: 1, venue: 2, catering: 3, flowers: 4, planning: 5, beauty: 6, cakes: 7, favors: 8, hotel: 9, stationery: 10, bridal: 11, jewelry: 12, 'photo-booth': 13, 'wedding-planner': 14, 'mobile-bar': 15, 'wedding-transport': 16, 'live-music': 17, fireworks: 18 };
 // Applications store the localized label; map it back to its category index in any language.
 const catIndex = (v: string) => CATEGORY_IDS[v] ?? (['en', 'el', 'it'] as const).map((l) => dictionaries[l].vendors.cats.indexOf(v)).find((i) => i >= 0);
 
