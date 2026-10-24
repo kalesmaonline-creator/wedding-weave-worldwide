@@ -10,8 +10,8 @@ import { earlyBirdQueryOptions } from "@/lib/early-bird.functions";
 import { currentPrices, money } from "@/lib/commission";
 import { launchCopy } from "@/lib/launch-copy";
 import { PlanButton } from "@/components/PlanButton";
-import heroAsset from "@/assets/home-pattern.webp.asset.json";
-import newlyweds from "@/assets/newlyweds.webp";
+import hero from "@/assets/hero.jpg";
+import { PhonePreview } from "@/components/PhonePreview";
 import { useI18n, type Lang } from "@/lib/i18n";
 import { EMPTY_DRAFT, loadDraft, saveDraft, track } from "@/lib/draft";
 
@@ -59,9 +59,9 @@ export const HOME_COPY: Record<Lang, {
 
 const ICONS = [PenLine, Send, UserCheck];
 const EXTRA = {
-  el: { names: "Τα ονόματά σας", category: "Ψηφιακό προσκλητήριο γάμου", tools: "Όλα τα εργαλεία οργάνωσης", pricing: "Ξεκινήστε δωρεάν. Προσθέστε όσα χρειάζεστε, όταν τα χρειαστείτε.", once: "Εφάπαξ, ανά εκδήλωση", basic: "Έως 150 καλεσμένοι · προσκλητήριο & απαντήσεις", premium: "Απεριόριστοι καλεσμένοι · πλήρης οργάνωση", pro: "Είστε επαγγελματίας γάμου;", apply: "Εγγραφείτε εδώ — δωρεάν", events: "Κάθε ξεχωριστή στιγμή", christening: "Βάπτιση", party: "Παιδικό πάρτι", celebration: "Εκδηλώσεις", blog: "Άρθρα & ιδέες", blogSub: "Μικρές ιδέες για τη μεγάλη σας μέρα.", blogCta: "Διαβάστε τα άρθρα", photoAlt: "Νεόνυμφοι αγκαλιασμένοι ανάμεσα σε ροζ τριαντάφυλλα", early: "Early bird: πρώτα 50 ζευγάρια" },
-  en: { names: "Your names", category: "Digital wedding invitation", tools: "All planning tools", pricing: "Start free. Add what you need, when you need it.", once: "One payment, per event", basic: "Up to 150 guests · invitation & replies", premium: "Unlimited guests · complete planning", pro: "Are you a wedding professional?", apply: "Join here — free", events: "Every special moment", christening: "Christening", party: "Kids’ party", celebration: "Celebrations", blog: "Articles & ideas", blogSub: "Little ideas for your big day.", blogCta: "Read the articles", photoAlt: "Newlyweds embracing among blush roses", early: "Early bird: first 50 couples" },
-  it: { names: "I vostri nomi", category: "Invito digitale di matrimonio", tools: "Tutti gli strumenti", pricing: "Iniziate gratis. Aggiungete ciò che serve, quando serve.", once: "Un solo pagamento, per evento", basic: "Fino a 150 invitati · invito e risposte", premium: "Invitati illimitati · organizzazione completa", pro: "Siete professionisti del matrimonio?", apply: "Registratevi qui — gratis", events: "Ogni momento speciale", christening: "Battesimo", party: "Festa per bambini", celebration: "Celebrazioni", blog: "Articoli e idee", blogSub: "Piccole idee per il vostro grande giorno.", blogCta: "Leggete gli articoli", photoAlt: "Sposi abbracciati tra rose rosa", early: "Early bird: prime 50 coppie" },
+  el: { names: "Τα ονόματά σας", category: "Ψηφιακό προσκλητήριο γάμου", tools: "Όλα τα εργαλεία οργάνωσης", pricing: "Ξεκινήστε δωρεάν. Προσθέστε όσα χρειάζεστε, όταν τα χρειαστείτε.", once: "Εφάπαξ, ανά εκδήλωση", basic: "Έως 150 καλεσμένοι · προσκλητήριο & απαντήσεις", premium: "Απεριόριστοι καλεσμένοι · πλήρης οργάνωση", pro: "Είστε επαγγελματίας γάμου;", apply: "Εγγραφείτε εδώ — δωρεάν", events: "Κάθε ξεχωριστή στιγμή", christening: "Βάπτιση", party: "Παιδικό πάρτι", celebration: "Εκδηλώσεις", blog: "Άρθρα & ιδέες", blogSub: "Μικρές ιδέες για τη μεγάλη σας μέρα.", blogCta: "Διαβάστε τα άρθρα", photoAlt: "Στολισμένο τραπέζι γαμήλιας δεξίωσης", early: "Early bird: πρώτα 50 ζευγάρια" },
+  en: { names: "Your names", category: "Digital wedding invitation", tools: "All planning tools", pricing: "Start free. Add what you need, when you need it.", once: "One payment, per event", basic: "Up to 150 guests · invitation & replies", premium: "Unlimited guests · complete planning", pro: "Are you a wedding professional?", apply: "Join here — free", events: "Every special moment", christening: "Christening", party: "Kids’ party", celebration: "Celebrations", blog: "Articles & ideas", blogSub: "Little ideas for your big day.", blogCta: "Read the articles", photoAlt: "Decorated wedding reception table", early: "Early bird: first 50 couples" },
+  it: { names: "I vostri nomi", category: "Invito digitale di matrimonio", tools: "Tutti gli strumenti", pricing: "Iniziate gratis. Aggiungete ciò che serve, quando serve.", once: "Un solo pagamento, per evento", basic: "Fino a 150 invitati · invito e risposte", premium: "Invitati illimitati · organizzazione completa", pro: "Siete professionisti del matrimonio?", apply: "Registratevi qui — gratis", events: "Ogni momento speciale", christening: "Battesimo", party: "Festa per bambini", celebration: "Celebrazioni", blog: "Articoli e idee", blogSub: "Piccole idee per il vostro grande giorno.", blogCta: "Leggete gli articoli", photoAlt: "Tavolo decorato per un ricevimento di matrimonio", early: "Early bird: prime 50 coppie" },
 } as const;
 
 function Index() {
@@ -89,7 +89,7 @@ function Index() {
   return (
     <div className="min-h-svh bg-background text-foreground">
       <div className="relative isolate overflow-hidden">
-      <img src={heroAsset.url} alt="" fetchPriority="high" loading="eager" decoding="async" width={1440} height={883} className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-center" />
+      <img src={hero} alt={x.photoAlt} fetchPriority="high" loading="eager" decoding="async" width={1440} height={883} className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-center" />
       <div className="pointer-events-none absolute inset-0 -z-10 bg-home-overlay/80" />
       <header className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-3">
         <Logo tagline={false} />
@@ -124,11 +124,7 @@ function Index() {
             </form>
             <p className="mt-4 text-center text-sm text-muted-foreground md:text-left">{c.trust}</p>
           </div>
-          <figure className="mx-auto w-full max-w-[320px] md:max-w-[360px]">
-            <div className="rounded-t-full border border-gold p-2">
-              <img src={newlyweds} alt={x.photoAlt} width={768} height={1024} fetchPriority="high" decoding="async" className="aspect-[3/4] w-full rounded-t-full object-cover object-center" />
-            </div>
-          </figure>
+          <PhonePreview d={{ names }} placeholder={c.ph} headline={c.head} rsvp={c.rsvp} onRsvp={go} />
         </section>
       </div>
       <main>
