@@ -33,10 +33,10 @@ function renderWithProviders(ui: React.ReactElement) {
 describe('Professional directory', () => {
   it('has complete translated sample profiles and commission text', () => {
     for (const lang of ['en', 'el', 'it'] as const) {
-      expect(dictionaries[lang].vendors.cats).toHaveLength(13);
+      expect(dictionaries[lang].vendors.cats).toHaveLength(19);
       expect(directoryCopy[lang].commission).toContain('5%');
       expect(Object.values(directoryCopy[lang]).every(v => v.trim().length > 0)).toBe(true);
-      expect(sampleVendors).toHaveLength(13);
+      expect(sampleVendors).toHaveLength(19);
       sampleVendors.forEach(v => {
         expect(v.description[lang].length).toBeGreaterThan(80);
         expect(v.location[lang].length).toBeGreaterThan(0);
@@ -48,25 +48,25 @@ describe('Professional directory', () => {
   it('filters all six categories and updates content in Greek and Italian', () => {
     localStorage.setItem('kalesma-lang', 'en');
     renderWithProviders(<I18nProvider><Harness /></I18nProvider>);
-    expect(screen.getAllByRole('article')).toHaveLength(13);
+    expect(screen.getAllByRole('article')).toHaveLength(19);
     dictionaries.en.vendors.cats.forEach((cat, i) => {
       fireEvent.click(screen.getByRole('button', { name: cat }));
       expect(screen.getAllByRole('article')).toHaveLength(sampleVendors.filter(v => v.categories.includes(i)).length);
     });
     fireEvent.click(screen.getByRole('button', { name: 'All' }));
     fireEvent.click(screen.getByRole('button', { name: 'EL' }));
-    expect(screen.getAllByRole('button', { name: directoryCopy.el.request })).toHaveLength(13);
-    expect(screen.getByText(sampleVendors[0]!.description.el)).toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: directoryCopy.el.request })).toHaveLength(19);
+    expect(screen.getByText(sampleVendors[0]?.description.el)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'IT' }));
-    expect(screen.getAllByRole('button', { name: directoryCopy.it.request })).toHaveLength(13);
-    expect(screen.getByText(sampleVendors[0]!.description.it)).toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: directoryCopy.it.request })).toHaveLength(19);
+    expect(screen.getByText(sampleVendors[0]?.description.it)).toBeInTheDocument();
   });
 
   it('opens galleries, advances images and shows the request form for signed-in users', () => {
     localStorage.setItem('kalesma-lang', 'en');
     vi.mock('@/lib/auth', () => ({ useSession: () => ({ session: { user: { id: 'u1' } } }) }));
     renderWithProviders(<I18nProvider><VendorDirectory /></I18nProvider>);
-    fireEvent.click(screen.getAllByRole('button', { name: 'Gallery' })[0]!);
+    fireEvent.click(screen.getAllByRole('button', { name: 'Gallery' })[0] as HTMLElement);
     const dialog = within(screen.getByRole('dialog'));
     expect(dialog.getByText('1 / 3')).toBeInTheDocument();
     fireEvent.click(dialog.getByRole('button', { name: 'Next image' }));
@@ -84,8 +84,23 @@ describe('Professional directory', () => {
 });
 describe('new professional categories', () => {
   it('adds invitations, bridal and rings in all three languages', () => {
-    expect(dictionaries.el.vendors.cats.slice(10)).toEqual(['Προσκλητήρια & Εκτυπώσεις', 'Νυφικά & Κοστούμια', 'Βέρες & Κοσμήματα']);
-    expect(dictionaries.en.vendors.cats.slice(10)).toHaveLength(3);
-    expect(dictionaries.it.vendors.cats.slice(10)).toHaveLength(3);
+    expect(dictionaries.el.vendors.cats.slice(10, 13)).toEqual(['Προσκλητήρια & Εκτυπώσεις', 'Νυφικά & Κοστούμια', 'Βέρες & Κοσμήματα']);
+    expect(dictionaries.en.vendors.cats.slice(10, 13)).toHaveLength(3);
+    expect(dictionaries.it.vendors.cats.slice(10, 13)).toHaveLength(3);
+  });
+});
+
+const newCategories = [
+  ['photo-booth', 13], ['wedding-planner', 14], ['mobile-bar', 15],
+  ['wedding-transport', 16], ['live-music', 17], ['fireworks', 18],
+] as const;
+describe('requested six category mappings', () => {
+  it.each(newCategories)('%s has its own category and localized sample', (id, index) => {
+    const vendor = sampleVendors.find(v => v.id === id);
+    expect(vendor?.categories).toEqual([index]);
+    for (const lang of ['el', 'en', 'it'] as const) {
+      expect(dictionaries[lang].vendors.cats[index]?.length).toBeGreaterThan(0);
+      expect(vendor?.description[lang].length).toBeGreaterThan(80);
+    }
   });
 });
