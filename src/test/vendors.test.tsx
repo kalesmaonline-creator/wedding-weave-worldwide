@@ -56,10 +56,12 @@ describe('Professional directory', () => {
     fireEvent.click(screen.getByRole('button', { name: 'All' }));
     fireEvent.click(screen.getByRole('button', { name: 'EL' }));
     expect(screen.getAllByRole('button', { name: directoryCopy.el.request })).toHaveLength(19);
-    expect(screen.getByText(sampleVendors[0]?.description.el)).toBeInTheDocument();
+    const firstVendor = sampleVendors[0];
+    if (!firstVendor) throw new Error('Missing sample vendor');
+    expect(screen.getByText(firstVendor.description.el)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'IT' }));
     expect(screen.getAllByRole('button', { name: directoryCopy.it.request })).toHaveLength(19);
-    expect(screen.getByText(sampleVendors[0]?.description.it)).toBeInTheDocument();
+    expect(screen.getByText(firstVendor.description.it)).toBeInTheDocument();
   });
 
   it('opens galleries, advances images and shows the request form for signed-in users', () => {
