@@ -104,7 +104,7 @@ const en = {
   legal: {
     termsTitle: "Terms of Service", privacyTitle: "Privacy Policy", refundTitle: "Refund Policy", updated: "Last updated: October 2026",
     terms: [
-      "I professionisti dichiarano di avere una partita IVA attiva e sono gli unici responsabili dell"emissione dei documenti fiscali ai propri clienti.",
+      "Professionals declare that they hold an active tax registration and are solely responsible for issuing legal receipts and invoices to their clients.",
       "These terms form an agreement between you and Kalesma.online, the seller operating the Kalesma platform (operated by Aggeliki Karbela, individual). Contact: kalesmaonline@gmail.com. By accessing or continuing to use the platform you accept these terms.",
       "Kalesma.online grants you a limited, personal, non-exclusive, non-transferable right to use the platform for lawful event planning and management within your selected package. You must be of legal age and keep your account credentials confidential.",
       "You must not misuse the service, including: unlawful use; fraud or spam; infringing intellectual property; uploading malware; probing, scraping or interfering with the platform's security; reverse engineering or reselling the service.",
@@ -326,7 +326,7 @@ const el: Dict = {
   legal: {
     termsTitle: "Όροι Χρήσης", privacyTitle: "Πολιτική Απορρήτου", refundTitle: "Πολιτική Επιστροφών", updated: "Τελευταία ενημέρωση: Οκτώβριος 2026",
     terms: [
-      "Professionals declare that they hold an active tax registration and are solely responsible for issuing legal receipts and invoices to their clients.",
+      "Ο επαγγελματίας δηλώνει ότι διαθέτει έναρξη δραστηριότητας στην Εφορία και φέρει την αποκλειστική ευθύνη για τη νόμιμη έκδοση φορολογικών παραστατικών προς τους πελάτες του.",
       "Οι παρόντες όροι αποτελούν συμφωνία μεταξύ εσάς και του Kalesma.online, του πωλητή που λειτουργεί την πλατφόρμα Kalesma (υπό την Αγγελική Καρβέλα, ιδιώτη). Επικοινωνία: kalesmaonline@gmail.com. Με τη χρήση ή τη συνέχιση χρήσης της πλατφόρμας αποδέχεστε τους όρους.",
       "Το Kalesma.online σας παρέχει περιορισμένο, προσωπικό, μη αποκλειστικό και μη μεταβιβάσιμο δικαίωμα χρήσης της πλατφόρμας για νόμιμη οργάνωση εκδηλώσεων, εντός του πακέτου σας. Πρέπει να είστε ενήλικες και να τηρείτε απόρρητα τα στοιχεία σύνδεσης.",
       "Απαγορεύεται η κατάχρηση της υπηρεσίας, όπως: παράνομη χρήση· απάτη ή spam· παραβίαση πνευματικής ιδιοκτησίας· κακόβουλο λογισμικό· ανίχνευση, scraping ή παρέμβαση στην ασφάλεια της πλατφόρμας· αποσυμπίληση ή μεταπώληση της υπηρεσίας.",
@@ -547,7 +547,7 @@ const it: Dict = {
   legal: {
     termsTitle: "Termini di Servizio", privacyTitle: "Informativa sulla Privacy", refundTitle: "Politica di Rimborso", updated: "Ultimo aggiornamento: ottobre 2026",
     terms: [
-      "Ο επαγγελματίας δηλώνει ότι διαθέτει έναρξη δραστηριότητας στην Εφορία και φέρει την αποκλειστική ευθύνη για τη νόμιμη έκδοση φορολογικών παραστατικών προς τους πελάτες του.",
+      "I professionisti dichiarano di avere una partita IVA attiva e sono gli unici responsabili dell'emissione dei documenti fiscali ai propri clienti.",
       "I presenti termini costituiscono un accordo tra te e Kalesma.online, il venditore che gestisce la piattaforma Kalesma (gestita da Aggeliki Karbela, persona fisica). Contatti: kalesmaonline@gmail.com. Accedendo o continuando a usare la piattaforma accetti questi termini.",
       "Kalesma.online ti concede un diritto limitato, personale, non esclusivo e non trasferibile di usare la piattaforma per organizzare eventi leciti, nell'ambito del pacchetto scelto. Devi essere maggiorenne e mantenere riservate le credenziali.",
       "È vietato l'uso improprio del servizio, tra cui: uso illecito; frode o spam; violazione della proprietà intellettuale; malware; sondaggi, scraping o interferenze con la sicurezza; reverse engineering o rivendita del servizio.",
