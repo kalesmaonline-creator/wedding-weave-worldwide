@@ -27,9 +27,16 @@ const CONSENT = {
   it: "Accetto di essere contattato dal team Kalesma per la mia candidatura.",
 } as const;
 
+const TAX = {
+  el: "Δηλώνω υπεύθυνα ότι διαθέτω ενεργή έναρξη επαγγελματικής δραστηριότητας στην Εφορία (ΑΦΜ) και ευθύνομαι αποκλειστικά για την έκδοση νόμιμων παραστατικών προς τους πελάτες μου.",
+  en: "I declare that I have an active business registration with the tax authority (VAT/Tax ID) and I am solely responsible for issuing legal receipts and invoices to my clients.",
+  it: "Dichiaro di avere un'attività registrata presso l'autorità fiscale (Partita IVA) e di essere l'unico responsabile dell'emissione di documenti fiscali ai miei clienti.",
+} as const;
+
 function VendorApplyPage() {
   const { t, lang } = useI18n();
   const [consent, setConsent] = useState(false);
+  const [taxOk, setTaxOk] = useState(false);
   const c = t.vendorApply;
   const submitApplication = useServerFn(submitPublicVendorApplication);
   const [busy, setBusy] = useState(false);
@@ -145,10 +152,11 @@ function VendorApplyPage() {
             <input maxLength={200} value={form.instagram} onChange={(e) => setForm({ ...form, instagram: e.target.value })} className={inputClass} />
           </label>
           <div hidden aria-hidden="true"><input tabIndex={-1} autoComplete="off" name="contact" value={form.contact} onChange={(e) => setForm({ ...form, contact: e.target.value })} /></div>
+          <label className="flex items-start gap-3 text-sm sm:col-span-2"><input type="checkbox" required checked={taxOk} onChange={(e) => setTaxOk(e.target.checked)} className="mt-1 h-5 w-5 accent-[var(--gold)]" /><span>{TAX[lang]}</span></label>
           <label className="flex items-start gap-3 text-sm sm:col-span-2"><input type="checkbox" required checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 h-5 w-5 accent-[var(--gold)]" /><span>{CONSENT[lang]}</span></label>
           <p className="text-xs text-[var(--muted-foreground)] sm:col-span-2">{c.privacy}</p>
           <Button type="submit"
-            disabled={busy || !consent}
+            disabled={busy || !consent || !taxOk}
             className="btn-gold h-auto justify-self-start px-6 py-2.5"
           >
             {c.submit}
