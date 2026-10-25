@@ -9,6 +9,7 @@ import { LANGS } from "@/lib/i18n";
 import { earlyBirdQueryOptions } from "@/lib/early-bird.functions";
 import { currentPrices, money } from "@/lib/commission";
 import { launchCopy } from "@/lib/launch-copy";
+import { HomeExtras } from "@/components/HomeExtras";
 import { PlanButton } from "@/components/PlanButton";
 import hero from "@/assets/hero.jpg";
 import { PhonePreview } from "@/components/PhonePreview";
@@ -149,6 +150,7 @@ function Index() {
           <h2 className="font-display text-2xl">{c.demo}</h2>
           <Button asChild className="btn-gold mt-6 min-h-12 whitespace-normal px-8"><Link to="/rsvp/$token" params={{ token: "demo-token" }}>{c.demoCta}</Link></Button>
         </section>
+        <HomeExtras lang={lang} />
         <section id="pricing" className="scroll-mt-4 border-y bg-card px-5 py-12">
           <div className="mx-auto max-w-5xl">
             <h2 className="text-center font-display text-3xl">{launch.pricingTitle}</h2>
