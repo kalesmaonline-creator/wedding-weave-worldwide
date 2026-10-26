@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as BudgetRouteImport } from './routes/budget'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CreateRouteImport } from './routes/create'
 import { Route as DigitalChristeningInvitationsRouteImport } from './routes/digital-christening-invitations'
@@ -61,6 +62,11 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BudgetRoute = BudgetRouteImport.update({
+  id: '/budget',
+  path: '/budget',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -250,6 +256,7 @@ const LovableEmailTransactionalPreviewRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/budget': typeof BudgetRoute
   '/contact': typeof ContactRoute
   '/create': typeof CreateRoute
   '/digital-christening-invitations': typeof DigitalChristeningInvitationsRoute
@@ -290,6 +297,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/budget': typeof BudgetRoute
   '/contact': typeof ContactRoute
   '/create': typeof CreateRoute
   '/digital-christening-invitations': typeof DigitalChristeningInvitationsRoute
@@ -332,6 +340,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/budget': typeof BudgetRoute
   '/contact': typeof ContactRoute
   '/create': typeof CreateRoute
   '/digital-christening-invitations': typeof DigitalChristeningInvitationsRoute
@@ -374,6 +383,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/budget'
     | '/contact'
     | '/create'
     | '/digital-christening-invitations'
@@ -414,6 +424,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
+    | '/budget'
     | '/contact'
     | '/create'
     | '/digital-christening-invitations'
@@ -455,6 +466,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/budget'
     | '/contact'
     | '/create'
     | '/digital-christening-invitations'
@@ -497,6 +509,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  BudgetRoute: typeof BudgetRoute
   ContactRoute: typeof ContactRoute
   CreateRoute: typeof CreateRoute
   DigitalChristeningInvitationsRoute: typeof DigitalChristeningInvitationsRoute
@@ -547,6 +560,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/budget': {
+      id: '/budget'
+      path: '/budget'
+      fullPath: '/budget'
+      preLoaderRoute: typeof BudgetRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -835,6 +855,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  BudgetRoute: BudgetRoute,
   ContactRoute: ContactRoute,
   CreateRoute: CreateRoute,
   DigitalChristeningInvitationsRoute: DigitalChristeningInvitationsRoute,
