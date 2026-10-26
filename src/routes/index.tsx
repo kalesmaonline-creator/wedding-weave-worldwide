@@ -101,7 +101,7 @@ function Index() {
           <DropdownMenu><DropdownMenuTrigger asChild><Button variant="ghost" className="h-12 w-12 p-0" aria-label={t.nav.menu}><Menu /></Button></DropdownMenuTrigger><DropdownMenuContent align="end" className="w-64">
             <DropdownMenuItem asChild className="min-h-12"><a href="#how">{c.how}</a></DropdownMenuItem>
             <DropdownMenuItem asChild className="min-h-12"><a href="#pricing">{t.nav.pricing}</a></DropdownMenuItem>
-            <DropdownMenuItem asChild className="min-h-12"><a href="#budget">{lang === "en" ? "Budget calculator" : lang === "it" ? "Calcolatore budget" : "Υπολογιστής Budget"}</a></DropdownMenuItem>
+            <DropdownMenuItem asChild className="min-h-12"><Link to="/budget">{lang === "en" ? "Budget calculator" : lang === "it" ? "Calcolatore budget" : "Υπολογιστής Budget"}</Link></DropdownMenuItem>
             <DropdownMenuItem asChild className="min-h-12"><a href="#tools">{t.features.eyebrow}</a></DropdownMenuItem>
             <DropdownMenuItem asChild className="min-h-12"><Link to="/vendors">{t.nav.professionals}</Link></DropdownMenuItem>
             <DropdownMenuItem asChild className="min-h-12"><Link to="/vendor-apply">{launch.join}</Link></DropdownMenuItem>

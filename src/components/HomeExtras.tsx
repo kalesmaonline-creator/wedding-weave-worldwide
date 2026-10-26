@@ -50,13 +50,12 @@ const COPY: Record<Lang, {
 const fmt = (n: number) => `${n.toLocaleString("el-GR")}€`;
 const inputClass = "w-full rounded-[var(--radius)] border border-input bg-background px-3 py-2 text-base";
 
-export function HomeExtras({ lang }: { lang: Lang }) {
+export function HomeExtras({ lang, budgetOnly = false }: { lang: Lang; budgetOnly?: boolean }) {
   const c = COPY[lang];
   const [total, setTotal] = useState(10000);
   const [guests, setGuests] = useState(150);
   const rows = splitBudget(Math.max(0, total));
-  return (
-    <>
+  const budget = (
       <section id="budget" className="scroll-mt-4 px-5 py-12">
         <div className="mx-auto max-w-3xl">
           <h2 className="text-center font-display text-3xl">{c.bTitle}</h2>
@@ -78,6 +77,10 @@ export function HomeExtras({ lang }: { lang: Lang }) {
           <div className="mt-5 text-center"><Button asChild className="btn-gold min-h-12 whitespace-normal px-6"><Link to="/create">{c.bCta}</Link></Button></div>
         </div>
       </section>
+  );
+  if (budgetOnly) return budget;
+  return (
+    <>
       <section id="photo-stream" className="scroll-mt-4 border-y bg-card px-5 py-12">
         <div className="mx-auto max-w-4xl text-center">
           <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-background text-gold"><QrCode className="h-6 w-6" /></span>
