@@ -101,6 +101,8 @@ function Index() {
           <DropdownMenu><DropdownMenuTrigger asChild><Button variant="ghost" className="h-12 w-12 p-0" aria-label={t.nav.menu}><Menu /></Button></DropdownMenuTrigger><DropdownMenuContent align="end" className="w-64">
             <DropdownMenuItem asChild className="min-h-12"><a href="#how">{c.how}</a></DropdownMenuItem>
             <DropdownMenuItem asChild className="min-h-12"><a href="#pricing">{t.nav.pricing}</a></DropdownMenuItem>
+            <DropdownMenuItem asChild className="min-h-12"><a href="#budget">{lang === "en" ? "Budget calculator" : lang === "it" ? "Calcolatore budget" : "Υπολογιστής Budget"}</a></DropdownMenuItem>
+            <DropdownMenuItem asChild className="min-h-12"><a href="#tools">{t.features.eyebrow}</a></DropdownMenuItem>
             <DropdownMenuItem asChild className="min-h-12"><Link to="/vendors">{t.nav.professionals}</Link></DropdownMenuItem>
             <DropdownMenuItem asChild className="min-h-12"><Link to="/vendor-apply">{launch.join}</Link></DropdownMenuItem>
             <DropdownMenuItem asChild className="min-h-12"><Link to="/events/$type" params={{ type: "christening" }}>{x.christening}</Link></DropdownMenuItem>
@@ -149,6 +151,33 @@ function Index() {
         <section className="px-5 py-16 text-center">
           <h2 className="font-display text-2xl">{c.demo}</h2>
           <Button asChild className="btn-gold mt-6 min-h-12 whitespace-normal px-8"><Link to="/rsvp/$token" params={{ token: "demo-token" }}>{c.demoCta}</Link></Button>
+        </section>
+        <section id="tools" className="scroll-mt-4 border-t px-5 py-14">
+          <div className="mx-auto max-w-5xl">
+            <p className="text-center text-xs font-medium uppercase tracking-widest text-gold">{t.features.eyebrow}</p>
+            <h2 className="mt-2 text-center font-display text-3xl">{t.features.title}</h2>
+            <p className="mx-auto mt-3 max-w-2xl text-center text-sm text-muted-foreground">{t.features.subtitle}</p>
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {t.features.items.map((f) => (
+                <div key={f.t} className="rounded-2xl border bg-card p-5">
+                  <h3 className="font-display text-lg">{f.t}</h3>
+                  <p className="mt-2 text-sm text-muted-foreground">{f.d}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section id="categories" className="scroll-mt-4 border-t bg-card px-5 py-14">
+          <div className="mx-auto max-w-5xl text-center">
+            <p className="text-xs font-medium uppercase tracking-widest text-gold">{t.vendors.eyebrow}</p>
+            <h2 className="mt-2 font-display text-3xl">{t.vendors.title}</h2>
+            <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+              {t.vendors.cats.map((cat) => (
+                <Link key={cat} to="/vendors" className="flex min-h-14 items-center justify-center rounded-xl border bg-background px-3 py-3 text-sm font-medium hover:border-gold">{cat}</Link>
+              ))}
+            </div>
+            <Button asChild variant="outline" className="mt-8 min-h-12"><Link to="/vendor-apply">{t.vendors.cta}</Link></Button>
+          </div>
         </section>
         <HomeExtras lang={lang} />
         <section id="pricing" className="scroll-mt-4 border-y bg-card px-5 py-12">
