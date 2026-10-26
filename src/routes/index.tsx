@@ -172,7 +172,7 @@ function Index() {
             <p className="text-xs font-medium uppercase tracking-widest text-gold">{t.vendors.eyebrow}</p>
             <h2 className="mt-2 font-display text-3xl">{t.vendors.title}</h2>
             <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-              {t.vendors.cats.slice(1).map((cat) => (
+              {t.vendors.cats.map((cat) => (
                 <Link key={cat} to="/vendors" className="flex min-h-14 items-center justify-center rounded-xl border bg-background px-3 py-3 text-sm font-medium hover:border-gold">{cat}</Link>
               ))}
             </div>
