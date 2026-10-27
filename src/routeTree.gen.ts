@@ -42,6 +42,7 @@ import { Route as EventsTypeRouteImport } from './routes/events.$type'
 import { Route as GuestbookEventRouteImport } from './routes/guestbook.$event'
 import { Route as RsvpTokenRouteImport } from './routes/rsvp.$token'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
+import { Route as ApiPublicAdvisorRouteImport } from './routes/api/public/advisor'
 import { Route as ApiPublicContactRouteImport } from './routes/api/public/contact'
 import { Route as ApiPublicGuestbookPhotoRouteImport } from './routes/api/public/guestbook-photo'
 import { Route as ApiPublicRsvpRouteImport } from './routes/api/public/rsvp'
@@ -216,6 +217,11 @@ const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
   path: '/.lovable/oauth/consent',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAdvisorRoute = ApiPublicAdvisorRouteImport.update({
+  id: '/api/public/advisor',
+  path: '/api/public/advisor',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicContactRoute = ApiPublicContactRouteImport.update({
   id: '/api/public/contact',
   path: '/api/public/contact',
@@ -286,6 +292,7 @@ export interface FileRoutesByFullPath {
   '/rsvp/$token': typeof RsvpTokenRoute
   '/blog/': typeof BlogIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
+  '/api/public/advisor': typeof ApiPublicAdvisorRoute
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/guestbook-photo': typeof ApiPublicGuestbookPhotoRoute
   '/api/public/rsvp': typeof ApiPublicRsvpRoute
@@ -327,6 +334,7 @@ export interface FileRoutesByTo {
   '/rsvp/$token': typeof RsvpTokenRoute
   '/blog': typeof BlogIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
+  '/api/public/advisor': typeof ApiPublicAdvisorRoute
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/guestbook-photo': typeof ApiPublicGuestbookPhotoRoute
   '/api/public/rsvp': typeof ApiPublicRsvpRoute
@@ -370,6 +378,7 @@ export interface FileRoutesById {
   '/rsvp/$token': typeof RsvpTokenRoute
   '/blog/': typeof BlogIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
+  '/api/public/advisor': typeof ApiPublicAdvisorRoute
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/guestbook-photo': typeof ApiPublicGuestbookPhotoRoute
   '/api/public/rsvp': typeof ApiPublicRsvpRoute
@@ -413,6 +422,7 @@ export interface FileRouteTypes {
     | '/rsvp/$token'
     | '/blog/'
     | '/.lovable/oauth/consent'
+    | '/api/public/advisor'
     | '/api/public/contact'
     | '/api/public/guestbook-photo'
     | '/api/public/rsvp'
@@ -454,6 +464,7 @@ export interface FileRouteTypes {
     | '/rsvp/$token'
     | '/blog'
     | '/.lovable/oauth/consent'
+    | '/api/public/advisor'
     | '/api/public/contact'
     | '/api/public/guestbook-photo'
     | '/api/public/rsvp'
@@ -496,6 +507,7 @@ export interface FileRouteTypes {
     | '/rsvp/$token'
     | '/blog/'
     | '/.lovable/oauth/consent'
+    | '/api/public/advisor'
     | '/api/public/contact'
     | '/api/public/guestbook-photo'
     | '/api/public/rsvp'
@@ -530,6 +542,7 @@ export interface RootRouteChildren {
   RsvpTokenRoute: typeof RsvpTokenRoute
   BlogIndexRoute: typeof BlogIndexRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
+  ApiPublicAdvisorRoute: typeof ApiPublicAdvisorRoute
   ApiPublicContactRoute: typeof ApiPublicContactRoute
   ApiPublicGuestbookPhotoRoute: typeof ApiPublicGuestbookPhotoRoute
   ApiPublicRsvpRoute: typeof ApiPublicRsvpRoute
@@ -772,6 +785,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DotlovableOauthConsentRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/advisor': {
+      id: '/api/public/advisor'
+      path: '/api/public/advisor'
+      fullPath: '/api/public/advisor'
+      preLoaderRoute: typeof ApiPublicAdvisorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/contact': {
       id: '/api/public/contact'
       path: '/api/public/contact'
@@ -877,6 +897,7 @@ const rootRouteChildren: RootRouteChildren = {
   RsvpTokenRoute: RsvpTokenRoute,
   BlogIndexRoute: BlogIndexRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
+  ApiPublicAdvisorRoute: ApiPublicAdvisorRoute,
   ApiPublicContactRoute: ApiPublicContactRoute,
   ApiPublicGuestbookPhotoRoute: ApiPublicGuestbookPhotoRoute,
   ApiPublicRsvpRoute: ApiPublicRsvpRoute,
