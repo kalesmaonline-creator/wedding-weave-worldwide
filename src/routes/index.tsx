@@ -1,5 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ArrowRight, BookOpen, Check, Globe, Menu, PenLine, Send, UserCheck } from "lucide-react";
+import { ArrowRight, Armchair, BookOpen, Camera, Check, ClipboardList, Globe, Landmark, Mail, MapPin, Menu, PenLine, Send, UserCheck } from "lucide-react";
+const TOOL_ICONS = [ClipboardList, Mail, Armchair, MapPin, Camera, Landmark];
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { LegalLine, Logo, SocialLinks } from "@/components/site";
@@ -91,10 +92,10 @@ function Index() {
     <div className="min-h-svh bg-background text-foreground">
       <div className="relative isolate overflow-hidden">
       <img src={hero} alt={x.photoAlt} fetchPriority="high" loading="eager" decoding="async" width={1440} height={883} className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-center" />
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-home-overlay/80" />
-      <header className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-3">
-        <Logo tagline={false} />
-        <nav className="flex items-center gap-1 text-sm font-medium">
+      <div className="hero-overlay pointer-events-none absolute inset-0 -z-10" />
+      <header className="relative z-20 mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-3 text-hero-foreground">
+        <Logo tagline={false} light />
+        <nav className="flex items-center gap-1 text-sm font-medium [&_button]:text-hero-foreground">
           <a href="#how" className="hidden min-h-12 items-center px-3 sm:flex">{c.how}</a>
           <Link to="/auth" className="flex min-h-12 items-center px-2">{c.login}</Link>
           <DropdownMenu><DropdownMenuTrigger asChild><Button variant="ghost" className="h-12 w-12 p-0" aria-label={t.nav.language}><Globe /></Button></DropdownMenuTrigger><DropdownMenuContent align="end">{LANGS.map((l) => <DropdownMenuItem key={l.code} onSelect={() => setLang(l.code)} className="min-h-12">{l.label}{lang === l.code && <Check className="ml-auto" />}</DropdownMenuItem>)}</DropdownMenuContent></DropdownMenu>
