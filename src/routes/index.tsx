@@ -1,5 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ArrowRight, BookOpen, Check, Globe, Menu, PenLine, Send, UserCheck } from "lucide-react";
+import { ArrowRight, Armchair, BookOpen, Camera, Check, ClipboardList, Globe, Landmark, Mail, MapPin, Menu, PenLine, Send, UserCheck } from "lucide-react";
+const TOOL_ICONS = [ClipboardList, Mail, Armchair, MapPin, Camera, Landmark];
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { LegalLine, Logo, SocialLinks } from "@/components/site";
@@ -91,10 +92,10 @@ function Index() {
     <div className="min-h-svh bg-background text-foreground">
       <div className="relative isolate overflow-hidden">
       <img src={hero} alt={x.photoAlt} fetchPriority="high" loading="eager" decoding="async" width={1440} height={883} className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-center" />
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-home-overlay/80" />
-      <header className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-3">
-        <Logo tagline={false} />
-        <nav className="flex items-center gap-1 text-sm font-medium">
+      <div className="hero-overlay pointer-events-none absolute inset-0 -z-10" />
+      <header className="relative z-20 mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-3 text-hero-foreground">
+        <Logo tagline={false} light />
+        <nav className="flex items-center gap-1 text-sm font-medium [&_button]:text-hero-foreground">
           <a href="#how" className="hidden min-h-12 items-center px-3 sm:flex">{c.how}</a>
           <Link to="/auth" className="flex min-h-12 items-center px-2">{c.login}</Link>
           <DropdownMenu><DropdownMenuTrigger asChild><Button variant="ghost" className="h-12 w-12 p-0" aria-label={t.nav.language}><Globe /></Button></DropdownMenuTrigger><DropdownMenuContent align="end">{LANGS.map((l) => <DropdownMenuItem key={l.code} onSelect={() => setLang(l.code)} className="min-h-12">{l.label}{lang === l.code && <Check className="ml-auto" />}</DropdownMenuItem>)}</DropdownMenuContent></DropdownMenu>
@@ -113,21 +114,15 @@ function Index() {
         </nav>
       </header>
 
-        <section className="mx-auto grid max-w-5xl items-center gap-8 px-5 pb-10 pt-6 md:grid-cols-2 md:py-12">
-          <div>
-            <p className="mb-3 text-xs font-medium text-gold">Kalesma · {x.category}</p>
-            <h1 className="font-display text-[34px] leading-[1.1] md:text-5xl">{c.title}</h1>
-            <form className="mt-6 space-y-3" onSubmit={(e) => { e.preventDefault(); go(); }}>
-              <label htmlFor="couple-names" className="block text-sm">{x.names}</label>
-              <input
-                id="couple-names" value={names} onChange={(e) => onType(e.target.value)} placeholder={c.ph} aria-label={c.ph} maxLength={120}
-                className="h-14 w-full rounded-lg border border-input bg-card px-4 text-lg outline-none focus:border-gold"
-              />
-              <Button type="submit" className="btn-gold min-h-14 w-full whitespace-normal px-6 text-base">{c.cta}</Button>
-            </form>
-            <p className="mt-4 text-center text-sm text-muted-foreground md:text-left">{c.trust}</p>
+        <section className="relative z-10 mx-auto flex min-h-[min(680px,calc(100svh-72px))] max-w-3xl flex-col items-center justify-center px-6 pb-14 pt-10 text-center">
+          <p className="eyebrow">{t.hero.eyebrow}</p>
+          <h1 className="mt-4 font-display text-[32px] leading-[1.15] text-hero-foreground sm:text-5xl md:text-6xl">{t.hero.title}</h1>
+          <p className="mt-5 text-base text-hero-foreground/90 md:text-lg">{t.hero.subtitle}</p>
+          <div className="mt-8 flex flex-wrap justify-center gap-4">
+            <Link to="/create" className="btn-gold px-8 py-4">{t.hero.plan}</Link>
+            <Link to="/rsvp/$token" params={{ token: "demo-token" }} className="btn-ghost-light px-8 py-4 font-semibold">▶ {t.hero.demo}</Link>
           </div>
-          <PhonePreview d={{ names }} placeholder={c.ph} headline={c.head} rsvp={c.rsvp} onRsvp={go} />
+          <p className="mt-4 text-sm text-hero-foreground/80">{t.hero.micro}</p>
         </section>
       </div>
       <main>
@@ -158,12 +153,13 @@ function Index() {
             <h2 className="mt-2 text-center font-display text-3xl">{t.features.title}</h2>
             <p className="mx-auto mt-3 max-w-2xl text-center text-sm text-muted-foreground">{t.features.subtitle}</p>
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {t.features.items.map((f) => (
-                <div key={f.t} className="rounded-2xl border bg-card p-5">
+              {t.features.items.map((f, i) => { const Icon = TOOL_ICONS[i % TOOL_ICONS.length] ?? ClipboardList; return (
+                <div key={f.t} className="card-elegant flex h-full flex-col p-6 transition hover:-translate-y-1">
+                  <Icon className="mb-4 h-7 w-7 text-navy" strokeWidth={1.5} />
                   <h3 className="font-display text-lg">{f.t}</h3>
                   <p className="mt-2 text-sm text-muted-foreground">{f.d}</p>
                 </div>
-              ))}
+              ); })}
             </div>
           </div>
         </section>
