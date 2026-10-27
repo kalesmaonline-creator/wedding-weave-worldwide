@@ -158,8 +158,9 @@ function Index() {
             <h2 className="mt-2 text-center font-display text-3xl">{t.features.title}</h2>
             <p className="mx-auto mt-3 max-w-2xl text-center text-sm text-muted-foreground">{t.features.subtitle}</p>
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {t.features.items.map((f) => (
-                <div key={f.t} className="rounded-2xl border bg-card p-5">
+              {t.features.items.map((f, i) => { const Icon = TOOL_ICONS[i % TOOL_ICONS.length] ?? ClipboardList; return (
+                <div key={f.t} className="card-elegant flex h-full flex-col p-6 transition hover:-translate-y-1">
+                  <Icon className="mb-4 h-7 w-7 text-navy" strokeWidth={1.5} />
                   <h3 className="font-display text-lg">{f.t}</h3>
                   <p className="mt-2 text-sm text-muted-foreground">{f.d}</p>
                 </div>
