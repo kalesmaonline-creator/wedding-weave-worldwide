@@ -14,6 +14,42 @@ export type Database = {
   }
   public: {
     Tables: {
+      ai_leads: {
+        Row: {
+          city: string | null
+          consent: boolean
+          contact: string
+          created_at: string
+          event_date: string | null
+          event_type: string | null
+          id: string
+          name: string
+          notes: string | null
+        }
+        Insert: {
+          city?: string | null
+          consent?: boolean
+          contact: string
+          created_at?: string
+          event_date?: string | null
+          event_type?: string | null
+          id?: string
+          name: string
+          notes?: string | null
+        }
+        Update: {
+          city?: string | null
+          consent?: boolean
+          contact?: string
+          created_at?: string
+          event_date?: string | null
+          event_type?: string | null
+          id?: string
+          name?: string
+          notes?: string | null
+        }
+        Relationships: []
+      }
       bookings: {
         Row: {
           category: string
