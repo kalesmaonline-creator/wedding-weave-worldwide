@@ -113,21 +113,15 @@ function Index() {
         </nav>
       </header>
 
-        <section className="mx-auto grid max-w-5xl items-center gap-8 px-5 pb-10 pt-6 md:grid-cols-2 md:py-12">
-          <div>
-            <p className="mb-3 text-xs font-medium text-gold">Kalesma · {x.category}</p>
-            <h1 className="font-display text-[34px] leading-[1.1] md:text-5xl">{c.title}</h1>
-            <form className="mt-6 space-y-3" onSubmit={(e) => { e.preventDefault(); go(); }}>
-              <label htmlFor="couple-names" className="block text-sm">{x.names}</label>
-              <input
-                id="couple-names" value={names} onChange={(e) => onType(e.target.value)} placeholder={c.ph} aria-label={c.ph} maxLength={120}
-                className="h-14 w-full rounded-lg border border-input bg-card px-4 text-lg outline-none focus:border-gold"
-              />
-              <Button type="submit" className="btn-gold min-h-14 w-full whitespace-normal px-6 text-base">{c.cta}</Button>
-            </form>
-            <p className="mt-4 text-center text-sm text-muted-foreground md:text-left">{c.trust}</p>
+        <section className="relative z-10 mx-auto flex min-h-[min(680px,calc(100svh-72px))] max-w-3xl flex-col items-center justify-center px-6 pb-14 pt-10 text-center">
+          <p className="eyebrow">{t.hero.eyebrow}</p>
+          <h1 className="mt-4 font-display text-[32px] leading-[1.15] text-hero-foreground sm:text-5xl md:text-6xl">{t.hero.title}</h1>
+          <p className="mt-5 text-base text-hero-foreground/90 md:text-lg">{t.hero.subtitle}</p>
+          <div className="mt-8 flex flex-wrap justify-center gap-4">
+            <Link to="/create" className="btn-gold px-8 py-4">{t.hero.plan}</Link>
+            <Link to="/rsvp/$token" params={{ token: "demo-token" }} className="btn-ghost-light px-8 py-4 font-semibold">▶ {t.hero.demo}</Link>
           </div>
-          <PhonePreview d={{ names }} placeholder={c.ph} headline={c.head} rsvp={c.rsvp} onRsvp={go} />
+          <p className="mt-4 text-sm text-hero-foreground/80">{t.hero.micro}</p>
         </section>
       </div>
       <main>
@@ -164,7 +158,7 @@ function Index() {
                   <h3 className="font-display text-lg">{f.t}</h3>
                   <p className="mt-2 text-sm text-muted-foreground">{f.d}</p>
                 </div>
-              ))}
+              ); })}
             </div>
           </div>
         </section>
