@@ -127,6 +127,13 @@
       "when": 1793066256303,
       "tag": "0017_ai_leads",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1793210094966,
+      "tag": "0018_dynamic_early_bird_pricing",
+      "breakpoints": true
     }
   ]
 }
