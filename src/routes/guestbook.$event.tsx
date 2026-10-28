@@ -1,3 +1,4 @@
+import { InviteFooter } from "@/components/InviteFooter";
 import { noindexHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { QRCodeSVG } from "qrcode.react";
@@ -107,6 +108,7 @@ function GuestbookPage() {
           ))}
         </div>
       </div>
+      <InviteFooter />
     </PageShell>
   );
 }

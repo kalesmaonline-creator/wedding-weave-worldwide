@@ -1,3 +1,4 @@
+import { InviteFooter } from "@/components/InviteFooter";
 import { noindexHead } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { MapPin } from "lucide-react";
@@ -252,6 +253,7 @@ function RsvpPage() {
         {isWedding && <GuestInfo logistics={logistics} />}
         {!real && <DemoHostTools kind={kind} />}
       </div>
+      <InviteFooter />
     </PageShell>
   );
 }

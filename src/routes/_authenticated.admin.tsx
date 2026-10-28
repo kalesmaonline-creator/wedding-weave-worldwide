@@ -1,3 +1,4 @@
+import { AdminLeads } from "@/components/AdminLeads";
 import { AdminQuotes } from "@/components/AdminQuotes";
 import { AdminMarketing } from "@/components/AdminMarketing";
 import { AdminVendorMedia } from "@/components/AdminVendorMedia";
@@ -337,6 +338,7 @@ function AdminPage() {
         <AdminVendorMedia />
         <AdminVendorSuspend />
         <AdminQuotes />
+        <AdminLeads />
       </div>
     </PageShell>
   );

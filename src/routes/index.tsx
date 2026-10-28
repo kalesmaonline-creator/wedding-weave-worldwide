@@ -1,3 +1,5 @@
+import { LANDING_LINKS } from "@/lib/landing-pages";
+import { AdvisorWidget } from "@/components/AdvisorWidget";
 import { seoHead, langFromSearch } from "@/lib/seo";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, Armchair, BookOpen, Camera, Check, ClipboardList, Globe, Landmark, Mail, MapPin, Menu, PenLine, Send, UserCheck } from "lucide-react";
@@ -51,6 +53,14 @@ export const HOME_COPY: Record<Lang, {
   },
 };
 
+const HERO_CHIPS = [
+  { to: "/psifiakes-prosklisis-gamou", label: { el: "Γάμος", en: "Wedding", it: "Matrimonio" } },
+  { to: "/psifiakes-prosklisis-vaptisis", label: { el: "Βάπτιση", en: "Christening", it: "Battesimo" } },
+  { to: "/psifiakes-prosklisis-paidiko-party", label: { el: "Παιδικό πάρτι", en: "Kids' party", it: "Festa bambini" } },
+  { to: "/events/celebration", label: { el: "Εκδήλωση", en: "Event", it: "Evento" } },
+] as const;
+const CHIPS_LABEL = { el: "Τύποι εκδήλωσης", en: "Event types", it: "Tipi di evento" } as const;
+
 const ICONS = [PenLine, Send, UserCheck];
 const EXTRA = {
   el: { names: "Τα ονόματά σας", category: "Ψηφιακό προσκλητήριο γάμου", tools: "Όλα τα εργαλεία οργάνωσης", pricing: "Ξεκινήστε δωρεάν. Προσθέστε όσα χρειάζεστε, όταν τα χρειαστείτε.", once: "Εφάπαξ, ανά εκδήλωση", basic: "Έως 150 καλεσμένοι · προσκλητήριο & απαντήσεις", premium: "Απεριόριστοι καλεσμένοι · πλήρης οργάνωση", pro: "Είστε επαγγελματίας γάμου;", apply: "Εγγραφείτε εδώ — δωρεάν", events: "Κάθε ξεχωριστή στιγμή", christening: "Βάπτιση", party: "Παιδικό πάρτι", celebration: "Εκδηλώσεις", blog: "Άρθρα & ιδέες", blogSub: "Μικρές ιδέες για τη μεγάλη σας μέρα.", blogCta: "Διαβάστε τα άρθρα", photoAlt: "Στολισμένο τραπέζι γαμήλιας δεξίωσης", early: "Early bird: πρώτα 50 ζευγάρια" },
@@ -100,6 +110,7 @@ function Index() {
             <DropdownMenuItem asChild className="min-h-12"><Link to="/vendor-apply">{launch.join}</Link></DropdownMenuItem>
             <DropdownMenuItem asChild className="min-h-12"><Link to="/events/$type" params={{ type: "christening" }}>{x.christening}</Link></DropdownMenuItem>
             <DropdownMenuItem asChild className="min-h-12"><a href="#events">{x.celebration}</a></DropdownMenuItem>
+            {LANDING_LINKS.map((l) => <DropdownMenuItem key={l.to} asChild className="min-h-12"><Link to={l.to}>{l.label}</Link></DropdownMenuItem>)}
             <DropdownMenuItem asChild className="min-h-12"><Link to="/blog">{x.blog}</Link></DropdownMenuItem>
             <DropdownMenuItem asChild className="min-h-12"><Link to="/space">{x.tools}</Link></DropdownMenuItem>
           </DropdownMenuContent></DropdownMenu>
@@ -115,6 +126,9 @@ function Index() {
             <Link to="/rsvp/$token" params={{ token: "demo-token" }} className="btn-ghost-light px-8 py-4 font-semibold">▶ {t.hero.demo}</Link>
           </div>
           <p className="mt-4 text-sm text-hero-foreground/80">{t.hero.micro}</p>
+          <nav aria-label={CHIPS_LABEL[lang]} className="mt-6 flex flex-wrap justify-center gap-2">
+            {HERO_CHIPS.map((c) => <Link key={c.to} to={c.to} className="rounded-full border border-hero-foreground/50 px-4 py-2 text-sm text-hero-foreground hover:border-gold hover:text-gold">{c.label[lang]}</Link>)}
+          </nav>
         </section>
       </div>
       <main>
@@ -172,7 +186,7 @@ function Index() {
           <div className="mx-auto max-w-5xl">
             <h2 className="text-center font-display text-3xl">{launch.pricingTitle}</h2>
             <p className="mt-3 text-center text-sm text-muted-foreground">{x.pricing}</p>
-            <p className="mt-3 text-center text-sm text-gold">{x.early} · {Math.min(early.taken, early.limit)} / {early.limit}</p>
+            <p className="mt-3 text-center text-sm text-gold">{x.early}{early.taken >= 10 ? ` · ${Math.min(early.taken, early.limit)} / ${early.limit}` : ""}</p>
             {!early.active && <p className="mt-1 text-center text-xs text-muted-foreground">{t.pricing.earlyOver}</p>}
             <div className="mt-8 grid gap-4 sm:grid-cols-3">
               <article className="flex flex-col rounded-lg border p-5"><h3 className="font-display text-2xl">{launch.free.name}</h3><p className="my-3 font-display text-4xl">0€</p><p className="mb-5 text-sm text-muted-foreground">{launch.free.features[0]} · {launch.free.features[1]}</p><Button asChild className="btn-gold mt-auto min-h-12 whitespace-normal"><Link to="/create">{launch.free.cta}</Link></Button></article>
@@ -191,6 +205,7 @@ function Index() {
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-6 gap-y-2">
           <Link to="/vendors" className="flex min-h-12 items-center">{c.pro}</Link>
           <Link to="/events/$type" params={{ type: "christening" }} className="flex min-h-12 items-center">{c.other}</Link>
+          {LANDING_LINKS.map((l) => <Link key={l.to} to={l.to} className="flex min-h-12 items-center">{l.label}</Link>)}
           <Link to="/privacy" className="flex min-h-12 items-center">{t.footer.privacy}</Link>
           <Link to="/terms" className="flex min-h-12 items-center">{t.footer.terms}</Link>
           <Link to="/refund" className="flex min-h-12 items-center">{t.footer.refund}</Link>
@@ -199,6 +214,7 @@ function Index() {
         </div>
         <LegalLine className="mt-4 text-center text-xs" />
       </footer>
+      <AdvisorWidget />
     </div>
   );
 }
