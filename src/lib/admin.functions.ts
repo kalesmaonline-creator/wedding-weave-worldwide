@@ -264,7 +264,43 @@ export const requestIrisPayment = createServerFn({ method: "POST" })
         reference: `Kalesma ${data.plan} — ${email}`,
       })).catch(() => undefined);
     }
-    return { ok: true, amount };
+    return { ok: true, amount, earlyBird: Boolean(order.is_early_bird) };
+  });
+
+/** Admin edits the early-bird limit, the four prices, or closes/extends the offer manually. */
+export const updatePricingConfig = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator(
+    (v: { limit: number; standardEarly: number; standardRegular: number; premiumEarly: number; premiumRegular: number; offerMode: OfferMode }) => v,
+  )
+  .handler(async ({ data, context }) => {
+    await assertAdmin(context.supabase, context.userId);
+    const standardEarly = Number(data.standardEarly);
+    const standardRegular = Number(data.standardRegular);
+    const premiumEarly = Number(data.premiumEarly);
+    const premiumRegular = Number(data.premiumRegular);
+    const limit = Math.floor(Number(data.limit));
+    if (
+      [standardEarly, standardRegular, premiumEarly, premiumRegular].some((n) => !Number.isFinite(n) || n < 0) ||
+      !Number.isFinite(limit) || limit < 0
+    ) {
+      throw new Error("Please enter valid, non-negative prices and limit.");
+    }
+    if (!["auto", "force_early", "force_regular"].includes(data.offerMode)) throw new Error("Invalid offer mode.");
+    const { error } = await asAdminDb(context.supabase)
+      .from("pricing_config")
+      .update({
+        early_bird_limit: limit,
+        standard_early: standardEarly,
+        standard_regular: standardRegular,
+        premium_early: premiumEarly,
+        premium_regular: premiumRegular,
+        offer_mode: data.offerMode,
+        updated_at: new Date().toISOString(),
+      })
+      .eq("id", 1);
+    if (error) throw new Error(error.message);
+    return { ok: true };
   });
 
 /** Admin confirms a pending payment or rejects a wrong/duplicate one. */
