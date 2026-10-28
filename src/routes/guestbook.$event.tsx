@@ -1,3 +1,5 @@
+import { InviteFooter } from "@/components/InviteFooter";
+import { noindexHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { QRCodeSVG } from "qrcode.react";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
@@ -7,16 +9,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/guestbook/$event")({
-  head: () => ({
-    meta: [
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { title: "Digital Guestbook — Kalesma" },
-      { name: "description", content: "Leave your wishes and photos for the couple on Kalesma." },
-      { property: "og:title", content: "Digital Guestbook — Kalesma" },
-      { property: "og:description", content: "Scan, write a wish and share your wedding photos." },
-    ],
-  }),
+  head: () => noindexHead("Βιβλίο ευχών | Kalesma", "Αφήστε ευχές και φωτογραφίες για τους οικοδεσπότες."),
   component: GuestbookPage,
 });
 
@@ -115,6 +108,7 @@ function GuestbookPage() {
           ))}
         </div>
       </div>
+      <InviteFooter />
     </PageShell>
   );
 }

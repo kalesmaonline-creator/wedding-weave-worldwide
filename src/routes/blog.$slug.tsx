@@ -1,3 +1,4 @@
+import { seoHead, langFromSearch } from "@/lib/seo";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { PageShell } from "@/components/site";
 import { useI18n } from "@/lib/i18n";
@@ -9,21 +10,14 @@ export const Route = createFileRoute("/blog/$slug")({
     if (!post) throw notFound();
     return { slug: post.slug };
   },
-  head: ({ params, loaderData }) => {
+  head: ({ params, loaderData, match }) => {
     const post = loaderData ? getPost(loaderData.slug) : undefined;
     if (!post) return { meta: [{ title: "Kalesma Blog" }, { name: "robots", content: "noindex" }] };
-    const url = `https://kalesma.online/blog/${params.slug}`;
+    const lang = langFromSearch(match.search);
+    const t = (post.title[lang] ?? post.title.el).slice(0, 48);
+    const base = seoHead(`/blog/${params.slug}`, { lang, type: "article", title: `${t} | Kalesma`, description: (post.desc[lang] ?? post.desc.el).slice(0, 155) });
     return {
-      meta: [
-        { title: `${post.title.el} — Kalesma` },
-        { name: "description", content: post.desc.el },
-        { property: "og:title", content: post.title.el },
-        { property: "og:description", content: post.desc.el },
-        { property: "og:type", content: "article" },
-        { property: "og:url", content: url },
-        { name: "twitter:card", content: "summary" },
-      ],
-      links: [{ rel: "canonical", href: url }],
+      ...base,
       scripts: [{
         type: "application/ld+json",
         children: JSON.stringify({ "@context": "https://schema.org", "@type": "Article", headline: post.title.el, description: post.desc.el, datePublished: post.date, inLanguage: ["el", "en", "it"], publisher: { "@type": "Organization", name: "Kalesma" } }),

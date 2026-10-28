@@ -675,16 +675,21 @@ export const dictionaries: Record<Lang, Dict> = { en, el, it };
 const STORAGE_KEY = "kalesma-lang";
 
 type Ctx = { lang: Lang; t: Dict; setLang: (l: Lang) => void };
-const I18nContext = createContext<Ctx>({ lang: "en", t: en, setLang: () => {} });
+const I18nContext = createContext<Ctx>({ lang: "el", t: el, setLang: () => {} });
 
 export function I18nProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("en");
+  const [lang, setLangState] = useState<Lang>("el");
 
   useEffect(() => {
-    const saved = localStorage.getItem(STORAGE_KEY) as Lang | null;
+    // Priority: ?lang= in URL (hreflang variants) → saved choice → browser language → Greek.
+    const fromUrl = new URLSearchParams(window.location.search).get("lang") as Lang | null;
+    if (fromUrl && fromUrl in dictionaries) { setLangState(fromUrl); return; }
+    let saved: Lang | null = null;
+    try { saved = localStorage.getItem(STORAGE_KEY) as Lang | null; } catch { /* ignore */ }
     if (saved && saved in dictionaries) setLangState(saved);
     else if (navigator.language?.toLowerCase().startsWith("el")) setLangState("el");
     else if (navigator.language?.toLowerCase().startsWith("it")) setLangState("it");
+    else if (navigator.language?.toLowerCase().startsWith("en")) setLangState("en");
   }, []);
 
   useEffect(() => {

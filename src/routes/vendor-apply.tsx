@@ -1,3 +1,4 @@
+import { seoHead, langFromSearch } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { PageShell } from "@/components/site";
@@ -8,16 +9,7 @@ import { Button } from "@/components/ui/button";
 import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/vendor-apply")({
-  head: () => ({
-    meta: [
-      { title: "Join as a professional — Kalesma" },
-      { name: "description", content: "Υποβάλετε δωρεάν αίτηση επαγγελματία στο Kalesma χωρίς λογαριασμό." },
-      { property: "og:title", content: "Αίτηση επαγγελματία — Kalesma" },
-      { property: "og:description", content: "Δωρεάν αίτηση για τον κατάλογο επαγγελματιών." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: ({ match }) => seoHead("/vendor-apply", { lang: langFromSearch(match.search) }),
   component: VendorApplyPage,
 });
 

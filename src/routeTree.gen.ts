@@ -20,6 +20,9 @@ import { Route as DigitalInvitationsRouteImport } from './routes/digital-invitat
 import { Route as GodparentsRouteImport } from './routes/godparents'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as PsifiakesProsklisisGamouRouteImport } from './routes/psifiakes-prosklisis-gamou'
+import { Route as PsifiakesProsklisisPaidikoPartyRouteImport } from './routes/psifiakes-prosklisis-paidiko-party'
+import { Route as PsifiakesProsklisisVaptisisRouteImport } from './routes/psifiakes-prosklisis-vaptisis'
 import { Route as RefundRouteImport } from './routes/refund'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -106,6 +109,24 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PsifiakesProsklisisGamouRoute =
+  PsifiakesProsklisisGamouRouteImport.update({
+    id: '/psifiakes-prosklisis-gamou',
+    path: '/psifiakes-prosklisis-gamou',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const PsifiakesProsklisisPaidikoPartyRoute =
+  PsifiakesProsklisisPaidikoPartyRouteImport.update({
+    id: '/psifiakes-prosklisis-paidiko-party',
+    path: '/psifiakes-prosklisis-paidiko-party',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const PsifiakesProsklisisVaptisisRoute =
+  PsifiakesProsklisisVaptisisRouteImport.update({
+    id: '/psifiakes-prosklisis-vaptisis',
+    path: '/psifiakes-prosklisis-vaptisis',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const RefundRoute = RefundRouteImport.update({
   id: '/refund',
   path: '/refund',
@@ -270,6 +291,9 @@ export interface FileRoutesByFullPath {
   '/godparents': typeof GodparentsRoute
   '/mcp': typeof McpRoute
   '/privacy': typeof PrivacyRoute
+  '/psifiakes-prosklisis-gamou': typeof PsifiakesProsklisisGamouRoute
+  '/psifiakes-prosklisis-paidiko-party': typeof PsifiakesProsklisisPaidikoPartyRoute
+  '/psifiakes-prosklisis-vaptisis': typeof PsifiakesProsklisisVaptisisRoute
   '/refund': typeof RefundRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -312,6 +336,9 @@ export interface FileRoutesByTo {
   '/godparents': typeof GodparentsRoute
   '/mcp': typeof McpRoute
   '/privacy': typeof PrivacyRoute
+  '/psifiakes-prosklisis-gamou': typeof PsifiakesProsklisisGamouRoute
+  '/psifiakes-prosklisis-paidiko-party': typeof PsifiakesProsklisisPaidikoPartyRoute
+  '/psifiakes-prosklisis-vaptisis': typeof PsifiakesProsklisisVaptisisRoute
   '/refund': typeof RefundRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -356,6 +383,9 @@ export interface FileRoutesById {
   '/godparents': typeof GodparentsRoute
   '/mcp': typeof McpRoute
   '/privacy': typeof PrivacyRoute
+  '/psifiakes-prosklisis-gamou': typeof PsifiakesProsklisisGamouRoute
+  '/psifiakes-prosklisis-paidiko-party': typeof PsifiakesProsklisisPaidikoPartyRoute
+  '/psifiakes-prosklisis-vaptisis': typeof PsifiakesProsklisisVaptisisRoute
   '/refund': typeof RefundRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -400,6 +430,9 @@ export interface FileRouteTypes {
     | '/godparents'
     | '/mcp'
     | '/privacy'
+    | '/psifiakes-prosklisis-gamou'
+    | '/psifiakes-prosklisis-paidiko-party'
+    | '/psifiakes-prosklisis-vaptisis'
     | '/refund'
     | '/reset-password'
     | '/sitemap.xml'
@@ -442,6 +475,9 @@ export interface FileRouteTypes {
     | '/godparents'
     | '/mcp'
     | '/privacy'
+    | '/psifiakes-prosklisis-gamou'
+    | '/psifiakes-prosklisis-paidiko-party'
+    | '/psifiakes-prosklisis-vaptisis'
     | '/refund'
     | '/reset-password'
     | '/sitemap.xml'
@@ -485,6 +521,9 @@ export interface FileRouteTypes {
     | '/godparents'
     | '/mcp'
     | '/privacy'
+    | '/psifiakes-prosklisis-gamou'
+    | '/psifiakes-prosklisis-paidiko-party'
+    | '/psifiakes-prosklisis-vaptisis'
     | '/refund'
     | '/reset-password'
     | '/sitemap.xml'
@@ -529,6 +568,9 @@ export interface RootRouteChildren {
   GodparentsRoute: typeof GodparentsRoute
   McpRoute: typeof McpRoute
   PrivacyRoute: typeof PrivacyRoute
+  PsifiakesProsklisisGamouRoute: typeof PsifiakesProsklisisGamouRoute
+  PsifiakesProsklisisPaidikoPartyRoute: typeof PsifiakesProsklisisPaidikoPartyRoute
+  PsifiakesProsklisisVaptisisRoute: typeof PsifiakesProsklisisVaptisisRoute
   RefundRoute: typeof RefundRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -629,6 +671,27 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/psifiakes-prosklisis-gamou': {
+      id: '/psifiakes-prosklisis-gamou'
+      path: '/psifiakes-prosklisis-gamou'
+      fullPath: '/psifiakes-prosklisis-gamou'
+      preLoaderRoute: typeof PsifiakesProsklisisGamouRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/psifiakes-prosklisis-paidiko-party': {
+      id: '/psifiakes-prosklisis-paidiko-party'
+      path: '/psifiakes-prosklisis-paidiko-party'
+      fullPath: '/psifiakes-prosklisis-paidiko-party'
+      preLoaderRoute: typeof PsifiakesProsklisisPaidikoPartyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/psifiakes-prosklisis-vaptisis': {
+      id: '/psifiakes-prosklisis-vaptisis'
+      path: '/psifiakes-prosklisis-vaptisis'
+      fullPath: '/psifiakes-prosklisis-vaptisis'
+      preLoaderRoute: typeof PsifiakesProsklisisVaptisisRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/refund': {
@@ -883,6 +946,9 @@ const rootRouteChildren: RootRouteChildren = {
   GodparentsRoute: GodparentsRoute,
   McpRoute: McpRoute,
   PrivacyRoute: PrivacyRoute,
+  PsifiakesProsklisisGamouRoute: PsifiakesProsklisisGamouRoute,
+  PsifiakesProsklisisPaidikoPartyRoute: PsifiakesProsklisisPaidikoPartyRoute,
+  PsifiakesProsklisisVaptisisRoute: PsifiakesProsklisisVaptisisRoute,
   RefundRoute: RefundRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,

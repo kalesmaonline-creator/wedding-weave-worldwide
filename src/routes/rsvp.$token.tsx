@@ -1,3 +1,5 @@
+import { InviteFooter } from "@/components/InviteFooter";
+import { noindexHead } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { MapPin } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
@@ -10,17 +12,7 @@ import { DemoHostTools } from "@/components/DemoHostTools";
 import { DEMO_EVENTS, demoKindFromToken } from "@/lib/demo-events";
 
 export const Route = createFileRoute("/rsvp/$token")({
-  head: () => ({
-    meta: [
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { title: "RSVP — Kalesma" },
-      { name: "description", content: "Respond to your wedding invitation on Kalesma." },
-      { property: "og:title", content: "RSVP — Kalesma" },
-      { property: "og:description", content: "You're invited! Let the couple know if you can attend." },
-      { name: "robots", content: "noindex" },
-    ],
-  }),
+  head: () => noindexHead("Πρόσκληση & RSVP | Kalesma", "Απαντήστε στην πρόσκληση και ενημερώστε αν θα έρθετε."),
   component: RsvpPage,
 });
 
@@ -261,6 +253,7 @@ function RsvpPage() {
         {isWedding && <GuestInfo logistics={logistics} />}
         {!real && <DemoHostTools kind={kind} />}
       </div>
+      <InviteFooter />
     </PageShell>
   );
 }

@@ -1,3 +1,4 @@
+import { seoHead, langFromSearch } from "@/lib/seo";
 import { DEMO_TOKENS } from "@/lib/demo-events";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Check, Mail, QrCode, Send, Users } from "lucide-react";
@@ -8,16 +9,7 @@ import { INV_PAGE } from "@/lib/invitations-page";
 const CARD_HASHES = ["", "rsvp", "qr", "guestbook"];
 
 export const Route = createFileRoute("/digital-invitations")({
-  head: () => ({
-    meta: [
-      { title: INV_PAGE.metaTitle.el },
-      { name: "description", content: INV_PAGE.metaDesc.el },
-      { property: "og:title", content: INV_PAGE.metaTitle.el },
-      { property: "og:description", content: INV_PAGE.metaDesc.el },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: ({ match }) => seoHead("/digital-invitations", { lang: langFromSearch(match.search) }),
   component: DigitalInvitationsPage,
 });
 

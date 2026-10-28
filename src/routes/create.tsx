@@ -1,3 +1,4 @@
+import { seoHead, langFromSearch } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Logo } from "@/components/site";
@@ -8,16 +9,8 @@ import { EMPTY_DRAFT, loadDraft, saveDraft, track, type Draft } from "@/lib/draf
 import { HOME_COPY } from "./index";
 
 export const Route = createFileRoute("/create")({
-  head: () => ({
-    meta: [
-      { title: "Φτιάξτε το προσκλητήριό σας — Kalesma" },
-      { name: "description", content: "Συμπληρώστε τα στοιχεία σας και δείτε ζωντανά το ψηφιακό προσκλητήριο. Χωρίς πιστωτική κάρτα · Δωρεάν έναρξη." },
-      { property: "og:title", content: "Φτιάξτε το προσκλητήριό σας — Kalesma" },
-      { property: "og:description", content: "Ζωντανή προεπισκόπηση. Χωρίς πιστωτική κάρτα · Δωρεάν έναρξη." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: ({ match }) => seoHead("/create", { lang: langFromSearch(match.search) }),
+  validateSearch: (s: Record<string, unknown>): { type?: string } => (typeof s["type"] === "string" ? { type: s["type"] } : {}),
   component: CreatePage,
 });
 
@@ -27,6 +20,32 @@ const C = {
   it: { title: "La tua partecipazione", names: "Nomi", date: "Data", time: "Ora", ceremony: "Chiesa / Cerimonia", reception: "Ricevimento", message: "Messaggio", saved: "Salvata automaticamente su questo dispositivo.", send: "Salva e invia", email: "La tua email", emailHint: "Ti inviamo un link di accesso. Senza password.", sendLink: "Inviami il link", sent: "Controlla la tua email e tocca il link. La partecipazione ti aspetta.", err: "Qualcosa è andato storto. Riprova.", back: "Indietro" },
 } satisfies Record<Lang, Record<string, string>>;
 
+type Kind = "wedding" | "christening" | "kids-party" | "celebration";
+const KINDS: Kind[] = ["wedding", "christening", "kids-party", "celebration"];
+// Per-event preview headline, page title, placeholder and place labels.
+const KIND_COPY: Record<Kind, Record<Lang, { title: string; head: string; ph: string; ceremony: string; reception: string; rsvp: string }>> = {
+  wedding: {
+    el: { title: "Το προσκλητήριο του γάμου σας", head: "Παντρευόμαστε", ph: "Μαρία & Νίκος", ceremony: "Εκκλησία / Τελετή", reception: "Δεξίωση", rsvp: "Θα έρθω" },
+    en: { title: "Your wedding invitation", head: "We're getting married", ph: "Maria & Nikos", ceremony: "Church / Ceremony", reception: "Reception", rsvp: "I'll be there" },
+    it: { title: "Il vostro invito di nozze", head: "Ci sposiamo", ph: "Maria & Nikos", ceremony: "Chiesa / Cerimonia", reception: "Ricevimento", rsvp: "Ci sarò" },
+  },
+  christening: {
+    el: { title: "Η πρόσκληση της βάπτισης", head: "Βαπτίζουμε", ph: "Η μικρή μας Ελένη", ceremony: "Ιερός Ναός", reception: "Δεξίωση", rsvp: "Θα έρθω" },
+    en: { title: "Your christening invitation", head: "Our christening", ph: "Little Eleni", ceremony: "Church", reception: "Reception", rsvp: "I'll be there" },
+    it: { title: "Il vostro invito di battesimo", head: "Battesimo", ph: "La piccola Eleni", ceremony: "Chiesa", reception: "Ricevimento", rsvp: "Ci sarò" },
+  },
+  "kids-party": {
+    el: { title: "Η πρόσκληση του παιδικού πάρτι", head: "Έλα στο πάρτι μου!", ph: "Ο Γιώργος γίνεται 6", ceremony: "Χώρος πάρτι", reception: "Θέμα / τι να φέρετε", rsvp: "Θα έρθω!" },
+    en: { title: "Your kids' party invitation", head: "Come to my party!", ph: "George turns 6", ceremony: "Party venue", reception: "Theme / what to bring", rsvp: "I'll come!" },
+    it: { title: "Il tuo invito per la festa", head: "Vieni alla mia festa!", ph: "Giorgio compie 6 anni", ceremony: "Luogo della festa", reception: "Tema / cosa portare", rsvp: "Ci sarò!" },
+  },
+  celebration: {
+    el: { title: "Η πρόσκληση της εκδήλωσής σας", head: "Σας προσκαλούμε", ph: "Τα 50 χρόνια της Άννας", ceremony: "Χώρος εκδήλωσης", reception: "Πρόγραμμα / σημειώσεις", rsvp: "Θα έρθω" },
+    en: { title: "Your event invitation", head: "You're invited", ph: "Anna's 50th birthday", ceremony: "Event venue", reception: "Programme / notes", rsvp: "I'll be there" },
+    it: { title: "Il tuo invito all'evento", head: "Sei invitato", ph: "I 50 anni di Anna", ceremony: "Luogo dell'evento", reception: "Programma / note", rsvp: "Ci sarò" },
+  },
+};
+
 const FIELDS: { k: keyof Draft; type: string }[] = [
   { k: "names", type: "text" }, { k: "event_date", type: "date" }, { k: "event_time", type: "time" },
   { k: "ceremony", type: "text" }, { k: "reception", type: "text" }, { k: "message", type: "text" },
@@ -35,8 +54,11 @@ const LABEL: Record<keyof Draft, keyof typeof C.el> = { names: "names", event_da
 
 function CreatePage() {
   const { lang } = useI18n();
-  const c = C[lang];
-  const h = HOME_COPY[lang];
+  const { type } = Route.useSearch();
+  const kind: Kind = KINDS.includes(type as Kind) ? (type as Kind) : "wedding";
+  const k = KIND_COPY[kind][lang];
+  const c = { ...C[lang], title: k.title, ceremony: k.ceremony, reception: k.reception };
+  const h = { ...HOME_COPY[lang], ph: k.ph, head: k.head, rsvp: k.rsvp };
   const [d, setD] = useState<Draft>(EMPTY_DRAFT);
   const [ask, setAsk] = useState(false);
   const [email, setEmail] = useState("");
