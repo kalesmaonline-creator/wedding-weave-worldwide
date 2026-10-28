@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { COMMISSION_RATE, EARLY_BIRD_LIMIT, PRICES, commissionFor, currentPrices } from "@/lib/commission";
+import {
+  COMMISSION_RATE,
+  EARLY_BIRD_LIMIT,
+  PRICES,
+  SPOT_COUNTER_MIN_TAKEN,
+  commissionFor,
+  currentPrices,
+  displayPrice,
+  showSpotCounter,
+} from "@/lib/commission";
 import { dictionaries } from "@/lib/i18n";
 
 describe("commission and early-bird rules", () => {
@@ -10,29 +19,57 @@ describe("commission and early-bird rules", () => {
     expect(commissionFor(0)).toBe(0);
   });
 
-  it("switches to regular prices automatically after the first 50 couples", () => {
+  it("keeps the fallback prices at the agreed early-bird and regular amounts", () => {
     expect(EARLY_BIRD_LIMIT).toBe(50);
-    expect(currentPrices(1)).toEqual({ standard: 59, premium: 119 });
-    expect(currentPrices(0)).toEqual({ standard: 119, premium: 239 });
+    expect(PRICES.earlyBird).toEqual({ standard: 59, premium: 119 });
+    expect(PRICES.regular).toEqual({ standard: 99, premium: 199 });
+    expect(currentPrices(1)).toEqual(PRICES.earlyBird);
+    expect(currentPrices(0)).toEqual(PRICES.regular);
   });
 
-  it("shows remaining-spots badge copy and Basic/Premium 59/119 early and 119/239 regular prices in all three languages", () => {
+  it("shows the spot counter only after the first 10 redemptions", () => {
+    expect(SPOT_COUNTER_MIN_TAKEN).toBe(10);
+    expect(showSpotCounter(9)).toBe(false);
+    expect(showSpotCounter(10)).toBe(true);
+    expect(showSpotCounter(50)).toBe(true);
+  });
+
+  it("shows the early price while the offer is active and the regular price afterwards", () => {
+    const prices = { standard: { early: 59, regular: 99 }, premium: { early: 119, regular: 199 } };
+    expect(displayPrice(prices, "standard", true)).toBe(59);
+    expect(displayPrice(prices, "premium", true)).toBe(119);
+    expect(displayPrice(prices, "standard", false)).toBe(99);
+    expect(displayPrice(prices, "premium", false)).toBe(199);
+  });
+
+  it("has no hardcoded euro prices in the pricing copy of any language", () => {
     for (const lang of ["en", "el", "it"] as const) {
       const p = dictionaries[lang].pricing;
+      for (const key of ["early", "note", "regularNote", "earlyOver", "spotsLeft", "vendorsFree"] as const) {
+        expect(p[key], `${lang}.pricing.${key}`).not.toMatch(/\d+\s*€|€\s*\d+/);
+      }
+      for (const plan of p.plans) {
+        expect(plan.price).toBe("");
+        expect(plan.f.every((f) => !/\d+\s*€|€\s*\d+/.test(f))).toBe(true);
+      }
+      expect(p.note).toContain("{limit}");
+      expect(p.note).toContain("{standard}");
+      expect(p.note).toContain("{premium}");
       expect(p.spotsLeft).toContain("{n}");
-      expect(p.regularPrices).toEqual(["119€", "239€"]);
-      expect(p.plans.map((x) => x.price)).toEqual(["59€", "119€"]);
       expect(p.vendorsFree).toContain("5%");
-      expect(p.regularNote.length).toBeGreaterThan(10);
       expect(p.earlyOver.length).toBeGreaterThan(10);
     }
   });
 
-  it("ships admin and vendor application copy in all three languages", () => {
+  it("ships admin pricing copy with a {limit} counter title in all three languages", () => {
     for (const lang of ["en", "el", "it"] as const) {
-      expect(dictionaries[lang].admin.approve.trim().length).toBeGreaterThan(1);
-      expect(dictionaries[lang].admin.commission).toContain("5%");
-      expect(dictionaries[lang].admin.sub.trim().length).toBeGreaterThan(10);
+      const a = dictionaries[lang].admin;
+      expect(a.counterTitle).toContain("{limit}");
+      expect(a.pricingTitle.length).toBeGreaterThan(3);
+      expect(a.savePricing.length).toBeGreaterThan(3);
+      expect(a.approve.trim().length).toBeGreaterThan(1);
+      expect(a.commission).toContain("5%");
+      expect(a.sub.trim().length).toBeGreaterThan(10);
       expect(dictionaries[lang].vendorApply.submit.trim().length).toBeGreaterThan(1);
     }
   });
