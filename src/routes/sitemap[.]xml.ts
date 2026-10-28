@@ -1,14 +1,25 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { BLOG_POSTS } from "@/lib/blog-data";
+import { SEO, SITE } from "@/lib/seo";
 
-const ORIGIN = "https://kalesma.online";
-const PAGES = ["/", "/vendors", "/digital-invitations", "/digital-christening-invitations", "/events/wedding", "/events/christening", "/events/kids-party", "/events/celebration", "/godparents", "/terms", "/refund", "/privacy", "/contact", "/vendors?cat=stationery", "/vendors?cat=bridal", "/vendors?cat=jewelry", "/blog", ...BLOG_POSTS.map((p) => `/blog/${p.slug}`)];
+// lastmod only comes from page-specific content dates (SEO registry / blog post date); otherwise omitted.
+type Entry = { path: string; lastmod?: string };
+const PAGES: Entry[] = [
+  "/", "/psifiakes-prosklisis-gamou", "/psifiakes-prosklisis-vaptisis", "/psifiakes-prosklisis-paidiko-party",
+  "/vendors", "/digital-invitations", "/digital-christening-invitations",
+  "/events/wedding", "/events/christening", "/events/kids-party", "/events/celebration",
+  "/budget", "/godparents", "/terms", "/refund", "/privacy", "/contact",
+  "/vendors?cat=stationery", "/vendors?cat=bridal", "/vendors?cat=jewelry", "/blog",
+].map((path) => ({ path, lastmod: SEO[path]?.lastmod }));
+
+const ALL: Entry[] = [...PAGES, ...BLOG_POSTS.map((p) => ({ path: `/blog/${p.slug}`, lastmod: p.date }))];
+const esc = (s: string) => s.replace(/&/g, "&amp;");
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: () => {
-        const urls = PAGES.map((p) => `  <url><loc>${ORIGIN}${p}</loc></url>`).join("\n");
+        const urls = ALL.map((e) => `  <url><loc>${esc(SITE + e.path)}</loc>${e.lastmod ? `<lastmod>${e.lastmod}</lastmod>` : ""}</url>`).join("\n");
         const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
         return new Response(xml, { headers: { "Content-Type": "application/xml; charset=utf-8" } });
       },
