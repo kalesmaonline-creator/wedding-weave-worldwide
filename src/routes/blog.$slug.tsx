@@ -1,3 +1,4 @@
+import { seoHead, langFromSearch } from "@/lib/seo";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { PageShell } from "@/components/site";
 import { useI18n } from "@/lib/i18n";
