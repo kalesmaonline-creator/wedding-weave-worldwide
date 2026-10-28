@@ -1,3 +1,4 @@
+import { seoHead, langFromSearch } from "@/lib/seo";
 import { DEMO_TOKENS } from "@/lib/demo-events";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Baby, Check, MapPin, Send, Users } from "lucide-react";
@@ -8,16 +9,7 @@ import { CHR_INV_PAGE } from "@/lib/invitations-christening-page";
 const CARD_HASHES = ["", "rsvp", "maps", "guestbook"];
 
 export const Route = createFileRoute("/digital-christening-invitations")({
-  head: () => ({
-    meta: [
-      { title: CHR_INV_PAGE.metaTitle.el },
-      { name: "description", content: CHR_INV_PAGE.metaDesc.el },
-      { property: "og:title", content: CHR_INV_PAGE.metaTitle.el },
-      { property: "og:description", content: CHR_INV_PAGE.metaDesc.el },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: ({ match }) => seoHead("/digital-christening-invitations", { lang: langFromSearch(match.search) }),
   component: DigitalChristeningInvitationsPage,
 });
 

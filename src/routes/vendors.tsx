@@ -1,3 +1,4 @@
+import { seoHead, langFromSearch } from "@/lib/seo";
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { PageShell, SectionHead } from '@/components/site';
 import { VendorDirectory } from '@/components/VendorDirectory';
@@ -9,14 +10,7 @@ const CAT_SLUGS: Record<string, number> = { stationery: 10, bridal: 11, jewelry:
 
 export const Route = createFileRoute('/vendors')({
   validateSearch: (s: Record<string, unknown>): { cat?: string } => (typeof s['cat'] === 'string' && s['cat'] in CAT_SLUGS ? { cat: s['cat'] } : {}),
-  head: () => ({ meta: [
-    { title: 'Wedding Professionals — Kalesma' },
-    { name: 'description', content: 'Browse photographers, DJs, venues, catering, floral styling, decor, invitations & printing, bridal gowns and wedding rings on Kalesma. Request quotes and compare offers in one place.' },
-    { property: 'og:title', content: 'Wedding Professionals — Kalesma' },
-    { property: 'og:description', content: 'Explore wedding professional profiles and sample galleries across nineteen categories, including photo booths, wedding planners, bars, transport, live music and special effects.' },
-    { property: 'og:type', content: 'website' },
-    { name: 'twitter:card', content: 'summary' },
-  ] }),
+  head: ({ match }) => seoHead("/vendors", { lang: langFromSearch(match.search) }),
   component: VendorsPage,
 });
 

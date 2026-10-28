@@ -1,3 +1,4 @@
+import { seoHead, langFromSearch } from "@/lib/seo";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, Armchair, BookOpen, Camera, Check, ClipboardList, Globe, Landmark, Mail, MapPin, Menu, PenLine, Send, UserCheck } from "lucide-react";
 const TOOL_ICONS = [ClipboardList, Mail, Armchair, MapPin, Camera, Landmark];
@@ -19,16 +20,7 @@ import { EMPTY_DRAFT, loadDraft, saveDraft, track } from "@/lib/draft";
 
 export const Route = createFileRoute("/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(earlyBirdQueryOptions),
-  head: () => ({
-    meta: [
-      { title: "Kalesma — Το προσκλητήριό σας, έτοιμο σε 2 λεπτά" },
-      { name: "description", content: "Φτιάξτε δωρεάν το ψηφιακό σας προσκλητήριο και στείλτε το σε WhatsApp ή email. Δείτε ποιος έρχεται με RSVP." },
-      { property: "og:title", content: "Kalesma — Ψηφιακό προσκλητήριο σε 2 λεπτά" },
-      { property: "og:description", content: "Χωρίς πιστωτική κάρτα · Δωρεάν έναρξη. Αποστολή σε WhatsApp/email και RSVP." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: ({ match }) => seoHead("/", { lang: langFromSearch(match.search) }),
   component: Index,
 });
 

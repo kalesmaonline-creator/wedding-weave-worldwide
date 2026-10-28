@@ -1,3 +1,4 @@
+import { seoHead, langFromSearch } from "@/lib/seo";
 import { DEMO_TOKENS } from "@/lib/demo-events";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { BookHeart, Check, Mail, MapPin, Users } from "lucide-react";
@@ -8,16 +9,7 @@ import { GODPARENTS_PAGE } from "@/lib/godparents-page";
 const CARD_HASHES = ["", "tools", "guestbook", "maps"];
 
 export const Route = createFileRoute("/godparents")({
-  head: () => ({
-    meta: [
-      { title: GODPARENTS_PAGE.metaTitle.el },
-      { name: "description", content: GODPARENTS_PAGE.metaDesc.el },
-      { property: "og:title", content: GODPARENTS_PAGE.metaTitle.el },
-      { property: "og:description", content: GODPARENTS_PAGE.metaDesc.el },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: ({ match }) => seoHead("/godparents", { lang: langFromSearch(match.search) }),
   component: GodparentsPage,
 });
 

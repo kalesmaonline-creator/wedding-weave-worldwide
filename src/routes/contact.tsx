@@ -1,3 +1,4 @@
+import { seoHead, langFromSearch } from "@/lib/seo";
 import { createFileRoute } from '@tanstack/react-router';
 import { useState } from 'react';
 import { PageShell, SectionHead, SocialLinks } from '@/components/site';
@@ -22,14 +23,7 @@ const COPY = {
 } as const;
 
 export const Route = createFileRoute('/contact')({
-  head: () => ({ meta: [
-    { title: 'Contact — Kalesma' },
-    { name: 'description', content: 'Contact the Kalesma team about plans, wedding professionals or your event. We reply within one business day.' },
-    { property: 'og:title', content: 'Contact — Kalesma' },
-    { property: 'og:description', content: 'Send a message to the Kalesma team about plans, professionals or your event.' },
-    { property: 'og:type', content: 'website' },
-    { name: 'twitter:card', content: 'summary' },
-  ] }),
+  head: ({ match }) => seoHead("/contact", { lang: langFromSearch(match.search) }),
   component: ContactPage,
 });
 

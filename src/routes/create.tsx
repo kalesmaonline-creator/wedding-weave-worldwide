@@ -1,3 +1,4 @@
+import { seoHead, langFromSearch } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Logo } from "@/components/site";
@@ -8,16 +9,7 @@ import { EMPTY_DRAFT, loadDraft, saveDraft, track, type Draft } from "@/lib/draf
 import { HOME_COPY } from "./index";
 
 export const Route = createFileRoute("/create")({
-  head: () => ({
-    meta: [
-      { title: "Φτιάξτε το προσκλητήριό σας — Kalesma" },
-      { name: "description", content: "Συμπληρώστε τα στοιχεία σας και δείτε ζωντανά το ψηφιακό προσκλητήριο. Χωρίς πιστωτική κάρτα · Δωρεάν έναρξη." },
-      { property: "og:title", content: "Φτιάξτε το προσκλητήριό σας — Kalesma" },
-      { property: "og:description", content: "Ζωντανή προεπισκόπηση. Χωρίς πιστωτική κάρτα · Δωρεάν έναρξη." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: ({ match }) => seoHead("/create", { lang: langFromSearch(match.search) }),
   component: CreatePage,
 });
 

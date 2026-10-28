@@ -1,21 +1,11 @@
+import { seoHead, langFromSearch } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell, SectionHead } from "@/components/site";
 import { useI18n } from "@/lib/i18n";
 import { BLOG_PAGE, BLOG_POSTS } from "@/lib/blog-data";
 
 export const Route = createFileRoute("/blog/")({
-  head: () => ({
-    meta: [
-      { title: BLOG_PAGE.metaTitle },
-      { name: "description", content: BLOG_PAGE.metaDesc },
-      { property: "og:title", content: BLOG_PAGE.metaTitle },
-      { property: "og:description", content: BLOG_PAGE.metaDesc },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://kalesma.online/blog" },
-      { name: "twitter:card", content: "summary" },
-    ],
-    links: [{ rel: "canonical", href: "https://kalesma.online/blog" }],
-  }),
+  head: ({ match }) => seoHead("/blog", { lang: langFromSearch(match.search) }),
   component: BlogIndex,
 });
 

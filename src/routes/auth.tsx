@@ -1,3 +1,4 @@
+import { noindexHead } from "@/lib/seo";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
 import { z } from "zod";
@@ -13,16 +14,7 @@ export const Route = createFileRoute("/auth")({
     ...(typeof s["plan"] === "string" ? { plan: s["plan"] } : {}),
     ...(typeof s["next"] === "string" && oauthReturnPath(s["next"]) !== "/" ? { next: oauthReturnPath(s["next"]) } : {}),
   }),
-  head: () => ({
-    meta: [
-      { title: "Sign in — Kalesma" },
-      { name: "description", content: "Sign in or create your Kalesma account to start planning your wedding." },
-      { property: "og:title", content: "Sign in — Kalesma" },
-      { property: "og:description", content: "Create your Kalesma account and plan every detail of your wedding." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: () => noindexHead("Σύνδεση | Kalesma", "Συνδεθείτε ή δημιουργήστε λογαριασμό στο Kalesma."),
   component: AuthPage,
 });
 
