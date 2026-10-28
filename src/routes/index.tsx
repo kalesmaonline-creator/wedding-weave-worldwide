@@ -57,7 +57,7 @@ const HERO_CHIPS = [
   { to: "/psifiakes-prosklisis-gamou", label: { el: "Γάμος", en: "Wedding", it: "Matrimonio" } },
   { to: "/psifiakes-prosklisis-vaptisis", label: { el: "Βάπτιση", en: "Christening", it: "Battesimo" } },
   { to: "/psifiakes-prosklisis-paidiko-party", label: { el: "Παιδικό πάρτι", en: "Kids' party", it: "Festa bambini" } },
-  { to: "/events/celebration", label: { el: "Εκδήλωση", en: "Event", it: "Evento" } },
+  { to: "/events/celebration" as "/psifiakes-prosklisis-gamou", label: { el: "Εκδήλωση", en: "Event", it: "Evento" } },
 ] as const;
 const CHIPS_LABEL = { el: "Τύποι εκδήλωσης", en: "Event types", it: "Tipi di evento" } as const;
 

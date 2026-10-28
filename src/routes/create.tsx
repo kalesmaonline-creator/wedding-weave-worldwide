@@ -10,7 +10,7 @@ import { HOME_COPY } from "./index";
 
 export const Route = createFileRoute("/create")({
   head: ({ match }) => seoHead("/create", { lang: langFromSearch(match.search) }),
-  validateSearch: (s: Record<string, unknown>): { type?: string } => (typeof s.type === "string" ? { type: s.type } : {}),
+  validateSearch: (s: Record<string, unknown>): { type?: string } => (typeof s["type"] === "string" ? { type: s["type"] } : {}),
   component: CreatePage,
 });
 
