@@ -224,31 +224,27 @@ export const submitVendorApplication = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
-/** Couple declares an IRIS/bank payment; the amount is computed on the server and stays pending until an admin confirms it. */
+/** Couple declares an IRIS/bank payment; the price is locked atomically on the server and stays pending until an admin confirms it. */
 export const requestIrisPayment = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((v: { plan: "standard" | "premium" }) => ({ plan: v.plan === "premium" ? "premium" : "standard" }) as { plan: PlanName })
   .handler(async ({ data, context }) => {
     const db = asAdminDb(context.supabase);
-    // No duplicate pending requests for the same plan.
+    // Reuse an existing, unexpired pending request for the same plan.
     const { data: existing } = await db
       .from("event_purchases")
-      .select("amount")
+      .select("amount, reserved_until")
       .eq("user_id", context.userId)
       .eq("plan", data.plan)
       .eq("status", "pending")
       .maybeSingle();
-    if (existing) return { ok: true, amount: Number(existing.amount), already: true };
-    const { data: remaining } = await db.rpc("early_bird_remaining");
-    const prices = currentPrices(Number(remaining ?? 0));
-    const amount = data.plan === "premium" ? prices.premium : prices.standard;
-    const { error } = await db.from("event_purchases").insert({
-      user_id: context.userId,
-      plan: data.plan,
-      amount,
-      status: "pending",
-    });
+    if (existing && (!existing.reserved_until || new Date(existing.reserved_until) > new Date())) {
+      return { ok: true, amount: Number(existing.amount), already: true };
+    }
+    // Atomic spot reservation + price lock; also expires stale 72h reservations.
+    const { data: order, error } = await db.rpc("create_plan_order", { _user_id: context.userId, _plan: data.plan });
     if (error) throw new Error(error.message);
+    const amount = Number(order.amount);
     // Best-effort email to the admin team so the IRIS payment gets confirmed quickly.
     const { notifyAdmins } = await import("@/lib/email/send.server");
     const { tplIrisPaymentRequest } = await import("@/lib/email/templates");
