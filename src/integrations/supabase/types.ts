@@ -111,10 +111,13 @@ export type Database = {
           currency: string
           environment: string
           id: string
+          is_early_bird: boolean
           paddle_transaction_id: string | null
           paid_at: string | null
           plan: string
           price_id: string | null
+          price_set_at: string | null
+          reserved_until: string | null
           status: string
           user_id: string
         }
@@ -124,10 +127,13 @@ export type Database = {
           currency?: string
           environment?: string
           id?: string
+          is_early_bird?: boolean
           paddle_transaction_id?: string | null
           paid_at?: string | null
           plan: string
           price_id?: string | null
+          price_set_at?: string | null
+          reserved_until?: string | null
           status?: string
           user_id: string
         }
@@ -137,10 +143,13 @@ export type Database = {
           currency?: string
           environment?: string
           id?: string
+          is_early_bird?: boolean
           paddle_transaction_id?: string | null
           paid_at?: string | null
           plan?: string
           price_id?: string | null
+          price_set_at?: string | null
+          reserved_until?: string | null
           status?: string
           user_id?: string
         }
@@ -191,6 +200,39 @@ export type Database = {
           id?: string
           message?: string
           photo_path?: string | null
+        }
+        Relationships: []
+      }
+      pricing_config: {
+        Row: {
+          early_bird_limit: number
+          id: number
+          offer_mode: string
+          premium_early: number
+          premium_regular: number
+          standard_early: number
+          standard_regular: number
+          updated_at: string
+        }
+        Insert: {
+          early_bird_limit?: number
+          id?: number
+          offer_mode?: string
+          premium_early?: number
+          premium_regular?: number
+          standard_early?: number
+          standard_regular?: number
+          updated_at?: string
+        }
+        Update: {
+          early_bird_limit?: number
+          id?: number
+          offer_mode?: string
+          premium_early?: number
+          premium_regular?: number
+          standard_early?: number
+          standard_regular?: number
+          updated_at?: string
         }
         Relationships: []
       }
@@ -646,6 +688,31 @@ export type Database = {
       consume_vendor_application_limit: {
         Args: { _key: string }
         Returns: boolean
+      }
+      create_plan_order: {
+        Args: { _plan: string; _user_id: string }
+        Returns: {
+          amount: number
+          created_at: string
+          currency: string
+          environment: string
+          id: string
+          is_early_bird: boolean
+          paddle_transaction_id: string | null
+          paid_at: string | null
+          plan: string
+          price_id: string | null
+          price_set_at: string | null
+          reserved_until: string | null
+          status: string
+          user_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "event_purchases"
+          isOneToOne: true
+          isSetofReturn: false
+        }
       }
       early_bird_remaining: { Args: never; Returns: number }
       early_bird_taken: { Args: never; Returns: number }
