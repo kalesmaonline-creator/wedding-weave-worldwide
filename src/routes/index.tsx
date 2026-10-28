@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { LANGS } from "@/lib/i18n";
 import { earlyBirdQueryOptions } from "@/lib/early-bird.functions";
-import { currentPrices, money } from "@/lib/commission";
+import { displayPrice, money, showSpotCounter } from "@/lib/commission";
 import { launchCopy } from "@/lib/launch-copy";
 import { HomeExtras } from "@/components/HomeExtras";
 import { PlanButton } from "@/components/PlanButton";
@@ -74,7 +74,10 @@ function Index() {
   const x = EXTRA[lang];
   const launch = launchCopy[lang];
   const { data: early } = useSuspenseQuery(earlyBirdQueryOptions);
-  const prices = currentPrices(early.remaining);
+  const prices = {
+    standard: displayPrice(early.prices, "standard", early.active),
+    premium: displayPrice(early.prices, "premium", early.active),
+  };
   const navigate = useNavigate();
   const [names, setNames] = useState("");
   const typed = useRef(false);
@@ -186,12 +189,18 @@ function Index() {
           <div className="mx-auto max-w-5xl">
             <h2 className="text-center font-display text-3xl">{launch.pricingTitle}</h2>
             <p className="mt-3 text-center text-sm text-muted-foreground">{x.pricing}</p>
-            <p className="mt-3 text-center text-sm text-gold">{x.early}{early.taken >= 10 ? ` · ${Math.min(early.taken, early.limit)} / ${early.limit}` : ""}</p>
+            {early.active && <p className="mt-3 text-center text-sm text-gold">{x.early.replace("{limit}", String(early.limit))}{showSpotCounter(early.taken) ? ` · ${Math.min(early.taken, early.limit)} / ${early.limit}` : ""}</p>}
             {!early.active && <p className="mt-1 text-center text-xs text-muted-foreground">{t.pricing.earlyOver}</p>}
             <div className="mt-8 grid gap-4 sm:grid-cols-3">
               <article className="flex flex-col rounded-lg border p-5"><h3 className="font-display text-2xl">{launch.free.name}</h3><p className="my-3 font-display text-4xl">0€</p><p className="mb-5 text-sm text-muted-foreground">{launch.free.features[0]} · {launch.free.features[1]}</p><Button asChild className="btn-gold mt-auto min-h-12 whitespace-normal"><Link to="/create">{launch.free.cta}</Link></Button></article>
-              {t.pricing.plans.map((p, i) => { const plan = i === 0 ? "standard" : "premium"; const amount = prices[plan]; return <article key={plan} className="flex flex-col rounded-lg border p-5"><h3 className="font-display text-2xl">{p.name}</h3><p className="my-3 font-display text-4xl">{money(amount)}</p><p className="mb-5 text-sm text-muted-foreground">{i === 0 ? x.basic : x.premium}</p><PlanButton plan={plan} early={early.active} amount={amount} label={p.cta} className="btn-gold mt-auto flex min-h-12 items-center justify-center px-3 py-3 text-center text-sm" /></article>; })}
+              {t.pricing.plans.map((p, i) => { const plan = i === 0 ? "standard" : "premium"; const amount = prices[plan]; return <article key={plan} className="flex flex-col rounded-lg border p-5"><h3 className="font-display text-2xl">{p.name}</h3><p className="my-3 font-display text-4xl">{money(amount)}{early.active && <span className="ml-2 align-middle text-lg font-normal text-muted-foreground line-through">{money(early.prices[plan].regular)}</span>}</p><p className="mb-5 text-sm text-muted-foreground">{i === 0 ? x.basic : x.premium}</p><PlanButton plan={plan} early={early.active} amount={amount} label={p.cta} className="btn-gold mt-auto flex min-h-12 items-center justify-center px-3 py-3 text-center text-sm" /></article>; })}
             </div>
+            <p className="mt-4 text-center text-xs text-muted-foreground">
+              {(early.active ? t.pricing.note : t.pricing.regularNote)
+                .replace("{limit}", String(early.limit))
+                .replace("{standard}", String(early.prices.standard.regular))
+                .replace("{premium}", String(early.prices.premium.regular))}
+            </p>
             <p className="mt-5 text-center text-xs text-muted-foreground">{x.once} · {launch.celebrations}</p>
             <p className="mt-2 text-center text-xs text-muted-foreground">{launch.trust[0]}</p>
           </div>
