@@ -4,27 +4,15 @@ import { PageShell, SectionHead } from "@/components/site";
 import { useI18n } from "@/lib/i18n";
 import { DEMO_TOKENS } from "@/lib/demo-events";
 import { EVENT_PAGES, EVENT_SLUGS, START_LABEL, type EventSlug } from "@/lib/event-pages";
+import { seoHead, langFromSearch } from "@/lib/seo";
+
+const SAMPLE_LABEL = { el: "Δείτε το δείγμα", en: "See the sample", it: "Guarda l'esempio" } as const;
 
 export const Route = createFileRoute("/events/$type")({
   beforeLoad: ({ params }) => {
     if (!(EVENT_SLUGS as readonly string[]).includes(params.type)) throw notFound();
   },
-  head: ({ params }) => {
-    const p = EVENT_PAGES[params.type as EventSlug];
-    const name = p ? p.title.en : "Event";
-    const title = `${name} — Kalesma`;
-    const desc = p ? p.points.map((x) => x.en).join(". ") + "." : "Kalesma event planning.";
-    return {
-      meta: [
-        { title },
-        { name: "description", content: desc },
-        { property: "og:title", content: title },
-        { property: "og:description", content: desc },
-        { property: "og:type", content: "website" },
-        { name: "twitter:card", content: "summary" },
-      ],
-    };
-  },
+  head: ({ params, match }) => seoHead(`/events/${params.type}`, { lang: langFromSearch(match.search) }),
   component: EventPage,
 });
 
