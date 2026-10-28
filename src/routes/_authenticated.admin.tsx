@@ -17,8 +17,9 @@ import {
   rejectPurchase,
   reviewVendorApplication,
   setBookingStatus,
+  updatePricingConfig,
 } from "@/lib/admin.functions";
-import { currentPrices, money } from "@/lib/commission";
+import { displayPrice, money } from "@/lib/commission";
 import { useI18n } from "@/lib/i18n";
 
 const adminOverviewOptions = queryOptions({
@@ -54,6 +55,17 @@ function AdminPage() {
     note: "",
   });
   const [payment, setPayment] = useState({ plan: "standard", amount: "" });
+  const [cfg, setCfg] = useState(() => {
+    const p = data.pricing;
+    return {
+      limit: String(p?.early_bird_limit ?? data.earlyBird.limit),
+      standardEarly: String(p?.standard_early ?? ""),
+      standardRegular: String(p?.standard_regular ?? ""),
+      premiumEarly: String(p?.premium_early ?? ""),
+      premiumRegular: String(p?.premium_regular ?? ""),
+      offerMode: (p?.offer_mode ?? "auto") as "auto" | "force_early" | "force_regular",
+    };
+  });
 
   const run = async (fn: () => Promise<unknown>) => {
     setBusy(true);
@@ -68,7 +80,21 @@ function AdminPage() {
     }
   };
 
-  const prices = currentPrices(data.earlyBird.remaining);
+  const earlyActive = data.earlyBird.remaining > 0;
+  const prices = data.pricing
+    ? {
+        standard: displayPrice(
+          { standard: { early: data.pricing.standard_early, regular: data.pricing.standard_regular }, premium: { early: data.pricing.premium_early, regular: data.pricing.premium_regular } },
+          "standard",
+          earlyActive,
+        ),
+        premium: displayPrice(
+          { standard: { early: data.pricing.standard_early, regular: data.pricing.standard_regular }, premium: { early: data.pricing.premium_early, regular: data.pricing.premium_regular } },
+          "premium",
+          earlyActive,
+        ),
+      }
+    : { standard: 0, premium: 0 };
   const pending = data.applications.filter((a) => a.status === "pending");
   const decided = data.applications.filter((a) => a.status !== "pending");
   const outstanding = data.totals.commission - data.totals.collected;
@@ -122,7 +148,7 @@ function AdminPage() {
         )}
 
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
-          <Stat label={c.counterTitle} value={`${data.earlyBird.remaining} / ${data.earlyBird.limit}`} hint={c.placesLeft} />
+          <Stat label={c.counterTitle.replace("{limit}", String(data.earlyBird.limit))} value={`${data.earlyBird.remaining} / ${data.earlyBird.limit}`} hint={c.placesLeft} />
           <Stat label={c.total} value={money(data.totals.gross)} hint={c.bookingValue} />
           <Stat label={c.commission} value={money(data.totals.commission)} hint={`${c.outstanding}: ${money(outstanding)}`} />
         </div>
@@ -130,6 +156,58 @@ function AdminPage() {
           {data.earlyBird.remaining > 0 ? c.earlyActive : c.regularActive} · {c.paidSignups}: {data.earlyBird.taken} · Standard{" "}
           {money(prices.standard)}, Premium {money(prices.premium)}
         </p>
+
+        <Card title={c.pricingTitle} hint={c.pricingHint}>
+          <div className="grid gap-2 text-sm sm:grid-cols-3">
+            <p>{c.redeemed}: <strong>{data.earlyBird.taken}</strong></p>
+            <p>{c.pendingSpots}: <strong>{data.purchases.filter((p) => p.status === "pending").length}</strong></p>
+            <p>{c.availableSpots}: <strong>{data.earlyBird.remaining}</strong></p>
+          </div>
+          <form
+            className="mt-4 grid gap-3 sm:grid-cols-3"
+            onSubmit={(e) => {
+              e.preventDefault();
+              void run(() =>
+                updatePricingConfig({
+                  data: {
+                    limit: Number(cfg.limit),
+                    standardEarly: Number(cfg.standardEarly),
+                    standardRegular: Number(cfg.standardRegular),
+                    premiumEarly: Number(cfg.premiumEarly),
+                    premiumRegular: Number(cfg.premiumRegular),
+                    offerMode: cfg.offerMode,
+                  },
+                }),
+              );
+            }}
+          >
+            <label className="text-sm">{c.limitLabel}
+              <input className="mt-1 w-full rounded-[var(--radius)] border border-[var(--input)] bg-transparent px-3 py-2" type="number" min={0} value={cfg.limit} onChange={(e) => setCfg({ ...cfg, limit: e.target.value })} />
+            </label>
+            <label className="text-sm">Basic {c.priceEarly}
+              <input className="mt-1 w-full rounded-[var(--radius)] border border-[var(--input)] bg-transparent px-3 py-2" type="number" min={0} step="0.01" value={cfg.standardEarly} onChange={(e) => setCfg({ ...cfg, standardEarly: e.target.value })} />
+            </label>
+            <label className="text-sm">Basic {c.priceRegular}
+              <input className="mt-1 w-full rounded-[var(--radius)] border border-[var(--input)] bg-transparent px-3 py-2" type="number" min={0} step="0.01" value={cfg.standardRegular} onChange={(e) => setCfg({ ...cfg, standardRegular: e.target.value })} />
+            </label>
+            <label className="text-sm">Premium {c.priceEarly}
+              <input className="mt-1 w-full rounded-[var(--radius)] border border-[var(--input)] bg-transparent px-3 py-2" type="number" min={0} step="0.01" value={cfg.premiumEarly} onChange={(e) => setCfg({ ...cfg, premiumEarly: e.target.value })} />
+            </label>
+            <label className="text-sm">Premium {c.priceRegular}
+              <input className="mt-1 w-full rounded-[var(--radius)] border border-[var(--input)] bg-transparent px-3 py-2" type="number" min={0} step="0.01" value={cfg.premiumRegular} onChange={(e) => setCfg({ ...cfg, premiumRegular: e.target.value })} />
+            </label>
+            <label className="text-sm">{c.offerMode}
+              <select className="mt-1 w-full rounded-[var(--radius)] border border-[var(--input)] bg-transparent px-3 py-2" value={cfg.offerMode} onChange={(e) => setCfg({ ...cfg, offerMode: e.target.value as typeof cfg.offerMode })}>
+                <option value="auto">{c.modeAuto}</option>
+                <option value="force_early">{c.modeForceEarly}</option>
+                <option value="force_regular">{c.modeForceRegular}</option>
+              </select>
+            </label>
+            <div className="sm:col-span-3">
+              <Button type="submit" disabled={busy}>{c.savePricing}</Button>
+            </div>
+          </form>
+        </Card>
 
         <Card title={c.applicationsTitle} hint={t.vendorApply.privacy}>
           {data.applications.length === 0 && <p className="text-sm text-[var(--muted-foreground)]">{c.applicationsNone}</p>}
