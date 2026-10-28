@@ -5,7 +5,7 @@ export type AppRole = "user" | "vendor" | "admin";
 export type ApplicationStatus = "pending" | "approved" | "rejected";
 export type BookingStatus = "confirmed" | "cancelled" | "invoiced" | "paid";
 export type PlanName = "free" | "standard" | "premium";
-export type PurchaseStatus = "pending" | "paid" | "refunded";
+export type PurchaseStatus = "pending" | "paid" | "refunded" | "expired";
 
 type Table<T> = { Row: T; Insert: Partial<T>; Update: Partial<T>; Relationships: [] };
 
@@ -58,6 +58,22 @@ export type PurchaseRow = {
   status: PurchaseStatus;
   paid_at: string | null;
   created_at: string;
+  is_early_bird: boolean;
+  reserved_until: string | null;
+  price_set_at: string | null;
+};
+
+export type OfferMode = "auto" | "force_early" | "force_regular";
+
+export type PricingConfigRow = {
+  id: number;
+  early_bird_limit: number;
+  standard_early: number;
+  standard_regular: number;
+  premium_early: number;
+  premium_regular: number;
+  offer_mode: OfferMode;
+  updated_at: string;
 };
 
 type AdminTables = {
@@ -65,6 +81,7 @@ type AdminTables = {
   vendor_applications: Table<VendorApplicationRow>;
   bookings: Table<BookingRow>;
   event_purchases: Table<PurchaseRow>;
+  pricing_config: Table<PricingConfigRow>;
 };
 
 type AdminFunctions = {
@@ -72,6 +89,7 @@ type AdminFunctions = {
   is_admin: { Args: Record<string, never>; Returns: boolean };
   early_bird_taken: { Args: Record<string, never>; Returns: number };
   early_bird_remaining: { Args: Record<string, never>; Returns: number };
+  create_plan_order: { Args: { _user_id: string; _plan: string }; Returns: PurchaseRow };
 };
 
 /** The generated Database type only covers tables that exist in the live database yet. */

@@ -68,7 +68,10 @@ export const getMyPlan = createServerFn({ method: "POST" })
       .order("created_at", { ascending: false });
     if (error) throw new Error(error.message);
     const rows = data ?? [];
-    const pendingRow = rows.find((r) => r.status === "pending");
+    const now = Date.now();
+    const pendingRow = rows.find(
+      (r) => r.status === "pending" && (!r.reserved_until || new Date(r.reserved_until).getTime() > now),
+    );
     return {
       plan,
       isAdmin,

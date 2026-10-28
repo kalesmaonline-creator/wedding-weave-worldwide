@@ -2,8 +2,8 @@ import { createServerFn } from "@tanstack/react-start";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { Database } from "@/integrations/supabase/types";
-import { asAdminDb, type ApplicationStatus, type BookingStatus, type PlanName } from "@/lib/admin-db";
-import { EARLY_BIRD_LIMIT, currentPrices } from "@/lib/commission";
+import { asAdminDb, type ApplicationStatus, type BookingStatus, type OfferMode, type PlanName } from "@/lib/admin-db";
+import { EARLY_BIRD_LIMIT } from "@/lib/commission";
 
 /** Admin rights come from public.user_roles only — never from the browser. */
 async function assertAdmin(supabase: SupabaseClient<Database>, userId: string) {
@@ -27,12 +27,13 @@ export const getAdminOverview = createServerFn({ method: "POST" })
   .handler(async ({ context }) => {
     await assertAdmin(context.supabase, context.userId);
     const db = asAdminDb(context.supabase);
-    const [applications, bookings, purchases, taken, remaining] = await Promise.all([
+    const [applications, bookings, purchases, taken, remaining, pricing] = await Promise.all([
       db.from("vendor_applications").select("*").order("created_at", { ascending: false }),
       db.from("bookings").select("*").order("event_date", { ascending: false }),
       db.from("event_purchases").select("*").order("created_at", { ascending: false }),
       db.rpc("early_bird_taken"),
       db.rpc("early_bird_remaining"),
+      db.from("pricing_config").select("*").eq("id", 1).maybeSingle(),
     ]);
     for (const result of [applications, bookings, purchases, taken, remaining]) {
       if (result.error) throw new Error(result.error.message);
@@ -59,10 +60,11 @@ export const getAdminOverview = createServerFn({ method: "POST" })
         collected: sum(active.filter((b) => b.status === "paid")),
       },
       earlyBird: {
-        limit: EARLY_BIRD_LIMIT,
+        limit: pricing.data ? Number(pricing.data.early_bird_limit) : EARLY_BIRD_LIMIT,
         taken: taken.data ?? 0,
         remaining: remaining.data ?? EARLY_BIRD_LIMIT,
       },
+      pricing: pricing.data ?? null,
     };
   });
 
@@ -222,31 +224,27 @@ export const submitVendorApplication = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
-/** Couple declares an IRIS/bank payment; the amount is computed on the server and stays pending until an admin confirms it. */
+/** Couple declares an IRIS/bank payment; the price is locked atomically on the server and stays pending until an admin confirms it. */
 export const requestIrisPayment = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((v: { plan: "standard" | "premium" }) => ({ plan: v.plan === "premium" ? "premium" : "standard" }) as { plan: PlanName })
   .handler(async ({ data, context }) => {
     const db = asAdminDb(context.supabase);
-    // No duplicate pending requests for the same plan.
+    // Reuse an existing, unexpired pending request for the same plan.
     const { data: existing } = await db
       .from("event_purchases")
-      .select("amount")
+      .select("amount, reserved_until")
       .eq("user_id", context.userId)
       .eq("plan", data.plan)
       .eq("status", "pending")
       .maybeSingle();
-    if (existing) return { ok: true, amount: Number(existing.amount), already: true };
-    const { data: remaining } = await db.rpc("early_bird_remaining");
-    const prices = currentPrices(Number(remaining ?? 0));
-    const amount = data.plan === "premium" ? prices.premium : prices.standard;
-    const { error } = await db.from("event_purchases").insert({
-      user_id: context.userId,
-      plan: data.plan,
-      amount,
-      status: "pending",
-    });
+    if (existing && (!existing.reserved_until || new Date(existing.reserved_until) > new Date())) {
+      return { ok: true, amount: Number(existing.amount), already: true };
+    }
+    // Atomic spot reservation + price lock; also expires stale 72h reservations.
+    const { data: order, error } = await db.rpc("create_plan_order", { _user_id: context.userId, _plan: data.plan });
     if (error) throw new Error(error.message);
+    const amount = Number(order.amount);
     // Best-effort email to the admin team so the IRIS payment gets confirmed quickly.
     const { notifyAdmins } = await import("@/lib/email/send.server");
     const { tplIrisPaymentRequest } = await import("@/lib/email/templates");
@@ -266,7 +264,43 @@ export const requestIrisPayment = createServerFn({ method: "POST" })
         reference: `Kalesma ${data.plan} — ${email}`,
       })).catch(() => undefined);
     }
-    return { ok: true, amount };
+    return { ok: true, amount, earlyBird: Boolean(order.is_early_bird) };
+  });
+
+/** Admin edits the early-bird limit, the four prices, or closes/extends the offer manually. */
+export const updatePricingConfig = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator(
+    (v: { limit: number; standardEarly: number; standardRegular: number; premiumEarly: number; premiumRegular: number; offerMode: OfferMode }) => v,
+  )
+  .handler(async ({ data, context }) => {
+    await assertAdmin(context.supabase, context.userId);
+    const standardEarly = Number(data.standardEarly);
+    const standardRegular = Number(data.standardRegular);
+    const premiumEarly = Number(data.premiumEarly);
+    const premiumRegular = Number(data.premiumRegular);
+    const limit = Math.floor(Number(data.limit));
+    if (
+      [standardEarly, standardRegular, premiumEarly, premiumRegular].some((n) => !Number.isFinite(n) || n < 0) ||
+      !Number.isFinite(limit) || limit < 0
+    ) {
+      throw new Error("Please enter valid, non-negative prices and limit.");
+    }
+    if (!["auto", "force_early", "force_regular"].includes(data.offerMode)) throw new Error("Invalid offer mode.");
+    const { error } = await asAdminDb(context.supabase)
+      .from("pricing_config")
+      .update({
+        early_bird_limit: limit,
+        standard_early: standardEarly,
+        standard_regular: standardRegular,
+        premium_early: premiumEarly,
+        premium_regular: premiumRegular,
+        offer_mode: data.offerMode,
+        updated_at: new Date().toISOString(),
+      })
+      .eq("id", 1);
+    if (error) throw new Error(error.message);
+    return { ok: true };
   });
 
 /** Admin confirms a pending payment or rejects a wrong/duplicate one. */
