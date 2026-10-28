@@ -2,8 +2,8 @@ import { createServerFn } from "@tanstack/react-start";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { Database } from "@/integrations/supabase/types";
-import { asAdminDb, type ApplicationStatus, type BookingStatus, type PlanName } from "@/lib/admin-db";
-import { EARLY_BIRD_LIMIT, currentPrices } from "@/lib/commission";
+import { asAdminDb, type ApplicationStatus, type BookingStatus, type OfferMode, type PlanName } from "@/lib/admin-db";
+import { EARLY_BIRD_LIMIT } from "@/lib/commission";
 
 /** Admin rights come from public.user_roles only — never from the browser. */
 async function assertAdmin(supabase: SupabaseClient<Database>, userId: string) {
@@ -27,12 +27,13 @@ export const getAdminOverview = createServerFn({ method: "POST" })
   .handler(async ({ context }) => {
     await assertAdmin(context.supabase, context.userId);
     const db = asAdminDb(context.supabase);
-    const [applications, bookings, purchases, taken, remaining] = await Promise.all([
+    const [applications, bookings, purchases, taken, remaining, pricing] = await Promise.all([
       db.from("vendor_applications").select("*").order("created_at", { ascending: false }),
       db.from("bookings").select("*").order("event_date", { ascending: false }),
       db.from("event_purchases").select("*").order("created_at", { ascending: false }),
       db.rpc("early_bird_taken"),
       db.rpc("early_bird_remaining"),
+      db.from("pricing_config").select("*").eq("id", 1).maybeSingle(),
     ]);
     for (const result of [applications, bookings, purchases, taken, remaining]) {
       if (result.error) throw new Error(result.error.message);
@@ -59,10 +60,11 @@ export const getAdminOverview = createServerFn({ method: "POST" })
         collected: sum(active.filter((b) => b.status === "paid")),
       },
       earlyBird: {
-        limit: EARLY_BIRD_LIMIT,
+        limit: pricing.data ? Number(pricing.data.early_bird_limit) : EARLY_BIRD_LIMIT,
         taken: taken.data ?? 0,
         remaining: remaining.data ?? EARLY_BIRD_LIMIT,
       },
+      pricing: pricing.data ?? null,
     };
   });
 
