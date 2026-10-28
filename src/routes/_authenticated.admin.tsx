@@ -204,7 +204,7 @@ function AdminPage() {
               </select>
             </label>
             <div className="sm:col-span-3">
-              <Button type="submit" disabled={busy}>{c.savePricing}</Button>
+              <button type="submit" disabled={busy} className="rounded-[var(--radius)] border border-[var(--gold)] px-4 py-2 text-xs uppercase tracking-[0.12em] text-[var(--navy)] disabled:opacity-50">{c.savePricing}</button>
             </div>
           </form>
         </Card>
