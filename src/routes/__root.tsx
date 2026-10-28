@@ -13,6 +13,32 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { I18nProvider, useI18n } from "../lib/i18n";
+import { useRouterState } from "@tanstack/react-router";
+import { SEO, SITE, OG_IMAGE } from "../lib/seo";
+
+/** Keeps <title> and meta description in the visible language when it differs from the server default. */
+function LocalizedHeadSync() {
+  const { lang } = useI18n();
+  const path = useRouterState({ select: (s) => s.location.pathname });
+  useEffect(() => {
+    const e = SEO[path.length > 1 ? path.replace(/\/$/, "") : path];
+    if (!e) return;
+    const id = window.setTimeout(() => {
+      document.title = e[lang].t;
+      document.querySelector('meta[name="description"]')?.setAttribute("content", e[lang].d);
+    }, 0);
+    return () => window.clearTimeout(id);
+  }, [lang, path]);
+  return null;
+}
+
+const ORG_LD = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Organization", "@id": `${SITE}/#org`, name: "Kalesma", url: SITE, logo: OG_IMAGE, email: "kalesmaonline@gmail.com" },
+    { "@type": "WebSite", "@id": `${SITE}/#website`, name: "Kalesma", url: SITE, inLanguage: ["el", "en", "it"], publisher: { "@id": `${SITE}/#org` } },
+  ],
+});
 
 function NotFoundComponent() {
   const { t } = useI18n();
@@ -81,9 +107,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "google-site-verification", content: "SZ3RKfD25gyUIG3876KrM4HmiHVW8SEuI9f9lfn1YZA" },
-      { title: "Kalesma — Wedding Invitation" },
-      { name: "description", content: "The all-in-one wedding & guest management platform." },
+      { title: "Kalesma — Ψηφιακές προσκλήσεις" },
+      { name: "description", content: "Ψηφιακές προσκλήσεις με RSVP και εργαλεία οργάνωσης εκδηλώσεων." },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "Kalesma" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
@@ -96,6 +123,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
+    scripts: [{ type: "application/ld+json", children: ORG_LD }],
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -105,7 +133,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="el" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
@@ -124,6 +152,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <I18nProvider>
+        <LocalizedHeadSync />
         <Outlet />
       </I18nProvider>
     </QueryClientProvider>
