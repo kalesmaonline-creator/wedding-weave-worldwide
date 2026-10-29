@@ -8,6 +8,11 @@ import { useI18n, type Lang } from "@/lib/i18n";
 import { EMPTY_DRAFT, loadDraft, saveDraft, track, type Draft } from "@/lib/draft";
 import { HOME_COPY } from "./index";
 import { MARKETING_LABEL, signupMeta } from "@/lib/marketing-consent";
+import { MESSAGE_TEMPLATES } from "@/lib/message-templates";
+import { DEFAULT_THEME, THEMES, THEMES_BY_KIND, THEME_LABELS, isThemeId, type ThemeId } from "@/lib/invitation-themes";
+import { loadDraftTheme, saveDraftTheme } from "@/lib/draft";
+
+const TPL_BTN: Record<Lang, string> = { el: "Ιδέες & πρότυπα κειμένων", en: "Ideas & text templates", it: "Idee e modelli di testo" };
 
 export const Route = createFileRoute("/create")({
   head: ({ match }) => seoHead("/create", { lang: langFromSearch(match.search) }),
@@ -31,21 +36,29 @@ const KIND_COPY: Record<Kind, Record<Lang, { title: string; head: string; ph: st
     it: { title: "Il vostro invito di nozze", head: "Ci sposiamo", ph: "Maria & Nikos", ceremony: "Chiesa / Cerimonia", reception: "Ricevimento", rsvp: "Ci sarò" },
   },
   christening: {
-    el: { title: "Η πρόσκληση της βάπτισης", head: "Βαπτίζουμε", ph: "Η μικρή μας Ελένη", ceremony: "Ιερός Ναός", reception: "Δεξίωση", rsvp: "Θα έρθω" },
-    en: { title: "Your christening invitation", head: "Our christening", ph: "Little Eleni", ceremony: "Church", reception: "Reception", rsvp: "I'll be there" },
-    it: { title: "Il vostro invito di battesimo", head: "Battesimo", ph: "La piccola Eleni", ceremony: "Chiesa", reception: "Ricevimento", rsvp: "Ci sarò" },
+    el: { title: "Η πρόσκληση της βάπτισης", head: "Βαφτίζουμε", ph: "Η μικρή μας Ελένη", ceremony: "Εκκλησία / Τελετή", reception: "Δεξίωση", rsvp: "Θα έρθω" },
+    en: { title: "Your christening invitation", head: "Christening", ph: "Little Eleni", ceremony: "Church / Ceremony", reception: "Reception", rsvp: "I'll be there" },
+    it: { title: "Il vostro invito di battesimo", head: "Battesimo", ph: "La piccola Eleni", ceremony: "Chiesa / Cerimonia", reception: "Ricevimento", rsvp: "Ci sarò" },
   },
   "kids-party": {
-    el: { title: "Η πρόσκληση του παιδικού πάρτι", head: "Έλα στο πάρτι μου!", ph: "Ο Γιώργος γίνεται 6", ceremony: "Χώρος πάρτι", reception: "Θέμα / τι να φέρετε", rsvp: "Θα έρθω!" },
-    en: { title: "Your kids' party invitation", head: "Come to my party!", ph: "George turns 6", ceremony: "Party venue", reception: "Theme / what to bring", rsvp: "I'll come!" },
-    it: { title: "Il tuo invito per la festa", head: "Vieni alla mia festa!", ph: "Giorgio compie 6 anni", ceremony: "Luogo della festa", reception: "Tema / cosa portare", rsvp: "Ci sarò!" },
+    el: { title: "Η πρόσκληση του παιδικού πάρτι", head: "Σας προσκαλούμε στο πάρτι μας", ph: "Ο Γιώργος γίνεται 6", ceremony: "Χώρος πάρτι", reception: "Θέμα / τι να φέρετε", rsvp: "Θα έρθω!" },
+    en: { title: "Your kids' party invitation", head: "You're invited to our party", ph: "George turns 6", ceremony: "Party venue", reception: "Theme / what to bring", rsvp: "I'll come!" },
+    it: { title: "Il tuo invito per la festa", head: "Vi invitiamo alla nostra festa", ph: "Giorgio compie 6 anni", ceremony: "Luogo della festa", reception: "Tema / cosa portare", rsvp: "Ci sarò!" },
   },
   celebration: {
-    el: { title: "Η πρόσκληση της εκδήλωσής σας", head: "Σας προσκαλούμε", ph: "Τα 50 χρόνια της Άννας", ceremony: "Χώρος εκδήλωσης", reception: "Πρόγραμμα / σημειώσεις", rsvp: "Θα έρθω" },
-    en: { title: "Your event invitation", head: "You're invited", ph: "Anna's 50th birthday", ceremony: "Event venue", reception: "Programme / notes", rsvp: "I'll be there" },
-    it: { title: "Il tuo invito all'evento", head: "Sei invitato", ph: "I 50 anni di Anna", ceremony: "Luogo dell'evento", reception: "Programma / note", rsvp: "Ci sarò" },
+    el: { title: "Η πρόσκληση της εκδήλωσής σας", head: "Σας προσκαλούμε στη γιορτή μας", ph: "Τα 50 χρόνια της Άννας", ceremony: "Χώρος εκδήλωσης", reception: "Πρόγραμμα / σημειώσεις", rsvp: "Θα έρθω" },
+    en: { title: "Your event invitation", head: "You're invited to our celebration", ph: "Anna's 50th birthday", ceremony: "Event venue", reception: "Programme / notes", rsvp: "I'll be there" },
+    it: { title: "Il tuo invito all'evento", head: "Vi invitiamo alla nostra festa", ph: "I 50 anni di Anna", ceremony: "Luogo dell'evento", reception: "Programma / note", rsvp: "Ci sarò" },
   },
 };
+
+const NAMES_LABEL: Record<Kind, Record<Lang, string>> = {
+  wedding: { el: "Ονόματα", en: "Names", it: "Nomi" },
+  christening: { el: "Όνομα / Οικογένεια", en: "Name / Family", it: "Nome / Famiglia" },
+  "kids-party": { el: "Όνομα παιδιού", en: "Child's name", it: "Nome del bambino" },
+  celebration: { el: "Όνομα / Τίτλος εκδήλωσης", en: "Name / Event title", it: "Nome / Titolo dell'evento" },
+};
+const THEME_TITLE: Record<Lang, string> = { el: "Εμφάνιση", en: "Look", it: "Stile" };
 
 const FIELDS: { k: keyof Draft; type: string }[] = [
   { k: "names", type: "text" }, { k: "event_date", type: "date" }, { k: "event_time", type: "time" },
@@ -58,15 +71,23 @@ function CreatePage() {
   const { type } = Route.useSearch();
   const kind: Kind = KINDS.includes(type as Kind) ? (type as Kind) : "wedding";
   const k = KIND_COPY[kind][lang];
-  const c = { ...C[lang], title: k.title, ceremony: k.ceremony, reception: k.reception };
+  const c = { ...C[lang], title: k.title, ceremony: k.ceremony, reception: k.reception, names: NAMES_LABEL[kind][lang] };
   const h = { ...HOME_COPY[lang], ph: k.ph, head: k.head, rsvp: k.rsvp };
   const [d, setD] = useState<Draft>(EMPTY_DRAFT);
   const [ask, setAsk] = useState(false);
   const [email, setEmail] = useState("");
   const [marketing, setMarketing] = useState(false);
+  const [tplOpen, setTplOpen] = useState(false);
+  const [theme, setTheme] = useState<ThemeId>(DEFAULT_THEME[kind]);
   const [state, setState] = useState<"" | "sending" | "sent" | "err">("");
 
   useEffect(() => { setD(loadDraft() ?? EMPTY_DRAFT); track("saw_preview"); }, []);
+  useEffect(() => {
+    const saved = loadDraftTheme();
+    setTheme(isThemeId(saved) && THEMES_BY_KIND[kind].includes(saved) ? saved : DEFAULT_THEME[kind]);
+    setTplOpen(false);
+  }, [kind]);
+  const pickTheme = (id: ThemeId) => { setTheme(id); saveDraftTheme(id); };
   const set = (k: keyof Draft, v: string) => setD((p) => { const n = { ...p, [k]: v }; saveDraft(n); return n; });
 
   async function sendLink(e: React.FormEvent) {
@@ -90,6 +111,18 @@ function CreatePage() {
       <main className="mx-auto grid max-w-5xl gap-10 px-5 pb-28 pt-4 md:grid-cols-2">
         <section>
           <h1 className="font-display text-3xl">{c.title}</h1>
+          <div className="mt-6">
+            <span className="text-sm text-muted-foreground">{THEME_TITLE[lang]}</span>
+            <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4" role="group" aria-label={THEME_TITLE[lang]}>
+              {THEMES_BY_KIND[kind].map((id) => (
+                <button key={id} type="button" aria-pressed={theme === id} onClick={() => pickTheme(id)}
+                  className={`rounded-lg border-2 p-1.5 text-left text-xs transition ${theme === id ? "border-gold" : "border-transparent hover:border-border"}`}>
+                  <span className="block h-10 rounded-md" style={{ background: THEMES[id].bg, border: `1px solid ${THEMES[id].border}`, boxShadow: `inset 0 -6px 0 ${THEMES[id].accent}` }} />
+                  <span className="mt-1 block text-foreground">{THEME_LABELS[id][lang]}</span>
+                </button>
+              ))}
+            </div>
+          </div>
           <div className="mt-6 space-y-4">
             {FIELDS.map(({ k, type }) => (
               <label key={k} className="block">
@@ -97,12 +130,29 @@ function CreatePage() {
                 <input type={type} value={d[k]} maxLength={k === "message" ? 300 : 120} onChange={(e) => set(k, e.target.value)}
                   placeholder={k === "names" ? h.ph : ""}
                   className="mt-1 h-12 w-full rounded-xl border border-input bg-background px-4 text-base outline-none focus:border-gold" />
+                {k === "message" && (
+                  <span className="mt-2 block">
+                    <button type="button" aria-expanded={tplOpen} onClick={(e) => { e.preventDefault(); setTplOpen(!tplOpen); }}
+                      className="min-h-10 rounded-full border border-gold/50 px-4 text-sm text-gold hover:bg-gold/10">✎ {TPL_BTN[lang]}</button>
+                    {tplOpen && (
+                      <span className="mt-2 grid gap-2">
+                        {MESSAGE_TEMPLATES[kind].map((m) => (
+                          <button key={m.id} type="button" onClick={(e) => { e.preventDefault(); set("message", m.text[lang]); setTplOpen(false); }}
+                            className="rounded-xl border border-input bg-background p-3 text-left hover:border-gold">
+                            <span className="block text-xs font-medium uppercase tracking-wide text-gold">{m.label[lang]}</span>
+                            <span className="mt-1 block text-sm text-muted-foreground">{m.text[lang]}</span>
+                          </button>
+                        ))}
+                      </span>
+                    )}
+                  </span>
+                )}
               </label>
             ))}
           </div>
           <p className="mt-3 text-xs text-muted-foreground">{c.saved}</p>
         </section>
-        <PhonePreview d={d} placeholder={h.ph} headline={h.head} rsvp={h.rsvp} />
+        <PhonePreview d={d} placeholder={h.ph} headline={h.head} rsvp={h.rsvp} theme={theme} />
       </main>
 
       <div className="fixed inset-x-0 bottom-0 border-t bg-background p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">

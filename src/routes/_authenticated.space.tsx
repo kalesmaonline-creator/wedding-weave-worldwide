@@ -4,7 +4,8 @@ import { PageShell } from "@/components/site";
 import { supabase } from "@/integrations/supabase/client";
 import { useSession } from "@/lib/auth";
 import { useI18n, type Lang } from "@/lib/i18n";
-import { clearDraft, loadDraft, track } from "@/lib/draft";
+import { clearDraft, loadDraft, loadDraftTheme, track } from "@/lib/draft";
+import { isThemeId } from "@/lib/invitation-themes";
 
 export const Route = createFileRoute("/_authenticated/space")({
   head: () => ({ meta: [{ title: "Ο χώρος μας — Kalesma" }, { name: "robots", content: "noindex, nofollow" }] }),
@@ -65,6 +66,7 @@ function SpacePage() {
         const { error } = await supabase.from("wedding_invitations").upsert({
           user_id: userId, names: draft.names.slice(0, 120), event_date: draft.event_date || null, event_time: draft.event_time || null,
           ceremony: draft.ceremony || null, reception: draft.reception || null, message: draft.message || null, updated_at: new Date().toISOString(),
+          ...(isThemeId(loadDraftTheme()) ? { theme: loadDraftTheme() as string } : {}),
         });
         if (!error) clearDraft();
       } else if (draft && inv?.names) clearDraft();

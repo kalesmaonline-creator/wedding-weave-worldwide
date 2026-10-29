@@ -8,6 +8,7 @@ import { useSession } from "@/lib/auth";
 import { getRegistry } from "@/lib/guests.functions";
 import { useI18n, type Lang } from "@/lib/i18n";
 import { launchCopy } from "@/lib/launch-copy";
+import { THEMES, THEME_LABELS, type ThemeId } from "@/lib/invitation-themes";
 
 export const Route = createFileRoute("/_authenticated/invitation")({
   head: () => ({ meta: [{ title: "Invitation Studio — Kalesma" }, { name: "robots", content: "noindex, nofollow" }] }),
@@ -24,16 +25,6 @@ const PRINT_CSS = `
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 `;
-
-type ThemeId = "navy" | "champagne" | "olive" | "minimal" | "pastel";
-// Fixed print palettes: each invitation theme is a self-contained artwork, independent of site theming.
-const THEMES: Record<ThemeId, { bg: string; fg: string; accent: string; border: string; font: string }> = {
-  navy: { bg: "#101b2d", fg: "#f7f3ea", accent: "#c9a45c", border: "rgba(201,164,92,.5)", font: "var(--font-display, serif)" },
-  champagne: { bg: "#fbf7ef", fg: "#3d3528", accent: "#b8955a", border: "rgba(184,149,90,.55)", font: "var(--font-display, serif)" },
-  olive: { bg: "#f3f1e7", fg: "#2f3a26", accent: "#6b7a4b", border: "rgba(107,122,75,.5)", font: "var(--font-display, serif)" },
-  minimal: { bg: "#ffffff", fg: "#1c1c1c", accent: "#1c1c1c", border: "rgba(28,28,28,.25)", font: "var(--font-sans, sans-serif)" },
-  pastel: { bg: "#eef4fb", fg: "#3b4a63", accent: "#e7a9b9", border: "rgba(231,169,185,.7)", font: "var(--font-display, serif)" },
-};
 
 const COPY = {
   el: {
@@ -232,7 +223,7 @@ function InvitationPage() {
                     <span className="flex h-12 items-center justify-center rounded-md font-display text-sm" style={{ background: THEMES[id].bg, color: THEMES[id].fg, border: `1px solid ${THEMES[id].border}` }}>
                       <Heart className="mr-1 h-3 w-3" style={{ color: THEMES[id].accent, fill: THEMES[id].accent }} /> A &amp; B
                     </span>
-                    <span className="mt-1 block text-foreground">{c.themes[id]}</span>
+                    <span className="mt-1 block text-foreground">{THEME_LABELS[id][lang]}</span>
                   </button>
                 ))}
               </div>
