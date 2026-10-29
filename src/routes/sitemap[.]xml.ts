@@ -8,7 +8,7 @@ const PAGES: Entry[] = [
   "/", "/psifiakes-prosklisis-gamou", "/psifiakes-prosklisis-vaptisis", "/psifiakes-prosklisis-paidiko-party",
   "/vendors", "/digital-invitations", "/digital-christening-invitations",
   "/events/wedding", "/events/christening", "/events/kids-party", "/events/celebration",
-  "/budget", "/godparents", "/terms", "/refund", "/privacy", "/contact",
+  "/budget", "/godparents", "/partners", "/partner-terms", "/terms", "/refund", "/privacy", "/contact",
   "/vendors?cat=stationery", "/vendors?cat=bridal", "/vendors?cat=jewelry", "/blog",
 ].map((path) => ({ path, lastmod: SEO[path]?.lastmod }));
 

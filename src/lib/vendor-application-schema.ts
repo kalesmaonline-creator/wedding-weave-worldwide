@@ -12,4 +12,6 @@ export const vendorApplicationSchema = z.object({
   instagram: z.string().trim().max(200),
   priceFrom: z.number().finite().min(0).max(99999999).optional(),
   contact: z.string().max(0),
+  // Optional: also join the partner (referral) programme. Independent of the vendor listing.
+  joinPartner: z.boolean().optional(),
 });

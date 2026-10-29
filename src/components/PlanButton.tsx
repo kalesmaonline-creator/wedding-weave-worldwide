@@ -7,9 +7,9 @@ import { requestIrisPayment } from "@/lib/admin.functions";
 import { PAYEE } from "@/lib/payee";
 
 const copy = {
-  el: { title: "Πληρωμή με IRIS ή κατάθεση", amount: "Ποσό", name: "Δικαιούχος", iris: "IRIS (κινητό)", ref: "Αιτιολογία", scan: "Σκανάρετε με την εφαρμογή της τράπεζάς σας ή πληρώστε μέσω IRIS στο κινητό.", paid: "Έκανα την πληρωμή", sent: "Ευχαριστούμε! Το πακέτο θα ενεργοποιηθεί μόλις επιβεβαιωθεί η πληρωμή.", close: "Κλείσιμο", copy: "Αντιγραφή", fail: "Κάτι πήγε στραβά. Δοκιμάστε ξανά." },
-  en: { title: "Pay with IRIS or bank transfer", amount: "Amount", name: "Beneficiary", iris: "IRIS (mobile)", ref: "Reference", scan: "Scan with your banking app or pay via IRIS to the mobile number.", paid: "I have paid", sent: "Thank you! Your plan will be activated once the payment is confirmed.", close: "Close", copy: "Copy", fail: "Something went wrong. Please try again." },
-  it: { title: "Paga con IRIS o bonifico", amount: "Importo", name: "Beneficiario", iris: "IRIS (cellulare)", ref: "Causale", scan: "Scansiona con l'app della tua banca o paga tramite IRIS al numero di cellulare.", paid: "Ho pagato", sent: "Grazie! Il pacchetto sarà attivato appena confermato il pagamento.", close: "Chiudi", copy: "Copia", fail: "Qualcosa è andato storto. Riprova." },
+  el: { title: "Πληρωμή με IRIS ή κατάθεση", amount: "Ποσό", name: "Δικαιούχος", iris: "IRIS (κινητό)", ref: "Αιτιολογία", scan: "Σκανάρετε με την εφαρμογή της τράπεζάς σας ή πληρώστε μέσω IRIS στο κινητό.", paid: "Έκανα την πληρωμή", sent: "Ευχαριστούμε! Το πακέτο θα ενεργοποιηθεί μόλις επιβεβαιωθεί η πληρωμή.", close: "Κλείσιμο", copy: "Αντιγραφή", fail: "Κάτι πήγε στραβά. Δοκιμάστε ξανά.", partner: "Κωδικός συνεργάτη (προαιρετικό)", badCode: "Ο κωδικός συνεργάτη δεν είναι έγκυρος. Ελέγξτε τον ή αφήστε το πεδίο κενό." },
+  en: { title: "Pay with IRIS or bank transfer", amount: "Amount", name: "Beneficiary", iris: "IRIS (mobile)", ref: "Reference", scan: "Scan with your banking app or pay via IRIS to the mobile number.", paid: "I have paid", sent: "Thank you! Your plan will be activated once the payment is confirmed.", close: "Close", copy: "Copy", fail: "Something went wrong. Please try again.", partner: "Partner code (optional)", badCode: "This partner code is not valid. Check it or leave the field empty." },
+  it: { title: "Paga con IRIS o bonifico", amount: "Importo", name: "Beneficiario", iris: "IRIS (cellulare)", ref: "Causale", scan: "Scansiona con l'app della tua banca o paga tramite IRIS al numero di cellulare.", paid: "Ho pagato", sent: "Grazie! Il pacchetto sarà attivato appena confermato il pagamento.", close: "Chiudi", copy: "Copia", fail: "Qualcosa è andato storto. Riprova.", partner: "Codice partner (facoltativo)", badCode: "Il codice partner non è valido. Controllalo o lascia il campo vuoto." },
 } as const;
 
 /** Free plan → sign up. Paid plans → IRIS / bank transfer details, confirmed manually by the admin. */
@@ -18,7 +18,8 @@ export function PlanButton({ plan, early, label, className, amount }: { plan: "f
   const { lang } = useI18n();
   const c = copy[lang];
   const [open, setOpen] = useState(false);
-  const [state, setState] = useState<"idle" | "busy" | "sent" | "error">("idle");
+  const [state, setState] = useState<"idle" | "busy" | "sent" | "error" | "badcode">("idle");
+  const [partnerCode, setPartnerCode] = useState("");
 
   if (plan === "free" || !session) {
     return <Link to="/auth" search={{ plan }} className={className}>{label}</Link>;
@@ -47,6 +48,14 @@ export function PlanButton({ plan, early, label, className, amount }: { plan: "f
             {row("IBAN", PAYEE.iban)}
             {row(c.iris, PAYEE.iris)}
             {row(c.ref, ref)}
+            {state !== "sent" && (
+              <label className="mt-4 block text-sm">
+                <span className="text-[var(--muted-foreground)]">{c.partner}</span>
+                <input value={partnerCode} maxLength={20} autoCapitalize="characters" autoComplete="off"
+                  onChange={(e) => { setPartnerCode(e.target.value.toUpperCase()); if (state === "badcode") setState("idle"); }}
+                  className="mt-1 h-11 w-full rounded-lg border border-input bg-background px-3 text-base uppercase outline-none focus:border-gold" />
+              </label>
+            )}
             {state === "sent" ? (
               <p className="mt-4 text-center text-sm text-[var(--navy)]">{c.sent}</p>
             ) : (
@@ -56,11 +65,12 @@ export function PlanButton({ plan, early, label, className, amount }: { plan: "f
                 className="mt-5 w-full rounded-[var(--radius)] bg-[var(--navy)] px-4 py-3 text-sm uppercase tracking-[0.15em] text-[var(--primary-foreground)] disabled:opacity-60"
                 onClick={async () => {
                   setState("busy");
-                  try { await requestIrisPayment({ data: { plan } }); setState("sent"); } catch (e) { console.error(e); setState("error"); }
+                  try { await requestIrisPayment({ data: { plan, partnerCode: partnerCode.trim() } }); setState("sent"); } catch (e) { console.error(e); setState(e instanceof Error && e.message.includes("invalid_partner_code") ? "badcode" : "error"); }
                 }}
               >{c.paid}</button>
             )}
             {state === "error" && <p role="alert" className="mt-2 text-center text-xs text-destructive">{c.fail}</p>}
+            {state === "badcode" && <p role="alert" className="mt-2 text-center text-xs text-destructive">{c.badCode}</p>}
             <button type="button" onClick={() => setOpen(false)} className="mt-3 w-full text-xs uppercase tracking-[0.15em] text-[var(--muted-foreground)]">{c.close}</button>
           </div>
         </div>

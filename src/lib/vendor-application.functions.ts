@@ -24,6 +24,18 @@ export const submitPublicVendorApplication = createServerFn({ method: "POST" })
       website: data.website || null, instagram: data.instagram || null, price_from: data.priceFrom ?? null,
     });
     if (error) return { ok: false, error: "save" };
+    // Optional partner-programme opt-in: one partner record per email, no second registration needed.
+    if (data.joinPartner) {
+      try {
+        const ref = await import("@/lib/referral.server");
+        if (!(await ref.partnerExistsByEmail(data.email))) {
+          await ref.createPartner(null, {
+            contactName: data.businessName, businessName: data.businessName, serviceType: data.category,
+            website: data.website, instagram: data.instagram, email: data.email, phone: data.phone,
+          }, "vendor_form");
+        }
+      } catch (e) { console.error("[referral] partner opt-in failed", e); }
+    }
     const { notifyAdmins } = await import("@/lib/email/send.server");
     const { tplVendorApplication } = await import("@/lib/email/templates");
     const rendered = tplVendorApplication({ businessName: data.businessName, category: data.category, city: data.city, person: data.businessName, email: data.email, phone: data.phone || null, description: data.description });

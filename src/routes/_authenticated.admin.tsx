@@ -1,6 +1,8 @@
 import { AdminLeads } from "@/components/AdminLeads";
 import { AdminQuotes } from "@/components/AdminQuotes";
 import { AdminMarketing } from "@/components/AdminMarketing";
+import { AdminPartners } from "@/components/AdminPartners";
+import { AdminUnpaid } from "@/components/AdminUnpaid";
 import { AdminVendorMedia } from "@/components/AdminVendorMedia";
 import { AdminVendorSuspend } from "@/components/AdminVendorSuspend";
 import { queryOptions, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
@@ -412,6 +414,8 @@ function AdminPage() {
             </button>
           </form>
         </Card>
+        <AdminPartners />
+        <AdminUnpaid />
         <AdminMarketing />
         <AdminVendorMedia />
         <AdminVendorSuspend />

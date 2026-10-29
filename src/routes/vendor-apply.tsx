@@ -1,5 +1,5 @@
 import { seoHead, langFromSearch } from "@/lib/seo";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { PageShell } from "@/components/site";
 import { useServerFn } from "@tanstack/react-start";
@@ -19,6 +19,12 @@ const CONSENT = {
   it: "Accetto di essere contattato dal team Kalesma per la mia candidatura.",
 } as const;
 
+const PARTNER_OPT = {
+  el: "Θέλω να συμμετέχω και στο πρόγραμμα συνεργατών (20% προμήθεια σε κάθε επιβεβαιωμένη πληρωμένη παραγγελία πακέτου) και αποδέχομαι τους όρους του.",
+  en: "I also want to join the partner programme (20% commission on every confirmed paid package order) and accept its terms.",
+  it: "Voglio partecipare anche al programma partner (20% di commissione su ogni ordine di pacchetto pagato e confermato) e ne accetto i termini.",
+} as const;
+
 const TAX = {
   el: "Δηλώνω υπεύθυνα ότι διαθέτω ενεργή έναρξη επαγγελματικής δραστηριότητας στην Εφορία (ΑΦΜ) και ευθύνομαι αποκλειστικά για την έκδοση νόμιμων παραστατικών προς τους πελάτες μου.",
   en: "I declare that I have an active business registration with the tax authority (VAT/Tax ID) and I am solely responsible for issuing legal receipts and invoices to my clients.",
@@ -29,6 +35,7 @@ function VendorApplyPage() {
   const { t, lang } = useI18n();
   const [consent, setConsent] = useState(false);
   const [taxOk, setTaxOk] = useState(false);
+  const [joinPartner, setJoinPartner] = useState(false);
   const c = t.vendorApply;
   const submitApplication = useServerFn(submitPublicVendorApplication);
   const [busy, setBusy] = useState(false);
@@ -53,7 +60,7 @@ function VendorApplyPage() {
     setMessage("");
     setError("");
     try {
-      const parsed = vendorApplicationSchema.safeParse({ ...form, priceFrom: form.priceFrom === "" ? undefined : Number(form.priceFrom) });
+      const parsed = vendorApplicationSchema.safeParse({ ...form, priceFrom: form.priceFrom === "" ? undefined : Number(form.priceFrom), joinPartner });
       if (!parsed.success) { setError(c.required); return; }
       const result = await submitApplication({ data: parsed.data });
       if (!result.ok) { setError(t.auth.genericErr); return; }
@@ -72,6 +79,7 @@ function VendorApplyPage() {
         <h1 className="mt-3 font-serif text-4xl text-[var(--navy)]">{c.title}</h1>
         <p className="mt-2 text-[var(--muted-foreground)]">{c.sub}</p>
         <p className="mt-4 text-sm text-gold">{c.free}</p>
+        <p className="mt-2 text-sm text-muted-foreground">{lang === "el" ? "Θέλετε μόνο να συστήνετε το Kalesma;" : lang === "it" ? "Vuoi solo consigliare Kalesma?" : "Only want to recommend Kalesma?"} <Link to="/partners" className="text-gold underline">{lang === "el" ? "Δείτε το πρόγραμμα συνεργατών" : lang === "it" ? "Scopri il programma partner" : "See the partner programme"}</Link></p>
 
         {message && (
           <p className="mt-6 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--secondary)] px-4 py-3 text-sm text-[var(--secondary-foreground)]">
@@ -146,6 +154,7 @@ function VendorApplyPage() {
           <div hidden aria-hidden="true"><input tabIndex={-1} autoComplete="off" name="contact" value={form.contact} onChange={(e) => setForm({ ...form, contact: e.target.value })} /></div>
           <label className="flex items-start gap-3 text-sm sm:col-span-2"><input type="checkbox" required checked={taxOk} onChange={(e) => setTaxOk(e.target.checked)} className="mt-1 h-5 w-5 accent-[var(--gold)]" /><span>{TAX[lang]}</span></label>
           <label className="flex items-start gap-3 text-sm sm:col-span-2"><input type="checkbox" required checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 h-5 w-5 accent-[var(--gold)]" /><span>{CONSENT[lang]}</span></label>
+          <label className="flex items-start gap-3 text-sm sm:col-span-2"><input type="checkbox" checked={joinPartner} onChange={(e) => setJoinPartner(e.target.checked)} className="mt-1 h-5 w-5 accent-[var(--gold)]" /><span>{PARTNER_OPT[lang]} <Link to="/partner-terms" className="text-gold underline" target="_blank">{lang === "el" ? "Όροι προγράμματος" : lang === "it" ? "Termini del programma" : "Programme terms"}</Link></span></label>
           <p className="text-xs text-[var(--muted-foreground)] sm:col-span-2">{c.privacy}</p>
           <Button type="submit"
             disabled={busy || !consent || !taxOk}

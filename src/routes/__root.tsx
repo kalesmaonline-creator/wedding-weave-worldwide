@@ -15,6 +15,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { I18nProvider, useI18n } from "../lib/i18n";
 import { useRouterState } from "@tanstack/react-router";
 import { SEO, SITE, OG_IMAGE } from "../lib/seo";
+import { ReferralCapture } from "../components/ReferralCapture";
 
 /** Keeps <title> and meta description in the visible language when it differs from the server default. */
 function LocalizedHeadSync() {
@@ -154,6 +155,7 @@ function RootComponent() {
       <I18nProvider>
         <LocalizedHeadSync />
         <Outlet />
+        <ReferralCapture />
       </I18nProvider>
     </QueryClientProvider>
   );

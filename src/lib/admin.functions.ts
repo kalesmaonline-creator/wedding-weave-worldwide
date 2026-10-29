@@ -227,24 +227,40 @@ export const submitVendorApplication = createServerFn({ method: "POST" })
 /** Couple declares an IRIS/bank payment; the price is locked atomically on the server and stays pending until an admin confirms it. */
 export const requestIrisPayment = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((v: { plan: "standard" | "premium" }) => ({ plan: v.plan === "premium" ? "premium" : "standard" }) as { plan: PlanName })
+  .inputValidator((v: { plan: "standard" | "premium"; partnerCode?: string | undefined }) => ({
+    plan: v.plan === "premium" ? "premium" : "standard",
+    partnerCode: typeof v.partnerCode === "string" ? v.partnerCode.trim().slice(0, 20) : "",
+  }) as { plan: PlanName; partnerCode: string })
   .handler(async ({ data, context }) => {
     const db = asAdminDb(context.supabase);
+    // A typed partner code is validated BEFORE anything is created, so a typo never silently loses the credit.
+    if (data.partnerCode) {
+      const { findApprovedPartner } = await import("@/lib/referral.server");
+      if (!(await findApprovedPartner(data.partnerCode))) throw new Error("invalid_partner_code");
+    }
     // Reuse an existing, unexpired pending request for the same plan.
     const { data: existing } = await db
       .from("event_purchases")
-      .select("amount, reserved_until")
+      .select("id, amount, reserved_until")
       .eq("user_id", context.userId)
       .eq("plan", data.plan)
       .eq("status", "pending")
       .maybeSingle();
     if (existing && (!existing.reserved_until || new Date(existing.reserved_until) > new Date())) {
+      // Same pending order: still let the couple add or change the partner code on it.
+      const { attachPurchaseReferral } = await import("@/lib/referral.server");
+      await attachPurchaseReferral(context.userId, existing.id, data.partnerCode).catch(() => undefined);
       return { ok: true, amount: Number(existing.amount), already: true };
     }
     // Atomic spot reservation + price lock; also expires stale 72h reservations.
     const { data: order, error } = await db.rpc("create_plan_order", { _user_id: context.userId, _plan: data.plan });
     if (error) throw new Error(error.message);
     const amount = Number(order.amount);
+    // Credit the partner for this order (typed code wins, otherwise the stored link). Never blocks the payment request.
+    try {
+      const { attachPurchaseReferral } = await import("@/lib/referral.server");
+      await attachPurchaseReferral(context.userId, order.id, data.partnerCode);
+    } catch (e) { console.error("[referral] attach failed", e); }
     // Best-effort email to the admin team so the IRIS payment gets confirmed quickly.
     const { notifyAdmins } = await import("@/lib/email/send.server");
     const { tplIrisPaymentRequest } = await import("@/lib/email/templates");
@@ -314,6 +330,8 @@ export const rejectPurchase = createServerFn({ method: "POST" })
       .update({ status: "refunded", paid_at: null })
       .eq("id", data.id);
     if (error) throw new Error(error.message);
+    const { cancelCommissionForPurchase } = await import("@/lib/referral.server");
+    await cancelCommissionForPurchase(data.id, "Επιστροφή ή απόρριψη παραγγελίας");
     return { ok: true };
   });
 
@@ -327,6 +345,8 @@ export const confirmPurchase = createServerFn({ method: "POST" })
       .update({ status: "paid", paid_at: new Date().toISOString() })
       .eq("id", data.id);
     if (error) throw new Error(error.message);
+    const { createCommissionForPurchase } = await import("@/lib/referral.server");
+    await createCommissionForPurchase(data.id);
     // Best-effort: tell the couple their plan is active.
     const { data: row } = await asAdminDb(context.supabase)
       .from("event_purchases").select("user_id,plan,amount").eq("id", data.id).maybeSingle();
