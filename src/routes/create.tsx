@@ -7,6 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useI18n, type Lang } from "@/lib/i18n";
 import { EMPTY_DRAFT, loadDraft, saveDraft, track, type Draft } from "@/lib/draft";
 import { HOME_COPY } from "./index";
+import { MARKETING_LABEL, signupMeta } from "@/lib/marketing-consent";
 
 export const Route = createFileRoute("/create")({
   head: ({ match }) => seoHead("/create", { lang: langFromSearch(match.search) }),
@@ -62,6 +63,7 @@ function CreatePage() {
   const [d, setD] = useState<Draft>(EMPTY_DRAFT);
   const [ask, setAsk] = useState(false);
   const [email, setEmail] = useState("");
+  const [marketing, setMarketing] = useState(false);
   const [state, setState] = useState<"" | "sending" | "sent" | "err">("");
 
   useEffect(() => { setD(loadDraft() ?? EMPTY_DRAFT); track("saw_preview"); }, []);
@@ -74,7 +76,7 @@ function CreatePage() {
     track("gave_email");
     const { error } = await supabase.auth.signInWithOtp({
       email: email.trim(),
-      options: { shouldCreateUser: true, emailRedirectTo: `${window.location.origin}/space` },
+      options: { shouldCreateUser: true, emailRedirectTo: `${window.location.origin}/space`, data: signupMeta(marketing, "create", kind) },
     });
     setState(error ? "err" : "sent");
   }
@@ -114,6 +116,10 @@ function CreatePage() {
               <input type="email" required autoComplete="email" inputMode="email" value={email} onChange={(e) => setEmail(e.target.value)}
                 placeholder={c.email} aria-label={c.email}
                 className="h-12 w-full rounded-xl border border-input bg-background px-4 text-base outline-none focus:border-gold" />
+              <label className="flex items-start gap-2 text-left text-xs text-muted-foreground">
+                <input type="checkbox" checked={marketing} onChange={(e) => setMarketing(e.target.checked)} className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--gold)]" />
+                <span>{MARKETING_LABEL[lang]}</span>
+              </label>
               <button type="submit" disabled={state === "sending"} className="btn-gold min-h-12 w-full">{c.sendLink}</button>
               <p className="text-center text-xs text-muted-foreground">{state === "err" ? c.err : c.emailHint}</p>
             </form>

@@ -8,6 +8,7 @@ import { useIsAdmin, useSession } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
 import { oauthReturnPath } from "@/lib/oauth-return-path";
 import { TrustLine } from "@/components/TrustLine";
+import { MARKETING_HINT, MARKETING_LABEL, signupMeta } from "@/lib/marketing-consent";
 
 export const Route = createFileRoute("/auth")({
   validateSearch: (s: Record<string, unknown>): { plan?: string; next?: string } => ({
@@ -196,6 +197,7 @@ function AuthForm() {
   const [sentTo, setSentTo] = useState<string | null>(null);
   const [resetSent, setResetSent] = useState(false);
   const [showPw, setShowPw] = useState(false);
+  const [marketing, setMarketing] = useState(false);
   // Switching tabs clears the password so a browser-generated "strong password"
   // from the signup tab is never submitted as a sign-in password.
   const switchMode = (m: "in" | "up") => {
@@ -234,7 +236,7 @@ function AuthForm() {
         const { data, error } = await supabase.auth.signUp({
           email,
           password: form.password,
-          options: { emailRedirectTo: new URL(`/auth${window.location.search}`, window.location.origin).href, data: { full_name: form.name.trim() } },
+          options: { emailRedirectTo: new URL(`/auth${window.location.search}`, window.location.origin).href, data: { full_name: form.name.trim(), ...signupMeta(marketing, "auth") } },
         });
         if (error) throw error;
         if (data.user && data.user.identities?.length === 0) setErrors({ form: t.auth.exists });
@@ -304,6 +306,12 @@ function AuthForm() {
           {field("email", t.auth.email, "email")}
           {field("password", t.auth.password, "password")}
           {mode === "in" && <p className="text-xs text-muted-foreground">{PW_TOGGLE[lang].hint}</p>}
+          {mode === "up" && (
+            <label className="flex items-start gap-3 text-sm text-foreground">
+              <input type="checkbox" checked={marketing} onChange={(e) => setMarketing(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--gold)]" />
+              <span>{MARKETING_LABEL[lang]}<span className="mt-0.5 block text-xs text-muted-foreground">{MARKETING_HINT[lang]}</span></span>
+            </label>
+          )}
           {errors["form"] && <p className="text-center text-sm text-destructive">{errors["form"]}</p>}
           <button type="submit" disabled={busy} className="btn-gold w-full py-3">
             {busy ? t.auth.loading : mode === "up" ? t.auth.submitUpCta : t.auth.submitIn}

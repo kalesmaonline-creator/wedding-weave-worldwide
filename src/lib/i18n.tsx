@@ -129,7 +129,9 @@ const en = {
       "Retention: account and event data are kept while your account is active and deleted within 30 days of account or event deletion; guest data can be deleted at any time by the couple. Transaction records are kept as long as tax law requires (up to 10 years). Data no longer needed is deleted or anonymised.",
       "Security: we use encryption in transit, access controls restricting event data to authorised users, and private storage for photos.",
       "Your GDPR rights: access, rectification, erasure, restriction, portability, objection and withdrawal of consent. Contact kalesmaonline@gmail.com; we reply within one month. You may also complain to the Hellenic Data Protection Authority (dpa.gr).",
-      "Cookies: we use only essential storage to keep you signed in and remember your language. No analytics or marketing cookies are used.",
+      "Marketing communication: we send offers and news only if you have ticked the optional box “I want to receive offers and updates from Kalesma” (legal basis: consent). We record your choice with its date, time and the form where it was given. You can withdraw consent at any time, without signing in, through the unsubscribe link or by writing to kalesmaonline@gmail.com. Service messages about your account and orders are sent regardless.",
+      "Partner programme: if you apply as a partner we process your name, business details, email, phone and, if you provide it, IBAN, to run the programme and pay commissions. A partner only sees anonymised order data (order number, package, commission amount, date), never the personal data of couples.",
+      "Cookies and device storage: we use only essential storage to keep you signed in and remember your language. If you arrive through a partner link and you accept, we also remember that partner's code on your device for up to 60 days, only to credit the recommendation. If you decline, nothing is stored. No analytics or marketing cookies are used.",
 ],
   },
   admin: {
@@ -354,7 +356,9 @@ const el: Dict = {
       "Διατήρηση: τα δεδομένα λογαριασμού και εκδήλωσης τηρούνται όσο ο λογαριασμός είναι ενεργός και διαγράφονται εντός 30 ημερών από τη διαγραφή του· τα δεδομένα καλεσμένων διαγράφονται οποτεδήποτε από το ζευγάρι. Τα στοιχεία συναλλαγών τηρούνται όσο απαιτεί η φορολογική νομοθεσία (έως 10 έτη). Ό,τι δεν χρειάζεται πλέον διαγράφεται ή ανωνυμοποιείται.",
       "Ασφάλεια: χρησιμοποιούμε κρυπτογράφηση κατά τη μεταφορά, ελέγχους πρόσβασης ώστε τα δεδομένα εκδήλωσης να βλέπουν μόνο εξουσιοδοτημένοι χρήστες, και ιδιωτική αποθήκευση φωτογραφιών.",
       "Δικαιώματα GDPR: πρόσβαση, διόρθωση, διαγραφή, περιορισμός, φορητότητα, εναντίωση και ανάκληση συγκατάθεσης. Επικοινωνήστε στο kalesmaonline@gmail.com· απαντάμε εντός ενός μήνα. Μπορείτε επίσης να υποβάλετε καταγγελία στην Αρχή Προστασίας Δεδομένων (dpa.gr).",
-      "Cookies: χρησιμοποιούμε μόνο την απαραίτητη αποθήκευση για τη σύνδεση και τη γλώσσα σας. Δεν χρησιμοποιούνται cookies ανάλυσης ή μάρκετινγκ.",
+      "Εμπορική επικοινωνία: στέλνουμε προσφορές και ενημερώσεις μόνο εάν έχετε επιλέξει το προαιρετικό κουτάκι «Θέλω να λαμβάνω προσφορές και ενημερώσεις από το Kalesma» (νομική βάση: συγκατάθεση). Καταγράφουμε την επιλογή σας με ημερομηνία, ώρα και τη φόρμα όπου δόθηκε. Μπορείτε να την ανακαλέσετε οποτεδήποτε, χωρίς σύνδεση, από τον σύνδεσμο διαγραφής ή γράφοντας στο kalesmaonline@gmail.com. Τα μηνύματα εξυπηρέτησης για τον λογαριασμό και τις παραγγελίες σας αποστέλλονται ανεξάρτητα.",
+      "Πρόγραμμα συνεργατών: αν κάνετε αίτηση ως συνεργάτης, επεξεργαζόμαστε το όνομα, τα στοιχεία της δραστηριότητάς σας, το email, το τηλέφωνο και, αν το δώσετε, το IBAN, για τη λειτουργία του προγράμματος και την πληρωμή των προμηθειών. Ο συνεργάτης βλέπει μόνο ανωνυμοποιημένα στοιχεία παραγγελιών (αριθμός παραγγελίας, πακέτο, ποσό προμήθειας, ημερομηνία) και ποτέ προσωπικά στοιχεία ζευγαριών.",
+      "Cookies και αποθήκευση στη συσκευή: χρησιμοποιούμε μόνο την απαραίτητη αποθήκευση για τη σύνδεση και τη γλώσσα σας. Αν φτάσετε από σύνδεσμο συνεργάτη και το αποδεχθείτε, θυμόμαστε στη συσκευή σας τον κωδικό του συνεργάτη έως 60 ημέρες, μόνο για την απόδοση της σύστασης. Αν το αρνηθείτε, δεν αποθηκεύεται τίποτα. Δεν χρησιμοποιούνται cookies ανάλυσης ή μάρκετινγκ.",
 ],
   },
   admin: {
@@ -578,7 +582,9 @@ const it: Dict = {
       "Conservazione: i dati di account ed evento sono conservati finché l'account è attivo e cancellati entro 30 giorni dalla sua eliminazione; i dati degli invitati possono essere cancellati in qualsiasi momento dalla coppia. I dati delle transazioni sono conservati per quanto richiesto dalla legge fiscale (fino a 10 anni). I dati non più necessari vengono cancellati o anonimizzati.",
       "Sicurezza: usiamo crittografia in transito, controlli di accesso che limitano i dati dell'evento agli utenti autorizzati e archiviazione privata delle foto.",
       "Diritti GDPR: accesso, rettifica, cancellazione, limitazione, portabilità, opposizione e revoca del consenso. Scrivi a kalesmaonline@gmail.com; rispondiamo entro un mese. Puoi anche presentare reclamo all'autorità di controllo competente.",
-      "Cookie: usiamo solo la memorizzazione essenziale per l'accesso e la lingua. Non usiamo cookie analitici o di marketing.",
+      "Comunicazioni commerciali: inviamo offerte e novità solo se hai selezionato la casella facoltativa «Desidero ricevere offerte e aggiornamenti da Kalesma» (base giuridica: consenso). Registriamo la tua scelta con data, ora e modulo in cui è stata data. Puoi revocarla in qualsiasi momento, senza accedere, dal link di disiscrizione o scrivendo a kalesmaonline@gmail.com. I messaggi di servizio su account e ordini vengono inviati comunque.",
+      "Programma partner: se ti candidi come partner trattiamo nome, dati dell'attività, email, telefono e, se lo fornisci, IBAN, per gestire il programma e pagare le commissioni. Il partner vede solo dati anonimi sugli ordini (numero, pacchetto, importo della commissione, data), mai i dati personali delle coppie.",
+      "Cookie e memorizzazione sul dispositivo: usiamo solo la memorizzazione essenziale per l'accesso e la lingua. Se arrivi da un link di un partner e lo accetti, ricordiamo sul tuo dispositivo il codice del partner fino a 60 giorni, solo per attribuire la segnalazione. Se rifiuti, non viene memorizzato nulla. Non usiamo cookie analitici o di marketing.",
 ],
   },
   admin: {
