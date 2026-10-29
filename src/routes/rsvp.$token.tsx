@@ -163,7 +163,7 @@ function RsvpPage() {
         <aside className="border-b border-gold/20 bg-gold/5 px-6 py-3">
           <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-3 text-center">
             <p className="text-sm text-foreground">{FIELD_HELP[lang].banner}</p>
-            <Button asChild className="btn-gold h-auto whitespace-normal px-5 py-2"><Link to="/auth">{FIELD_HELP[lang].demoCta}</Link></Button>
+            <Button asChild className="btn-gold h-auto whitespace-normal px-5 py-2"><Link to="/create" search={{ type: kind }}>{FIELD_HELP[lang].demoCta}</Link></Button>
           </div>
         </aside>
       )}
@@ -200,7 +200,7 @@ function RsvpPage() {
             <div className="mb-5 rounded-lg border border-gold/40 bg-gold/5 p-4 text-center text-sm">
               <p className="text-foreground">{t.rsvp.previewNotice}</p>
               <p className="mt-2 text-muted-foreground">{FIELD_HELP[lang].demoQr}</p>
-              <Link to="/auth" className="btn-gold mt-3 inline-block px-5 py-2 text-sm">{FIELD_HELP[lang].demoCta}</Link>
+              <Link to="/create" search={{ type: kind }} className="btn-gold mt-3 inline-block px-5 py-2 text-sm">{FIELD_HELP[lang].demoCta}</Link>
             </div>
           )}
           {sent ? (

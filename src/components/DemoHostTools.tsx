@@ -29,7 +29,7 @@ export function DemoHostTools({ kind }: { kind: DemoKind }) {
         </div>
       </div>
       <div className="mt-8 text-center">
-        <Link to="/auth" className="btn-gold inline-block px-6 py-3 text-sm">{DEMO_TOOLS_COPY.start[lang]}</Link>
+        <Link to="/create" search={{ type: kind }} className="btn-gold inline-block px-6 py-3 text-sm">{DEMO_TOOLS_COPY.start[lang]}</Link>
       </div>
     </section>
   );

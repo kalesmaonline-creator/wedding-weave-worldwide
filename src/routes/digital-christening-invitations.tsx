@@ -47,7 +47,7 @@ function DigitalChristeningInvitationsPage() {
           </ol>
         </div>
         <div className="mt-12 flex justify-center gap-3">
-          <Link to="/auth" className="btn-gold px-6 py-3 text-sm">{CHR_INV_PAGE.cta[lang]}</Link>
+          <Link to="/create" search={{ type: "christening" }} className="btn-gold px-6 py-3 text-sm">{CHR_INV_PAGE.cta[lang]}</Link>
           <Link to="/" hash="pricing" className="rounded-md border px-6 py-3 text-sm text-foreground hover:bg-muted">{t.nav.pricing}</Link>
         </div>
       </section>
