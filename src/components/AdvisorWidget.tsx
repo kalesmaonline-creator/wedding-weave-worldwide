@@ -9,7 +9,7 @@ const ERR: Record<string, string> = {
   no_credits: "Ο σύμβουλος δεν είναι διαθέσιμος προσωρινά. Αφήστε τα στοιχεία σας και θα σας καλέσουμε.",
 };
 
-const WELCOME = "Γεια σας! 👋 Είμαι ο Σύμβουλος Kalesma.\n\nΞεκινήστε δωρεάν → kalesma.online/create\n\nΠώς μπορώ να σας βοηθήσω; Ρωτήστε με για πακέτα, επαγγελματίες ή οτιδήποτε άλλο για την εκδήλωσή σας.";
+const WELCOME = "Γεια σας! 👋 Είμαι ο Σύμβουλος Kalesma.\n\nΤι γιορτάζετε και πότε; Έχετε ήδη βρει φωτογράφο, χώρο ή DJ, ή θέλετε να σας προτείνω;\n\nΤο προσκλητήριο ξεκινά δωρεάν → kalesma.online/create";
 
 /** Turns kalesma.online/... URLs inside assistant text into clickable <a> elements. */
 function MsgContent({ text }: { text: string }) {
