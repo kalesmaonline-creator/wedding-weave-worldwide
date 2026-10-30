@@ -19,7 +19,7 @@ export const submitPublicVendorApplication = createServerFn({ method: "POST" })
     if (limitError || !allowed) return { ok: false, error: "limit" };
     const { error } = await supabaseAdmin.from("vendor_applications").insert({
       user_id: null, source: "public", status: "pending",
-      business_name: data.businessName, category: data.category, city: data.city,
+      business_name: data.businessName, category: data.categories[0], categories: data.categories, city: data.city,
       description: data.description, email: data.email, phone: data.phone || null,
       website: data.website || null, instagram: data.instagram || null, price_from: data.priceFrom ?? null,
     });
@@ -30,7 +30,7 @@ export const submitPublicVendorApplication = createServerFn({ method: "POST" })
         const ref = await import("@/lib/referral.server");
         if (!(await ref.partnerExistsByEmail(data.email))) {
           await ref.createPartner(null, {
-            contactName: data.businessName, businessName: data.businessName, serviceType: data.category,
+            contactName: data.businessName, businessName: data.businessName, serviceType: data.categories[0],
             website: data.website, instagram: data.instagram, email: data.email, phone: data.phone,
           }, "vendor_form");
         }
@@ -38,7 +38,7 @@ export const submitPublicVendorApplication = createServerFn({ method: "POST" })
     }
     const { notifyAdmins } = await import("@/lib/email/send.server");
     const { tplVendorApplication } = await import("@/lib/email/templates");
-    const rendered = tplVendorApplication({ businessName: data.businessName, category: data.category, city: data.city, person: data.businessName, email: data.email, phone: data.phone || null, description: data.description });
+    const rendered = tplVendorApplication({ businessName: data.businessName, category: data.categories.join(", "), city: data.city, person: data.businessName, email: data.email, phone: data.phone || null, description: data.description });
     await notifyAdmins(`Νέα δημόσια αίτηση επαγγελματία — ${data.businessName}`, rendered.text, rendered);
     return { ok: true, error: null };
   });

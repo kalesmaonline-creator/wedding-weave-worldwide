@@ -24,7 +24,7 @@ type Card = {
 };
 
 type ProfileRow = {
-  id: string; business_name: string; category: string | null; city: string | null;
+  id: string; business_name: string; category: string | null; categories: string[] | null; city: string | null;
   description: string | null; price_from: number | null; packages: string | null; portfolio_url: string | null; website?: string | null; social_url?: string | null;
   logo_path: string | null; photo_paths: string[] | null; media_approved: boolean;
 };
@@ -34,14 +34,18 @@ const CATEGORY_IDS: Record<string, number> = { photography: 0, music: 1, venue: 
 const catIndex = (v: string) => CATEGORY_IDS[v] ?? (['en', 'el', 'it'] as const).map((l) => dictionaries[l].vendors.cats.indexOf(v)).find((i) => i >= 0);
 
 function toCard(p: ProfileRow, fallbackName: string, fallbackCat: string, fallbackDesc: string): Card {
-  const catId = p.category ? catIndex(p.category) : undefined;
+  // Prefer the multi-category array; fall back to single category for legacy rows.
+  const rawCats: string[] = (p.categories && p.categories.length > 0)
+    ? p.categories
+    : p.category ? [p.category] : [];
+  const cats = rawCats.map(c => catIndex(c)).filter((n): n is number => n !== undefined);
   // Uploaded media shows only after admin approval (also enforced by the media endpoint).
   const mediaUrl = (path: string) => `/api/public/vendor-media?id=${p.id}&path=${encodeURIComponent(path)}`;
   const media = p.media_approved ? (p.photo_paths ?? []).map(mediaUrl) : [];
   const logoUrl = p.media_approved && p.logo_path ? mediaUrl(p.logo_path) : null;
   return {
     id: `v:${p.id}`, name: p.business_name || fallbackName,
-    cats: [catId ?? 0], location: p.city || '', description: p.description || fallbackDesc,
+    cats: cats.length ? cats : [0], location: p.city || '', description: p.description || fallbackDesc,
     image: media[0] ?? null, images: media, logo: logoUrl,
     rating: null, real: true, priceFrom: p.price_from, packages: p.packages,
     portfolioUrl: p.portfolio_url, website: safeUrl(p.website), social: safeUrl(p.social_url), sample: null,
@@ -78,7 +82,7 @@ export function VendorDirectory({ initialCategory }: { initialCategory?: number 
     queryFn: async () => {
       const { data, error } = await supabase
         .from('vendor_profiles')
-        .select('id,business_name,category,city,description,price_from,packages,portfolio_url,website,social_url,logo_path,photo_paths,media_approved')
+        .select('id,business_name,category,categories,city,description,price_from,packages,portfolio_url,website,social_url,logo_path,photo_paths,media_approved')
         .eq('approved', true)
         .order('created_at', { ascending: false })
         .limit(50);

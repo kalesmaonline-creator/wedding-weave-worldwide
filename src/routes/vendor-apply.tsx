@@ -41,9 +41,13 @@ function VendorApplyPage() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const [selectedCats, setSelectedCats] = useState<string[]>([]);
+  const toggleCat = (cat: string) =>
+    setSelectedCats(prev =>
+      prev.includes(cat) ? prev.filter(c => c !== cat) : prev.length < 5 ? [...prev, cat] : prev
+    );
   const [form, setForm] = useState({
     businessName: "",
-    category: t.vendors.cats[0] ?? "",
     city: "",
     description: "",
     phone: "",
@@ -60,7 +64,7 @@ function VendorApplyPage() {
     setMessage("");
     setError("");
     try {
-      const parsed = vendorApplicationSchema.safeParse({ ...form, priceFrom: form.priceFrom === "" ? undefined : Number(form.priceFrom), joinPartner });
+      const parsed = vendorApplicationSchema.safeParse({ ...form, categories: selectedCats, priceFrom: form.priceFrom === "" ? undefined : Number(form.priceFrom), joinPartner });
       if (!parsed.success) { setError(c.required); return; }
       const result = await submitApplication({ data: parsed.data });
       if (!result.ok) { setError(t.auth.genericErr); return; }
@@ -101,17 +105,28 @@ function VendorApplyPage() {
             <span className="mb-1 block text-xs uppercase tracking-[0.15em] text-[var(--muted-foreground)]">{c.city}</span>
             <input required maxLength={80} value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} className={inputClass} />
           </label>
-          <label className="block">
-            <span className="mb-1 block text-xs uppercase tracking-[0.15em] text-[var(--muted-foreground)]">{t.admin.category}</span>
-            <select value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} className={inputClass}>
+          <div className="block sm:col-span-2">
+            <span className="mb-2 block text-xs uppercase tracking-[0.15em] text-[var(--muted-foreground)]">
+              {lang === "el" ? "Κατηγορία/ίες υπηρεσίας" : lang === "it" ? "Categoria/e servizio" : "Service category/ies"}
+              <span className="ml-1 text-[var(--muted-foreground)] normal-case tracking-normal">
+                ({lang === "el" ? "έως 5, τουλάχιστον 1" : lang === "it" ? "fino a 5, almeno 1" : "up to 5, at least 1"})
+              </span>
+            </span>
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
               {t.vendors.cats.map((cat) => (
-                <option key={cat} value={cat}>
-
+                <label key={cat} className={`flex cursor-pointer items-center gap-2 rounded-[var(--radius)] border px-3 py-2 text-sm transition-colors ${selectedCats.includes(cat) ? "border-[var(--gold)] bg-[var(--gold)]/10 font-medium text-[var(--gold)]" : "border-[var(--input)] text-[var(--foreground)]"}`}>
+                  <input
+                    type="checkbox"
+                    className="accent-[var(--gold)]"
+                    checked={selectedCats.includes(cat)}
+                    onChange={() => toggleCat(cat)}
+                  />
                   {cat}
-                </option>
+                </label>
               ))}
-            </select>
-          </label>
+            </div>
+            {selectedCats.length === 0 && <p className="mt-1 text-xs text-destructive">{lang === "el" ? "Επιλέξτε τουλάχιστον μία κατηγορία" : lang === "it" ? "Seleziona almeno una categoria" : "Select at least one category"}</p>}
+          </div>
           <label className="block">
             <span className="mb-1 block text-xs uppercase tracking-[0.15em] text-[var(--muted-foreground)]">{c.priceFrom}</span>
             <input
