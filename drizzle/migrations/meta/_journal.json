@@ -134,6 +134,13 @@
       "when": 1793210094966,
       "tag": "0018_dynamic_early_bird_pricing",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1793336348393,
+      "tag": "0019_narrow_public_pricing_read",
+      "breakpoints": true
     }
   ]
 }

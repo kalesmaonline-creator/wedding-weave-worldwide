@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { assertAdmin } from "@/lib/admin.functions";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 // ─── submit (public) ─────────────────────────────────────────────────────────
 
@@ -62,8 +63,8 @@ export type ApprovedReview = {
 
 // ─── admin ────────────────────────────────────────────────────────────────────
 
-export const listPendingReviews = createServerFn({ method: "GET" }).handler(async ({ context }) => {
-  await assertAdmin(context as any);
+export const listPendingReviews = createServerFn({ method: "GET" }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
+  await assertAdmin(context.supabase, context.userId);
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const { data } = await (supabaseAdmin as any).from("site_reviews")
     .select("id,author_name,event_type,rating,body,status,admin_note,created_at")
@@ -91,13 +92,14 @@ const reviewActionSchema = z.object({
 });
 
 export const moderateReview = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
   .validator(reviewActionSchema)
   .handler(async ({ data, context }) => {
-    await assertAdmin(context as any);
+    await assertAdmin(context.supabase, context.userId);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const update: Record<string, unknown> = { status: data.status };
-    if (data.note) update.admin_note = data.note;
-    if (data.status === "approved") update.approved_at = new Date().toISOString();
+    if (data.note) update["admin_note"] = data.note;
+    if (data.status === "approved") update["approved_at"] = new Date().toISOString();
     const { error } = await (supabaseAdmin as any).from("site_reviews").update(update).eq("id", data.id);
     if (error) throw new Error(error.message);
     return { ok: true };

@@ -1,0 +1,1 @@
+ALTER POLICY "Anyone reads pricing" ON public.pricing_config TO anon, authenticated USING (id = 1);

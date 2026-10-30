@@ -19,14 +19,19 @@ import { Route as DigitalChristeningInvitationsRouteImport } from './routes/digi
 import { Route as DigitalInvitationsRouteImport } from './routes/digital-invitations'
 import { Route as GodparentsRouteImport } from './routes/godparents'
 import { Route as McpRouteImport } from './routes/mcp'
+import { Route as PartnerRouteImport } from './routes/partner'
+import { Route as PartnerTermsRouteImport } from './routes/partner-terms'
+import { Route as PartnersRouteImport } from './routes/partners'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PsifiakesProsklisisGamouRouteImport } from './routes/psifiakes-prosklisis-gamou'
 import { Route as PsifiakesProsklisisPaidikoPartyRouteImport } from './routes/psifiakes-prosklisis-paidiko-party'
 import { Route as PsifiakesProsklisisVaptisisRouteImport } from './routes/psifiakes-prosklisis-vaptisis'
 import { Route as RefundRouteImport } from './routes/refund'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as ReviewsRouteImport } from './routes/reviews'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as UnsubscribeRouteImport } from './routes/unsubscribe'
 import { Route as VendorApplyRouteImport } from './routes/vendor-apply'
 import { Route as VendorsRouteImport } from './routes/vendors'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
@@ -104,6 +109,21 @@ const McpRoute = McpRouteImport.update({
   path: '/mcp',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PartnerRoute = PartnerRouteImport.update({
+  id: '/partner',
+  path: '/partner',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PartnerTermsRoute = PartnerTermsRouteImport.update({
+  id: '/partner-terms',
+  path: '/partner-terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PartnersRoute = PartnersRouteImport.update({
+  id: '/partners',
+  path: '/partners',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
@@ -137,6 +157,11 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
   path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ReviewsRoute = ReviewsRouteImport.update({
+  id: '/reviews',
+  path: '/reviews',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
@@ -145,6 +170,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UnsubscribeRoute = UnsubscribeRouteImport.update({
+  id: '/unsubscribe',
+  path: '/unsubscribe',
   getParentRoute: () => rootRouteImport,
 } as any)
 const VendorApplyRoute = VendorApplyRouteImport.update({
@@ -290,14 +320,19 @@ export interface FileRoutesByFullPath {
   '/digital-invitations': typeof DigitalInvitationsRoute
   '/godparents': typeof GodparentsRoute
   '/mcp': typeof McpRoute
+  '/partner': typeof PartnerRoute
+  '/partner-terms': typeof PartnerTermsRoute
+  '/partners': typeof PartnersRoute
   '/privacy': typeof PrivacyRoute
   '/psifiakes-prosklisis-gamou': typeof PsifiakesProsklisisGamouRoute
   '/psifiakes-prosklisis-paidiko-party': typeof PsifiakesProsklisisPaidikoPartyRoute
   '/psifiakes-prosklisis-vaptisis': typeof PsifiakesProsklisisVaptisisRoute
   '/refund': typeof RefundRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/reviews': typeof ReviewsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/unsubscribe': typeof UnsubscribeRoute
   '/vendor-apply': typeof VendorApplyRoute
   '/vendors': typeof VendorsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
@@ -335,14 +370,19 @@ export interface FileRoutesByTo {
   '/digital-invitations': typeof DigitalInvitationsRoute
   '/godparents': typeof GodparentsRoute
   '/mcp': typeof McpRoute
+  '/partner': typeof PartnerRoute
+  '/partner-terms': typeof PartnerTermsRoute
+  '/partners': typeof PartnersRoute
   '/privacy': typeof PrivacyRoute
   '/psifiakes-prosklisis-gamou': typeof PsifiakesProsklisisGamouRoute
   '/psifiakes-prosklisis-paidiko-party': typeof PsifiakesProsklisisPaidikoPartyRoute
   '/psifiakes-prosklisis-vaptisis': typeof PsifiakesProsklisisVaptisisRoute
   '/refund': typeof RefundRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/reviews': typeof ReviewsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/unsubscribe': typeof UnsubscribeRoute
   '/vendor-apply': typeof VendorApplyRoute
   '/vendors': typeof VendorsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
@@ -382,14 +422,19 @@ export interface FileRoutesById {
   '/digital-invitations': typeof DigitalInvitationsRoute
   '/godparents': typeof GodparentsRoute
   '/mcp': typeof McpRoute
+  '/partner': typeof PartnerRoute
+  '/partner-terms': typeof PartnerTermsRoute
+  '/partners': typeof PartnersRoute
   '/privacy': typeof PrivacyRoute
   '/psifiakes-prosklisis-gamou': typeof PsifiakesProsklisisGamouRoute
   '/psifiakes-prosklisis-paidiko-party': typeof PsifiakesProsklisisPaidikoPartyRoute
   '/psifiakes-prosklisis-vaptisis': typeof PsifiakesProsklisisVaptisisRoute
   '/refund': typeof RefundRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/reviews': typeof ReviewsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/unsubscribe': typeof UnsubscribeRoute
   '/vendor-apply': typeof VendorApplyRoute
   '/vendors': typeof VendorsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
@@ -429,14 +474,19 @@ export interface FileRouteTypes {
     | '/digital-invitations'
     | '/godparents'
     | '/mcp'
+    | '/partner'
+    | '/partner-terms'
+    | '/partners'
     | '/privacy'
     | '/psifiakes-prosklisis-gamou'
     | '/psifiakes-prosklisis-paidiko-party'
     | '/psifiakes-prosklisis-vaptisis'
     | '/refund'
     | '/reset-password'
+    | '/reviews'
     | '/sitemap.xml'
     | '/terms'
+    | '/unsubscribe'
     | '/vendor-apply'
     | '/vendors'
     | '/.well-known/oauth-protected-resource'
@@ -474,14 +524,19 @@ export interface FileRouteTypes {
     | '/digital-invitations'
     | '/godparents'
     | '/mcp'
+    | '/partner'
+    | '/partner-terms'
+    | '/partners'
     | '/privacy'
     | '/psifiakes-prosklisis-gamou'
     | '/psifiakes-prosklisis-paidiko-party'
     | '/psifiakes-prosklisis-vaptisis'
     | '/refund'
     | '/reset-password'
+    | '/reviews'
     | '/sitemap.xml'
     | '/terms'
+    | '/unsubscribe'
     | '/vendor-apply'
     | '/vendors'
     | '/.well-known/oauth-protected-resource'
@@ -520,14 +575,19 @@ export interface FileRouteTypes {
     | '/digital-invitations'
     | '/godparents'
     | '/mcp'
+    | '/partner'
+    | '/partner-terms'
+    | '/partners'
     | '/privacy'
     | '/psifiakes-prosklisis-gamou'
     | '/psifiakes-prosklisis-paidiko-party'
     | '/psifiakes-prosklisis-vaptisis'
     | '/refund'
     | '/reset-password'
+    | '/reviews'
     | '/sitemap.xml'
     | '/terms'
+    | '/unsubscribe'
     | '/vendor-apply'
     | '/vendors'
     | '/.well-known/oauth-protected-resource'
@@ -567,14 +627,19 @@ export interface RootRouteChildren {
   DigitalInvitationsRoute: typeof DigitalInvitationsRoute
   GodparentsRoute: typeof GodparentsRoute
   McpRoute: typeof McpRoute
+  PartnerRoute: typeof PartnerRoute
+  PartnerTermsRoute: typeof PartnerTermsRoute
+  PartnersRoute: typeof PartnersRoute
   PrivacyRoute: typeof PrivacyRoute
   PsifiakesProsklisisGamouRoute: typeof PsifiakesProsklisisGamouRoute
   PsifiakesProsklisisPaidikoPartyRoute: typeof PsifiakesProsklisisPaidikoPartyRoute
   PsifiakesProsklisisVaptisisRoute: typeof PsifiakesProsklisisVaptisisRoute
   RefundRoute: typeof RefundRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  ReviewsRoute: typeof ReviewsRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
+  UnsubscribeRoute: typeof UnsubscribeRoute
   VendorApplyRoute: typeof VendorApplyRoute
   VendorsRoute: typeof VendorsRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
@@ -666,6 +731,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof McpRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/partner': {
+      id: '/partner'
+      path: '/partner'
+      fullPath: '/partner'
+      preLoaderRoute: typeof PartnerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/partner-terms': {
+      id: '/partner-terms'
+      path: '/partner-terms'
+      fullPath: '/partner-terms'
+      preLoaderRoute: typeof PartnerTermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/partners': {
+      id: '/partners'
+      path: '/partners'
+      fullPath: '/partners'
+      preLoaderRoute: typeof PartnersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacy': {
       id: '/privacy'
       path: '/privacy'
@@ -708,6 +794,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reviews': {
+      id: '/reviews'
+      path: '/reviews'
+      fullPath: '/reviews'
+      preLoaderRoute: typeof ReviewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sitemap.xml': {
       id: '/sitemap.xml'
       path: '/sitemap.xml'
@@ -720,6 +813,13 @@ declare module '@tanstack/react-router' {
       path: '/terms'
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/unsubscribe': {
+      id: '/unsubscribe'
+      path: '/unsubscribe'
+      fullPath: '/unsubscribe'
+      preLoaderRoute: typeof UnsubscribeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/vendor-apply': {
@@ -945,14 +1045,19 @@ const rootRouteChildren: RootRouteChildren = {
   DigitalInvitationsRoute: DigitalInvitationsRoute,
   GodparentsRoute: GodparentsRoute,
   McpRoute: McpRoute,
+  PartnerRoute: PartnerRoute,
+  PartnerTermsRoute: PartnerTermsRoute,
+  PartnersRoute: PartnersRoute,
   PrivacyRoute: PrivacyRoute,
   PsifiakesProsklisisGamouRoute: PsifiakesProsklisisGamouRoute,
   PsifiakesProsklisisPaidikoPartyRoute: PsifiakesProsklisisPaidikoPartyRoute,
   PsifiakesProsklisisVaptisisRoute: PsifiakesProsklisisVaptisisRoute,
   RefundRoute: RefundRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  ReviewsRoute: ReviewsRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
+  UnsubscribeRoute: UnsubscribeRoute,
   VendorApplyRoute: VendorApplyRoute,
   VendorsRoute: VendorsRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
