@@ -9,10 +9,30 @@ const ERR: Record<string, string> = {
   no_credits: "Ο σύμβουλος δεν είναι διαθέσιμος προσωρινά. Αφήστε τα στοιχεία σας και θα σας καλέσουμε.",
 };
 
+const WELCOME = "Γεια σας! 👋 Είμαι ο Σύμβουλος Kalesma.\n\nΞεκινήστε δωρεάν → kalesma.online/create\n\nΠώς μπορώ να σας βοηθήσω; Ρωτήστε με για πακέτα, επαγγελματίες ή οτιδήποτε άλλο για την εκδήλωσή σας.";
+
+/** Turns kalesma.online/... URLs inside assistant text into clickable <a> elements. */
+function MsgContent({ text }: { text: string }) {
+  const URL_RE = /(https?:\/\/kalesma\.online\S*|kalesma\.online\/\S*)/g;
+  const parts = text.split(URL_RE);
+  return (
+    <span className="whitespace-pre-wrap">
+      {parts.map((p, i) =>
+        /^(https?:\/\/kalesma\.online|kalesma\.online\/)/.test(p) ? (
+          <a key={i} href={p.startsWith("http") ? p : `https://${p}`} target="_blank" rel="noopener noreferrer"
+            className="underline decoration-primary/60 underline-offset-2 hover:decoration-primary">
+            {p.replace(/^https?:\/\//, "")}
+          </a>
+        ) : p,
+      )}
+    </span>
+  );
+}
+
 export function AdvisorWidget() {
   const [open, setOpen] = useState(false);
   const [tab, setTab] = useState<"chat" | "lead">("chat");
-  const [msgs, setMsgs] = useState<Msg[]>([{ role: "assistant", content: "Γεια σας! Είμαι ο Σύμβουλος Kalesma. Πώς μπορώ να βοηθήσω στην οργάνωση της εκδήλωσής σας;" }]);
+  const [msgs, setMsgs] = useState<Msg[]>([{ role: "assistant", content: WELCOME }]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [lead, setLead] = useState({ name: "", contact: "", event_type: "Γάμος", event_date: "", city: "", consent: false });
@@ -63,7 +83,9 @@ export function AdvisorWidget() {
             <>
               <div className="flex-1 space-y-3 overflow-y-auto p-3 text-sm">
                 {msgs.map((m, i) => (
-                  <div key={i} className={m.role === "user" ? "ml-8 rounded-lg bg-primary px-3 py-2 text-primary-foreground" : "mr-6 whitespace-pre-wrap text-foreground"}>{m.content}</div>
+                  <div key={i} className={m.role === "user" ? "ml-8 rounded-lg bg-primary px-3 py-2 text-primary-foreground" : "mr-6 text-foreground"}>
+                    {m.role === "assistant" ? <MsgContent text={m.content} /> : m.content}
+                  </div>
                 ))}
                 {busy && <div className="text-muted-foreground">Γράφει…</div>}
               </div>

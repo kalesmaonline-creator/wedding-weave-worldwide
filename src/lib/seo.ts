@@ -117,6 +117,12 @@ export const SEO: Record<string, SeoEntry> = {
     it: { t: "Organizza un evento o una festa | Kalesma", d: "Invito digitale e RSVP per fidanzamenti, anniversari, compleanni o eventi aziendali." },
     lastmod: "2026-10-28",
   },
+  "/reviews": {
+    el: { t: "Κριτικές χρηστών | Kalesma", d: "Διαβάστε τι λένε τα ζευγάρια και οι οικογένειες για την πλατφόρμα Kalesma και αφήστε τη δική σας κριτική." },
+    en: { t: "User reviews | Kalesma", d: "Read what couples and families say about Kalesma and leave your own review." },
+    it: { t: "Recensioni degli utenti | Kalesma", d: "Leggi cosa dicono le coppie e le famiglie di Kalesma e lascia la tua recensione." },
+    lastmod: "2026-10-29",
+  },
 };
 
 export const LANG_CODES: Lang[] = ["el", "en", "it"];

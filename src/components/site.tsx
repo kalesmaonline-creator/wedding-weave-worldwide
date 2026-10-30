@@ -8,6 +8,7 @@ import { EVENT_PAGES, EVENT_SLUGS, EVENTS_LABEL } from "@/lib/event-pages";
 import { BLOG_LABEL } from "@/lib/blog-data";
 
 const PARTNERS_LABEL = { el: "Πρόγραμμα συνεργατών", en: "Partner programme", it: "Programma partner" } as const;
+const REVIEW_LABEL = { el: "Αφήστε την κριτική σας", en: "Leave a review", it: "Lascia una recensione" } as const;
 
 export function Logo({ light = false, tagline = true }: { light?: boolean; tagline?: boolean }) {
   const { t } = useI18n();
@@ -199,6 +200,7 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
             <Link to="/" hash="pricing" onClick={close} className={row}>{t.nav.pricing}</Link>
             <Link to="/vendors" onClick={close} className={row}>{t.nav.professionals}</Link>
             <Link to="/blog" onClick={close} className={row}>{BLOG_LABEL[lang]}</Link>
+            <Link to="/reviews" onClick={close} className={row}>{REVIEW_LABEL[lang]}</Link>
 
             {session && (
               <>
@@ -302,6 +304,7 @@ export function Footer() {
             <li><Link to="/vendors" className={link}>{t.footer.professionals}</Link></li>
             <li><Link to="/blog" className={link}>{BLOG_LABEL[lang]}</Link></li>
             <li><Link to="/partners" className={link}>{PARTNERS_LABEL[lang]}</Link></li>
+            <li><Link to="/reviews" className={link}>{REVIEW_LABEL[lang]}</Link></li>
             {LANDING_LINKS.map((l) => <li key={l.to}><Link to={l.to} className={link}>{l.label}</Link></li>)}
             <li><Link to="/auth" className={link}>{t.nav.getStarted}</Link></li>
             {isAdmin && <li><Link to="/admin" className="font-medium text-gold hover:underline">{t.nav.admin}</Link></li>}

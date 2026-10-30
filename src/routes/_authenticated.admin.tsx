@@ -2,8 +2,10 @@ import { AdminLeads } from "@/components/AdminLeads";
 import { AdminQuotes } from "@/components/AdminQuotes";
 import { AdminMarketing } from "@/components/AdminMarketing";
 import { AdminPartners } from "@/components/AdminPartners";
+import { AdminReviews } from "@/components/AdminReviews";
 import { AdminUnpaid } from "@/components/AdminUnpaid";
 import { AdminVendorMedia } from "@/components/AdminVendorMedia";
+import { AdminVendorReminder } from "@/components/AdminVendorReminder";
 import { AdminVendorSuspend } from "@/components/AdminVendorSuspend";
 import { queryOptions, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
@@ -415,9 +417,11 @@ function AdminPage() {
           </form>
         </Card>
         <AdminPartners />
+        <AdminReviews />
         <AdminUnpaid />
         <AdminMarketing />
         <AdminVendorMedia />
+        <AdminVendorReminder />
         <AdminVendorSuspend />
         <AdminQuotes />
         <AdminLeads />
