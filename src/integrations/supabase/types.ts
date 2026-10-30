@@ -203,6 +203,192 @@ export type Database = {
         }
         Relationships: []
       }
+      marketing_consents: {
+        Row: {
+          consent: boolean
+          consent_at: string | null
+          created_at: string
+          event_type: string | null
+          source: string | null
+          unsubscribe_token: string
+          updated_at: string
+          user_id: string
+          withdrawn_at: string | null
+        }
+        Insert: {
+          consent?: boolean
+          consent_at?: string | null
+          created_at?: string
+          event_type?: string | null
+          source?: string | null
+          unsubscribe_token?: string
+          updated_at?: string
+          user_id: string
+          withdrawn_at?: string | null
+        }
+        Update: {
+          consent?: boolean
+          consent_at?: string | null
+          created_at?: string
+          event_type?: string | null
+          source?: string | null
+          unsubscribe_token?: string
+          updated_at?: string
+          user_id?: string
+          withdrawn_at?: string | null
+        }
+        Relationships: []
+      }
+      partner_commissions: {
+        Row: {
+          amount: number
+          approved_at: string | null
+          base_amount: number
+          buyer_user_id: string | null
+          cancel_reason: string | null
+          cancelled_at: string | null
+          created_at: string
+          hold_until: string
+          id: string
+          needs_review: boolean
+          order_no: number
+          paid_out_at: string | null
+          partner_id: string
+          payout_reference: string | null
+          plan: string
+          purchase_id: string | null
+          rate: number
+          review_reason: string | null
+          source: string
+          status: string
+        }
+        Insert: {
+          amount: number
+          approved_at?: string | null
+          base_amount: number
+          buyer_user_id?: string | null
+          cancel_reason?: string | null
+          cancelled_at?: string | null
+          created_at?: string
+          hold_until: string
+          id?: string
+          needs_review?: boolean
+          order_no?: never
+          paid_out_at?: string | null
+          partner_id: string
+          payout_reference?: string | null
+          plan: string
+          purchase_id?: string | null
+          rate: number
+          review_reason?: string | null
+          source: string
+          status?: string
+        }
+        Update: {
+          amount?: number
+          approved_at?: string | null
+          base_amount?: number
+          buyer_user_id?: string | null
+          cancel_reason?: string | null
+          cancelled_at?: string | null
+          created_at?: string
+          hold_until?: string
+          id?: string
+          needs_review?: boolean
+          order_no?: never
+          paid_out_at?: string | null
+          partner_id?: string
+          payout_reference?: string | null
+          plan?: string
+          purchase_id?: string | null
+          rate?: number
+          review_reason?: string | null
+          source?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partner_commissions_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "partners"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "partner_commissions_purchase_id_fkey"
+            columns: ["purchase_id"]
+            isOneToOne: true
+            referencedRelation: "event_purchases"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      partners: {
+        Row: {
+          business_name: string
+          code: string
+          commission_rate: number | null
+          contact_name: string
+          created_at: string
+          email: string
+          id: string
+          instagram: string | null
+          payout_iban: string | null
+          phone: string
+          review_note: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          service_type: string
+          source: string
+          status: string
+          terms_accepted_at: string
+          user_id: string | null
+          website: string | null
+        }
+        Insert: {
+          business_name: string
+          code: string
+          commission_rate?: number | null
+          contact_name: string
+          created_at?: string
+          email: string
+          id?: string
+          instagram?: string | null
+          payout_iban?: string | null
+          phone: string
+          review_note?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          service_type: string
+          source?: string
+          status?: string
+          terms_accepted_at: string
+          user_id?: string | null
+          website?: string | null
+        }
+        Update: {
+          business_name?: string
+          code?: string
+          commission_rate?: number | null
+          contact_name?: string
+          created_at?: string
+          email?: string
+          id?: string
+          instagram?: string | null
+          payout_iban?: string | null
+          phone?: string
+          review_note?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          service_type?: string
+          source?: string
+          status?: string
+          terms_accepted_at?: string
+          user_id?: string | null
+          website?: string | null
+        }
+        Relationships: []
+      }
       pricing_config: {
         Row: {
           early_bird_limit: number
@@ -263,6 +449,42 @@ export type Database = {
         }
         Relationships: []
       }
+      purchase_referrals: {
+        Row: {
+          created_at: string
+          partner_id: string
+          purchase_id: string
+          source: string
+        }
+        Insert: {
+          created_at?: string
+          partner_id: string
+          purchase_id: string
+          source: string
+        }
+        Update: {
+          created_at?: string
+          partner_id?: string
+          purchase_id?: string
+          source?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "purchase_referrals_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "partners"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_referrals_purchase_id_fkey"
+            columns: ["purchase_id"]
+            isOneToOne: true
+            referencedRelation: "event_purchases"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       quote_requests: {
         Row: {
           created_at: string
@@ -308,6 +530,133 @@ export type Database = {
           user_id?: string
           vendor_id?: string
           vendor_name?: string
+        }
+        Relationships: []
+      }
+      referral_attributions: {
+        Row: {
+          claimed_at: string
+          partner_id: string
+          seen_at: string
+          user_id: string
+        }
+        Insert: {
+          claimed_at?: string
+          partner_id: string
+          seen_at: string
+          user_id: string
+        }
+        Update: {
+          claimed_at?: string
+          partner_id?: string
+          seen_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "referral_attributions_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "partners"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      referral_clicks: {
+        Row: {
+          created_at: string
+          id: number
+          partner_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: never
+          partner_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: never
+          partner_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "referral_clicks_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "partners"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      referral_settings: {
+        Row: {
+          attribution_window_days: number
+          commission_base: string
+          commission_rate: number
+          hold_days: number
+          id: number
+          min_payout: number
+          updated_at: string
+          vat_rate: number
+        }
+        Insert: {
+          attribution_window_days?: number
+          commission_base?: string
+          commission_rate?: number
+          hold_days?: number
+          id?: number
+          min_payout?: number
+          updated_at?: string
+          vat_rate?: number
+        }
+        Update: {
+          attribution_window_days?: number
+          commission_base?: string
+          commission_rate?: number
+          hold_days?: number
+          id?: number
+          min_payout?: number
+          updated_at?: string
+          vat_rate?: number
+        }
+        Relationships: []
+      }
+      site_reviews: {
+        Row: {
+          admin_note: string | null
+          approved_at: string | null
+          author_name: string
+          body: string
+          created_at: string
+          event_type: string
+          id: string
+          ip_hash: string | null
+          rating: number
+          status: string
+        }
+        Insert: {
+          admin_note?: string | null
+          approved_at?: string | null
+          author_name: string
+          body: string
+          created_at?: string
+          event_type?: string
+          id?: string
+          ip_hash?: string | null
+          rating: number
+          status?: string
+        }
+        Update: {
+          admin_note?: string | null
+          approved_at?: string | null
+          author_name?: string
+          body?: string
+          created_at?: string
+          event_type?: string
+          id?: string
+          ip_hash?: string | null
+          rating?: number
+          status?: string
         }
         Relationships: []
       }
@@ -685,9 +1034,31 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_unpaid_users: {
+        Args: never
+        Returns: {
+          email: string
+          event_type: string
+          full_name: string
+          has_consent: boolean
+          last_activity_at: string
+          signed_up_at: string
+          unsubscribe_token: string
+          user_id: string
+        }[]
+      }
+      approve_due_partner_commissions: { Args: never; Returns: number }
+      cancel_partner_commission: {
+        Args: { _purchase_id: string; _reason: string }
+        Returns: undefined
+      }
       consume_vendor_application_limit: {
         Args: { _key: string }
         Returns: boolean
+      }
+      create_partner_commission: {
+        Args: { _purchase_id: string }
+        Returns: string
       }
       create_plan_order: {
         Args: { _plan: string; _user_id: string }
@@ -734,6 +1105,16 @@ export type Database = {
         Returns: boolean
       }
       is_admin: { Args: never; Returns: boolean }
+      submit_site_review: {
+        Args: {
+          _author_name: string
+          _body: string
+          _event_type: string
+          _ip_hash?: string
+          _rating: number
+        }
+        Returns: string
+      }
     }
     Enums: {
       app_role: "user" | "vendor" | "admin"
