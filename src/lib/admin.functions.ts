@@ -6,7 +6,7 @@ import { asAdminDb, type ApplicationStatus, type BookingStatus, type OfferMode, 
 import { EARLY_BIRD_LIMIT } from "@/lib/commission";
 
 /** Admin rights come from public.user_roles only — never from the browser. */
-async function assertAdmin(supabase: SupabaseClient<Database>, userId: string) {
+export async function assertAdmin(supabase: SupabaseClient<Database>, userId: string) {
   const { data, error } = await asAdminDb(supabase).rpc("has_role", { _user_id: userId, _role: "admin" });
   if (error) throw new Error("Could not verify access. Please try again.");
   if (!data) throw new Error("Admin access is required for this area.");
