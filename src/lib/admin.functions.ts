@@ -87,9 +87,10 @@ export const reviewVendorApplication = createServerFn({ method: "POST" })
     if (data.status === "approved") {
       const { data: app } = await asAdminDb(context.supabase)
         .from("vendor_applications")
-        .select("user_id, business_name, category, city, description, phone, email, website, price_from")
+        .select("id, user_id, business_name, category, city, description, phone, email, website, price_from")
         .eq("id", data.id)
         .maybeSingle();
+      const { categoriesFor, sendVendorWelcome } = await import("@/lib/vendor-onboarding.server");
       if (app?.user_id) {
         const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
         const { error: profErr } = await (supabaseAdmin as any).from("vendor_profiles").upsert(
@@ -97,6 +98,7 @@ export const reviewVendorApplication = createServerFn({ method: "POST" })
             user_id: app.user_id,
             business_name: app.business_name,
             category: app.category,
+            categories: categoriesFor(app.id, app.category),
             city: app.city,
             description: app.description,
             phone: app.phone,
@@ -110,6 +112,7 @@ export const reviewVendorApplication = createServerFn({ method: "POST" })
         );
         if (profErr) throw new Error(profErr.message);
       }
+      if (app) await sendVendorWelcome(app.email, app.business_name);
     }
     return { ok: true };
   });
