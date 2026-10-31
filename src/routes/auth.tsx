@@ -6,6 +6,7 @@ import { PageShell } from "@/components/site";
 import { useI18n } from "@/lib/i18n";
 import { useIsAdmin, useSession } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
+import { lovable } from "@/integrations/lovable/index";
 import { oauthReturnPath } from "@/lib/oauth-return-path";
 import { TrustLine } from "@/components/TrustLine";
 import { MARKETING_HINT, MARKETING_LABEL, signupMeta } from "@/lib/marketing-consent";
@@ -34,8 +35,14 @@ function AuthPage() {
   // Signup-confirmation links land here with #access_token=...&type=signup.
   const [confirmed, setConfirmed] = useState(() => typeof window !== "undefined" && /type=signup/.test(window.location.hash));
   useEffect(() => {
-    // Return to the agent-connection approval page after signing in.
-    if (ready && session && next) window.location.assign(oauthReturnPath(next));
+    // Return to the intended page after signing in (also after Google, which drops the query string).
+    if (!ready || !session) return;
+    let target = next;
+    if (!target) {
+      try { target = sessionStorage.getItem("kalesma_next") ?? undefined; } catch { /* ignore */ }
+    }
+    try { sessionStorage.removeItem("kalesma_next"); } catch { /* ignore */ }
+    if (target && oauthReturnPath(target) !== "/") window.location.assign(oauthReturnPath(target));
   }, [ready, session, next]);
   // New sign-ups go straight to the first step: the Invitation Studio.
   const [justSignedIn, setJustSignedIn] = useState(false);
@@ -301,7 +308,9 @@ function AuthForm() {
           <Link to="/" className="btn-gold mt-6 inline-block px-6 py-3">{t.auth.back}</Link>
         </div>
       ) : (
-        <form key={mode} onSubmit={submit} className="mt-8 space-y-4" noValidate>
+        <>
+        <GoogleButton />
+        <form key={mode} onSubmit={submit} className="mt-4 space-y-4" noValidate>
           {mode === "up" && field("name", t.auth.name)}
           {field("email", t.auth.email, "email")}
           {field("password", t.auth.password, "password")}
@@ -322,7 +331,42 @@ function AuthForm() {
           <button type="button" onClick={sendReset} className="w-full text-sm text-gold hover:underline">{resetCopy[lang].forgot}</button>
           {resetSent && <p role="status" className="text-center text-sm text-foreground">{resetCopy[lang].sent}</p>}
         </form>
+        </>
       )}
     </>
+  );
+}
+
+const GOOGLE_COPY = {
+  el: { cta: "Συνέχεια με Google", or: "ή με email", err: "Η σύνδεση με Google δεν ολοκληρώθηκε. Δοκιμάστε ξανά." },
+  en: { cta: "Continue with Google", or: "or with email", err: "Google sign-in didn't complete. Please try again." },
+  it: { cta: "Continua con Google", or: "oppure con email", err: "Accesso con Google non completato. Riprova." },
+} as const;
+
+function GoogleButton() {
+  const { lang } = useI18n();
+  const c = GOOGLE_COPY[lang];
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState(false);
+  const go = async () => {
+    setBusy(true);
+    setErr(false);
+    const next = new URLSearchParams(window.location.search).get("next");
+    try { if (next) sessionStorage.setItem("kalesma_next", next); } catch { /* ignore */ }
+    const result = await lovable.auth.signInWithOAuth("google", { redirect_uri: `${window.location.origin}/auth` });
+    if (result.error) { setErr(true); setBusy(false); return; }
+    if (result.redirected) return;
+    setBusy(false);
+  };
+  return (
+    <div className="mt-8">
+      <button type="button" onClick={go} disabled={busy}
+        className="flex w-full items-center justify-center gap-3 rounded-md border bg-background py-3 text-sm font-medium text-foreground hover:bg-muted">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+        {c.cta}
+      </button>
+      {err && <p className="mt-2 text-center text-sm text-destructive">{c.err}</p>}
+      <p className="mt-4 text-center text-xs text-muted-foreground">{c.or}</p>
+    </div>
   );
 }
