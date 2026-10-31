@@ -19,7 +19,7 @@ export const submitPublicVendorApplication = createServerFn({ method: "POST" })
     if (limitError || !allowed) return { ok: false, error: "limit" };
     const { error } = await supabaseAdmin.from("vendor_applications").insert({
       user_id: null, source: "public", status: "pending",
-      business_name: data.businessName, category: data.categories[0], categories: data.categories, city: data.city,
+      business_name: data.businessName, category: data.categories[0], city: data.city,
       description: data.description, email: data.email, phone: data.phone || null,
       website: data.website || null, instagram: data.instagram || null, price_from: data.priceFrom ?? null,
     });

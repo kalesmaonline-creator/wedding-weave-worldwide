@@ -8,11 +8,12 @@ import { useI18n, type Lang } from "@/lib/i18n";
 import { EMPTY_DRAFT, loadDraft, saveDraft, track, type Draft } from "@/lib/draft";
 import { HOME_COPY } from "./index";
 import { MARKETING_LABEL, signupMeta } from "@/lib/marketing-consent";
-import { MESSAGE_TEMPLATES } from "@/lib/message-templates";
 import { DEFAULT_THEME, THEMES, THEMES_BY_KIND, THEME_LABELS, isThemeId, type ThemeId } from "@/lib/invitation-themes";
 import { loadDraftTheme, saveDraftTheme } from "@/lib/draft";
+import { TemplatePickerModal } from "@/components/TemplatePickerModal";
+import type { InvitationTemplate } from "@/lib/invitation-templates";
 
-const TPL_BTN: Record<Lang, string> = { el: "Ιδέες & πρότυπα κειμένων", en: "Ideas & text templates", it: "Idee e modelli di testo" };
+const TPL_BTN: Record<Lang, string> = { el: "📝 Πρότυπα κειμένων (30+)", en: "📝 Text templates (30+)", it: "📝 Modelli di testo (30+)" };
 
 export const Route = createFileRoute("/create")({
   head: ({ match }) => seoHead("/create", { lang: langFromSearch(match.search) }),
@@ -78,6 +79,7 @@ function CreatePage() {
   const [email, setEmail] = useState("");
   const [marketing, setMarketing] = useState(false);
   const [tplOpen, setTplOpen] = useState(false);
+  const [fullTplOpen, setFullTplOpen] = useState(false);
   const [theme, setTheme] = useState<ThemeId>(DEFAULT_THEME[kind]);
   const [state, setState] = useState<"" | "sending" | "sent" | "err">("");
 
@@ -89,6 +91,10 @@ function CreatePage() {
   }, [kind]);
   const pickTheme = (id: ThemeId) => { setTheme(id); saveDraftTheme(id); };
   const set = (k: keyof Draft, v: string) => setD((p) => { const n = { ...p, [k]: v }; saveDraft(n); return n; });
+  const applyFullTemplate = (tpl: InvitationTemplate) => {
+    set("message", tpl.body.slice(0, 600));
+    setFullTplOpen(false);
+  };
 
   async function sendLink(e: React.FormEvent) {
     e.preventDefault();
@@ -103,6 +109,7 @@ function CreatePage() {
   }
 
   return (
+    <>
     <div className="min-h-svh bg-background text-foreground">
       <header className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
         <Logo tagline={false} />
@@ -132,19 +139,8 @@ function CreatePage() {
                   className="mt-1 h-12 w-full rounded-xl border border-input bg-background px-4 text-base outline-none focus:border-gold" />
                 {k === "message" && (
                   <span className="mt-2 block">
-                    <button type="button" aria-expanded={tplOpen} onClick={(e) => { e.preventDefault(); setTplOpen(!tplOpen); }}
-                      className="min-h-10 rounded-full border border-gold/50 px-4 text-sm text-gold hover:bg-gold/10">✎ {TPL_BTN[lang]}</button>
-                    {tplOpen && (
-                      <span className="mt-2 grid gap-2">
-                        {MESSAGE_TEMPLATES[kind].map((m) => (
-                          <button key={m.id} type="button" onClick={(e) => { e.preventDefault(); set("message", m.text[lang]); setTplOpen(false); }}
-                            className="rounded-xl border border-input bg-background p-3 text-left hover:border-gold">
-                            <span className="block text-xs font-medium uppercase tracking-wide text-gold">{m.label[lang]}</span>
-                            <span className="mt-1 block text-sm text-muted-foreground">{m.text[lang]}</span>
-                          </button>
-                        ))}
-                      </span>
-                    )}
+                    <button type="button" onClick={(e) => { e.preventDefault(); setFullTplOpen(true); }}
+                      className="min-h-10 rounded-full border border-gold/50 px-4 text-sm text-gold hover:bg-gold/10">{TPL_BTN[lang]}</button>
                   </span>
                 )}
               </label>
@@ -177,5 +173,11 @@ function CreatePage() {
         </div>
       </div>
     </div>
+    <TemplatePickerModal
+      open={fullTplOpen}
+      onClose={() => setFullTplOpen(false)}
+      onSelect={applyFullTemplate}
+    />
+    </>
   );
 }

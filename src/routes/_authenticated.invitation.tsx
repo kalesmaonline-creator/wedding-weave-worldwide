@@ -11,6 +11,7 @@ import { launchCopy } from "@/lib/launch-copy";
 import { THEMES, THEME_LABELS, type ThemeId } from "@/lib/invitation-themes";
 import { TemplatePickerModal } from "@/components/TemplatePickerModal";
 import type { InvitationTemplate } from "@/lib/invitation-templates";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 export const Route = createFileRoute("/_authenticated/invitation")({
   head: () => ({ meta: [{ title: "Invitation Studio — Kalesma" }, { name: "robots", content: "noindex, nofollow" }] }),
@@ -208,8 +209,13 @@ function InvitationPage() {
     <PageShell>
       <style>{PRINT_CSS}</style>
       <section className="mx-auto max-w-6xl px-6 py-12">
-        <h1 className="font-display text-4xl text-foreground">{c.title}</h1>
-        <p className="mt-2 text-muted-foreground">{c.sub}</p>
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <h1 className="font-display text-4xl text-foreground">{c.title}</h1>
+            <p className="mt-2 text-muted-foreground">{c.sub}</p>
+          </div>
+          <ThemeToggle className="shrink-0 mt-1" />
+        </div>
         <p className="mt-4 rounded-md border border-gold/40 bg-gold/5 px-4 py-3 text-sm text-foreground">{launchCopy[lang].welcome}</p>
         <ol className="mt-4 grid gap-2 sm:grid-cols-3">
           {launchCopy[lang].steps.map((s, i) => (

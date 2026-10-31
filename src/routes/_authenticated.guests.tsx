@@ -10,6 +10,8 @@ import {
   addGuest, deleteAllGuests, deleteGuest, getLogistics, getRegistry, listGuests, saveLogistics, saveRegistry, setThanked,
 } from "@/lib/guests.functions";
 import { useI18n } from "@/lib/i18n";
+import DietarySummaryCard from "@/components/dashboard/DietarySummaryCard";
+import GuestListExport from "@/components/dashboard/GuestListExport";
 
 export const Route = createFileRoute("/_authenticated/guests")({
   head: () => ({ meta: [{ title: "Guest list — Kalesma" }, { name: "robots", content: "noindex, nofollow" }] }),
@@ -195,10 +197,32 @@ function GuestsPage() {
                 <p className="text-sm text-muted-foreground">
                   {confirmed.length} {g.confirmed} · {people} {g.people}
                 </p>
-                <button type="button" onClick={exportCsv} className="mt-3 inline-flex items-center gap-2 rounded-md border px-4 py-2 text-sm text-foreground hover:border-gold hover:text-gold">
-                  {g.exportCatering}
-                </button>
-                <ul className="mt-3 space-y-3">
+                <div className="mt-3 flex flex-wrap items-center gap-3">
+                  <GuestListExport
+                    guests={guestRows.map((r) => ({
+                      guestName: r.name,
+                      rsvpStatus: r.attending === true ? "attending" : r.attending === false ? "declined" : "pending",
+                      menuChoice: r.meal ?? null,
+                      allergies: r.diet ?? null,
+                      companions: r.party_size,
+                    }))}
+                    eventName="Λίστα Καλεσμένων — Kalesma"
+                  />
+                </div>
+                {confirmed.length > 0 && (
+                  <DietarySummaryCard
+                    className="mt-6"
+                    guests={guestRows
+                      .filter((r) => r.attending === true)
+                      .map((r) => ({
+                        guestName: r.name,
+                        rsvpStatus: "attending",
+                        menuChoice: r.meal ?? null,
+                        allergies: r.diet ?? null,
+                      }))}
+                  />
+                )}
+                <ul className="mt-6 space-y-3">
                   {guestRows.map((r) => (
                     <li key={r.id} className="rounded-lg border bg-card p-4 shadow-soft">
                       <div className="flex flex-wrap items-center justify-between gap-2">
