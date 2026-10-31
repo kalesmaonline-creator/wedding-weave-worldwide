@@ -16,6 +16,7 @@ import { I18nProvider, useI18n } from "../lib/i18n";
 import { useRouterState } from "@tanstack/react-router";
 import { SEO, SITE, OG_IMAGE } from "../lib/seo";
 import { ReferralCapture } from "../components/ReferralCapture";
+import DiscountPopup from "../components/DiscountPopup";
 
 /** Keeps <title> and meta description in the visible language when it differs from the server default. */
 function LocalizedHeadSync() {
@@ -156,6 +157,7 @@ function RootComponent() {
         <LocalizedHeadSync />
         <Outlet />
         <ReferralCapture />
+        <DiscountPopup />
       </I18nProvider>
     </QueryClientProvider>
   );
