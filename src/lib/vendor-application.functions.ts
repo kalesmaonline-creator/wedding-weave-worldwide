@@ -19,7 +19,7 @@ export const submitPublicVendorApplication = createServerFn({ method: "POST" })
     if (limitError || !allowed) return { ok: false, error: "limit" };
     const { error } = await supabaseAdmin.from("vendor_applications").insert({
       user_id: null, source: "public", status: "pending",
-      business_name: data.businessName, category: data.categories[0], city: data.city,
+      business_name: data.businessName, category: data.categories[0] ?? "venue", city: data.city,
       description: data.description, email: data.email, phone: data.phone || null,
       website: data.website || null, instagram: data.instagram || null, price_from: data.priceFrom ?? null,
     });
@@ -30,7 +30,7 @@ export const submitPublicVendorApplication = createServerFn({ method: "POST" })
         const ref = await import("@/lib/referral.server");
         if (!(await ref.partnerExistsByEmail(data.email))) {
           await ref.createPartner(null, {
-            contactName: data.businessName, businessName: data.businessName, serviceType: data.categories[0],
+            contactName: data.businessName, businessName: data.businessName, serviceType: data.categories[0] ?? "venue",
             website: data.website, instagram: data.instagram, email: data.email, phone: data.phone,
           }, "vendor_form");
         }

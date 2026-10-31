@@ -75,7 +75,7 @@ export default function DiscountPopup() {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const demo = () => { close(); void navigate({ to: "/rsvp/demo-token" }); };
+  const demo = () => { close(); void navigate({ to: "/rsvp/$token", params: { token: "demo" } }); };
 
   if (!open) return null;
 

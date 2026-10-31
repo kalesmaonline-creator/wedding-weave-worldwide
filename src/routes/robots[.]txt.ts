@@ -1,21 +1,25 @@
-import { createServerFileRoute } from "@tanstack/react-start/server";
+import { createFileRoute } from "@tanstack/react-router";
 
-export const ServerRoute = createServerFileRoute("/robots.txt").methods({
-  GET: () =>
-    new Response(
-      [
-        "User-agent: *",
-        "Allow: /",
-        "Disallow: /api/",
-        "Disallow: /lovable/",
-        "",
-        "Sitemap: https://kalesma.online/sitemap.xml",
-      ].join("\n"),
-      {
-        headers: {
-          "Content-Type": "text/plain; charset=utf-8",
-          "Cache-Control": "public, max-age=86400",
-        },
-      },
-    ),
+export const Route = createFileRoute("/robots.txt")({
+  server: {
+    handlers: {
+      GET: () =>
+        new Response(
+          [
+            "User-agent: *",
+            "Allow: /",
+            "Disallow: /api/",
+            "Disallow: /lovable/",
+            "",
+            "Sitemap: https://kalesma.online/sitemap.xml",
+          ].join("\n"),
+          {
+            headers: {
+              "Content-Type": "text/plain; charset=utf-8",
+              "Cache-Control": "public, max-age=86400",
+            },
+          },
+        ),
+    },
+  },
 });

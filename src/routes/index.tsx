@@ -14,6 +14,7 @@ import { earlyBirdQueryOptions } from "@/lib/early-bird.functions";
 import { displayPrice, money, showSpotCounter } from "@/lib/commission";
 import { launchCopy } from "@/lib/launch-copy";
 import { HomeExtras } from "@/components/HomeExtras";
+import DestinationGrid from "@/components/home/DestinationGrid";
 import { PlanButton } from "@/components/PlanButton";
 import hero from "@/assets/hero.jpg";
 import { PhonePreview } from "@/components/PhonePreview";
@@ -63,9 +64,9 @@ const CHIPS_LABEL = { el: "Τύποι εκδήλωσης", en: "Event types", it
 
 const ICONS = [PenLine, Send, UserCheck];
 const EXTRA = {
-  el: { names: "Τα ονόματά σας", category: "Ψηφιακό προσκλητήριο γάμου", tools: "Όλα τα εργαλεία οργάνωσης", pricing: "Ξεκινήστε δωρεάν. Προσθέστε όσα χρειάζεστε, όταν τα χρειαστείτε.", once: "Εφάπαξ, ανά εκδήλωση", basic: "Έως 150 καλεσμένοι · προσκλητήριο & απαντήσεις", premium: "Απεριόριστοι καλεσμένοι · πλήρης οργάνωση", pro: "Είστε επαγγελματίας γάμου;", apply: "Εγγραφείτε εδώ — δωρεάν", events: "Κάθε ξεχωριστή στιγμή", christening: "Βάπτιση", party: "Παιδικό πάρτι", celebration: "Εκδηλώσεις", blog: "Άρθρα & ιδέες", blogSub: "Μικρές ιδέες για τη μεγάλη σας μέρα.", blogCta: "Διαβάστε τα άρθρα", photoAlt: "Στολισμένο τραπέζι γαμήλιας δεξίωσης", early: "Early bird: πρώτα {limit} ζευγάρια" },
-  en: { names: "Your names", category: "Digital wedding invitation", tools: "All planning tools", pricing: "Start free. Add what you need, when you need it.", once: "One payment, per event", basic: "Up to 150 guests · invitation & replies", premium: "Unlimited guests · complete planning", pro: "Are you a wedding professional?", apply: "Join here — free", events: "Every special moment", christening: "Christening", party: "Kids’ party", celebration: "Celebrations", blog: "Articles & ideas", blogSub: "Little ideas for your big day.", blogCta: "Read the articles", photoAlt: "Decorated wedding reception table", early: "Early bird: first {limit} couples" },
-  it: { names: "I vostri nomi", category: "Invito digitale di matrimonio", tools: "Tutti gli strumenti", pricing: "Iniziate gratis. Aggiungete ciò che serve, quando serve.", once: "Un solo pagamento, per evento", basic: "Fino a 150 invitati · invito e risposte", premium: "Invitati illimitati · organizzazione completa", pro: "Siete professionisti del matrimonio?", apply: "Registratevi qui — gratis", events: "Ogni momento speciale", christening: "Battesimo", party: "Festa per bambini", celebration: "Celebrazioni", blog: "Articoli e idee", blogSub: "Piccole idee per il vostro grande giorno.", blogCta: "Leggete gli articoli", photoAlt: "Tavolo decorato per un ricevimento di matrimonio", early: "Early bird: prime {limit} coppie" },
+  el: { names: "Τα ονόματά σας", category: "Ψηφιακό προσκλητήριο γάμου", tools: "Όλα τα εργαλεία οργάνωσης", pricing: "Τέλος στα τηλέφωνα και τα χαρτιά. Εφάπαξ πληρωμή, ανά εκδήλωση.", once: "Εφάπαξ, ανά εκδήλωση", basic: "Έως 150 καλεσμένοι · ψηφιακό προσκλητήριο, αυτόματο RSVP & διατροφικές προτιμήσεις", premium: "Η απόλυτη εμπειρία για Destination Weddings & μεγάλες εκδηλώσεις — Απεριόριστοι καλεσμένοι, διαδραστικοί χάρτες & ταξιδιωτικές πληροφορίες", pro: "Είστε επαγγελματίας γάμου;", apply: "Εγγραφείτε εδώ — δωρεάν", events: "Κάθε ξεχωριστή στιγμή", christening: "Βάπτιση", party: "Παιδικό πάρτι", celebration: "Εκδηλώσεις", blog: "Άρθρα & ιδέες", blogSub: "Μικρές ιδέες για τη μεγάλη σας μέρα.", blogCta: "Διαβάστε τα άρθρα", photoAlt: "Στολισμένο τραπέζι γαμήλιας δεξίωσης", early: "Early bird: πρώτα {limit} ζευγάρια" },
+  en: { names: "Your names", category: "Digital wedding invitation", tools: "All planning tools", pricing: "No more phone calls and paperwork. One payment, per event.", once: "One payment, per event", basic: "Up to 150 guests · digital invitation, automatic RSVP & dietary preferences", premium: "The ultimate experience for Destination Weddings & large events — Unlimited guests, interactive maps & travel info", pro: "Are you a wedding professional?", apply: "Join here — free", events: "Every special moment", christening: "Christening", party: "Kids’ party", celebration: "Celebrations", blog: "Articles & ideas", blogSub: "Little ideas for your big day.", blogCta: "Read the articles", photoAlt: "Decorated wedding reception table", early: "Early bird: first {limit} couples" },
+  it: { names: "I vostri nomi", category: "Invito digitale di matrimonio", tools: "Tutti gli strumenti", pricing: "Basta telefonate e carta. Un solo pagamento, per evento.", once: "Un solo pagamento, per evento", basic: "Fino a 150 invitati · invito digitale, RSVP automatico e preferenze alimentari", premium: "L'esperienza definitiva per Destination Weddings e grandi eventi — Invitati illimitati, mappe interattive e info di viaggio", pro: "Siete professionisti del matrimonio?", apply: "Registratevi qui — gratis", events: "Ogni momento speciale", christening: "Battesimo", party: "Festa per bambini", celebration: "Celebrazioni", blog: "Articoli e idee", blogSub: "Piccole idee per il vostro grande giorno.", blogCta: "Leggete gli articoli", photoAlt: "Tavolo decorato per un ricevimento di matrimonio", early: "Early bird: prime {limit} coppie" },
 } as const;
 
 function Index() {
@@ -184,6 +185,7 @@ function Index() {
             <Button asChild variant="outline" className="mt-8 min-h-12"><Link to="/vendor-apply">{t.vendors.cta}</Link></Button>
           </div>
         </section>
+        <DestinationGrid />
         <HomeExtras lang={lang} />
         <section id="pricing" className="scroll-mt-4 border-y bg-card px-5 py-12">
           <div className="mx-auto max-w-5xl">
