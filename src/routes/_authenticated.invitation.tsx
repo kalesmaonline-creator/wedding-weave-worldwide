@@ -9,6 +9,8 @@ import { getRegistry } from "@/lib/guests.functions";
 import { useI18n, type Lang } from "@/lib/i18n";
 import { launchCopy } from "@/lib/launch-copy";
 import { THEMES, THEME_LABELS, type ThemeId } from "@/lib/invitation-themes";
+import { TemplatePickerModal } from "@/components/TemplatePickerModal";
+import type { InvitationTemplate } from "@/lib/invitation-templates";
 
 export const Route = createFileRoute("/_authenticated/invitation")({
   head: () => ({ meta: [{ title: "Invitation Studio — Kalesma" }, { name: "robots", content: "noindex, nofollow" }] }),
@@ -145,6 +147,7 @@ function InvitationPage() {
   const [qr, setQr] = useState("");
   const [status, setStatus] = useState<"idle" | "saving" | "saved" | "err">("idle");
   const [registry, setRegistry] = useState<{ iban: string | null; iris: string | null } | null>(null);
+  const [tplOpen, setTplOpen] = useState(false);
 
   useEffect(() => {
     if (!userId) return;
@@ -174,6 +177,11 @@ function InvitationPage() {
   }, [rsvpUrl, th.fg, th.bg]);
 
   const set = <K extends keyof Form>(k: K, v: Form[K]) => { setForm((f) => ({ ...f, [k]: v })); setStatus("idle"); };
+
+  function applyTemplate(tpl: InvitationTemplate) {
+    setForm((f) => ({ ...f, message: tpl.body }));
+    setStatus("idle");
+  }
 
   async function save() {
     if (!userId) return;
@@ -235,7 +243,19 @@ function InvitationPage() {
             </div>
             <label className="block"><span className={label}>{c.ceremony}</span><input className={input} maxLength={200} value={form.ceremony} onChange={(e) => set("ceremony", e.target.value)} /></label>
             <label className="block"><span className={label}>{c.reception}</span><input className={input} maxLength={200} value={form.reception} onChange={(e) => set("reception", e.target.value)} /></label>
-            <label className="block"><span className={label}>{c.message}</span><textarea rows={3} className={input} maxLength={600} placeholder={c.defaultMsg} value={form.message} onChange={(e) => set("message", e.target.value)} /></label>
+            <div className="block">
+              <div className="mb-1 flex items-center justify-between">
+                <span className={label}>{c.message}</span>
+                <button
+                  type="button"
+                  onClick={() => setTplOpen(true)}
+                  className="rounded-full border border-[var(--gold)]/50 bg-[var(--gold)]/10 px-3 py-1 text-xs font-medium text-[var(--gold)] hover:bg-[var(--gold)]/20 transition"
+                >
+                  📝 {lang === "el" ? "Χρήση Προτύπου" : lang === "it" ? "Usa modello" : "Use a Template"}
+                </button>
+              </div>
+              <textarea rows={5} className={input} maxLength={800} placeholder={c.defaultMsg} value={form.message} onChange={(e) => set("message", e.target.value)} />
+            </div>
             <label className="block"><span className={label}>{c.deadline}</span><input type="date" className={input} value={form.rsvp_deadline} onChange={(e) => set("rsvp_deadline", e.target.value)} /></label>
             <div>
               <span className={label}>{c.photo}</span>
@@ -318,6 +338,11 @@ function InvitationPage() {
           </div>
         </div>
       </section>
+      <TemplatePickerModal
+        open={tplOpen}
+        onClose={() => setTplOpen(false)}
+        onSelect={applyTemplate}
+      />
     </PageShell>
   );
 }
