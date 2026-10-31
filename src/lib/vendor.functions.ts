@@ -27,7 +27,20 @@ const applications = (s: SupabaseClient) => (s as unknown as { from: (t: "vendor
 export const getVendorPortal = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
-    const { data: profile } = await profiles(context.supabase).select("*").eq("user_id", context.userId).maybeSingle();
+    let { data: profile } = await profiles(context.supabase).select("*").eq("user_id", context.userId).maybeSingle();
+    if (!profile) {
+      // Approved applications submitted before creating an account are linked by verified email.
+      const claims = context.claims as { email?: string; email_verified?: boolean; user_metadata?: { email_verified?: boolean } } | undefined;
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      const { data: u } = await (supabaseAdmin as any).auth.admin.getUserById(context.userId);
+      const verified = !!u?.user?.email_confirmed_at;
+      if (verified) {
+        const { linkApprovedApplication } = await import("@/lib/vendor-onboarding.server");
+        if (await linkApprovedApplication(context.userId, u.user.email ?? claims?.email)) {
+          ({ data: profile } = await profiles(context.supabase).select("*").eq("user_id", context.userId).maybeSingle());
+        }
+      }
+    }
     const { data: apps, error: appsErr } = await applications(context.supabase)
       .select("id, business_name, status, review_note, created_at")
       .eq("user_id", context.userId)

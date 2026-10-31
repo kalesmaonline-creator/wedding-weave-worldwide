@@ -763,6 +763,7 @@ export type Database = {
         Row: {
           approved: boolean
           business_name: string
+          categories: string[]
           category: string
           city: string
           created_at: string
@@ -787,6 +788,7 @@ export type Database = {
         Insert: {
           approved?: boolean
           business_name: string
+          categories?: string[]
           category?: string
           city?: string
           created_at?: string
@@ -811,6 +813,7 @@ export type Database = {
         Update: {
           approved?: boolean
           business_name?: string
+          categories?: string[]
           category?: string
           city?: string
           created_at?: string
