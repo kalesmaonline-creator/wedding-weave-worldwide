@@ -58,7 +58,17 @@ function AuthPage() {
     if (ready && session && !next && !redirecting && (justSignedIn || confirmed)) {
       let pending = false;
       try { pending = !!sessionStorage.getItem("kalesma_next"); } catch { /* ignore */ }
-      if (!pending) navigate({ to: "/space" });
+      if (pending) return;
+      // If the user has a vendor profile, send them to the Vendor Portal instead of the couple space.
+      supabase
+        .from("vendor_profiles")
+        .select("id")
+        .eq("user_id", session.user.id)
+        .maybeSingle()
+        .then(({ data }) => {
+          navigate({ to: data ? "/vendor" : "/space" });
+        })
+        .catch(() => navigate({ to: "/space" }));
     }
   }, [ready, session, next, redirecting, justSignedIn, confirmed, navigate]);
   useEffect(() => {

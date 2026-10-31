@@ -45,7 +45,7 @@ const CATS: { id: EventCategory; label: string }[] = [
 ];
 
 const initial = (): InvitationDraft => {
-  const t = themesFor("wedding")[0];
+  const t = themesFor("wedding")[0]!;
   return {
     category: "wedding",
     themeId: t.id,
@@ -72,7 +72,7 @@ export default function InvitationBuilder({ initialDraft, onSave }: Props) {
   const patch = (p: Partial<InvitationDraft>) => setD((x) => ({ ...x, ...p }));
 
   const themes = useMemo(() => themesFor(d.category), [d.category]);
-  const theme: LayoutTheme = themes.find((t) => t.id === d.themeId) ?? themes[0];
+  const theme: LayoutTheme = (themes.find((t) => t.id === d.themeId) ?? themes[0])!;
   const palette = PALETTES.find((p) => p.id === d.paletteId);
   const structure = STRUCTURES.find((s) => s.id === d.structureId) ?? STRUCTURES[0];
 

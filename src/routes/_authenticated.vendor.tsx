@@ -7,6 +7,7 @@ import { directoryCopy } from "@/lib/vendors";
 import { getVendorPortal, saveVendorProfile, type VendorInquiryRow } from "@/lib/vendor.functions";
 import { useI18n } from "@/lib/i18n";
 import { VendorMediaEditor } from "@/components/VendorMediaEditor";
+import VendorCategoryCheckboxes from "@/components/VendorCategoryCheckboxes";
 
 export const Route = createFileRoute("/_authenticated/vendor")({
   head: () => ({
@@ -41,11 +42,13 @@ function VendorPortalPage() {
     businessName: "", category: "", city: "", description: "",
     website: "", socialUrl: "", priceFrom: "", packages: "", portfolioUrl: "",
   });
+  const [categories, setCategories] = useState<string[]>([]);
   useEffect(() => {
     if (!profile) return;
+    const cat = profile.category ?? "";
     setForm({
       businessName: profile.business_name ?? "",
-      category: profile.category ?? "",
+      category: cat,
       city: profile.city ?? "",
       description: profile.description ?? "",
       website: profile.website ?? "", socialUrl: profile.social_url ?? "",
@@ -53,13 +56,19 @@ function VendorPortalPage() {
       packages: profile.packages ?? "",
       portfolioUrl: profile.portfolio_url ?? "",
     });
+    // Initialise multi-categories from profile (categories[] or fallback to legacy category)
+    const cats = (profile as Record<string, unknown>).categories as string[] | undefined;
+    setCategories(cats?.length ? cats : cat ? [cat] : []);
   }, [profile]);
 
   const save = useMutation({
     mutationFn: () =>
       saveFn({
         data: {
-          businessName: form.businessName, category: form.category, city: form.city,
+          businessName: form.businessName,
+          category: categories[0] ?? form.category,
+          categories,
+          city: form.city,
           description: form.description, website: form.website || undefined, socialUrl: form.socialUrl || undefined,
           priceFrom: form.priceFrom === "" ? null : Number(form.priceFrom),
           packages: form.packages || undefined, portfolioUrl: form.portfolioUrl || undefined,
@@ -127,10 +136,14 @@ function VendorPortalPage() {
                   <span className="mb-1 block text-xs uppercase tracking-[0.15em] text-[var(--muted-foreground)]">{p.city}</span>
                   <input value={form.city} maxLength={80} onChange={(e) => setForm({ ...form, city: e.target.value })} className={inputClass} />
                 </label>
-                <label className="block">
-                  <span className="mb-1 block text-xs uppercase tracking-[0.15em] text-[var(--muted-foreground)]">{t.admin.category}</span>
-                  <input value={form.category} maxLength={80} onChange={(e) => setForm({ ...form, category: e.target.value })} className={inputClass} />
-                </label>
+                <div className="block sm:col-span-2">
+                  <span className="mb-2 block text-xs uppercase tracking-[0.15em] text-[var(--muted-foreground)]">{t.admin.category}</span>
+                  <VendorCategoryCheckboxes
+                    value={categories}
+                    onChange={setCategories}
+                    idPrefix="vp-cat"
+                  />
+                </div>
                 <label className="block">
                   <span className="mb-1 block text-xs uppercase tracking-[0.15em] text-[var(--muted-foreground)]">{p.priceFrom}</span>
                   <input type="number" min="0" step="0.01" value={form.priceFrom} onChange={(e) => setForm({ ...form, priceFrom: e.target.value })} className={inputClass} />
