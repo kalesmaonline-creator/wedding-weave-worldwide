@@ -34,6 +34,7 @@ function AuthPage() {
   const { next } = Route.useSearch();
   // Signup-confirmation links land here with #access_token=...&type=signup.
   const [confirmed, setConfirmed] = useState(() => typeof window !== "undefined" && /type=signup/.test(window.location.hash));
+  const [redirecting, setRedirecting] = useState(false);
   useEffect(() => {
     // Return to the intended page after signing in (also after Google, which drops the query string).
     if (!ready || !session) return;
@@ -42,7 +43,10 @@ function AuthPage() {
       try { target = sessionStorage.getItem("kalesma_next") ?? undefined; } catch { /* ignore */ }
     }
     try { sessionStorage.removeItem("kalesma_next"); } catch { /* ignore */ }
-    if (target && oauthReturnPath(target) !== "/") window.location.assign(oauthReturnPath(target));
+    if (target && oauthReturnPath(target) !== "/") {
+      setRedirecting(true);
+      window.location.assign(oauthReturnPath(target));
+    }
   }, [ready, session, next]);
   // New sign-ups go straight to the first step: the Invitation Studio.
   const [justSignedIn, setJustSignedIn] = useState(false);
@@ -51,8 +55,12 @@ function AuthPage() {
     return () => data.subscription.unsubscribe();
   }, []);
   useEffect(() => {
-    if (ready && session && !next && (justSignedIn || confirmed)) navigate({ to: "/space" });
-  }, [ready, session, next, justSignedIn, confirmed, navigate]);
+    if (ready && session && !next && !redirecting && (justSignedIn || confirmed)) {
+      let pending = false;
+      try { pending = !!sessionStorage.getItem("kalesma_next"); } catch { /* ignore */ }
+      if (!pending) navigate({ to: "/space" });
+    }
+  }, [ready, session, next, redirecting, justSignedIn, confirmed, navigate]);
   useEffect(() => {
     // Recovery/invite links that land here go straight to the set-password page.
     if (/type=(recovery|invite)/.test(window.location.hash)) navigate({ to: "/reset-password" });
