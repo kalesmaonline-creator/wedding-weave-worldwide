@@ -14,6 +14,8 @@ import { earlyBirdQueryOptions } from "@/lib/early-bird.functions";
 import { displayPrice, money, showSpotCounter } from "@/lib/commission";
 import { launchCopy } from "@/lib/launch-copy";
 import { HomeExtras } from "@/components/HomeExtras";
+import { HomeReviews } from "@/components/HomeReviews";
+import { TrustBadges } from "@/components/TrustBadges";
 import DestinationGrid from "@/components/home/DestinationGrid";
 import { PlanButton } from "@/components/PlanButton";
 import hero from "@/assets/hero.jpg";
@@ -201,8 +203,10 @@ function Index() {
             </p>
             <p className="mt-5 text-center text-xs text-muted-foreground">{x.once} · {launch.celebrations}</p>
             <p className="mt-2 text-center text-xs text-muted-foreground">{launch.trust[0]}</p>
+            <TrustBadges className="mt-6" />
           </div>
         </section>
+        <HomeReviews lang={lang} />
         <section id="professionals" className="px-5 py-12"><div className="mx-auto max-w-3xl text-center"><h2 className="font-display text-3xl">{x.pro}</h2><p className="mt-4 text-sm leading-relaxed text-muted-foreground">{launch.professionalOffer}</p><div className="mt-6 flex flex-wrap justify-center gap-3"><Button asChild className="btn-gold min-h-12 whitespace-normal px-6"><Link to="/vendor-apply">{x.apply}</Link></Button><Button asChild variant="outline" className="min-h-12 whitespace-normal"><Link to="/vendors">{launch.browse}<ArrowRight /></Link></Button></div></div></section>
         <section id="events" className="border-y bg-card px-5 py-12"><div className="mx-auto max-w-4xl text-center"><h2 className="font-display text-3xl">{x.events}</h2><div className="mt-6 flex flex-wrap justify-center gap-3">{([['christening', x.christening], ['kids-party', x.party], ['celebration', x.celebration]] as const).map(([type, label]) => <Button key={type} asChild variant="outline" className="min-h-12"><Link to="/events/$type" params={{ type }}>{label}<ArrowRight /></Link></Button>)}</div></div></section>
         <section className="px-5 py-12 text-center"><BookOpen className="mx-auto mb-3 h-6 w-6 text-gold" /><h2 className="font-display text-3xl">{x.blog}</h2><p className="mt-3 text-sm text-muted-foreground">{x.blogSub}</p><Button asChild variant="link" className="mt-3 min-h-12"><Link to="/blog">{x.blogCta}<ArrowRight /></Link></Button></section>
@@ -219,6 +223,7 @@ function Index() {
           <Link to="/contact" className="flex min-h-12 items-center">{t.footer.contact}</Link>
           <SocialLinks />
         </div>
+        <TrustBadges compact className="mt-4" />
         <LegalLine className="mt-4 text-center text-xs" />
       </footer>
       <AdvisorWidget />

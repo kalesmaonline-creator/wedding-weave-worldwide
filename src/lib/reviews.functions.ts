@@ -44,11 +44,19 @@ export const submitReview = createServerFn({ method: "POST" })
 
 export const listApprovedReviews = createServerFn({ method: "GET" }).handler(async () => {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const { data } = await (supabaseAdmin as any).from("site_reviews")
+  const { data, error } = await (supabaseAdmin as any).from("site_reviews")
     .select("id,author_name,event_type,rating,body,approved_at")
-    .eq("status", "approved")
-    .order("approved_at", { ascending: false })
+    // Only moderated reviews are public. "published" is accepted too in case a
+    // row was published by another workflow; pending/rejected never appear.
+    .in("status", ["approved", "published"])
+    .order("approved_at", { ascending: false, nullsFirst: false })
+    .order("created_at", { ascending: false })
     .limit(50);
+  if (error) {
+    // Do not hide failures: an empty list used to mask a broken query.
+    console.error("listApprovedReviews failed:", error.message);
+    return [] as ApprovedReview[];
+  }
   return (data ?? []) as ApprovedReview[];
 });
 
@@ -58,7 +66,7 @@ export type ApprovedReview = {
   event_type: string;
   rating: number;
   body: string;
-  approved_at: string;
+  approved_at: string | null;
 };
 
 // ─── admin ────────────────────────────────────────────────────────────────────
