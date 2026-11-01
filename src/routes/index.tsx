@@ -122,9 +122,15 @@ function Index() {
       </header>
 
         <section className="relative z-10 mx-auto flex min-h-[min(680px,calc(100svh-72px))] max-w-3xl flex-col items-center justify-center px-6 pb-14 pt-10 text-center">
-          <p className="eyebrow">{t.hero.eyebrow}</p>
-          <h1 className="mt-4 font-display text-[32px] leading-[1.15] text-hero-foreground sm:text-5xl md:text-6xl">{t.hero.title}</h1>
-          <p className="mt-5 text-base text-hero-foreground/90 md:text-lg">{t.hero.subtitle}</p>
+          {/* Top bar: kalesma brand left, destination badge right */}
+          <div className="mb-6 flex w-full flex-wrap items-center justify-between gap-2">
+            <span className="font-serif text-2xl italic tracking-tight text-[#D4AF37] sm:text-3xl">kalesma</span>
+            <span className="rounded-full border border-[#D4AF37]/60 bg-black/30 px-3 py-1 text-xs font-medium text-hero-foreground backdrop-blur-sm">✈️ Destination Weddings · GR / EN / DE</span>
+          </div>
+          {/* Main headline */}
+          <h1 className="font-display text-[32px] leading-[1.15] text-hero-foreground sm:text-5xl md:text-6xl">Destination Wedding</h1>
+          <p className="mt-3 text-base font-light tracking-widest text-hero-foreground/80 sm:text-lg">Γάμος · Βάπτιση · Εκδήλωση</p>
+          <p className="mx-auto mt-4 max-w-xl text-base text-hero-foreground/90 md:text-lg">{t.hero.subtitle}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Link to="/create" className="btn-gold px-8 py-4">{t.hero.plan}</Link>
             <Link to="/rsvp/$token" params={{ token: "demo-token" }} className="btn-ghost-light px-8 py-4 font-semibold">▶ {t.hero.demo}</Link>

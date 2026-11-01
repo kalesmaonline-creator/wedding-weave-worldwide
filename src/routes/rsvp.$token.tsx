@@ -66,7 +66,8 @@ const FIELD_HELP = {
   el: {
     name: "Ονοματεπώνυμο", namePh: "π.χ. Μαρία Παπαδοπούλου",
     guests: "Πόσα άτομα θα έρθετε συνολικά (μαζί με εσάς);", guestsHint: "π.χ. 2 αν έρχεστε με τον/τη σύντροφό σας",
-    diet: "Διατροφικές προτιμήσεις ή αλλεργίες", dietPh: "π.χ. χορτοφαγικό, χωρίς γλουτένη ή «καμία»",
+    diet: "Διατροφικές προτιμήσεις ή αλλεργίες",
+    dietOther: "Άλλο (περιγράψτε):", dietOtherPh: "π.χ. αλλεργία στα αυγά",
     demoQr: "Το QR και η φόρμα αυτής της σελίδας είναι μόνο δείγμα. Για αληθινό QR: 1) δημιουργήστε δωρεάν λογαριασμό, 2) προσθέστε τον πρώτο καλεσμένο στη Λίστα Καλεσμένων.",
     banner: "Ζωντανό δείγμα προσκλητηρίου. Θέλετε να φτιάξετε το δικό σας;",
     demoCta: "Φτιάξτε τη δική σας πρόσκληση δωρεάν",
@@ -74,7 +75,8 @@ const FIELD_HELP = {
   en: {
     name: "Full name", namePh: "e.g. Maria Papadopoulou",
     guests: "How many people in total (including you)?", guestsHint: "e.g. 2 if you come with your partner",
-    diet: "Dietary preferences or allergies", dietPh: "e.g. vegetarian, gluten-free or “none”",
+    diet: "Dietary preferences or allergies",
+    dietOther: "Other (describe):", dietOtherPh: "e.g. egg allergy",
     demoQr: "The QR and form on this page are only a sample. For a real QR: 1) create a free account, 2) add your first guest to the Guest List.",
     banner: "Live invitation sample. Would you like to create your own?",
     demoCta: "Create your own invitation for free",
@@ -82,12 +84,61 @@ const FIELD_HELP = {
   it: {
     name: "Nome e cognome", namePh: "es. Maria Rossi",
     guests: "Quante persone in totale (te compreso/a)?", guestsHint: "es. 2 se vieni con il/la partner",
-    diet: "Preferenze alimentari o allergie", dietPh: "es. vegetariano, senza glutine o «nessuna»",
+    diet: "Preferenze alimentari o allergie",
+    dietOther: "Altro (descrivere):", dietOtherPh: "es. allergia alle uova",
     demoQr: "Il QR e il modulo di questa pagina sono solo un esempio. Per un QR reale: 1) crea un account gratuito, 2) aggiungi il primo ospite alla Lista ospiti.",
     banner: "Esempio di invito dal vivo. Vuoi creare il tuo?",
     demoCta: "Crea il tuo invito gratis",
   },
 } as const;
+
+/** Dietary preset options per language */
+const DIET_OPTIONS: Record<"el" | "en" | "it", { value: string; label: string }[]> = {
+  el: [
+    { value: "Χορτοφαγικό", label: "🥗 Χορτοφαγικό" },
+    { value: "Vegan", label: "🌱 Vegan" },
+    { value: "Χωρίς γλουτένη", label: "🌾 Χωρίς γλουτένη" },
+    { value: "Χωρίς γαλακτοκομικά", label: "🥛 Χωρίς γαλακτοκομικά" },
+    { value: "Αλλεργία στα ξηρά καρπά", label: "🥜 Αλλεργία στα ξηρά καρπά" },
+    { value: "Halal", label: "☪️ Halal" },
+    { value: "Kosher", label: "✡️ Kosher" },
+  ],
+  en: [
+    { value: "Vegetarian", label: "🥗 Vegetarian" },
+    { value: "Vegan", label: "🌱 Vegan" },
+    { value: "Gluten-free", label: "🌾 Gluten-free" },
+    { value: "Dairy-free", label: "🥛 Dairy-free" },
+    { value: "Nut allergy", label: "🥜 Nut allergy" },
+    { value: "Halal", label: "☪️ Halal" },
+    { value: "Kosher", label: "✡️ Kosher" },
+  ],
+  it: [
+    { value: "Vegetariano", label: "🥗 Vegetariano" },
+    { value: "Vegano", label: "🌱 Vegano" },
+    { value: "Senza glutine", label: "🌾 Senza glutine" },
+    { value: "Senza latticini", label: "🥛 Senza latticini" },
+    { value: "Allergia alle noci", label: "🥜 Allergia alle noci" },
+    { value: "Halal", label: "☪️ Halal" },
+    { value: "Kosher", label: "✡️ Kosher" },
+  ],
+};
+
+/** Serialise checkbox selections + free-text into the existing diet string field */
+function buildDietString(checked: string[], other: string): string {
+  const parts = [...checked];
+  if (other.trim()) parts.push(other.trim());
+  return parts.join(", ");
+}
+
+/** Parse an existing diet string back into checkbox + other */
+function parseDietString(diet: string, options: { value: string }[]): { checked: string[]; other: string } {
+  if (!diet) return { checked: [], other: "" };
+  const known = options.map((o) => o.value);
+  const parts = diet.split(",").map((s) => s.trim()).filter(Boolean);
+  const checked = parts.filter((p) => known.includes(p));
+  const other = parts.filter((p) => !known.includes(p)).join(", ");
+  return { checked, other };
+}
 
 function RsvpPage() {
   const { token } = Route.useParams();
@@ -97,6 +148,8 @@ function RsvpPage() {
   const [name, setName] = useState("");
   const [guests, setGuests] = useState(1);
   const [diet, setDiet] = useState("");
+  const [dietChecked, setDietChecked] = useState<string[]>([]);
+  const [dietOther, setDietOther] = useState("");
   const [companions, setCompanions] = useState("");
   const [err, setErr] = useState("");
   const [sent, setSent] = useState(false);
@@ -112,7 +165,12 @@ function RsvpPage() {
         if (!d?.guest) return;
         setName(d.guest.name ?? "");
         setGuests(d.guest.party_size ?? 1);
-        setDiet(d.guest.diet ?? "");
+        const savedDiet = d.guest.diet ?? "";
+        setDiet(savedDiet);
+        // Pre-populate checkboxes from saved diet string
+        const { checked, other } = parseDietString(savedDiet, DIET_OPTIONS[lang] ?? DIET_OPTIONS.el);
+        setDietChecked(checked);
+        setDietOther(other);
         setCompanions(d.guest.companions ?? "");
         setLogistics(d.logistics ?? null);
         if (d.guest.attending !== null) {
@@ -129,11 +187,12 @@ function RsvpPage() {
     setErr("");
     if (!real) { setSent(true); return; } // demo mode: no persistence
     setBusy(true);
+    const finalDiet = buildDietString(dietChecked, dietOther);
     try {
       const res = await fetch("/api/public/rsvp", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ token, name, partySize: guests, attending: attend, diet, companions }),
+        body: JSON.stringify({ token, name, partySize: guests, attending: attend, diet: finalDiet, companions }),
       });
       if (!res.ok) throw new Error("failed");
       const d = await res.json();
@@ -234,10 +293,36 @@ function RsvpPage() {
                         <input type="number" min={1} max={10} value={guests} onChange={(e) => setGuests(Math.min(10, Math.max(1, Number(e.target.value) || 1)))} className="input-elegant mt-1" />
                         <span className="mt-1 block text-xs text-muted-foreground">{FIELD_HELP[lang].guestsHint}</span>
                       </label>
-                      <label className="block">
-                        <span className="text-sm font-medium text-foreground">{FIELD_HELP[lang].diet}</span>
-                        <input value={diet} maxLength={200} placeholder={FIELD_HELP[lang].dietPh} onChange={(e) => setDiet(e.target.value)} className="input-elegant mt-1" />
-                      </label>
+                      <fieldset className="block">
+                        <legend className="text-sm font-medium text-foreground">{FIELD_HELP[lang].diet}</legend>
+                        <div className="mt-2 grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-3">
+                          {(DIET_OPTIONS[lang] ?? DIET_OPTIONS.en).map((opt) => (
+                            <label key={opt.value} className="flex cursor-pointer items-center gap-2 text-sm">
+                              <input
+                                type="checkbox"
+                                className="h-4 w-4 rounded border-[var(--border)] accent-[#D4AF37]"
+                                checked={dietChecked.includes(opt.value)}
+                                onChange={(e) => {
+                                  setDietChecked(e.target.checked
+                                    ? [...dietChecked, opt.value]
+                                    : dietChecked.filter((v) => v !== opt.value));
+                                }}
+                              />
+                              {opt.label}
+                            </label>
+                          ))}
+                        </div>
+                        <label className="mt-3 block">
+                          <span className="text-xs text-muted-foreground">{FIELD_HELP[lang].dietOther}</span>
+                          <input
+                            value={dietOther}
+                            maxLength={150}
+                            placeholder={FIELD_HELP[lang].dietOtherPh}
+                            onChange={(e) => setDietOther(e.target.value)}
+                            className="input-elegant mt-1"
+                          />
+                        </label>
+                      </fieldset>
                       <label className="block">
                         <span className="text-sm text-foreground">{t.rsvp.companions}</span>
                         <textarea value={companions} maxLength={600} rows={3} placeholder={t.rsvp.companionsPh} onChange={(e) => setCompanions(e.target.value)} className="input-elegant mt-1" />
