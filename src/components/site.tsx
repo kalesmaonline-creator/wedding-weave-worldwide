@@ -6,6 +6,7 @@ import { LANGS, useI18n } from "@/lib/i18n";
 import { useIsAdmin, useSession } from "@/lib/auth";
 import { EVENT_PAGES, EVENT_SLUGS, EVENTS_LABEL } from "@/lib/event-pages";
 import { BLOG_LABEL } from "@/lib/blog-data";
+import { TrustBadges } from "@/components/TrustBadges";
 
 const PARTNERS_LABEL = { el: "Πρόγραμμα συνεργατών", en: "Partner programme", it: "Programma partner" } as const;
 const REVIEW_LABEL = { el: "Αφήστε την κριτική σας", en: "Leave a review", it: "Lascia una recensione" } as const;
@@ -329,6 +330,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-navy-foreground/10 px-6 py-5 text-center text-xs text-navy-foreground/60 md:px-12">
+        <TrustBadges variant="dark" className="mb-4" />
         <LegalLine className="mb-2" />
         © 2026 Kalesma.online — {t.footer.rights}
       </div>

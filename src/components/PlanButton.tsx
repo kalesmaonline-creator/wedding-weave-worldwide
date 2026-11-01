@@ -5,6 +5,7 @@ import { useSession } from "@/lib/auth";
 import { useI18n } from "@/lib/i18n";
 import { requestIrisPayment } from "@/lib/admin.functions";
 import { PAYEE } from "@/lib/payee";
+import { TrustBadges } from "@/components/TrustBadges";
 
 const copy = {
   el: { title: "Πληρωμή με IRIS ή κατάθεση", amount: "Ποσό", name: "Δικαιούχος", iris: "IRIS (κινητό)", ref: "Αιτιολογία", scan: "Σκανάρετε με την εφαρμογή της τράπεζάς σας ή πληρώστε μέσω IRIS στο κινητό.", paid: "Έκανα την πληρωμή", sent: "Ευχαριστούμε! Το πακέτο θα ενεργοποιηθεί μόλις επιβεβαιωθεί η πληρωμή.", close: "Κλείσιμο", copy: "Αντιγραφή", fail: "Κάτι πήγε στραβά. Δοκιμάστε ξανά.", partner: "Κωδικός συνεργάτη (προαιρετικό)", badCode: "Ο κωδικός συνεργάτη δεν είναι έγκυρος. Ελέγξτε τον ή αφήστε το πεδίο κενό." },
@@ -71,6 +72,7 @@ export function PlanButton({ plan, early, label, className, amount }: { plan: "f
             )}
             {state === "error" && <p role="alert" className="mt-2 text-center text-xs text-destructive">{c.fail}</p>}
             {state === "badcode" && <p role="alert" className="mt-2 text-center text-xs text-destructive">{c.badCode}</p>}
+            <TrustBadges compact className="mt-4" />
             <button type="button" onClick={() => setOpen(false)} className="mt-3 w-full text-xs uppercase tracking-[0.15em] text-[var(--muted-foreground)]">{c.close}</button>
           </div>
         </div>
