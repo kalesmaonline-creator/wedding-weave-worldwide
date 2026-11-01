@@ -94,7 +94,7 @@ export default function InvitationBuilder({ initialDraft, onSave }: Props) {
       themeId: t.id,
       accent: t.accent,
       paletteId: null,
-      texts: { ...x.texts, el: templateForTheme(t.id)?.body ?? x.texts.el ?? "" },
+      texts: { ...x.texts, el: String(templateForTheme(t.id)?.body ?? x.texts.el ?? "") },
     }));
 
   const vars = {
