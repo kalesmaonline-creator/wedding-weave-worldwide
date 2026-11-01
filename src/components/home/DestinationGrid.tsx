@@ -10,11 +10,10 @@ export default function DestinationGrid() {
     <section className="border-t px-5 py-14">
       <div className="mx-auto max-w-5xl">
         <p className="text-center text-xs font-medium uppercase tracking-widest text-[#D4AF37]">
-          ✈️ Destination Weddings στην Ελλάδα
-        </p>
-        <h2 className="mt-2 text-center font-serif text-3xl">
-          Παντρευτείτε στον πιο όμορφο προορισμό
-        </h2>
+    export default function DestinationGrid() {
+  return null;
+}
+    
         <p className="mx-auto mt-3 max-w-xl text-center text-sm text-muted-foreground">
           Τρίγλωσσα προσκλητήρια (GR / EN / DE / IT), ταξιδιωτικές πληροφορίες για καλεσμένους
           από όλο τον κόσμο και RSVP χωρίς κόστος διεθνών ταχυδρομείων.
