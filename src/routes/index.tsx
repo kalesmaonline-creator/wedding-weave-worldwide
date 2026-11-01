@@ -6,7 +6,7 @@ import { ArrowRight, Armchair, BookOpen, Camera, Check, ClipboardList, Globe, La
 const TOOL_ICONS = [ClipboardList, Mail, Armchair, MapPin, Camera, Landmark];
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
-import { LegalLine, Logo, SocialLinks } from "@/components/site";
+import { LegalLine, SocialLinks } from "@/components/site";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { LANGS } from "@/lib/i18n";
