@@ -9,31 +9,7 @@ const DESTINATIONS = [
     accent: "#2563eb",
   },
   {
-    title: "Ιόνιο",
-    subtitle: "Κέρκυρα · Λευκάδα · Ζάκυνθος",
-    emoji: "🫒",
-    bg: "from-emerald-50 to-green-100 dark:from-emerald-950/40 dark:to-green-900/40",
-    accent: "#059669",
-  },
-  {
-    title: "Κρήτη",
-    subtitle: "Χανιά · Ελούντα · Ηράκλειο",
-    emoji: "🏺",
-    bg: "from-amber-50 to-orange-100 dark:from-amber-950/40 dark:to-orange-900/40",
-    accent: "#d97706",
-  },
-  {
-    title: "Ηπειρωτική & Χαλκιδική",
-    subtitle: "Αθηναϊκή Ριβιέρα · Πήλιο · Χαλκιδική",
-    emoji: "⛰️",
-    bg: "from-violet-50 to-purple-100 dark:from-violet-950/40 dark:to-purple-900/40",
-    accent: "#7c3aed",
-  },
-];
 
-/**
- * Visual 4-card grid for destination wedding regions.
- * Add <DestinationGrid /> to the homepage after the features section.
  */
 export default function DestinationGrid() {
   return (
