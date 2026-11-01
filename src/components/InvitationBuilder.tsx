@@ -77,7 +77,8 @@ export default function InvitationBuilder({ initialDraft, onSave }: Props) {
   const structure = STRUCTURES.find((s) => s.id === d.structureId) ?? STRUCTURES[0];
 
   const pickCategory = (category: EventCategory) => {
-    const t = themesFor(category)[0];
+    const t = themesFor(category)[0] ?? themes[0];
+    if (!t) return;
     setD((x) => ({
       ...x, category,
       themeId: t.id,

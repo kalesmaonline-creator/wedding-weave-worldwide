@@ -57,7 +57,7 @@ function VendorPortalPage() {
       portfolioUrl: profile.portfolio_url ?? "",
     });
     // Initialise multi-categories from profile (categories[] or fallback to legacy category)
-    const cats = (profile as Record<string, unknown>).categories as string[] | undefined;
+    const cats = (profile as Record<string, unknown>)["categories"] as string[] | undefined;
     setCategories(cats?.length ? cats : cat ? [cat] : []);
   }, [profile]);
 

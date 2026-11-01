@@ -65,10 +65,10 @@ function AuthPage() {
         .select("id")
         .eq("user_id", session.user.id)
         .maybeSingle()
-        .then(({ data }) => {
-          navigate({ to: data ? "/vendor" : "/space" });
-        })
-        .catch(() => navigate({ to: "/space" }));
+        .then(
+          ({ data }) => { navigate({ to: data ? "/vendor" : "/space" }); },
+          () => { navigate({ to: "/space" }); },
+        );
     }
   }, [ready, session, next, redirecting, justSignedIn, confirmed, navigate]);
   useEffect(() => {
