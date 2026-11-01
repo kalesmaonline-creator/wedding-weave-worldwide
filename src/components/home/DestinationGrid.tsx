@@ -1,12 +1,6 @@
 import { Link } from "@tanstack/react-router";
 
-const DESTINATIONS = [
-  {
-    title: "Κυκλάδες",
-    subtitle: "Σαντορίνη · Μύκονος · Πάρος",
-    emoji: "🌊",
-    bg: "from-blue-50 to-sky-100 dark:from-blue-950/40 dark:to-sky-900/40",
-    accent: "#2563eb",
+
   },
   {
 
