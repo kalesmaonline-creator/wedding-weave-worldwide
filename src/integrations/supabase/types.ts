@@ -203,6 +203,45 @@ export type Database = {
         }
         Relationships: []
       }
+      leads: {
+        Row: {
+          categories: string[] | null
+          created_at: string | null
+          email: string
+          event_date: string | null
+          id: string
+          meta: Json | null
+          name: string | null
+          phone: string | null
+          region: string | null
+          source: string
+        }
+        Insert: {
+          categories?: string[] | null
+          created_at?: string | null
+          email: string
+          event_date?: string | null
+          id?: string
+          meta?: Json | null
+          name?: string | null
+          phone?: string | null
+          region?: string | null
+          source: string
+        }
+        Update: {
+          categories?: string[] | null
+          created_at?: string | null
+          email?: string
+          event_date?: string | null
+          id?: string
+          meta?: Json | null
+          name?: string | null
+          phone?: string | null
+          region?: string | null
+          source?: string
+        }
+        Relationships: []
+      }
       marketing_consents: {
         Row: {
           consent: boolean
@@ -890,41 +929,65 @@ export type Database = {
       }
       wedding_invitations: {
         Row: {
+          accent_color: string | null
           ceremony: string | null
+          default_lang: string | null
           event_date: string | null
+          event_starts_at: string | null
           event_time: string | null
           message: string | null
           names: string
+          palette_id: string | null
           photo: string | null
           reception: string | null
+          region: string | null
+          reminder_48h_sent_at: string | null
           rsvp_deadline: string | null
           theme: string
+          theme_id: string | null
+          travel_info: Json | null
           updated_at: string
           user_id: string
         }
         Insert: {
+          accent_color?: string | null
           ceremony?: string | null
+          default_lang?: string | null
           event_date?: string | null
+          event_starts_at?: string | null
           event_time?: string | null
           message?: string | null
           names?: string
+          palette_id?: string | null
           photo?: string | null
           reception?: string | null
+          region?: string | null
+          reminder_48h_sent_at?: string | null
           rsvp_deadline?: string | null
           theme?: string
+          theme_id?: string | null
+          travel_info?: Json | null
           updated_at?: string
           user_id: string
         }
         Update: {
+          accent_color?: string | null
           ceremony?: string | null
+          default_lang?: string | null
           event_date?: string | null
+          event_starts_at?: string | null
           event_time?: string | null
           message?: string | null
           names?: string
+          palette_id?: string | null
           photo?: string | null
           reception?: string | null
+          region?: string | null
+          reminder_48h_sent_at?: string | null
           rsvp_deadline?: string | null
           theme?: string
+          theme_id?: string | null
+          travel_info?: Json | null
           updated_at?: string
           user_id?: string
         }
@@ -1034,7 +1097,72 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      invitations_due_48h: {
+        Row: {
+          accent_color: string | null
+          ceremony: string | null
+          default_lang: string | null
+          event_date: string | null
+          event_starts_at: string | null
+          event_time: string | null
+          message: string | null
+          names: string | null
+          palette_id: string | null
+          photo: string | null
+          reception: string | null
+          region: string | null
+          reminder_48h_sent_at: string | null
+          rsvp_deadline: string | null
+          theme: string | null
+          theme_id: string | null
+          travel_info: Json | null
+          updated_at: string | null
+          user_id: string | null
+        }
+        Insert: {
+          accent_color?: string | null
+          ceremony?: string | null
+          default_lang?: string | null
+          event_date?: string | null
+          event_starts_at?: string | null
+          event_time?: string | null
+          message?: string | null
+          names?: string | null
+          palette_id?: string | null
+          photo?: string | null
+          reception?: string | null
+          region?: string | null
+          reminder_48h_sent_at?: string | null
+          rsvp_deadline?: string | null
+          theme?: string | null
+          theme_id?: string | null
+          travel_info?: Json | null
+          updated_at?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          accent_color?: string | null
+          ceremony?: string | null
+          default_lang?: string | null
+          event_date?: string | null
+          event_starts_at?: string | null
+          event_time?: string | null
+          message?: string | null
+          names?: string | null
+          palette_id?: string | null
+          photo?: string | null
+          reception?: string | null
+          region?: string | null
+          reminder_48h_sent_at?: string | null
+          rsvp_deadline?: string | null
+          theme?: string | null
+          theme_id?: string | null
+          travel_info?: Json | null
+          updated_at?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
       admin_unpaid_users: {

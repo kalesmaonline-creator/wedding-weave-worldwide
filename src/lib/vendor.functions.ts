@@ -78,6 +78,7 @@ export const saveVendorProfile = createServerFn({ method: "POST" })
     businessName: string; category: string; city: string; description: string;
     website?: string | undefined; socialUrl?: string | undefined; priceFrom?: number | null | undefined;
     packages?: string | undefined; portfolioUrl?: string | undefined;
+    categories?: string[] | undefined;
   }) => {
     const businessName = v.businessName.trim();
     if (businessName.length < 2 || businessName.length > 120) throw new Error("Invalid business name");
@@ -94,7 +95,11 @@ export const saveVendorProfile = createServerFn({ method: "POST" })
     const priceFrom = v.priceFrom === null || v.priceFrom === undefined || Number.isNaN(Number(v.priceFrom))
       ? null
       : Math.max(0, Number(v.priceFrom));
-    return { businessName, category, city, description, website, socialUrl, priceFrom, packages, portfolioUrl };
+    const categories = Array.isArray(v.categories)
+      ? Array.from(new Set(v.categories.filter((c) => typeof c === "string").map((c) => c.trim().slice(0, 80)).filter(Boolean))).slice(0, 5)
+      : [];
+    if (!categories.length && category) categories.push(category);
+    return { businessName, category: categories[0] ?? category, categories, city, description, website, socialUrl, priceFrom, packages, portfolioUrl };
   })
   .handler(async ({ data, context }) => {
     // RLS limits the update to the owner's own row; approved stays untouched.
@@ -102,6 +107,7 @@ export const saveVendorProfile = createServerFn({ method: "POST" })
       .update({
         business_name: data.businessName,
         category: data.category,
+        categories: data.categories,
         city: data.city,
         description: data.description,
         website: data.website,

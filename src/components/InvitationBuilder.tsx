@@ -77,7 +77,8 @@ export default function InvitationBuilder({ initialDraft, onSave }: Props) {
   const structure = STRUCTURES.find((s) => s.id === d.structureId) ?? STRUCTURES[0];
 
   const pickCategory = (category: EventCategory) => {
-    const t = themesFor(category)[0];
+    const t = themesFor(category)[0] ?? themes[0];
+    if (!t) return;
     setD((x) => ({
       ...x, category,
       themeId: t.id,
@@ -93,7 +94,7 @@ export default function InvitationBuilder({ initialDraft, onSave }: Props) {
       themeId: t.id,
       accent: t.accent,
       paletteId: null,
-      texts: { ...x.texts, el: templateForTheme(t.id)?.body ?? x.texts.el },
+      texts: { ...x.texts, el: String(templateForTheme(t.id)?.body ?? x.texts.el ?? "") },
     }));
 
   const vars = {

@@ -159,10 +159,6 @@ function Index() {
           <div id="features" className="mt-6 text-center"><Button asChild variant="link" className="min-h-12 whitespace-normal"><Link to="/space">{x.tools}<ArrowRight /></Link></Button></div>
         </section>
 
-        <section className="px-5 py-16 text-center">
-          <h2 className="font-display text-2xl">{c.demo}</h2>
-          <Button asChild className="btn-gold mt-6 min-h-12 whitespace-normal px-8"><Link to="/rsvp/$token" params={{ token: "demo-token" }}>{c.demoCta}</Link></Button>
-        </section>
         <section id="tools" className="scroll-mt-4 border-t px-5 py-14">
           <div className="mx-auto max-w-5xl">
             <p className="text-center text-xs font-medium uppercase tracking-widest text-gold">{t.features.eyebrow}</p>
