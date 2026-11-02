@@ -2,7 +2,8 @@ import { seoHead, langFromSearch } from "@/lib/seo";
 import { createFileRoute } from '@tanstack/react-router';
 import { useState } from 'react';
 import { PageShell, SectionHead, SocialLinks } from '@/components/site';
-import { useI18n } from '@/lib/i18n';
+import { useI18n, type Lang } from '@/lib/i18n';
+import { ContactLinks } from '@/components/ContactLinks';
 
 const COPY = {
   en: {
@@ -78,6 +79,7 @@ function ContactPage() {
           </form>
         )}
         <div className="mt-12 border-t pt-8 text-center">
+          <ContactLinks lang={lang as Lang} className="mb-8 flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm" linkClass="btn-outline-navy px-5 py-2.5" />
           <p className="eyebrow">{c.follow}</p>
           <SocialLinks className="mt-4 justify-center text-sm" linkClass="btn-outline-navy px-5 py-2.5" />
           <p className="mt-3 text-xs text-muted-foreground">@kalesma.online</p>
