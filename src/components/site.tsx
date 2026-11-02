@@ -7,6 +7,7 @@ import { useIsAdmin, useSession } from "@/lib/auth";
 import { EVENT_PAGES, EVENT_SLUGS, EVENTS_LABEL } from "@/lib/event-pages";
 import { BLOG_LABEL } from "@/lib/blog-data";
 import { TrustBadges } from "@/components/TrustBadges";
+import { ContactLinks } from "@/components/ContactLinks";
 
 const PARTNERS_LABEL = { el: "Πρόγραμμα συνεργατών", en: "Partner programme", it: "Programma partner" } as const;
 const REVIEW_LABEL = { el: "Αφήστε την κριτική σας", en: "Leave a review", it: "Lascia una recensione" } as const;
@@ -326,6 +327,7 @@ export function Footer() {
             <li><a href="mailto:kalesmaonline@gmail.com" className={link}>kalesmaonline@gmail.com</a></li>
             <li className="text-navy-foreground/70">kalesma.online</li>
           </ul>
+          <ContactLinks lang={lang} className="mt-2 space-y-2 text-sm" linkClass={link} />
           <SocialLinks className="mt-4 text-sm" linkClass={link} />
         </div>
       </div>
