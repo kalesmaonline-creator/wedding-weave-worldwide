@@ -410,3 +410,15 @@ export const setVendorSuspended = createServerFn({ method: "POST" })
     if (error) throw new Error(error.message);
     return { ok: true };
   });
+
+/** VIP30 coupon: free Premium, founding partner (3 months 0%) and 20% referral partner — first 30 accounts only. */
+export const redeemPromoCode = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((v: { code: string }) => ({ code: String(v.code ?? "").trim().toUpperCase().slice(0, 20) }))
+  .handler(async ({ data, context }) => {
+    if (data.code !== "VIP30") throw new Error("invalid_promo_code");
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data: res, error } = await supabaseAdmin.rpc("redeem_vip30", { _user_id: context.userId });
+    if (error) throw new Error(error.message.includes("vip30_exhausted") ? "vip30_exhausted" : error.message);
+    return res as { ok: boolean; already: boolean; partner_code?: string; founding?: boolean };
+  });
