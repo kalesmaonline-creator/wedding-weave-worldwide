@@ -488,6 +488,33 @@ export type Database = {
         }
         Relationships: []
       }
+      promo_redemptions: {
+        Row: {
+          code: string
+          created_at: string
+          id: string
+          partner_id: string | null
+          purchase_id: string | null
+          user_id: string
+        }
+        Insert: {
+          code: string
+          created_at?: string
+          id?: string
+          partner_id?: string | null
+          purchase_id?: string | null
+          user_id: string
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          id?: string
+          partner_id?: string | null
+          purchase_id?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       purchase_referrals: {
         Row: {
           created_at: string
@@ -1236,6 +1263,7 @@ export type Database = {
         Returns: boolean
       }
       is_admin: { Args: never; Returns: boolean }
+      redeem_vip30: { Args: { _user_id: string }; Returns: Json }
       submit_site_review: {
         Args: {
           _author_name: string

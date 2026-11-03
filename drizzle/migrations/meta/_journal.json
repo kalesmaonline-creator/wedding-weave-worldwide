@@ -141,6 +141,13 @@
       "when": 1793336348393,
       "tag": "0019_narrow_public_pricing_read",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1793733625341,
+      "tag": "0020_vip30_code",
+      "breakpoints": true
     }
   ]
 }
