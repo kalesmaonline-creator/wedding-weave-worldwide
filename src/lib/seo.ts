@@ -33,6 +33,12 @@ export const SEO: Record<string, SeoEntry> = {
     it: { t: "Inviti digitali per feste di bambini | Kalesma", d: "Un invito digitale allegro per la festa dei bambini con RSVP: i genitori rispondono con un tocco. Crealo gratis." },
     lastmod: "2026-10-28",
   },
+  "/destination-weddings-greece": {
+    en: { t: "Destination wedding invitations in Greece | Kalesma", d: "Planning a wedding in Greece? Digital invitations, multi-language RSVP, guest travel info and local professionals in one place. Start free." },
+    el: { t: "Destination wedding στην Ελλάδα | Kalesma", d: "Ψηφιακές προσκλήσεις, RSVP σε πολλές γλώσσες, ταξιδιωτικές πληροφορίες για καλεσμένους και επαγγελματίες σε ένα μέρος. Δωρεάν έναρξη." },
+    it: { t: "Matrimonio in Grecia: inviti digitali | Kalesma", d: "Ti sposi in Grecia? Inviti digitali, RSVP multilingue, informazioni di viaggio per gli ospiti e professionisti locali in un unico posto. Inizia gratis." },
+    lastmod: "2026-11-03",
+  },
   "/vendors": {
     el: { t: "Επαγγελματίες γάμου & βάπτισης | Kalesma", d: "Φωτογράφοι, DJ, κτήματα, catering, στολισμός και άλλοι επαγγελματίες. Ζητήστε προσφορές σε ένα μέρος." },
     en: { t: "Wedding & christening professionals | Kalesma", d: "Photographers, DJs, venues, catering, decor and more. Request quotes and compare offers in one place." },

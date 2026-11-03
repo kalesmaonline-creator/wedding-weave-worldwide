@@ -101,6 +101,7 @@ export const LANDING_LINKS = [
   { to: "/psifiakes-prosklisis-gamou", label: "Προσκλήσεις γάμου" },
   { to: "/psifiakes-prosklisis-vaptisis", label: "Προσκλήσεις βάπτισης" },
   { to: "/psifiakes-prosklisis-paidiko-party", label: "Προσκλήσεις παιδικού πάρτι" },
+  { to: "/destination-weddings-greece", label: "Destination weddings in Greece" },
 ] as const;
 
 export const landingWordCount = (l: Landing) =>

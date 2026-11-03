@@ -5,7 +5,7 @@ import { SEO, SITE } from "@/lib/seo";
 // lastmod only comes from page-specific content dates (SEO registry / blog post date); otherwise omitted.
 type Entry = { path: string; lastmod?: string | undefined };
 const PAGES: Entry[] = [
-  "/", "/psifiakes-prosklisis-gamou", "/psifiakes-prosklisis-vaptisis", "/psifiakes-prosklisis-paidiko-party",
+  "/", "/destination-weddings-greece", "/psifiakes-prosklisis-gamou", "/psifiakes-prosklisis-vaptisis", "/psifiakes-prosklisis-paidiko-party",
   "/vendors", "/digital-invitations", "/digital-christening-invitations",
   "/events/wedding", "/events/christening", "/events/kids-party", "/events/celebration",
   "/budget", "/godparents", "/partners", "/partner-terms", "/reviews", "/terms", "/refund", "/privacy", "/contact",

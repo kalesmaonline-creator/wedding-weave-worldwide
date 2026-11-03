@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
+import { isCrawler, preferredLanguage } from "@/lib/language";
 
 export const LANGS = [
   { code: "el", label: "Ελληνικά", short: "EL", flag: "🇬🇷" },
@@ -696,15 +697,16 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>("el");
 
   useEffect(() => {
-    // Priority: ?lang= in URL (hreflang variants) → saved choice → browser language → Greek.
+    // Priority: ?lang= in URL (hreflang variants) → saved choice → browser language
+    // (Greek / Italian / English, anything else → English). Crawlers keep the Greek server render.
     const fromUrl = new URLSearchParams(window.location.search).get("lang") as Lang | null;
     if (fromUrl && fromUrl in dictionaries) { setLangState(fromUrl); return; }
     let saved: Lang | null = null;
     try { saved = localStorage.getItem(STORAGE_KEY) as Lang | null; } catch { /* ignore */ }
-    if (saved && saved in dictionaries) setLangState(saved);
-    else if (navigator.language?.toLowerCase().startsWith("el")) setLangState("el");
-    else if (navigator.language?.toLowerCase().startsWith("it")) setLangState("it");
-    else if (navigator.language?.toLowerCase().startsWith("en")) setLangState("en");
+    if (saved && saved in dictionaries) { setLangState(saved); return; }
+    if (isCrawler(navigator.userAgent)) return;
+    const browser = navigator.languages?.length ? navigator.languages : [navigator.language ?? ""];
+    setLangState(preferredLanguage(null, browser));
   }, []);
 
   useEffect(() => {
