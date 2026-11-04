@@ -14,7 +14,7 @@ function destinationHead(lang: Lang) {
 }
 
 export const Route = createFileRoute("/destination-weddings-greece")({
-  validateSearch: (search: Record<string, unknown>): { lang: Lang } => ({ lang: search.lang === "el" || search.lang === "it" ? search.lang : "en" }),
+  validateSearch: (search: Record<string, unknown>): { lang: Lang } => ({ lang: search["lang"] === "el" || search["lang"] === "it" ? search["lang"] : "en" }),
   head: ({ match }) => destinationHead(match.search.lang),
   component: DestinationWeddingsPage,
 });
