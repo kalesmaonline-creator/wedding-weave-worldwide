@@ -190,6 +190,9 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
         </nav>
       </div>
 
+      <nav className="hidden border-t px-6 py-2 text-center md:block lg:hidden" aria-label={DESTINATION_LABEL[lang]}>
+        <Link to="/destination-weddings-greece" search={{ lang }} className={`text-sm ${subtle}`}>{DESTINATION_LABEL[lang]}</Link>
+      </nav>
       {open && (
         <div id="kalesma-mobile-menu" className="border-t bg-card px-6 pb-8 pt-4 shadow-elegant md:hidden">
           <nav className="flex flex-col" aria-label={t.nav.menu}>
