@@ -9,6 +9,12 @@ type TD = { t: string; d: string };
 export type SeoEntry = Record<Lang, TD> & { lastmod?: string; noindex?: boolean };
 
 export const SEO: Record<string, SeoEntry> = {
+  "/destination-weddings-greece": {
+    el: { t: "Γάμοι στην Ελλάδα — Πολύγλωσσα προσκλητήρια & RSVP | Kalesma", d: "Οργανώστε τον γάμο σας στην Ελλάδα με ψηφιακά προσκλητήρια σε τρεις γλώσσες, RSVP, ταξιδιωτικές πληροφορίες, φωτογραφίες QR και τοπικούς επαγγελματίες." },
+    en: { t: "Destination Weddings in Greece — Invitations & RSVP | Kalesma", d: "Plan your wedding in Greece with multilingual digital invitations, online RSVP, guest travel details, a live QR photo gallery and local wedding vendors." },
+    it: { t: "Matrimoni in Grecia — Inviti multilingue & RSVP | Kalesma", d: "Organizzate il matrimonio in Grecia con inviti digitali multilingue, RSVP online, informazioni di viaggio, galleria foto QR e professionisti locali." },
+    lastmod: "2026-11-04",
+  },
   "/": {
     el: { t: "Kalesma — Ψηφιακές προσκλήσεις γάμου & βάπτισης", d: "Φτιάξτε δωρεάν ψηφιακή πρόσκληση με RSVP, λίστα καλεσμένων, budget και επαγγελματίες. Χωρίς πιστωτική κάρτα." },
     en: { t: "Kalesma — Digital wedding & christening invitations", d: "Create a free digital invitation with RSVP, guest list, budget tools and professionals. No credit card needed." },

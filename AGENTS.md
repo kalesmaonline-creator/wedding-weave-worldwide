@@ -25,3 +25,4 @@
 - Public vendor intake uses a validated, durably throttled server function; unlinked applications can be reviewed but only linked accounts receive profiles and roles. Why: public applicants must never obtain privileges or expose private application data.
 - Guest-made invitation drafts live in browser storage (src/lib/draft.ts) and are linked to the account on the couple space page after magic-link sign-in. Why: visitors create without an account.
 - Home pricing reuses the existing early-bird query and commission price helpers; home menu controls use shared accessible dropdown primitives. Why: avoids divergent prices and keeps touch navigation reliable.
+- Destination wedding content uses a browser-safe localized module, the shared public shell and existing creation flow; category URL aliases map to unchanged persisted indices. Why: keeps navigation and translations consistent without duplicating event workflows.

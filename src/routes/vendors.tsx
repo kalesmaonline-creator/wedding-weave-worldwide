@@ -5,8 +5,8 @@ import { VendorDirectory } from '@/components/VendorDirectory';
 import { useI18n } from '@/lib/i18n';
 import { launchCopy } from '@/lib/launch-copy';
 import { Button } from '@/components/ui/button';
+import { VENDOR_CATEGORY_LINKS as CAT_SLUGS } from '@/lib/vendor-category-links';
 
-const CAT_SLUGS: Record<string, number> = { stationery: 10, bridal: 11, jewelry: 12, 'photo-booth': 13, 'wedding-planner': 14, 'mobile-bar': 15, 'wedding-transport': 16, 'live-music': 17, fireworks: 18 };
 
 export const Route = createFileRoute('/vendors')({
   validateSearch: (s: Record<string, unknown>): { cat?: string } => (typeof s['cat'] === 'string' && s['cat'] in CAT_SLUGS ? { cat: s['cat'] } : {}),
