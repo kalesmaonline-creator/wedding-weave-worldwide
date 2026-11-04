@@ -8,6 +8,7 @@ import { EVENT_PAGES, EVENT_SLUGS, EVENTS_LABEL } from "@/lib/event-pages";
 import { BLOG_LABEL } from "@/lib/blog-data";
 import { TrustBadges } from "@/components/TrustBadges";
 import { ContactLinks } from "@/components/ContactLinks";
+import { DESTINATION_LABEL } from "@/lib/destination-weddings";
 
 const PARTNERS_LABEL = { el: "Πρόγραμμα συνεργατών", en: "Partner programme", it: "Programma partner" } as const;
 const REVIEW_LABEL = { el: "Αφήστε την κριτική σας", en: "Leave a review", it: "Lascia una recensione" } as const;
@@ -170,6 +171,7 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
           <EventsMenu className={subtle} />
           <Link to="/" hash="pricing" className={`hidden text-sm md:block ${subtle}`}>{t.nav.pricing}</Link>
           <Link to="/vendors" className={`hidden text-sm md:block ${subtle}`}>{t.nav.professionals}</Link>
+          <Link to="/destination-weddings-greece" search={{ lang }} className={`hidden text-sm lg:block ${subtle}`}>{DESTINATION_LABEL[lang]}</Link>
           <Link to="/blog" className={`hidden text-sm md:block ${subtle}`}>{BLOG_LABEL[lang]}</Link>
           {isAdmin && <Link to="/admin" className="hidden text-sm font-medium text-gold md:block">{t.nav.admin}</Link>}
           <AccountMenu light={overlay} />
@@ -188,6 +190,9 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
         </nav>
       </div>
 
+      <nav className="hidden border-t px-6 py-2 text-center md:block lg:hidden" aria-label={DESTINATION_LABEL[lang]}>
+        <Link to="/destination-weddings-greece" search={{ lang }} className={`text-sm ${subtle}`}>{DESTINATION_LABEL[lang]}</Link>
+      </nav>
       {open && (
         <div id="kalesma-mobile-menu" className="border-t bg-card px-6 pb-8 pt-4 shadow-elegant md:hidden">
           <nav className="flex flex-col" aria-label={t.nav.menu}>
@@ -201,6 +206,7 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
             <Link to="/" hash="features" onClick={close} className={row}>{t.nav.features}</Link>
             <Link to="/" hash="pricing" onClick={close} className={row}>{t.nav.pricing}</Link>
             <Link to="/vendors" onClick={close} className={row}>{t.nav.professionals}</Link>
+            <Link to="/destination-weddings-greece" search={{ lang }} onClick={close} className={row}>{DESTINATION_LABEL[lang]}</Link>
             <Link to="/blog" onClick={close} className={row}>{BLOG_LABEL[lang]}</Link>
             <Link to="/reviews" onClick={close} className={row}>{REVIEW_LABEL[lang]}</Link>
 
@@ -304,6 +310,7 @@ export function Footer() {
             <li><Link to="/" hash="features" className={link}>{t.nav.features}</Link></li>
             <li><Link to="/" hash="pricing" className={link}>{t.nav.pricing}</Link></li>
             <li><Link to="/vendors" className={link}>{t.footer.professionals}</Link></li>
+            <li><Link to="/destination-weddings-greece" search={{ lang }} className={link}>{DESTINATION_LABEL[lang]}</Link></li>
             <li><Link to="/blog" className={link}>{BLOG_LABEL[lang]}</Link></li>
             <li><Link to="/partners" className={link}>{PARTNERS_LABEL[lang]}</Link></li>
             <li><Link to="/reviews" className={link}>{REVIEW_LABEL[lang]}</Link></li>

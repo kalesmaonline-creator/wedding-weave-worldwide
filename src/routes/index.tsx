@@ -1,4 +1,5 @@
 import { LANDING_LINKS } from "@/lib/landing-pages";
+import { DESTINATION_LABEL } from "@/lib/destination-weddings";
 import { AdvisorWidget } from "@/components/AdvisorWidget";
 import { seoHead, langFromSearch } from "@/lib/seo";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
@@ -115,6 +116,7 @@ function Index() {
             <DropdownMenuItem asChild className="min-h-12"><Link to="/budget">{lang === "en" ? "Budget calculator" : lang === "it" ? "Calcolatore budget" : "Υπολογιστής Budget"}</Link></DropdownMenuItem>
             <DropdownMenuItem asChild className="min-h-12"><a href="#tools">{t.features.eyebrow}</a></DropdownMenuItem>
             <DropdownMenuItem asChild className="min-h-12"><Link to="/vendors">{t.nav.professionals}</Link></DropdownMenuItem>
+            <DropdownMenuItem asChild className="min-h-12"><Link to="/destination-weddings-greece" search={{ lang }}>{DESTINATION_LABEL[lang]}</Link></DropdownMenuItem>
             <DropdownMenuItem asChild className="min-h-12"><Link to="/vendor-apply">{launch.join}</Link></DropdownMenuItem>
             <DropdownMenuItem asChild className="min-h-12"><Link to="/events/$type" params={{ type: "christening" }}>{x.christening}</Link></DropdownMenuItem>
             <DropdownMenuItem asChild className="min-h-12"><a href="#events">{x.celebration}</a></DropdownMenuItem>
@@ -218,6 +220,7 @@ function Index() {
       <footer className="border-t px-5 py-8 text-sm text-muted-foreground">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-6 gap-y-2">
           <Link to="/vendors" className="flex min-h-12 items-center">{c.pro}</Link>
+          <Link to="/destination-weddings-greece" search={{ lang }} className="flex min-h-12 items-center">{DESTINATION_LABEL[lang]}</Link>
           <Link to="/events/$type" params={{ type: "christening" }} className="flex min-h-12 items-center">{c.other}</Link>
           {LANDING_LINKS.map((l) => <Link key={l.to} to={l.to} className="flex min-h-12 items-center">{l.label}</Link>)}
           <Link to="/privacy" className="flex min-h-12 items-center">{t.footer.privacy}</Link>
