@@ -28,7 +28,11 @@ function DestinationWeddingsPage() {
   const [ready, setReady] = useState(false);
   const activeLang = ready ? lang : search.lang;
   const c = destinationCopy[activeLang];
-  useEffect(() => { setLang(search.lang); setReady(true); }, [search.lang, setLang]);
+  useEffect(() => {
+    // Run after the shared provider's saved/browser-language initialization.
+    const timer = window.setTimeout(() => { setLang(search.lang); setReady(true); }, 0);
+    return () => window.clearTimeout(timer);
+  }, [search.lang, setLang]);
   useEffect(() => {
     if (!ready) return;
     const head = destinationHead(activeLang);
@@ -52,7 +56,7 @@ function DestinationWeddingsPage() {
         <h1 className="max-w-3xl font-display text-4xl leading-tight text-hero-foreground sm:text-5xl lg:text-6xl">{c.title}</h1>
         <p className="mt-5 max-w-xl text-base leading-relaxed text-hero-foreground sm:text-lg">{c.intro}</p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Button asChild className="btn-gold h-auto min-h-12 whitespace-normal px-6 py-3 text-center"><Link to="/create">{c.create}<ArrowRight /></Link></Button>
+          <Button asChild variant="ghost" className="btn-gold h-auto min-h-12 whitespace-normal px-6 py-3 text-center hover:bg-gold hover:text-gold-foreground"><Link to="/create">{c.create}<ArrowRight /></Link></Button>
           <Button asChild variant="ghost" className="h-auto min-h-12 whitespace-normal border border-hero-foreground px-6 py-3 text-center text-hero-foreground hover:bg-hero-foreground/10 hover:text-hero-foreground"><Link to="/vendors">{c.explore}</Link></Button>
         </div>
         <p className="mt-5 text-sm text-hero-foreground">{c.trust}</p>
@@ -77,7 +81,7 @@ function DestinationWeddingsPage() {
     </section>
     <section className="px-6 py-16 text-center md:px-12">
       <h2 className="mx-auto max-w-3xl font-display text-3xl md:text-4xl">{c.closing}</h2>
-      <Button asChild className="btn-gold mt-7 h-auto min-h-12 whitespace-normal px-6 py-3"><Link to="/create">{c.create}<ArrowRight /></Link></Button>
+      <Button asChild variant="ghost" className="btn-gold mt-7 h-auto min-h-12 whitespace-normal px-6 py-3 hover:bg-gold hover:text-gold-foreground"><Link to="/create">{c.create}<ArrowRight /></Link></Button>
     </section>
   </PageShell>;
 }
