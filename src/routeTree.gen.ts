@@ -15,6 +15,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BudgetRouteImport } from './routes/budget'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CreateRouteImport } from './routes/create'
+import { Route as DestinationWeddingsGreeceRouteImport } from './routes/destination-weddings-greece'
 import { Route as DigitalChristeningInvitationsRouteImport } from './routes/digital-christening-invitations'
 import { Route as DigitalInvitationsRouteImport } from './routes/digital-invitations'
 import { Route as GodparentsRouteImport } from './routes/godparents'
@@ -92,6 +93,12 @@ const CreateRoute = CreateRouteImport.update({
   path: '/create',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DestinationWeddingsGreeceRoute =
+  DestinationWeddingsGreeceRouteImport.update({
+    id: '/destination-weddings-greece',
+    path: '/destination-weddings-greece',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const DigitalChristeningInvitationsRoute =
   DigitalChristeningInvitationsRouteImport.update({
     id: '/digital-christening-invitations',
@@ -344,6 +351,7 @@ export interface FileRoutesByFullPath {
   '/budget': typeof BudgetRoute
   '/contact': typeof ContactRoute
   '/create': typeof CreateRoute
+  '/destination-weddings-greece': typeof DestinationWeddingsGreeceRoute
   '/digital-christening-invitations': typeof DigitalChristeningInvitationsRoute
   '/digital-invitations': typeof DigitalInvitationsRoute
   '/godparents': typeof GodparentsRoute
@@ -398,6 +406,7 @@ export interface FileRoutesByTo {
   '/budget': typeof BudgetRoute
   '/contact': typeof ContactRoute
   '/create': typeof CreateRoute
+  '/destination-weddings-greece': typeof DestinationWeddingsGreeceRoute
   '/digital-christening-invitations': typeof DigitalChristeningInvitationsRoute
   '/digital-invitations': typeof DigitalInvitationsRoute
   '/godparents': typeof GodparentsRoute
@@ -454,6 +463,7 @@ export interface FileRoutesById {
   '/budget': typeof BudgetRoute
   '/contact': typeof ContactRoute
   '/create': typeof CreateRoute
+  '/destination-weddings-greece': typeof DestinationWeddingsGreeceRoute
   '/digital-christening-invitations': typeof DigitalChristeningInvitationsRoute
   '/digital-invitations': typeof DigitalInvitationsRoute
   '/godparents': typeof GodparentsRoute
@@ -510,6 +520,7 @@ export interface FileRouteTypes {
     | '/budget'
     | '/contact'
     | '/create'
+    | '/destination-weddings-greece'
     | '/digital-christening-invitations'
     | '/digital-invitations'
     | '/godparents'
@@ -564,6 +575,7 @@ export interface FileRouteTypes {
     | '/budget'
     | '/contact'
     | '/create'
+    | '/destination-weddings-greece'
     | '/digital-christening-invitations'
     | '/digital-invitations'
     | '/godparents'
@@ -619,6 +631,7 @@ export interface FileRouteTypes {
     | '/budget'
     | '/contact'
     | '/create'
+    | '/destination-weddings-greece'
     | '/digital-christening-invitations'
     | '/digital-invitations'
     | '/godparents'
@@ -675,6 +688,7 @@ export interface RootRouteChildren {
   BudgetRoute: typeof BudgetRoute
   ContactRoute: typeof ContactRoute
   CreateRoute: typeof CreateRoute
+  DestinationWeddingsGreeceRoute: typeof DestinationWeddingsGreeceRoute
   DigitalChristeningInvitationsRoute: typeof DigitalChristeningInvitationsRoute
   DigitalInvitationsRoute: typeof DigitalInvitationsRoute
   GodparentsRoute: typeof GodparentsRoute
@@ -757,6 +771,13 @@ declare module '@tanstack/react-router' {
       path: '/create'
       fullPath: '/create'
       preLoaderRoute: typeof CreateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/destination-weddings-greece': {
+      id: '/destination-weddings-greece'
+      path: '/destination-weddings-greece'
+      fullPath: '/destination-weddings-greece'
+      preLoaderRoute: typeof DestinationWeddingsGreeceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/digital-christening-invitations': {
@@ -1125,6 +1146,7 @@ const rootRouteChildren: RootRouteChildren = {
   BudgetRoute: BudgetRoute,
   ContactRoute: ContactRoute,
   CreateRoute: CreateRoute,
+  DestinationWeddingsGreeceRoute: DestinationWeddingsGreeceRoute,
   DigitalChristeningInvitationsRoute: DigitalChristeningInvitationsRoute,
   DigitalInvitationsRoute: DigitalInvitationsRoute,
   GodparentsRoute: GodparentsRoute,
