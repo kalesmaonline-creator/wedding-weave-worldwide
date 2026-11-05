@@ -258,7 +258,16 @@ export const requestIrisPayment = createServerFn({ method: "POST" })
     // Atomic spot reservation + price lock; also expires stale 72h reservations.
     const { data: order, error } = await db.rpc("create_plan_order", { _user_id: context.userId, _plan: data.plan });
     if (error) throw new Error(error.message);
-    const amount = Number(order.amount);
+    let amount = Number(order.amount);
+    // A valid typed partner/creator code gives the buyer 15% off (validated above).
+    if (data.partnerCode) {
+      const { applyCreatorDiscount } = await import("@/lib/creator-discount");
+      const discounted = applyCreatorDiscount(amount);
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      const { error: upErr } = await supabaseAdmin.from("event_purchases").update({ amount: discounted }).eq("id", order.id);
+      if (!upErr) amount = discounted;
+      else console.error("[discount] update failed", upErr);
+    }
     // Credit the partner for this order (typed code wins, otherwise the stored link). Never blocks the payment request.
     try {
       const { attachPurchaseReferral } = await import("@/lib/referral.server");

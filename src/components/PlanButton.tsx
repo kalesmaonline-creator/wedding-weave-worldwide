@@ -8,9 +8,9 @@ import { PAYEE } from "@/lib/payee";
 import { TrustBadges } from "@/components/TrustBadges";
 
 const copy = {
-  el: { title: "Πληρωμή με IRIS ή κατάθεση", amount: "Ποσό", name: "Δικαιούχος", iris: "IRIS (κινητό)", ref: "Αιτιολογία", scan: "Σκανάρετε με την εφαρμογή της τράπεζάς σας ή πληρώστε μέσω IRIS στο κινητό.", paid: "Έκανα την πληρωμή", sent: "Ευχαριστούμε! Το πακέτο θα ενεργοποιηθεί μόλις επιβεβαιωθεί η πληρωμή.", close: "Κλείσιμο", copy: "Αντιγραφή", fail: "Κάτι πήγε στραβά. Δοκιμάστε ξανά.", partner: "Κωδικός συνεργάτη ή κουπόνι (προαιρετικό)", vipOk: "Ο κωδικός VIP30 ενεργοποιήθηκε! Το Premium είναι δικό σας δωρεάν (0€), είστε ιδρυτικός συνεργάτης με 3 μήνες 0% προμήθεια και κερδίζετε 20% για κάθε σύσταση. Ο κωδικός συνεργάτη σας: ", vipFull: "Οι 30 θέσεις του VIP30 έχουν καλυφθεί.", badCode: "Ο κωδικός συνεργάτη δεν είναι έγκυρος. Ελέγξτε τον ή αφήστε το πεδίο κενό." },
-  en: { title: "Pay with IRIS or bank transfer", amount: "Amount", name: "Beneficiary", iris: "IRIS (mobile)", ref: "Reference", scan: "Scan with your banking app or pay via IRIS to the mobile number.", paid: "I have paid", sent: "Thank you! Your plan will be activated once the payment is confirmed.", close: "Close", copy: "Copy", fail: "Something went wrong. Please try again.", partner: "Partner code or coupon (optional)", vipOk: "VIP30 activated! Premium is yours for free (0€), you are a founding partner with 3 months of 0% commission and you earn 20% on every referral. Your partner code: ", vipFull: "All 30 VIP30 spots have been taken.", badCode: "This partner code is not valid. Check it or leave the field empty." },
-  it: { title: "Paga con IRIS o bonifico", amount: "Importo", name: "Beneficiario", iris: "IRIS (cellulare)", ref: "Causale", scan: "Scansiona con l'app della tua banca o paga tramite IRIS al numero di cellulare.", paid: "Ho pagato", sent: "Grazie! Il pacchetto sarà attivato appena confermato il pagamento.", close: "Chiudi", copy: "Copia", fail: "Qualcosa è andato storto. Riprova.", partner: "Codice partner o coupon (facoltativo)", vipOk: "VIP30 attivato! Premium è tuo gratis (0€), sei partner fondatore con 3 mesi di commissione 0% e guadagni il 20% per ogni segnalazione. Il tuo codice partner: ", vipFull: "I 30 posti VIP30 sono esauriti.", badCode: "Il codice partner non è valido. Controllalo o lascia il campo vuoto." },
+  el: { title: "Πληρωμή με IRIS ή κατάθεση", amount: "Ποσό", name: "Δικαιούχος", iris: "IRIS (κινητό)", ref: "Αιτιολογία", scan: "Σκανάρετε με την εφαρμογή της τράπεζάς σας ή πληρώστε μέσω IRIS στο κινητό.", paid: "Έκανα την πληρωμή", sent: "Ευχαριστούμε! Το πακέτο θα ενεργοποιηθεί μόλις επιβεβαιωθεί η πληρωμή.", close: "Κλείσιμο", copy: "Αντιγραφή", fail: "Κάτι πήγε στραβά. Δοκιμάστε ξανά.", partner: "Κωδικός έκπτωσης ή συνεργάτη (προαιρετικό, -15%)", vipOk: "Ο κωδικός VIP30 ενεργοποιήθηκε! Το Premium είναι δικό σας δωρεάν (0€), είστε ιδρυτικός συνεργάτης με 3 μήνες 0% προμήθεια και κερδίζετε 20% για κάθε σύσταση. Ο κωδικός συνεργάτη σας: ", vipFull: "Οι 30 θέσεις του VIP30 έχουν καλυφθεί.", discount: "Έκπτωση 15% με τον κωδικό! Τελικό ποσό: ", badCode: "Ο κωδικός συνεργάτη δεν είναι έγκυρος. Ελέγξτε τον ή αφήστε το πεδίο κενό." },
+  en: { title: "Pay with IRIS or bank transfer", amount: "Amount", name: "Beneficiary", iris: "IRIS (mobile)", ref: "Reference", scan: "Scan with your banking app or pay via IRIS to the mobile number.", paid: "I have paid", sent: "Thank you! Your plan will be activated once the payment is confirmed.", close: "Close", copy: "Copy", fail: "Something went wrong. Please try again.", partner: "Discount or partner code (optional, -15%)", vipOk: "VIP30 activated! Premium is yours for free (0€), you are a founding partner with 3 months of 0% commission and you earn 20% on every referral. Your partner code: ", vipFull: "All 30 VIP30 spots have been taken.", discount: "15% off with your code! Final amount: ", badCode: "This partner code is not valid. Check it or leave the field empty." },
+  it: { title: "Paga con IRIS o bonifico", amount: "Importo", name: "Beneficiario", iris: "IRIS (cellulare)", ref: "Causale", scan: "Scansiona con l'app della tua banca o paga tramite IRIS al numero di cellulare.", paid: "Ho pagato", sent: "Grazie! Il pacchetto sarà attivato appena confermato il pagamento.", close: "Chiudi", copy: "Copia", fail: "Qualcosa è andato storto. Riprova.", partner: "Codice sconto o partner (facoltativo, -15%)", vipOk: "VIP30 attivato! Premium è tuo gratis (0€), sei partner fondatore con 3 mesi di commissione 0% e guadagni il 20% per ogni segnalazione. Il tuo codice partner: ", vipFull: "I 30 posti VIP30 sono esauriti.", discount: "Sconto 15% con il codice! Importo finale: ", badCode: "Il codice partner non è valido. Controllalo o lascia il campo vuoto." },
 } as const;
 
 /** Free plan → sign up. Paid plans → IRIS / bank transfer details, confirmed manually by the admin. */
@@ -22,6 +22,7 @@ export function PlanButton({ plan, early, label, className, amount }: { plan: "f
   const [state, setState] = useState<"idle" | "busy" | "sent" | "error" | "badcode" | "vip" | "vipfull">("idle");
   const [partnerCode, setPartnerCode] = useState("");
   const [vipCode, setVipCode] = useState("");
+  const [finalAmount, setFinalAmount] = useState<number | null>(null);
 
   if (plan === "free" || !session) {
     return <Link to="/auth" search={{ plan }} className={className}>{label}</Link>;
@@ -61,7 +62,10 @@ export function PlanButton({ plan, early, label, className, amount }: { plan: "f
             {state === "vip" ? (
               <p role="status" className="mt-4 rounded-lg border border-gold bg-[var(--card)] p-3 text-center text-sm text-[var(--navy)]">{c.vipOk}<strong>{vipCode}</strong></p>
             ) : state === "sent" ? (
-              <p className="mt-4 text-center text-sm text-[var(--navy)]">{c.sent}</p>
+              <p className="mt-4 text-center text-sm text-[var(--navy)]">
+                {finalAmount !== null && amount !== undefined && finalAmount < amount && <strong className="mb-1 block">{c.discount}{finalAmount}€</strong>}
+                {c.sent}
+              </p>
             ) : (
               <button
                 type="button"
@@ -74,7 +78,7 @@ export function PlanButton({ plan, early, label, className, amount }: { plan: "f
                     catch (e) { setState(e instanceof Error && e.message.includes("vip30_exhausted") ? "vipfull" : "error"); }
                     return;
                   }
-                  try { await requestIrisPayment({ data: { plan, partnerCode: partnerCode.trim() } }); setState("sent"); } catch (e) { console.error(e); setState(e instanceof Error && e.message.includes("invalid_partner_code") ? "badcode" : "error"); }
+                  try { const r = await requestIrisPayment({ data: { plan, partnerCode: partnerCode.trim() } }); setFinalAmount(r.amount); setState("sent"); } catch (e) { console.error(e); setState(e instanceof Error && e.message.includes("invalid_partner_code") ? "badcode" : "error"); }
                 }}
               >{partnerCode.trim() === "VIP30" ? "VIP30 ✓" : c.paid}</button>
             )}
