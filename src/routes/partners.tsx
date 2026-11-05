@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell } from "@/components/site";
+import { CreatorsSection } from "@/components/CreatorsSection";
 import { PARTNERS_BODY, PARTNERS_DESC, PARTNERS_FAQ, PARTNERS_H1, PARTNERS_TITLE, PARTNERS_URL } from "@/lib/partner-copy";
 
 export const Route = createFileRoute("/partners")({
@@ -39,6 +40,7 @@ function PartnersPage() {
           <Link to="/partner" className="btn-gold px-6 py-3">Κάνε αίτηση</Link>
           <Link to="/partner-terms" className="rounded-md border px-6 py-3 text-foreground hover:bg-muted">Όροι προγράμματος</Link>
         </div>
+        <CreatorsSection />
         <section className="mt-14" aria-labelledby="faq">
           <h2 id="faq" className="font-display text-3xl">Συχνές ερωτήσεις</h2>
           <dl className="mt-6 space-y-5">
