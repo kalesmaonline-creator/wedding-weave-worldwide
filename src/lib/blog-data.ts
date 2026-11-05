@@ -257,6 +257,84 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "destination-wedding-stin-ellada",
+    date: "2026-11-05",
+    minutes: 6,
+    tag: { el: "Destination Weddings", en: "Destination Weddings", it: "Matrimoni in Grecia" },
+    title: {
+      el: "Destination wedding στην Ελλάδα: ο πλήρης οδηγός για ζευγάρια",
+      en: "Destination wedding in Greece: the complete guide for couples",
+      it: "Matrimonio in Grecia: la guida completa per le coppie",
+    },
+    desc: {
+      el: "Πότε, πού και πώς να οργανώσετε γάμο στην Ελλάδα: προορισμοί, χαρτιά, καλεσμένοι από το εξωτερικό και πολύγλωσσα προσκλητήρια.",
+      en: "When, where and how to plan a wedding in Greece: destinations, paperwork, international guests and multilingual invitations.",
+      it: "Quando, dove e come organizzare un matrimonio in Grecia: destinazioni, documenti, ospiti internazionali e partecipazioni multilingue.",
+    },
+    sections: [
+      {
+        h: { el: "Πότε να κάνετε τον γάμο", en: "When to get married", it: "Quando sposarsi" },
+        p: [
+          {
+            el: "Η πιο δημοφιλής περίοδος είναι από Μάιο έως Οκτώβριο. Ο Ιούνιος και ο Σεπτέμβριος προσφέρουν ζεστό καιρό χωρίς την έντονη ζέστη και τον κόσμο του Αυγούστου, ενώ οι τιμές είναι συχνά πιο φιλικές.",
+            en: "The most popular season runs from May to October. June and September offer warm weather without August's intense heat and crowds, and prices are often friendlier.",
+            it: "La stagione più richiesta va da maggio a ottobre. Giugno e settembre offrono clima caldo senza il caldo intenso e la folla di agosto, spesso con prezzi più convenienti.",
+          },
+        ],
+      },
+      {
+        h: { el: "Δημοφιλείς προορισμοί", en: "Popular destinations", it: "Destinazioni più amate" },
+        p: [
+          {
+            el: "Σαντορίνη και Μύκονος για ηλιοβασιλέματα και θέα στο Αιγαίο, Κρήτη για κτήματα και αυθεντική φιλοξενία, Πάρος και Νάξος για πιο χαλαρή νησιώτικη ατμόσφαιρα, αλλά και η ηπειρωτική Ελλάδα με αμπελώνες και ιστορικούς χώρους.",
+            en: "Santorini and Mykonos for sunsets and Aegean views, Crete for estates and authentic hospitality, Paros and Naxos for a relaxed island feel, plus mainland Greece with vineyards and historic venues.",
+            it: "Santorini e Mykonos per tramonti e viste sull'Egeo, Creta per tenute e ospitalità autentica, Paros e Naxos per un'atmosfera isolana rilassata, oltre alla Grecia continentale con vigneti e luoghi storici.",
+          },
+        ],
+      },
+      {
+        h: { el: "Χαρτιά και τελετή", en: "Paperwork and ceremony", it: "Documenti e cerimonia" },
+        p: [
+          {
+            el: "Μπορείτε να επιλέξετε πολιτικό γάμο στο δημαρχείο ή θρησκευτική τελετή. Τα απαιτούμενα έγγραφα διαφέρουν ανά χώρα, γι' αυτό ξεκινήστε τουλάχιστον 3–4 μήνες νωρίτερα και επιβεβαιώστε τις λεπτομέρειες με τον δήμο ή έναν τοπικό wedding planner.",
+            en: "You can choose a civil wedding at the town hall or a religious ceremony. Required documents vary by country, so start at least 3–4 months ahead and confirm details with the municipality or a local wedding planner.",
+            it: "Potete scegliere un matrimonio civile in municipio o una cerimonia religiosa. I documenti richiesti variano in base al paese: iniziate almeno 3–4 mesi prima e verificate i dettagli con il comune o un wedding planner locale.",
+          },
+        ],
+      },
+      {
+        h: { el: "Καλεσμένοι από το εξωτερικό", en: "Guests from abroad", it: "Ospiti dall'estero" },
+        p: [
+          {
+            el: "Στείλτε το προσκλητήριο 4–6 μήνες νωρίτερα, ώστε να κλείσουν πτήσεις και διαμονή. Δώστε σαφείς πληροφορίες για ξενοδοχεία, μεταφορές και χάρτη προς την εκκλησία ή το κτήμα.",
+            en: "Send the invitation 4–6 months ahead so guests can book flights and accommodation. Share clear details on hotels, transfers and a map to the church or estate.",
+            it: "Inviate la partecipazione 4–6 mesi prima, così gli ospiti possono prenotare voli e alloggio. Fornite informazioni chiare su hotel, transfer e una mappa per la chiesa o la tenuta.",
+          },
+        ],
+      },
+      {
+        h: { el: "Πολύγλωσσο προσκλητήριο και RSVP", en: "Multilingual invitation and RSVP", it: "Partecipazione e RSVP multilingue" },
+        p: [
+          {
+            el: "Με το Kalesma δημιουργείτε ψηφιακό προσκλητήριο σε ελληνικά, αγγλικά και ιταλικά, το στέλνετε με WhatsApp ή email και οι καλεσμένοι απαντούν online δηλώνοντας συνοδούς και διατροφικές προτιμήσεις.",
+            en: "With Kalesma you create a digital invitation in Greek, English and Italian, send it via WhatsApp or email, and guests reply online with plus-ones and dietary preferences.",
+            it: "Con Kalesma create una partecipazione digitale in greco, inglese e italiano, la inviate via WhatsApp o email e gli ospiti rispondono online indicando accompagnatori e preferenze alimentari.",
+          },
+        ],
+      },
+      {
+        h: { el: "Τοπικοί επαγγελματίες", en: "Local vendors", it: "Fornitori locali" },
+        p: [
+          {
+            el: "Ένας τοπικός φωτογράφος, χώρος ή planner γνωρίζει τον καιρό, τις άδειες και τα καλύτερα σημεία. Στον κατάλογο του Kalesma βρίσκετε επαγγελματίες ανά περιοχή και κατηγορία και ζητάτε προσφορά εύκολα.",
+            en: "A local photographer, venue or planner knows the weather, permits and best spots. In the Kalesma directory you find vendors by region and category and request quotes easily.",
+            it: "Un fotografo, una location o un planner locale conosce clima, permessi e luoghi migliori. Nella directory di Kalesma trovate fornitori per zona e categoria e richiedete preventivi facilmente.",
+          },
+        ],
+      },
+    ],
+  },
 ];
 
 export const getPost = (slug: string) => BLOG_POSTS.find((p) => p.slug === slug);
