@@ -16,6 +16,7 @@ import { displayPrice, money, showSpotCounter } from "@/lib/commission";
 import { launchCopy } from "@/lib/launch-copy";
 import { HomeExtras } from "@/components/HomeExtras";
 import { HomeReviews } from "@/components/HomeReviews";
+import { GoogleReviewCard } from "@/components/GoogleReviewCard";
 import { TrustBadges } from "@/components/TrustBadges";
 import { FaqSection } from "@/components/FaqSection";
 import { ContactLinks } from "@/components/ContactLinks";
@@ -210,6 +211,7 @@ function Index() {
             <TrustBadges className="mt-6" />
           </div>
         </section>
+        <GoogleReviewCard lang={lang} />
         <HomeReviews lang={lang} />
         <FaqSection lang={lang} />
         <section id="professionals" className="px-5 py-12"><div className="mx-auto max-w-3xl text-center"><h2 className="font-display text-3xl">{x.pro}</h2><p className="mt-4 text-sm leading-relaxed text-muted-foreground">{launch.professionalOffer}</p><div className="mt-6 flex flex-wrap justify-center gap-3"><Button asChild className="btn-gold min-h-12 whitespace-normal px-6"><Link to="/vendor-apply">{x.apply}</Link></Button><Button asChild variant="outline" className="min-h-12 whitespace-normal"><Link to="/vendors">{launch.browse}<ArrowRight /></Link></Button></div></div></section>

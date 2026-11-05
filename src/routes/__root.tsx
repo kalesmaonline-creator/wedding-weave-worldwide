@@ -38,6 +38,7 @@ const ORG_LD = JSON.stringify({
   "@context": "https://schema.org",
   "@graph": [
     { "@type": "Organization", "@id": `${SITE}/#org`, name: "Kalesma", url: SITE, logo: OG_IMAGE, email: "kalesmaonline@gmail.com" },
+    { "@type": "ProfessionalService", "@id": `${SITE}/#business`, name: "Kalesma", url: SITE, image: OG_IMAGE, logo: OG_IMAGE, email: "kalesmaonline@gmail.com", description: "Ψηφιακά προσκλητήρια, RSVP και κατάλογος επαγγελματιών για γάμους, βαπτίσεις και εκδηλώσεις στην Ελλάδα.", areaServed: { "@type": "Country", name: "Greece" }, address: { "@type": "PostalAddress", addressCountry: "GR" }, availableLanguage: ["el", "en", "it"], parentOrganization: { "@id": `${SITE}/#org` } },
     { "@type": "WebSite", "@id": `${SITE}/#website`, name: "Kalesma", url: SITE, inLanguage: ["el", "en", "it"], publisher: { "@id": `${SITE}/#org` } },
   ],
 });
