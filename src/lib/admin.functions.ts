@@ -236,10 +236,13 @@ export const requestIrisPayment = createServerFn({ method: "POST" })
   }) as { plan: PlanName; partnerCode: string })
   .handler(async ({ data, context }) => {
     const db = asAdminDb(context.supabase);
+    const { isGeneralDiscountCode } = await import("@/lib/creator-discount");
+    const general = isGeneralDiscountCode(data.partnerCode);
+    const referralCode = general ? "" : data.partnerCode;
     // A typed partner code is validated BEFORE anything is created, so a typo never silently loses the credit.
-    if (data.partnerCode) {
+    if (referralCode) {
       const { findApprovedPartner } = await import("@/lib/referral.server");
-      if (!(await findApprovedPartner(data.partnerCode))) throw new Error("invalid_partner_code");
+      if (!(await findApprovedPartner(referralCode))) throw new Error("invalid_partner_code");
     }
     // Reuse an existing, unexpired pending request for the same plan.
     const { data: existing } = await db
@@ -252,7 +255,7 @@ export const requestIrisPayment = createServerFn({ method: "POST" })
     if (existing && (!existing.reserved_until || new Date(existing.reserved_until) > new Date())) {
       // Same pending order: still let the couple add or change the partner code on it.
       const { attachPurchaseReferral } = await import("@/lib/referral.server");
-      await attachPurchaseReferral(context.userId, existing.id, data.partnerCode).catch(() => undefined);
+      await attachPurchaseReferral(context.userId, existing.id, referralCode).catch(() => undefined);
       return { ok: true, amount: Number(existing.amount), already: true };
     }
     // Atomic spot reservation + price lock; also expires stale 72h reservations.
@@ -271,7 +274,7 @@ export const requestIrisPayment = createServerFn({ method: "POST" })
     // Credit the partner for this order (typed code wins, otherwise the stored link). Never blocks the payment request.
     try {
       const { attachPurchaseReferral } = await import("@/lib/referral.server");
-      await attachPurchaseReferral(context.userId, order.id, data.partnerCode);
+      await attachPurchaseReferral(context.userId, order.id, referralCode);
     } catch (e) { console.error("[referral] attach failed", e); }
     // Best-effort email to the admin team so the IRIS payment gets confirmed quickly.
     const { notifyAdmins } = await import("@/lib/email/send.server");

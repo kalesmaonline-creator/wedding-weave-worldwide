@@ -6,3 +6,11 @@ describe("creator code discount", () => {
     expect(applyCreatorDiscount(119)).toBe(101.15);
   });
 });
+
+import { isGeneralDiscountCode } from "@/lib/creator-discount";
+describe("general discount code", () => {
+  it("accepts KALESMA15 in any case", () => {
+    expect(isGeneralDiscountCode("kalesma15")).toBe(true);
+    expect(isGeneralDiscountCode("VIP30")).toBe(false);
+  });
+});
