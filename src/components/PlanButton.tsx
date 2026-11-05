@@ -22,6 +22,7 @@ export function PlanButton({ plan, early, label, className, amount }: { plan: "f
   const [state, setState] = useState<"idle" | "busy" | "sent" | "error" | "badcode" | "vip" | "vipfull">("idle");
   const [partnerCode, setPartnerCode] = useState("");
   const [vipCode, setVipCode] = useState("");
+  const [finalAmount, setFinalAmount] = useState<number | null>(null);
 
   if (plan === "free" || !session) {
     return <Link to="/auth" search={{ plan }} className={className}>{label}</Link>;
@@ -61,7 +62,10 @@ export function PlanButton({ plan, early, label, className, amount }: { plan: "f
             {state === "vip" ? (
               <p role="status" className="mt-4 rounded-lg border border-gold bg-[var(--card)] p-3 text-center text-sm text-[var(--navy)]">{c.vipOk}<strong>{vipCode}</strong></p>
             ) : state === "sent" ? (
-              <p className="mt-4 text-center text-sm text-[var(--navy)]">{c.sent}</p>
+              <p className="mt-4 text-center text-sm text-[var(--navy)]">
+                {finalAmount !== null && amount !== undefined && finalAmount < amount && <strong className="mb-1 block">{c.discount}{finalAmount}€</strong>}
+                {c.sent}
+              </p>
             ) : (
               <button
                 type="button"
@@ -74,7 +78,7 @@ export function PlanButton({ plan, early, label, className, amount }: { plan: "f
                     catch (e) { setState(e instanceof Error && e.message.includes("vip30_exhausted") ? "vipfull" : "error"); }
                     return;
                   }
-                  try { await requestIrisPayment({ data: { plan, partnerCode: partnerCode.trim() } }); setState("sent"); } catch (e) { console.error(e); setState(e instanceof Error && e.message.includes("invalid_partner_code") ? "badcode" : "error"); }
+                  try { const r = await requestIrisPayment({ data: { plan, partnerCode: partnerCode.trim() } }); setFinalAmount(r.amount); setState("sent"); } catch (e) { console.error(e); setState(e instanceof Error && e.message.includes("invalid_partner_code") ? "badcode" : "error"); }
                 }}
               >{partnerCode.trim() === "VIP30" ? "VIP30 ✓" : c.paid}</button>
             )}
