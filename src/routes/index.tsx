@@ -102,6 +102,9 @@ function Index() {
 
   return (
     <div className="min-h-svh bg-background text-foreground">
+      <a href="#pricing" className="block bg-primary px-4 py-2 text-center text-sm font-medium text-primary-foreground">
+        {lang === "en" ? "★ Founding 30: free Premium with code VIP30 — in return for your honest review" : lang === "it" ? "★ I primi 30: Premium gratis con il codice VIP30 — in cambio della vostra recensione" : "★ Οι πρώτοι 30: δωρεάν Premium με τον κωδικό VIP30 — με αντάλλαγμα την κριτική σας"}
+      </a>
       <div className="relative isolate overflow-hidden">
       <img src={hero} alt={x.photoAlt} fetchPriority="high" loading="eager" decoding="async" width={1440} height={883} className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-center" />
       <div className="hero-overlay pointer-events-none absolute inset-0 -z-10" />
