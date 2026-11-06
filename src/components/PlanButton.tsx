@@ -47,6 +47,38 @@ export function PlanButton({ plan, early, label, className, amount }: { plan: "f
         <div role="dialog" aria-modal="true" className="fixed inset-0 z-[100] flex items-center justify-center bg-[var(--navy)]/60 p-4" onClick={() => setOpen(false)}>
           <div className="w-full max-w-md rounded-[var(--radius)] bg-[var(--background)] p-6 shadow-xl" onClick={(e) => e.stopPropagation()}>
             <h3 className="font-serif text-2xl text-[var(--navy)]">{c.title}</h3>
+            <button
+              type="button"
+              disabled={cardBusy}
+              className="mt-4 w-full rounded-[var(--radius)] bg-gold px-4 py-3 text-sm uppercase tracking-[0.15em] text-[var(--navy)] disabled:opacity-60"
+              onClick={async () => {
+                setCardBusy(true);
+                try {
+                  const prep = await prepareCardPayment({ data: { plan } });
+                  await initializePaddle();
+                  const paddlePriceId = await getPaddlePriceId(prep.priceId);
+                  window.Paddle.Checkout.open({
+                    items: [{ priceId: paddlePriceId, quantity: 1 }],
+                    customer: { email: session.user.email ?? undefined },
+                    customData: { userId: session.user.id, purchaseId: prep.purchaseId },
+                    settings: {
+                      displayMode: "overlay",
+                      successUrl: `${window.location.origin}/?paid=card`,
+                      allowLogout: false,
+                      variant: "one-page",
+                    },
+                  });
+                  setOpen(false);
+                } catch (e) {
+                  console.error(e);
+                  setState("error");
+                } finally {
+                  setCardBusy(false);
+                }
+              }}
+            >{c.card}</button>
+            <p className="mt-1 text-center text-xs text-[var(--muted-foreground)]">{c.cardNote}</p>
+            <p className="my-3 text-center text-xs uppercase tracking-[0.2em] text-[var(--muted-foreground)]">{c.or}</p>
             <div className="my-4 flex justify-center rounded bg-[var(--card)] p-3"><QRCodeSVG value={epc} size={180} /></div>
             <p className="mb-3 text-center text-xs text-[var(--muted-foreground)]">{c.scan}</p>
             {amount !== undefined && row(c.amount, `${amount}€`)}
