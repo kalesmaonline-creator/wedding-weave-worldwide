@@ -19,6 +19,10 @@ export const setGuestTable = createServerFn({ method: "POST" })
     return { id: v.id, tableNo };
   })
   .handler(async ({ data, context }) => {
+    // Seating chart is a Standard+ feature — enforce server-side, not just in the UI.
+    const { resolveAccess } = await import("@/lib/account.functions");
+    const { plan, isAdmin } = await resolveAccess(context.supabase, context.userId);
+    if (!isAdmin && plan === "free") throw new Error("PLAN_REQUIRED");
     const { error } = await guests(context.supabase).update({ table_no: data.tableNo }).eq("id", data.id).eq("user_id", context.userId);
     if (error) throw new Error(error.message);
     return { ok: true };
