@@ -22,6 +22,7 @@ export function PlanButton({ plan, early, label, className, amount }: { plan: "f
   const c = copy[lang];
   const [open, setOpen] = useState(false);
   const [state, setState] = useState<"idle" | "busy" | "sent" | "error" | "badcode" | "vip" | "vipfull">("idle");
+  const [cardBusy, setCardBusy] = useState(false);
   const [partnerCode, setPartnerCode] = useState("");
   const [vipCode, setVipCode] = useState("");
   const [finalAmount, setFinalAmount] = useState<number | null>(null);
