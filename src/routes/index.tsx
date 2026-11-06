@@ -102,7 +102,7 @@ function Index() {
 
   return (
     <div className="min-h-svh bg-background text-foreground">
-      <Link to="/creator" className="block bg-primary px-4 py-2 text-center text-sm font-medium text-primary-foreground">
+      <Link to="/partners" className="block bg-primary px-4 py-2 text-center text-sm font-medium text-primary-foreground">
         {lang === "en" ? "★ Content creators wanted: 20% commission · 15% off for your followers · a free Premium gift → Join" : lang === "it" ? "★ Cerchiamo content creator: 20% di commissione · 15% di sconto per i tuoi follower · un Premium in regalo → Partecipa" : "★ Ψάχνουμε content creators: 20% προμήθεια · 15% έκπτωση στους ακολούθους σου · δώρο ένα Premium → Γίνε creator"}
       </Link>
       <div className="relative isolate overflow-hidden">
