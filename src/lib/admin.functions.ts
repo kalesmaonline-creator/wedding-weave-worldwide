@@ -236,7 +236,9 @@ export const requestIrisPayment = createServerFn({ method: "POST" })
   }) as { plan: PlanName; partnerCode: string })
   .handler(async ({ data, context }) => {
     const db = asAdminDb(context.supabase);
-    const referralCode = data.partnerCode;
+    // KALESMA15 is the public 15% code: discount only, no partner credit.
+    const isPublicCode = data.partnerCode.toUpperCase() === "KALESMA15";
+    const referralCode = isPublicCode ? "" : data.partnerCode;
     // A typed partner code is validated BEFORE anything is created, so a typo never silently loses the credit.
     if (referralCode) {
       const { findApprovedPartner } = await import("@/lib/referral.server");

@@ -103,7 +103,7 @@ function Index() {
   return (
     <div className="min-h-svh bg-background text-foreground">
       <a href="#pricing" className="block bg-primary px-4 py-2 text-center text-sm font-medium text-primary-foreground">
-        {lang === "en" ? "★ Founding 30: free Premium with code VIP30 · Your opinion matters — leave us a review" : lang === "it" ? "★ I primi 30: Premium gratis con il codice VIP30 · La vostra opinione conta — lasciateci una recensione" : "★ Οι πρώτοι 30: δωρεάν Premium με τον κωδικό VIP30 · Η γνώμη σας μετράει — αφήστε μας κριτική"}
+        {lang === "en" ? "★ Founding 30: free Premium with code VIP30 · 15% off with code KALESMA15" : lang === "it" ? "★ I primi 30: Premium gratis con il codice VIP30 · Sconto 15% con il codice KALESMA15" : "★ Οι πρώτοι 30: δωρεάν Premium με τον κωδικό VIP30 · Έκπτωση 15% με τον κωδικό KALESMA15"}
       </a>
       <div className="relative isolate overflow-hidden">
       <img src={hero} alt={x.photoAlt} fetchPriority="high" loading="eager" decoding="async" width={1440} height={883} className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-center" />
