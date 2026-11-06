@@ -5,7 +5,7 @@ import { useSession } from "@/lib/auth";
 import { useI18n } from "@/lib/i18n";
 import { requestIrisPayment, redeemPromoCode } from "@/lib/admin.functions";
 import { prepareCardPayment } from "@/utils/payments.functions";
-import { initializePaddle, getPaddlePriceId, getPaddleEnvironment } from "@/lib/paddle";
+import { initializePaddle, getPaddlePriceId } from "@/lib/paddle";
 import { PAYEE } from "@/lib/payee";
 import { TrustBadges } from "@/components/TrustBadges";
 
