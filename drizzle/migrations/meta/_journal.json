@@ -148,6 +148,13 @@
       "when": 1793733625341,
       "tag": "0020_vip30_code",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1793941604759,
+      "tag": "0021_invitation_reminder_marker",
+      "breakpoints": true
     }
   ]
 }

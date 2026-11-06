@@ -969,6 +969,7 @@ export type Database = {
           reception: string | null
           region: string | null
           reminder_48h_sent_at: string | null
+          reminder_sent_at: string | null
           rsvp_deadline: string | null
           theme: string
           theme_id: string | null
@@ -990,6 +991,7 @@ export type Database = {
           reception?: string | null
           region?: string | null
           reminder_48h_sent_at?: string | null
+          reminder_sent_at?: string | null
           rsvp_deadline?: string | null
           theme?: string
           theme_id?: string | null
@@ -1011,6 +1013,7 @@ export type Database = {
           reception?: string | null
           region?: string | null
           reminder_48h_sent_at?: string | null
+          reminder_sent_at?: string | null
           rsvp_deadline?: string | null
           theme?: string
           theme_id?: string | null
