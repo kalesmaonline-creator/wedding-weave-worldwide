@@ -105,6 +105,9 @@ function Index() {
       <Link to="/partners" className="block bg-primary px-4 py-2 text-center text-sm font-medium text-primary-foreground">
         {lang === "en" ? "★ Content creators wanted: 20% commission · 15% off for your followers · a free Premium gift → Join" : lang === "it" ? "★ Cerchiamo content creator: 20% di commissione · 15% di sconto per i tuoi follower · un Premium in regalo → Partecipa" : "★ Ψάχνουμε content creators: 20% προμήθεια · 15% έκπτωση στους ακολούθους σου · δώρο ένα Premium → Γίνε creator"}
       </Link>
+      <a href="#pricing" className="block border-b border-border bg-secondary px-4 py-2 text-center text-sm font-medium text-secondary-foreground">
+        {lang === "en" ? "★ Founding 30: free Premium with code VIP30 · Your opinion matters — leave us a review" : lang === "it" ? "★ I primi 30: Premium gratis con il codice VIP30 · La vostra opinione conta — lasciateci una recensione" : "★ Οι πρώτοι 30: δωρεάν Premium με τον κωδικό VIP30 · Η γνώμη σας μετράει — αφήστε μας κριτική"}
+      </a>
       <div className="relative isolate overflow-hidden">
       <img src={hero} alt={x.photoAlt} fetchPriority="high" loading="eager" decoding="async" width={1440} height={883} className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-center" />
       <div className="hero-overlay pointer-events-none absolute inset-0 -z-10" />
