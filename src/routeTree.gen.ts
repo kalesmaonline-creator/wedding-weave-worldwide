@@ -60,6 +60,7 @@ import { Route as ApiPublicJobsPostEventReviewRouteImport } from './routes/api/p
 import { Route as ApiPublicJobsVendorActivationReminderRouteImport } from './routes/api/public/jobs/vendor-activation-reminder'
 import { Route as ApiPublicJobsVendorPhotoReminderRouteImport } from './routes/api/public/jobs/vendor-photo-reminder'
 import { Route as ApiPublicJobsWeeklyReportRouteImport } from './routes/api/public/jobs/weekly-report'
+import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
@@ -328,6 +329,12 @@ const ApiPublicJobsWeeklyReportRoute =
     path: '/api/public/jobs/weekly-report',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicPaymentsWebhookRoute =
+  ApiPublicPaymentsWebhookRouteImport.update({
+    id: '/api/public/payments/webhook',
+    path: '/api/public/payments/webhook',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const LovableEmailAuthPreviewRoute = LovableEmailAuthPreviewRouteImport.update({
   id: '/lovable/email/auth/preview',
   path: '/lovable/email/auth/preview',
@@ -396,6 +403,7 @@ export interface FileRoutesByFullPath {
   '/api/public/jobs/vendor-activation-reminder': typeof ApiPublicJobsVendorActivationReminderRoute
   '/api/public/jobs/vendor-photo-reminder': typeof ApiPublicJobsVendorPhotoReminderRoute
   '/api/public/jobs/weekly-report': typeof ApiPublicJobsWeeklyReportRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -451,6 +459,7 @@ export interface FileRoutesByTo {
   '/api/public/jobs/vendor-activation-reminder': typeof ApiPublicJobsVendorActivationReminderRoute
   '/api/public/jobs/vendor-photo-reminder': typeof ApiPublicJobsVendorPhotoReminderRoute
   '/api/public/jobs/weekly-report': typeof ApiPublicJobsWeeklyReportRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -508,6 +517,7 @@ export interface FileRoutesById {
   '/api/public/jobs/vendor-activation-reminder': typeof ApiPublicJobsVendorActivationReminderRoute
   '/api/public/jobs/vendor-photo-reminder': typeof ApiPublicJobsVendorPhotoReminderRoute
   '/api/public/jobs/weekly-report': typeof ApiPublicJobsWeeklyReportRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -565,6 +575,7 @@ export interface FileRouteTypes {
     | '/api/public/jobs/vendor-activation-reminder'
     | '/api/public/jobs/vendor-photo-reminder'
     | '/api/public/jobs/weekly-report'
+    | '/api/public/payments/webhook'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
@@ -620,6 +631,7 @@ export interface FileRouteTypes {
     | '/api/public/jobs/vendor-activation-reminder'
     | '/api/public/jobs/vendor-photo-reminder'
     | '/api/public/jobs/weekly-report'
+    | '/api/public/payments/webhook'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
@@ -676,6 +688,7 @@ export interface FileRouteTypes {
     | '/api/public/jobs/vendor-activation-reminder'
     | '/api/public/jobs/vendor-photo-reminder'
     | '/api/public/jobs/weekly-report'
+    | '/api/public/payments/webhook'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
@@ -724,6 +737,7 @@ export interface RootRouteChildren {
   ApiPublicJobsVendorActivationReminderRoute: typeof ApiPublicJobsVendorActivationReminderRoute
   ApiPublicJobsVendorPhotoReminderRoute: typeof ApiPublicJobsVendorPhotoReminderRoute
   ApiPublicJobsWeeklyReportRoute: typeof ApiPublicJobsWeeklyReportRoute
+  ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
@@ -1088,6 +1102,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicJobsWeeklyReportRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/payments/webhook': {
+      id: '/api/public/payments/webhook'
+      path: '/api/public/payments/webhook'
+      fullPath: '/api/public/payments/webhook'
+      preLoaderRoute: typeof ApiPublicPaymentsWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lovable/email/auth/preview': {
       id: '/lovable/email/auth/preview'
       path: '/lovable/email/auth/preview'
@@ -1184,6 +1205,7 @@ const rootRouteChildren: RootRouteChildren = {
     ApiPublicJobsVendorActivationReminderRoute,
   ApiPublicJobsVendorPhotoReminderRoute: ApiPublicJobsVendorPhotoReminderRoute,
   ApiPublicJobsWeeklyReportRoute: ApiPublicJobsWeeklyReportRoute,
+  ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
