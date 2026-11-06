@@ -10,16 +10,19 @@ const COPY = {
     eyebrow: 'Contact', title: 'Talk to us', subtitle: 'Questions about plans, professionals or your event? Send us a message and we reply within one business day.',
     name: 'Full name', email: 'Email', message: 'Your message', send: 'Send message', sending: 'Sending…',
     follow: 'Follow us', ok: 'Thank you! We received your message and will reply soon.', err: 'Something went wrong. Please try again or email us at kalesmaonline@gmail.com.',
+    address: 'Headquarters', addressValue: 'Karaiskaki 4, Mintilogli, Patras, Greece',
   },
   el: {
     eyebrow: 'Επικοινωνία', title: 'Μιλήστε μας', subtitle: 'Ερωτήσεις για πακέτα, επαγγελματίες ή την εκδήλωσή σας; Στείλτε μας μήνυμα και απαντάμε εντός μίας εργάσιμης ημέρας.',
     name: 'Ονοματεπώνυμο', email: 'Email', message: 'Το μήνυμά σας', send: 'Αποστολή μηνύματος', sending: 'Αποστολή…',
     follow: 'Ακολουθήστε μας', ok: 'Ευχαριστούμε! Λάβαμε το μήνυμά σας και θα απαντήσουμε σύντομα.', err: 'Κάτι πήγε στραβά. Δοκιμάστε ξανά ή γράψτε μας στο kalesmaonline@gmail.com.',
+    address: 'Έδρα', addressValue: 'Καραϊσκάκη 4, Μιντιλόγλι, Πάτρα',
   },
   it: {
     eyebrow: 'Contatti', title: 'Parla con noi', subtitle: 'Domande su piani, professionisti o il tuo evento? Inviaci un messaggio e rispondiamo entro un giorno lavorativo.',
     name: 'Nome e cognome', email: 'Email', message: 'Il tuo messaggio', send: 'Invia messaggio', sending: 'Invio…',
     follow: 'Seguici', ok: 'Grazie! Abbiamo ricevuto il tuo messaggio e risponderemo presto.', err: 'Qualcosa è andato storto. Riprova o scrivici a kalesmaonline@gmail.com.',
+    address: 'Sede', addressValue: 'Karaiskaki 4, Mintilogli, Patrasso, Grecia',
   },
 } as const;
 
@@ -83,6 +86,7 @@ function ContactPage() {
           <p className="eyebrow">{c.follow}</p>
           <SocialLinks className="mt-4 justify-center text-sm" linkClass="btn-outline-navy px-5 py-2.5" />
           <p className="mt-3 text-xs text-muted-foreground">@kalesma.online</p>
+          <p className="mt-4 text-xs text-muted-foreground">{c.address}: {c.addressValue}</p>
         </div>
       </section>
     </PageShell>
