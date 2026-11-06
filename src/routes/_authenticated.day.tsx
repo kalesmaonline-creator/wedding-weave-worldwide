@@ -1,11 +1,12 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { Check, CheckCheck, ListMusic, Trash2 } from "lucide-react";
+import { Check, CheckCheck, ListMusic, Lock, Trash2 } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { PageShell } from "@/components/site";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/lib/i18n";
+import { getMyPlan } from "@/lib/account.functions";
 import { listGuests } from "@/lib/guests.functions";
 import { addSong, addTimeline, deleteSong, deleteTimeline, listSongs, listTimeline, setCheckedIn, setGuestTable, type SongRow, type TimelineRow } from "@/lib/tools.functions";
 
@@ -45,9 +46,25 @@ function Seating() {
   const g = t.guests;
   const listFn = useServerFn(listGuests);
   const tableFn = useServerFn(setGuestTable);
+  const planFn = useServerFn(getMyPlan);
   const qc = useQueryClient();
   const q = useQuery({ queryKey: ["guests", "mine"], queryFn: () => listFn(), retry: false });
+  const planQ = useQuery({ queryKey: ["account", "plan"], queryFn: () => planFn(), retry: false });
   const [err, setErr] = useState(false);
+
+  const isFree = planQ.data ? !planQ.data.isAdmin && planQ.data.plan === "free" : false;
+  if (planQ.data && isFree) {
+    return (
+      <div className="card-elegant mt-10 p-6">
+        <h2 className="font-display text-xl text-foreground">{d.seating}</h2>
+        <p className="mt-1 text-sm text-muted-foreground">{d.seatingSub}</p>
+        <div className="mt-4 rounded-lg border border-gold/40 bg-gold/5 p-4">
+          <p className="flex items-center gap-2 font-medium text-foreground"><Lock className="h-4 w-4 text-gold" />{t.upgrade.seatingTitle}</p>
+          <p className="mt-1 text-sm text-muted-foreground">{t.upgrade.seatingSub} <Link to="/" hash="pricing" className="text-gold underline">{t.upgrade.cta}</Link></p>
+        </div>
+      </div>
+    );
+  }
 
   const setTable = async (id: string, tableNo: number | null) => {
     setErr(false);
