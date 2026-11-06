@@ -4,13 +4,15 @@ import { QRCodeSVG } from "qrcode.react";
 import { useSession } from "@/lib/auth";
 import { useI18n } from "@/lib/i18n";
 import { requestIrisPayment, redeemPromoCode } from "@/lib/admin.functions";
+import { prepareCardPayment } from "@/utils/payments.functions";
+import { initializePaddle, getPaddlePriceId } from "@/lib/paddle";
 import { PAYEE } from "@/lib/payee";
 import { TrustBadges } from "@/components/TrustBadges";
 
 const copy = {
-  el: { title: "Πληρωμή με IRIS ή κατάθεση", amount: "Ποσό", name: "Δικαιούχος", iris: "IRIS (κινητό)", ref: "Αιτιολογία", scan: "Σκανάρετε με την εφαρμογή της τράπεζάς σας ή πληρώστε μέσω IRIS στο κινητό.", paid: "Έκανα την πληρωμή", sent: "Ευχαριστούμε! Το πακέτο θα ενεργοποιηθεί μόλις επιβεβαιωθεί η πληρωμή.", close: "Κλείσιμο", copy: "Αντιγραφή", fail: "Κάτι πήγε στραβά. Δοκιμάστε ξανά.", partner: "Κωδικός έκπτωσης ή συνεργάτη (προαιρετικό, -15%)", vipOk: "Ο κωδικός VIP30 ενεργοποιήθηκε! Το Premium είναι δικό σας δωρεάν (0€), είστε ιδρυτικός συνεργάτης με 3 μήνες 0% προμήθεια και κερδίζετε 20% για κάθε σύσταση. Ο κωδικός συνεργάτη σας: ", vipFull: "Οι 30 θέσεις του VIP30 έχουν καλυφθεί.", discount: "Έκπτωση 15% με τον κωδικό! Τελικό ποσό: ", badCode: "Ο κωδικός συνεργάτη δεν είναι έγκυρος. Ελέγξτε τον ή αφήστε το πεδίο κενό." },
-  en: { title: "Pay with IRIS or bank transfer", amount: "Amount", name: "Beneficiary", iris: "IRIS (mobile)", ref: "Reference", scan: "Scan with your banking app or pay via IRIS to the mobile number.", paid: "I have paid", sent: "Thank you! Your plan will be activated once the payment is confirmed.", close: "Close", copy: "Copy", fail: "Something went wrong. Please try again.", partner: "Discount or partner code (optional, -15%)", vipOk: "VIP30 activated! Premium is yours for free (0€), you are a founding partner with 3 months of 0% commission and you earn 20% on every referral. Your partner code: ", vipFull: "All 30 VIP30 spots have been taken.", discount: "15% off with your code! Final amount: ", badCode: "This partner code is not valid. Check it or leave the field empty." },
-  it: { title: "Paga con IRIS o bonifico", amount: "Importo", name: "Beneficiario", iris: "IRIS (cellulare)", ref: "Causale", scan: "Scansiona con l'app della tua banca o paga tramite IRIS al numero di cellulare.", paid: "Ho pagato", sent: "Grazie! Il pacchetto sarà attivato appena confermato il pagamento.", close: "Chiudi", copy: "Copia", fail: "Qualcosa è andato storto. Riprova.", partner: "Codice sconto o partner (facoltativo, -15%)", vipOk: "VIP30 attivato! Premium è tuo gratis (0€), sei partner fondatore con 3 mesi di commissione 0% e guadagni il 20% per ogni segnalazione. Il tuo codice partner: ", vipFull: "I 30 posti VIP30 sono esauriti.", discount: "Sconto 15% con il codice! Importo finale: ", badCode: "Il codice partner non è valido. Controllalo o lascia il campo vuoto." },
+  el: { title: "Πληρωμή με IRIS ή κατάθεση", amount: "Ποσό", name: "Δικαιούχος", iris: "IRIS (κινητό)", ref: "Αιτιολογία", scan: "Σκανάρετε με την εφαρμογή της τράπεζάς σας ή πληρώστε μέσω IRIS στο κινητό.", paid: "Έκανα την πληρωμή", sent: "Ευχαριστούμε! Το πακέτο θα ενεργοποιηθεί μόλις επιβεβαιωθεί η πληρωμή.", close: "Κλείσιμο", copy: "Αντιγραφή", fail: "Κάτι πήγε στραβά. Δοκιμάστε ξανά.", partner: "Κωδικός έκπτωσης ή συνεργάτη (προαιρετικό, -15%)", vipOk: "Ο κωδικός VIP30 ενεργοποιήθηκε! Το Premium είναι δικό σας δωρεάν (0€), είστε ιδρυτικός συνεργάτης με 3 μήνες 0% προμήθεια και κερδίζετε 20% για κάθε σύσταση. Ο κωδικός συνεργάτη σας: ", vipFull: "Οι 30 θέσεις του VIP30 έχουν καλυφθεί.", discount: "Έκπτωση 15% με τον κωδικό! Τελικό ποσό: ", badCode: "Ο κωδικός συνεργάτη δεν είναι έγκυρος. Ελέγξτε τον ή αφήστε το πεδίο κενό.", card: "Πληρωμή με κάρτα", cardNote: "Άμεση ενεργοποίηση με ασφαλή πληρωμή κάρτας.", or: "ή" },
+  en: { title: "Pay with IRIS or bank transfer", amount: "Amount", name: "Beneficiary", iris: "IRIS (mobile)", ref: "Reference", scan: "Scan with your banking app or pay via IRIS to the mobile number.", paid: "I have paid", sent: "Thank you! Your plan will be activated once the payment is confirmed.", close: "Close", copy: "Copy", fail: "Something went wrong. Please try again.", partner: "Discount or partner code (optional, -15%)", vipOk: "VIP30 activated! Premium is yours for free (0€), you are a founding partner with 3 months of 0% commission and you earn 20% on every referral. Your partner code: ", vipFull: "All 30 VIP30 spots have been taken.", discount: "15% off with your code! Final amount: ", badCode: "This partner code is not valid. Check it or leave the field empty.", card: "Pay by card", cardNote: "Instant activation with secure card payment.", or: "or" },
+  it: { title: "Paga con IRIS o bonifico", amount: "Importo", name: "Beneficiario", iris: "IRIS (cellulare)", ref: "Causale", scan: "Scansiona con l'app della tua banca o paga tramite IRIS al numero di cellulare.", paid: "Ho pagato", sent: "Grazie! Il pacchetto sarà attivato appena confermato il pagamento.", close: "Chiudi", copy: "Copia", fail: "Qualcosa è andato storto. Riprova.", partner: "Codice sconto o partner (facoltativo, -15%)", vipOk: "VIP30 attivato! Premium è tuo gratis (0€), sei partner fondatore con 3 mesi di commissione 0% e guadagni il 20% per ogni segnalazione. Il tuo codice partner: ", vipFull: "I 30 posti VIP30 sono esauriti.", discount: "Sconto 15% con il codice! Importo finale: ", badCode: "Il codice partner non è valido. Controllalo o lascia il campo vuoto.", card: "Paga con carta", cardNote: "Attivazione immediata con pagamento sicuro con carta.", or: "oppure" },
 } as const;
 
 /** Free plan → sign up. Paid plans → IRIS / bank transfer details, confirmed manually by the admin. */
@@ -20,6 +22,7 @@ export function PlanButton({ plan, early, label, className, amount }: { plan: "f
   const c = copy[lang];
   const [open, setOpen] = useState(false);
   const [state, setState] = useState<"idle" | "busy" | "sent" | "error" | "badcode" | "vip" | "vipfull">("idle");
+  const [cardBusy, setCardBusy] = useState(false);
   const [partnerCode, setPartnerCode] = useState("");
   const [vipCode, setVipCode] = useState("");
   const [finalAmount, setFinalAmount] = useState<number | null>(null);
@@ -44,6 +47,38 @@ export function PlanButton({ plan, early, label, className, amount }: { plan: "f
         <div role="dialog" aria-modal="true" className="fixed inset-0 z-[100] flex items-center justify-center bg-[var(--navy)]/60 p-4" onClick={() => setOpen(false)}>
           <div className="w-full max-w-md rounded-[var(--radius)] bg-[var(--background)] p-6 shadow-xl" onClick={(e) => e.stopPropagation()}>
             <h3 className="font-serif text-2xl text-[var(--navy)]">{c.title}</h3>
+            <button
+              type="button"
+              disabled={cardBusy}
+              className="mt-4 w-full rounded-[var(--radius)] bg-gold px-4 py-3 text-sm uppercase tracking-[0.15em] text-[var(--navy)] disabled:opacity-60"
+              onClick={async () => {
+                setCardBusy(true);
+                try {
+                  const prep = await prepareCardPayment({ data: { plan } });
+                  await initializePaddle();
+                  const paddlePriceId = await getPaddlePriceId(prep.priceId);
+                  window.Paddle.Checkout.open({
+                    items: [{ priceId: paddlePriceId, quantity: 1 }],
+                    customer: { email: session.user.email ?? undefined },
+                    customData: { userId: session.user.id, purchaseId: prep.purchaseId },
+                    settings: {
+                      displayMode: "overlay",
+                      successUrl: `${window.location.origin}/?paid=card`,
+                      allowLogout: false,
+                      variant: "one-page",
+                    },
+                  });
+                  setOpen(false);
+                } catch (e) {
+                  console.error(e);
+                  setState("error");
+                } finally {
+                  setCardBusy(false);
+                }
+              }}
+            >{c.card}</button>
+            <p className="mt-1 text-center text-xs text-[var(--muted-foreground)]">{c.cardNote}</p>
+            <p className="my-3 text-center text-xs uppercase tracking-[0.2em] text-[var(--muted-foreground)]">{c.or}</p>
             <div className="my-4 flex justify-center rounded bg-[var(--card)] p-3"><QRCodeSVG value={epc} size={180} /></div>
             <p className="mb-3 text-center text-xs text-[var(--muted-foreground)]">{c.scan}</p>
             {amount !== undefined && row(c.amount, `${amount}€`)}
