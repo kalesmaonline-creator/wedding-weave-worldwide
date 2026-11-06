@@ -1,14 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
-type Search = { n?: string; d?: string; p?: string };
+type Search = { n?: string | undefined; d?: string | undefined; p?: string | undefined };
 
 export const Route = createFileRoute("/save-the-date")({
-  validateSearch: (s: Record<string, unknown>): Search => ({
-    n: typeof s.n === "string" ? s.n.slice(0, 80) : undefined,
-    d: typeof s.d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s.d) ? s.d : undefined,
-    p: typeof s.p === "string" ? s.p.slice(0, 120) : undefined,
-  }),
+  validateSearch: (s: Record<string, unknown>): Search => {
+    const n = s["n"], d = s["d"], p = s["p"];
+    return {
+      n: typeof n === "string" ? n.slice(0, 80) : undefined,
+      d: typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : undefined,
+      p: typeof p === "string" ? p.slice(0, 120) : undefined,
+    };
+  },
   head: () => ({
     meta: [
       { title: "Save the Date με αντίστροφη μέτρηση | Kalesma" },
