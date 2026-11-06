@@ -94,6 +94,15 @@ export const getMyPartner = createServerFn({ method: "POST" })
         .select("order_no, plan, amount, status, created_at, paid_out_at, payout_reference, hold_until")
         .eq("partner_id", partner.id).order("created_at", { ascending: false }).limit(500),
     ]);
+    const [attrRows, codeUses, vipRows] = await Promise.all([
+      db.from("referral_attributions").select("user_id").eq("partner_id", partner.id).limit(10000),
+      db.from("purchase_referrals").select("purchase_id", { count: "exact", head: true }).eq("partner_id", partner.id).eq("source", "code"),
+      db.from("creator_vip_codes").select("code, created_at, redeemed_at").eq("partner_id", partner.id).order("created_at", { ascending: false }),
+    ]);
+    const referredIds = ((attrRows.data ?? []) as Array<{ user_id: string }>).map((r) => r.user_id);
+    const vendorsRes = referredIds.length
+      ? await db.from("vendor_profiles").select("id", { count: "exact", head: true }).in("user_id", referredIds)
+      : { count: 0 };
     const rows = (commissions.data ?? []) as Array<{ amount: number; status: string }>;
     const sum = (st: string) => rows.filter((r) => r.status === st).reduce((a, r) => a + Number(r.amount), 0);
     return {
@@ -109,7 +118,40 @@ export const getMyPartner = createServerFn({ method: "POST" })
       minPayout: settings.min_payout,
       holdDays: settings.hold_days,
       commissions: (commissions.data ?? []) as any[],
+      creator: {
+        referredVendors: vendorsRes.count ?? 0,
+        discountUses: codeUses.count ?? 0,
+        vipCodes: ((vipRows.data ?? []) as any[]).map((v) => ({ code: v.code as string, createdAt: v.created_at as string, redeemedAt: v.redeemed_at as string | null })),
+      },
     };
+  });
+
+/** Admin: reserve one single-use VIP30 giveaway code for an approved creator (counts toward the 30-seat cap). */
+export const allocateCreatorVip = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((v: unknown) => z.object({ partnerId: z.string().uuid() }).parse(v))
+  .handler(async ({ data, context }) => {
+    const s = await srv();
+    await s.assertAdminUser(context.userId);
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data: code, error } = await (supabaseAdmin as any).rpc("allocate_creator_vip", { _partner_id: data.partnerId, _admin: context.userId });
+    if (error) throw new Error(error.message.includes("vip30_exhausted") ? "vip30_exhausted" : error.message.includes("partner_not_approved") ? "partner_not_approved" : "failed");
+    return { code: code as string };
+  });
+
+export const getVipSeats = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((v: { scope: "vip" }) => v)
+  .handler(async ({ context }) => {
+    const s = await srv();
+    await s.assertAdminUser(context.userId);
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const db = supabaseAdmin as any;
+    const [{ data: left }, { data: codes }] = await Promise.all([
+      db.rpc("vip30_seats_left"),
+      db.from("creator_vip_codes").select("code, partner_id, redeemed_at, feedback, created_at").order("created_at", { ascending: false }),
+    ]);
+    return { left: Number(left ?? 0), codes: (codes ?? []) as Array<{ code: string; partner_id: string; redeemed_at: string | null; feedback: string | null; created_at: string }> };
   });
 
 export const setMyPayoutIban = createServerFn({ method: "POST" })
