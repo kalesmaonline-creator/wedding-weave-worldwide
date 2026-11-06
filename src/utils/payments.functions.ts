@@ -37,7 +37,7 @@ export const prepareCardPayment = createServerFn({ method: "POST" })
       return {
         purchaseId: existing.id as string,
         priceId: `${data.plan}_${existing.is_early_bird ? "early" : "regular"}`,
-        environment: (process.env.VITE_PAYMENTS_CLIENT_TOKEN ?? "").startsWith("test_") ? "sandbox" : "live",
+        environment: (process.env["VITE_PAYMENTS_CLIENT_TOKEN"] ?? "").startsWith("test_") ? "sandbox" : "live",
       };
     }
     const { data: order, error } = await db.rpc("create_plan_order", { _user_id: context.userId, _plan: data.plan });
@@ -45,6 +45,6 @@ export const prepareCardPayment = createServerFn({ method: "POST" })
     return {
       purchaseId: order.id as string,
       priceId: `${data.plan}_${order.is_early_bird ? "early" : "regular"}`,
-      environment: (process.env.VITE_PAYMENTS_CLIENT_TOKEN ?? "").startsWith("test_") ? "sandbox" : "live",
+      environment: (process.env["VITE_PAYMENTS_CLIENT_TOKEN"] ?? "").startsWith("test_") ? "sandbox" : "live",
     };
   });
