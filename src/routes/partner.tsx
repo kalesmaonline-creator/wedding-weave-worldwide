@@ -22,6 +22,7 @@ type Dash = {
   totals?: { hold: number; approved: number; paid: number; cancelled: number };
   minPayout?: number;
   holdDays?: number;
+  creator?: { referredVendors: number; discountUses: number; vipCodes: Array<{ code: string; createdAt: string; redeemedAt: string | null }> };
   commissions?: Array<{ order_no: number; plan: string; amount: number; status: string; created_at: string; paid_out_at: string | null; payout_reference: string | null }>;
 };
 
@@ -145,6 +146,24 @@ function Dashboard({ d, onChange }: { d: Dash; onChange: () => void }) {
         {([["Κλικ", stats.clicks], ["Εγγραφές", stats.signups], ["Παραγγελίες", stats.orders]] as const).map(([k, v]) => (
           <div key={k} className="card-elegant p-5 text-center"><p className="font-display text-4xl text-foreground">{v}</p><p className="text-sm text-muted-foreground">{k}</p></div>
         ))}
+      </section>
+
+      <section className="card-elegant p-6">
+        <h2 className="font-display text-2xl text-foreground">Πίνακας δημιουργού</h2>
+        <dl className="mt-4 grid gap-3 sm:grid-cols-2">
+          <div className="flex justify-between rounded-lg border p-3"><dt className="text-muted-foreground">Επαγγελματίες από σύσταση</dt><dd className="font-medium text-foreground">{d.creator?.referredVendors ?? 0}</dd></div>
+          <div className="flex justify-between rounded-lg border p-3"><dt className="text-muted-foreground">Χρήσεις κωδικού -15%</dt><dd className="font-medium text-foreground">{d.creator?.discountUses ?? 0}</dd></div>
+          <div className="flex justify-between rounded-lg border p-3"><dt className="text-muted-foreground">Προμήθεια 20% σε αναμονή</dt><dd className="font-medium text-foreground">{euro(t.hold + t.approved)}</dd></div>
+        </dl>
+        <h3 className="mt-5 font-medium text-foreground">Δώρο VIP30 για τους ακόλουθούς σας</h3>
+        {(d.creator?.vipCodes ?? []).length === 0
+          ? <p className="mt-2 text-sm text-muted-foreground">Δεν σας έχει αποδοθεί ακόμα κωδικός VIP30. Η ομάδα Kalesma τον αποδίδει σε επιλεγμένους δημιουργούς.</p>
+          : (d.creator?.vipCodes ?? []).map((v) => (
+            <div key={v.code}>
+              <CopyRow label={v.redeemedAt ? `Εξαργυρώθηκε ${day(v.redeemedAt)}` : "Ενεργός · μία χρήση"} value={v.code} />
+            </div>
+          ))}
+        <p className="mt-2 text-xs text-muted-foreground">Ο νικητής εισάγει τον κωδικό στην πληρωμή, γράφει τη γνώμη του για την πλατφόρμα και παίρνει το Premium δωρεάν.</p>
       </section>
 
       <section className="card-elegant p-6">
