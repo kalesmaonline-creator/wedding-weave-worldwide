@@ -104,6 +104,47 @@ export type Database = {
         }
         Relationships: []
       }
+      creator_vip_codes: {
+        Row: {
+          code: string
+          created_at: string
+          created_by: string | null
+          feedback: string | null
+          id: string
+          partner_id: string
+          redeemed_at: string | null
+          redeemed_by: string | null
+        }
+        Insert: {
+          code: string
+          created_at?: string
+          created_by?: string | null
+          feedback?: string | null
+          id?: string
+          partner_id: string
+          redeemed_at?: string | null
+          redeemed_by?: string | null
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          created_by?: string | null
+          feedback?: string | null
+          id?: string
+          partner_id?: string
+          redeemed_at?: string | null
+          redeemed_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "creator_vip_codes_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "partners"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       event_purchases: {
         Row: {
           amount: number
@@ -1208,6 +1249,10 @@ export type Database = {
           user_id: string
         }[]
       }
+      allocate_creator_vip: {
+        Args: { _admin: string; _partner_id: string }
+        Returns: string
+      }
       approve_due_partner_commissions: { Args: never; Returns: number }
       cancel_partner_commission: {
         Args: { _purchase_id: string; _reason: string }
@@ -1266,6 +1311,10 @@ export type Database = {
         Returns: boolean
       }
       is_admin: { Args: never; Returns: boolean }
+      redeem_creator_vip: {
+        Args: { _code: string; _feedback: string; _user_id: string }
+        Returns: Json
+      }
       redeem_vip30: { Args: { _user_id: string }; Returns: Json }
       submit_site_review: {
         Args: {
@@ -1277,6 +1326,7 @@ export type Database = {
         }
         Returns: string
       }
+      vip30_seats_left: { Args: never; Returns: number }
     }
     Enums: {
       app_role: "user" | "vendor" | "admin"
