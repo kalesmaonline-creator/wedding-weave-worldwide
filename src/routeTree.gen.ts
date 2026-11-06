@@ -30,6 +30,7 @@ import { Route as PsifiakesProsklisisVaptisisRouteImport } from './routes/psifia
 import { Route as RefundRouteImport } from './routes/refund'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ReviewsRouteImport } from './routes/reviews'
+import { Route as SaveTheDateRouteImport } from './routes/save-the-date'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as UnsubscribeRouteImport } from './routes/unsubscribe'
@@ -173,6 +174,11 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
 const ReviewsRoute = ReviewsRouteImport.update({
   id: '/reviews',
   path: '/reviews',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SaveTheDateRoute = SaveTheDateRouteImport.update({
+  id: '/save-the-date',
+  path: '/save-the-date',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -380,6 +386,7 @@ export interface FileRoutesByFullPath {
   '/refund': typeof RefundRoute
   '/reset-password': typeof ResetPasswordRoute
   '/reviews': typeof ReviewsRoute
+  '/save-the-date': typeof SaveTheDateRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/unsubscribe': typeof UnsubscribeRoute
@@ -437,6 +444,7 @@ export interface FileRoutesByTo {
   '/refund': typeof RefundRoute
   '/reset-password': typeof ResetPasswordRoute
   '/reviews': typeof ReviewsRoute
+  '/save-the-date': typeof SaveTheDateRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/unsubscribe': typeof UnsubscribeRoute
@@ -496,6 +504,7 @@ export interface FileRoutesById {
   '/refund': typeof RefundRoute
   '/reset-password': typeof ResetPasswordRoute
   '/reviews': typeof ReviewsRoute
+  '/save-the-date': typeof SaveTheDateRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/unsubscribe': typeof UnsubscribeRoute
@@ -555,6 +564,7 @@ export interface FileRouteTypes {
     | '/refund'
     | '/reset-password'
     | '/reviews'
+    | '/save-the-date'
     | '/sitemap.xml'
     | '/terms'
     | '/unsubscribe'
@@ -612,6 +622,7 @@ export interface FileRouteTypes {
     | '/refund'
     | '/reset-password'
     | '/reviews'
+    | '/save-the-date'
     | '/sitemap.xml'
     | '/terms'
     | '/unsubscribe'
@@ -670,6 +681,7 @@ export interface FileRouteTypes {
     | '/refund'
     | '/reset-password'
     | '/reviews'
+    | '/save-the-date'
     | '/sitemap.xml'
     | '/terms'
     | '/unsubscribe'
@@ -729,6 +741,7 @@ export interface RootRouteChildren {
   RefundRoute: typeof RefundRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   ReviewsRoute: typeof ReviewsRoute
+  SaveTheDateRoute: typeof SaveTheDateRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
   UnsubscribeRoute: typeof UnsubscribeRoute
@@ -904,6 +917,13 @@ declare module '@tanstack/react-router' {
       path: '/reviews'
       fullPath: '/reviews'
       preLoaderRoute: typeof ReviewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/save-the-date': {
+      id: '/save-the-date'
+      path: '/save-the-date'
+      fullPath: '/save-the-date'
+      preLoaderRoute: typeof SaveTheDateRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -1203,6 +1223,7 @@ const rootRouteChildren: RootRouteChildren = {
   RefundRoute: RefundRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   ReviewsRoute: ReviewsRoute,
+  SaveTheDateRoute: SaveTheDateRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
   UnsubscribeRoute: UnsubscribeRoute,
