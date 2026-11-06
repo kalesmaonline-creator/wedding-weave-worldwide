@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import {
-  getReferralAdmin, markCommissionsPaid, reviewCommission, reviewPartner, setPartnerRate, updateReferralSettings,
+  getReferralAdmin, markCommissionsPaid, reviewCommission, reviewPartner, setPartnerRate, allocateCreatorVip, getVipSeats, updateReferralSettings,
 } from "@/lib/referral.functions";
 
 type Data = Awaited<ReturnType<typeof getReferralAdmin>>;
@@ -30,6 +30,9 @@ export function AdminPartners() {
   const rateP = useServerFn(setPartnerRate);
   const reviewC = useServerFn(reviewCommission);
   const payC = useServerFn(markCommissionsPaid);
+  const allocVip = useServerFn(allocateCreatorVip);
+  const loadVip = useServerFn(getVipSeats);
+  const [vip, setVip] = useState<{ left: number; codes: Array<{ code: string; partner_id: string; redeemed_at: string | null; feedback: string | null }> } | null>(null);
 
   const [data, setData] = useState<Data | null>(null);
   const [error, setError] = useState("");
@@ -54,6 +57,8 @@ export function AdminPartners() {
     }).catch(() => setError("Δεν φορτώθηκαν τα δεδομένα συνεργατών."));
   }, [load]);
   useEffect(refresh, [refresh]);
+  const refreshVip = useCallback(() => { loadVip({ data: { scope: "vip" } }).then(setVip).catch(() => setVip(null)); }, [loadVip]);
+  useEffect(refreshVip, [refreshVip]);
 
   const run = async (fn: () => Promise<unknown>, ok = "Αποθηκεύτηκε.") => {
     setNote("");
@@ -107,7 +112,8 @@ export function AdminPartners() {
           commissionRate: Number(form.rate.replace(",", ".")) / 100, attributionWindowDays: Math.round(Number(form.window)), holdDays: Math.round(Number(form.hold)),
           minPayout: Number(form.min.replace(",", ".")), commissionBase: form.base as "gross" | "net_of_vat", vatRate: Number(form.vat.replace(",", ".")) / 100 } }))}>Αποθήκευση ρυθμίσεων</button>
 
-        <h3 className="mt-8 font-medium">Αιτήσεις και συνεργάτες ({partners.length})</h3>
+        <p className="mt-8 text-sm">Θέσεις VIP30 διαθέσιμες: <strong>{vip?.left ?? "—"}</strong> / 30 (περιλαμβάνονται οι κωδικοί που έχουν αποδοθεί σε δημιουργούς)</p>
+        <h3 className="mt-4 font-medium">Αιτήσεις και συνεργάτες ({partners.length})</h3>
         <select className={`${input} mt-2`} value={pFilter} onChange={(e) => setPFilter(e.target.value)} aria-label="Φίλτρο κατάστασης συνεργατών">
           <option value="all">Όλοι</option>{Object.entries(P_STATUS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
         <ul className="mt-3 space-y-3">
@@ -123,6 +129,12 @@ export function AdminPartners() {
                 {p.status !== "approved" && <button type="button" className={btn} onClick={() => run(() => reviewP({ data: { id: p.id, status: "approved" } }), "Εγκρίθηκε.")}>Έγκριση</button>}
                 {p.status === "pending" && <button type="button" className={btn} onClick={() => run(() => reviewP({ data: { id: p.id, status: "rejected" } }), "Απορρίφθηκε.")}>Απόρριψη</button>}
                 {p.status === "approved" && <button type="button" className={btn} onClick={() => run(() => reviewP({ data: { id: p.id, status: "suspended" } }), "Σε αναστολή.")}>Αναστολή</button>}
+                {p.status === "approved" && <button type="button" className={btn} onClick={() => run(async () => { const r = await allocVip({ data: { partnerId: p.id } }); refreshVip(); return r; }, "Αποδόθηκε κωδικός VIP30.")}>Απόδοση VIP30 δώρου</button>}
+              </div>
+              <div>
+                {(vip?.codes ?? []).filter((v) => v.partner_id === p.id).map((v) => (
+                  <p key={v.code} className="mt-1 text-xs text-[var(--muted-foreground)]">{v.code} · {v.redeemed_at ? `εξαργυρώθηκε ${day(v.redeemed_at)}${v.feedback ? ` · «${v.feedback}»` : ""}` : "ενεργός"}</p>
+                ))}
                 <label className="ml-auto flex items-center gap-2 text-xs">Ατομικό ποσοστό %
                   <input className={`${input} w-20`} inputMode="decimal" placeholder={String(+(data.settings.commission_rate * 100).toFixed(2))}
                     value={rates[p.id] ?? (p.rate === null ? "" : String(+(p.rate * 100).toFixed(2)))} onChange={(e) => setRates({ ...rates, [p.id]: e.target.value })} />
