@@ -1,10 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { Heart, ImagePlus, Printer, Save, Trash2 } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { Heart, ImagePlus, Printer, Save, Sparkles, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { PageShell } from "@/components/site";
 import { supabase } from "@/integrations/supabase/client";
 import { useSession } from "@/lib/auth";
+import { getMyPlan } from "@/lib/account.functions";
 import { getRegistry } from "@/lib/guests.functions";
 import { useI18n, type Lang } from "@/lib/i18n";
 import { launchCopy } from "@/lib/launch-copy";
@@ -142,6 +144,9 @@ function InvitationPage() {
   const { session } = useSession();
   const userId = session?.user.id;
   const getRegFn = useServerFn(getRegistry);
+  const planFn = useServerFn(getMyPlan);
+  const planQ = useQuery({ queryKey: ["account", "plan"], queryFn: () => planFn(), retry: false });
+  const isFree = planQ.data ? !planQ.data.isAdmin && planQ.data.plan === "free" : false;
   const [form, setForm] = useState<Form>(EMPTY);
   const [guests, setGuests] = useState<{ token: string; name: string }[]>([]);
   const [guestToken, setGuestToken] = useState("");
@@ -292,6 +297,12 @@ function InvitationPage() {
               {status === "saved" && <span className="text-sm text-gold">{c.saved}</span>}
               {status === "err" && <span className="text-sm text-destructive">{c.saveErr}</span>}
             </div>
+            {isFree && (
+              <div className="rounded-lg border border-gold/40 bg-gold/5 p-4 text-sm">
+                <p className="flex items-center gap-2 font-medium text-foreground"><Sparkles className="h-4 w-4 text-gold" />{t.upgrade.exportTitle}</p>
+                <p className="mt-1 text-muted-foreground">{t.upgrade.exportSub} <Link to="/" hash="pricing" className="text-gold underline">{t.upgrade.cta}</Link></p>
+              </div>
+            )}
             <div className="flex flex-wrap gap-3 text-sm">
               <a href={`https://wa.me/?text=${encodeURIComponent(rsvpUrl)}`} target="_blank" rel="noopener noreferrer" className="text-gold hover:underline">WhatsApp</a>
               <a href={`mailto:?subject=${encodeURIComponent(names)}&body=${encodeURIComponent(rsvpUrl)}`} className="text-gold hover:underline">Email</a>

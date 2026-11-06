@@ -18,6 +18,11 @@ export function invitationHasWatermark(plan: Plan): boolean {
   return plan !== "premium";
 }
 
+/** Seating chart is a Standard+ tool; admins bypass the gate. */
+export function seatingAllowed(plan: Plan, isAdmin: boolean): boolean {
+  return isAdmin || plan !== "free";
+}
+
 /** Highest paid plan wins; only confirmed (paid) purchases count. */
 export function planFromPurchases(rows: Array<{ plan: string; status: string }>): Plan {
   const paid = rows.filter((r) => r.status === "paid");

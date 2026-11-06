@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { guestCap, planAllows, planFromPurchases, PLAN_RANK } from "@/lib/entitlements";
+import { guestCap, planAllows, planFromPurchases, PLAN_RANK, seatingAllowed } from "@/lib/entitlements";
 
 // Package rules from the pricing page: Free up to 40 guests, Standard 150, Premium unlimited.
 describe("plan entitlements", () => {
@@ -24,6 +24,13 @@ describe("plan entitlements", () => {
     expect(guestCap("free")).toBe(40);
     expect(guestCap("standard")).toBe(150);
     expect(guestCap("premium")).toBe(Number.POSITIVE_INFINITY);
+  });
+
+  it("locks the seating chart for free plans, opens it for paid plans and admins", () => {
+    expect(seatingAllowed("free", false)).toBe(false);
+    expect(seatingAllowed("standard", false)).toBe(true);
+    expect(seatingAllowed("premium", false)).toBe(true);
+    expect(seatingAllowed("free", true)).toBe(true);
   });
 
   it("derives the plan from the highest confirmed purchase only", () => {

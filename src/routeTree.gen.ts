@@ -56,6 +56,7 @@ import { Route as ApiPublicContactRouteImport } from './routes/api/public/contac
 import { Route as ApiPublicGuestbookPhotoRouteImport } from './routes/api/public/guestbook-photo'
 import { Route as ApiPublicRsvpRouteImport } from './routes/api/public/rsvp'
 import { Route as ApiPublicVendorMediaRouteImport } from './routes/api/public/vendor-media'
+import { Route as ApiPublicJobsDraftReminderRouteImport } from './routes/api/public/jobs/draft-reminder'
 import { Route as ApiPublicJobsPostEventReviewRouteImport } from './routes/api/public/jobs/post-event-review'
 import { Route as ApiPublicJobsVendorActivationReminderRouteImport } from './routes/api/public/jobs/vendor-activation-reminder'
 import { Route as ApiPublicJobsVendorPhotoReminderRouteImport } from './routes/api/public/jobs/vendor-photo-reminder'
@@ -305,6 +306,12 @@ const ApiPublicVendorMediaRoute = ApiPublicVendorMediaRouteImport.update({
   path: '/api/public/vendor-media',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicJobsDraftReminderRoute =
+  ApiPublicJobsDraftReminderRouteImport.update({
+    id: '/api/public/jobs/draft-reminder',
+    path: '/api/public/jobs/draft-reminder',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicJobsPostEventReviewRoute =
   ApiPublicJobsPostEventReviewRouteImport.update({
     id: '/api/public/jobs/post-event-review',
@@ -399,6 +406,7 @@ export interface FileRoutesByFullPath {
   '/api/public/guestbook-photo': typeof ApiPublicGuestbookPhotoRoute
   '/api/public/rsvp': typeof ApiPublicRsvpRoute
   '/api/public/vendor-media': typeof ApiPublicVendorMediaRoute
+  '/api/public/jobs/draft-reminder': typeof ApiPublicJobsDraftReminderRoute
   '/api/public/jobs/post-event-review': typeof ApiPublicJobsPostEventReviewRoute
   '/api/public/jobs/vendor-activation-reminder': typeof ApiPublicJobsVendorActivationReminderRoute
   '/api/public/jobs/vendor-photo-reminder': typeof ApiPublicJobsVendorPhotoReminderRoute
@@ -455,6 +463,7 @@ export interface FileRoutesByTo {
   '/api/public/guestbook-photo': typeof ApiPublicGuestbookPhotoRoute
   '/api/public/rsvp': typeof ApiPublicRsvpRoute
   '/api/public/vendor-media': typeof ApiPublicVendorMediaRoute
+  '/api/public/jobs/draft-reminder': typeof ApiPublicJobsDraftReminderRoute
   '/api/public/jobs/post-event-review': typeof ApiPublicJobsPostEventReviewRoute
   '/api/public/jobs/vendor-activation-reminder': typeof ApiPublicJobsVendorActivationReminderRoute
   '/api/public/jobs/vendor-photo-reminder': typeof ApiPublicJobsVendorPhotoReminderRoute
@@ -513,6 +522,7 @@ export interface FileRoutesById {
   '/api/public/guestbook-photo': typeof ApiPublicGuestbookPhotoRoute
   '/api/public/rsvp': typeof ApiPublicRsvpRoute
   '/api/public/vendor-media': typeof ApiPublicVendorMediaRoute
+  '/api/public/jobs/draft-reminder': typeof ApiPublicJobsDraftReminderRoute
   '/api/public/jobs/post-event-review': typeof ApiPublicJobsPostEventReviewRoute
   '/api/public/jobs/vendor-activation-reminder': typeof ApiPublicJobsVendorActivationReminderRoute
   '/api/public/jobs/vendor-photo-reminder': typeof ApiPublicJobsVendorPhotoReminderRoute
@@ -571,6 +581,7 @@ export interface FileRouteTypes {
     | '/api/public/guestbook-photo'
     | '/api/public/rsvp'
     | '/api/public/vendor-media'
+    | '/api/public/jobs/draft-reminder'
     | '/api/public/jobs/post-event-review'
     | '/api/public/jobs/vendor-activation-reminder'
     | '/api/public/jobs/vendor-photo-reminder'
@@ -627,6 +638,7 @@ export interface FileRouteTypes {
     | '/api/public/guestbook-photo'
     | '/api/public/rsvp'
     | '/api/public/vendor-media'
+    | '/api/public/jobs/draft-reminder'
     | '/api/public/jobs/post-event-review'
     | '/api/public/jobs/vendor-activation-reminder'
     | '/api/public/jobs/vendor-photo-reminder'
@@ -684,6 +696,7 @@ export interface FileRouteTypes {
     | '/api/public/guestbook-photo'
     | '/api/public/rsvp'
     | '/api/public/vendor-media'
+    | '/api/public/jobs/draft-reminder'
     | '/api/public/jobs/post-event-review'
     | '/api/public/jobs/vendor-activation-reminder'
     | '/api/public/jobs/vendor-photo-reminder'
@@ -733,6 +746,7 @@ export interface RootRouteChildren {
   ApiPublicGuestbookPhotoRoute: typeof ApiPublicGuestbookPhotoRoute
   ApiPublicRsvpRoute: typeof ApiPublicRsvpRoute
   ApiPublicVendorMediaRoute: typeof ApiPublicVendorMediaRoute
+  ApiPublicJobsDraftReminderRoute: typeof ApiPublicJobsDraftReminderRoute
   ApiPublicJobsPostEventReviewRoute: typeof ApiPublicJobsPostEventReviewRoute
   ApiPublicJobsVendorActivationReminderRoute: typeof ApiPublicJobsVendorActivationReminderRoute
   ApiPublicJobsVendorPhotoReminderRoute: typeof ApiPublicJobsVendorPhotoReminderRoute
@@ -1074,6 +1088,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicVendorMediaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/jobs/draft-reminder': {
+      id: '/api/public/jobs/draft-reminder'
+      path: '/api/public/jobs/draft-reminder'
+      fullPath: '/api/public/jobs/draft-reminder'
+      preLoaderRoute: typeof ApiPublicJobsDraftReminderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/jobs/post-event-review': {
       id: '/api/public/jobs/post-event-review'
       path: '/api/public/jobs/post-event-review'
@@ -1200,6 +1221,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicGuestbookPhotoRoute: ApiPublicGuestbookPhotoRoute,
   ApiPublicRsvpRoute: ApiPublicRsvpRoute,
   ApiPublicVendorMediaRoute: ApiPublicVendorMediaRoute,
+  ApiPublicJobsDraftReminderRoute: ApiPublicJobsDraftReminderRoute,
   ApiPublicJobsPostEventReviewRoute: ApiPublicJobsPostEventReviewRoute,
   ApiPublicJobsVendorActivationReminderRoute:
     ApiPublicJobsVendorActivationReminderRoute,
