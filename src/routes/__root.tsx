@@ -17,6 +17,7 @@ import { useRouterState } from "@tanstack/react-router";
 import { SEO, SITE, OG_IMAGE } from "../lib/seo";
 import { ReferralCapture } from "../components/ReferralCapture";
 import DiscountPopup from "../components/DiscountPopup";
+import { WhatsAppButton } from "../components/WhatsAppButton";
 import { PaymentTestModeBanner } from "../components/PaymentTestModeBanner";
 
 /** Keeps <title> and meta description in the visible language when it differs from the server default. */
@@ -161,6 +162,7 @@ function RootComponent() {
         <Outlet />
         <ReferralCapture />
         <DiscountPopup />
+        <WhatsAppButton />
       </I18nProvider>
     </QueryClientProvider>
   );

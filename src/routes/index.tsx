@@ -22,6 +22,7 @@ import { FaqSection } from "@/components/FaqSection";
 import { ContactLinks } from "@/components/ContactLinks";
 import DestinationGrid from "@/components/home/DestinationGrid";
 import { PlanButton } from "@/components/PlanButton";
+import { ChecklistLead, VipConcierge } from "@/components/HomeOffers";
 import hero from "@/assets/hero.jpg";
 import { PhonePreview } from "@/components/PhonePreview";
 import { useI18n, type Lang } from "@/lib/i18n";
@@ -217,8 +218,10 @@ function Index() {
             <TrustBadges className="mt-6" />
           </div>
         </section>
+        <VipConcierge lang={lang} />
         <GoogleReviewCard lang={lang} />
         <HomeReviews lang={lang} />
+        <ChecklistLead lang={lang} />
         <FaqSection lang={lang} />
         <section id="professionals" className="px-5 py-12"><div className="mx-auto max-w-3xl text-center"><h2 className="font-display text-3xl">{x.pro}</h2><p className="mt-4 text-sm leading-relaxed text-muted-foreground">{launch.professionalOffer}</p><div className="mt-6 flex flex-wrap justify-center gap-3"><Button asChild className="btn-gold min-h-12 whitespace-normal px-6"><Link to="/vendor-apply">{x.apply}</Link></Button><Button asChild variant="outline" className="min-h-12 whitespace-normal"><Link to="/vendors">{launch.browse}<ArrowRight /></Link></Button></div></div></section>
         <section id="events" className="border-y bg-card px-5 py-12"><div className="mx-auto max-w-4xl text-center"><h2 className="font-display text-3xl">{x.events}</h2><div className="mt-6 flex flex-wrap justify-center gap-3">{([['christening', x.christening], ['kids-party', x.party], ['celebration', x.celebration]] as const).map(([type, label]) => <Button key={type} asChild variant="outline" className="min-h-12"><Link to="/events/$type" params={{ type }}>{label}<ArrowRight /></Link></Button>)}</div></div></section>
