@@ -5,7 +5,8 @@ export type LeadSource =
   | "vendor_apply"
   | "contact_form"
   | "ai_assistant"
-  | "rsvp_form";
+  | "rsvp_form"
+  | "checklist_lead";
 
 export interface LeadPayload {
   source: LeadSource;

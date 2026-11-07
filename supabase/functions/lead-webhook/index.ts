@@ -57,7 +57,9 @@ Deno.serve(async (req) => {
           offer:
             lead.source === "vendor_apply"
               ? "Founding partner: 0% 3 μήνες, μετά 5% σε επιβεβαιωμένες κρατήσεις"
-              : "KALESMA20",
+              : lead.source === "checklist_lead"
+                ? "KALESMA15 + 12-month Wedding Checklist"
+                : "KALESMA20",
         }),
       }).catch((e) => console.error("make webhook", e));
     }
