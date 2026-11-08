@@ -18,7 +18,7 @@ export type EventKind = "wedding" | "christening" | "kids-party" | "celebration"
 export type Motif =
   | "none" | "watercolor" | "floral" | "olive" | "frame" | "crown" | "stars" | "butterflies" | "wreath"
   | "hot-air" | "safari" | "anchor" | "confetti" | "balloons" | "deco" | "lemons" | "plane" | "leaves" | "bear";
-export type Palette = { bg: string; fg: string; accent: string; border: string; font: string; motif: Motif; wash?: string[] };
+export type Palette = { bg: string; fg: string; accent: string; border: string; font: string; motif: Motif; wash?: string[] | undefined };
 
 const SERIF = "var(--font-display, serif)";
 const SANS = "var(--font-sans, sans-serif)";
