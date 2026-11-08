@@ -65,12 +65,12 @@ export function AdvisorWidget() {
   return (
     <>
       {!open && (
-        <button onClick={() => setOpen(true)} aria-label="Σύμβουλος Kalesma" className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg">
+        <button onClick={() => setOpen(true)} aria-label="Σύμβουλος Kalesma" className="fixed bottom-5 left-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg">
           <MessageCircle className="h-6 w-6" />
         </button>
       )}
       {open && (
-        <div className="fixed bottom-4 right-4 z-50 flex h-[32rem] max-h-[85vh] w-[22rem] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-lg border border-border bg-card shadow-xl">
+        <div className="fixed bottom-4 left-4 z-[60] flex h-[32rem] max-h-[85vh] w-[22rem] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-lg border border-border bg-card shadow-xl">
           <div className="flex items-center justify-between bg-primary px-4 py-3 text-primary-foreground">
             <span className="font-serif text-lg">Σύμβουλος Kalesma</span>
             <button onClick={() => setOpen(false)} aria-label="Κλείσιμο"><X className="h-5 w-5" /></button>
