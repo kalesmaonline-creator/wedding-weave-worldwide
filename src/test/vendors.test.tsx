@@ -33,10 +33,10 @@ function renderWithProviders(ui: React.ReactElement) {
 describe('Professional directory', () => {
   it('has complete translated sample profiles and commission text', () => {
     for (const lang of ['en', 'el', 'it'] as const) {
-      expect(dictionaries[lang].vendors.cats).toHaveLength(19);
+      expect(dictionaries[lang].vendors.cats).toHaveLength(20);
       expect(directoryCopy[lang].commission).toContain('5%');
       expect(Object.values(directoryCopy[lang]).every(v => v.trim().length > 0)).toBe(true);
-      expect(sampleVendors).toHaveLength(19);
+      expect(sampleVendors).toHaveLength(20);
       sampleVendors.forEach(v => {
         expect(v.description[lang].length).toBeGreaterThan(80);
         expect(v.location[lang].length).toBeGreaterThan(0);
@@ -48,19 +48,19 @@ describe('Professional directory', () => {
   it('filters all six categories and updates content in Greek and Italian', () => {
     localStorage.setItem('kalesma-lang', 'en');
     renderWithProviders(<I18nProvider><Harness /></I18nProvider>);
-    expect(screen.getAllByRole('article')).toHaveLength(19);
+    expect(screen.getAllByRole('article')).toHaveLength(20);
     dictionaries.en.vendors.cats.forEach((cat, i) => {
       fireEvent.click(screen.getByRole('button', { name: cat }));
       expect(screen.getAllByRole('article')).toHaveLength(sampleVendors.filter(v => v.categories.includes(i)).length);
     });
     fireEvent.click(screen.getByRole('button', { name: 'All' }));
     fireEvent.click(screen.getByRole('button', { name: 'EL' }));
-    expect(screen.getAllByRole('button', { name: directoryCopy.el.request })).toHaveLength(19);
+    expect(screen.getAllByRole('button', { name: directoryCopy.el.request })).toHaveLength(20);
     const firstVendor = sampleVendors[0];
     if (!firstVendor) throw new Error('Missing sample vendor');
     expect(screen.getByText(firstVendor.description.el)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'IT' }));
-    expect(screen.getAllByRole('button', { name: directoryCopy.it.request })).toHaveLength(19);
+    expect(screen.getAllByRole('button', { name: directoryCopy.it.request })).toHaveLength(20);
     expect(screen.getByText(firstVendor.description.it)).toBeInTheDocument();
   });
 
