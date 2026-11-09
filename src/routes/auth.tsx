@@ -9,6 +9,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { oauthReturnPath } from "@/lib/oauth-return-path";
 import { TrustLine } from "@/components/TrustLine";
+import { useServerFn } from "@tanstack/react-start";
+import { claimVendorAccess } from "@/lib/vendor.functions";
 import { MARKETING_HINT, MARKETING_LABEL, signupMeta } from "@/lib/marketing-consent";
 
 export const Route = createFileRoute("/auth")({
@@ -31,6 +33,7 @@ function AuthPage() {
   const { session, ready } = useSession();
   const isAdmin = useIsAdmin(session?.user.id);
   const navigate = useNavigate();
+  const claimVendor = useServerFn(claimVendorAccess);
   const { next } = Route.useSearch();
   // Signup-confirmation links land here with #access_token=...&type=signup.
   const [confirmed, setConfirmed] = useState(() => typeof window !== "undefined" && /type=signup/.test(window.location.hash));
