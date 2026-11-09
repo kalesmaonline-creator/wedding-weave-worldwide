@@ -92,9 +92,15 @@ export function VendorDirectory({ initialCategory }: { initialCategory?: number 
     retry: false,
   });
 
+  // A professional can exist both as a prepared catalog entry and as a real profile: show one card.
+  // The real profile wins once it has photos; until then the prepared entry (with images) stays.
+  const realCards = (profiles.data ?? []).map((p) => toCard(p, c.realName, t.vendors.cats[0] ?? '', c.realNote));
+  const sameName = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
   const cards: Card[] = [
-    ...(profiles.data ?? []).map((p) => toCard(p, c.realName, t.vendors.cats[0] ?? '', c.realNote)),
-    ...sampleVendors.map((v) => sampleCard(v, v.location[lang] ?? '', v.description[lang] ?? '')),
+    ...realCards.filter((r) => r.image || !sampleVendors.some((v) => sameName(v.name, r.name))),
+    ...sampleVendors
+      .filter((v) => !realCards.some((r) => r.image && sameName(v.name, r.name)))
+      .map((v) => sampleCard(v, v.location[lang] ?? '', v.description[lang] ?? '')),
   ];
   const [category, setCategory] = useState<number | null>(initialCategory ?? null);
   const [selected, setSelected] = useState<Card | null>(null);

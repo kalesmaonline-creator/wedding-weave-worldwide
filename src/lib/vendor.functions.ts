@@ -24,6 +24,22 @@ export type VendorInquiryRow = {
 const profiles = (s: SupabaseClient) => (s as unknown as { from: (t: "vendor_profiles") => any }).from("vendor_profiles");
 const applications = (s: SupabaseClient) => (s as unknown as { from: (t: "vendor_applications") => any }).from("vendor_applications");
 
+/**
+ * Called right after sign-in: links an approved application submitted with the same verified
+ * email (if any) and tells the sign-in page whether to open the Vendor Portal.
+ */
+export const claimVendorAccess = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const { data: profile } = await profiles(context.supabase).select("id").eq("user_id", context.userId).maybeSingle();
+    if (profile) return { isVendor: true };
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data: u } = await (supabaseAdmin as any).auth.admin.getUserById(context.userId);
+    if (!u?.user?.email_confirmed_at) return { isVendor: false };
+    const { linkApprovedApplication } = await import("@/lib/vendor-onboarding.server");
+    return { isVendor: await linkApprovedApplication(context.userId, u.user.email) };
+  });
+
 export const getVendorPortal = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {

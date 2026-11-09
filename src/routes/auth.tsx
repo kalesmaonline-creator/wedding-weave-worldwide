@@ -9,6 +9,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { oauthReturnPath } from "@/lib/oauth-return-path";
 import { TrustLine } from "@/components/TrustLine";
+import { useServerFn } from "@tanstack/react-start";
+import { claimVendorAccess } from "@/lib/vendor.functions";
 import { MARKETING_HINT, MARKETING_LABEL, signupMeta } from "@/lib/marketing-consent";
 
 export const Route = createFileRoute("/auth")({
@@ -31,6 +33,7 @@ function AuthPage() {
   const { session, ready } = useSession();
   const isAdmin = useIsAdmin(session?.user.id);
   const navigate = useNavigate();
+  const claimVendor = useServerFn(claimVendorAccess);
   const { next } = Route.useSearch();
   // Signup-confirmation links land here with #access_token=...&type=signup.
   const [confirmed, setConfirmed] = useState(() => typeof window !== "undefined" && /type=signup/.test(window.location.hash));
@@ -60,13 +63,10 @@ function AuthPage() {
       try { pending = !!sessionStorage.getItem("kalesma_next"); } catch { /* ignore */ }
       if (pending) return;
       // If the user has a vendor profile, send them to the Vendor Portal instead of the couple space.
-      supabase
-        .from("vendor_profiles")
-        .select("id")
-        .eq("user_id", session.user.id)
-        .maybeSingle()
+      // Approved applications sent before signing in are linked here, so professionals land in their portal.
+      claimVendor()
         .then(
-          ({ data }) => { navigate({ to: data ? "/vendor" : "/space" }); },
+          (r) => { navigate({ to: r?.isVendor ? "/vendor" : "/space" }); },
           () => { navigate({ to: "/space" }); },
         );
     }
