@@ -1,6 +1,6 @@
 export const launchCopy = {
   el: {
-    professionalOffer: 'Δωρεάν εγγραφή. Ιδρυτικοί συνεργάτες (οι πρώτοι 30 επαγγελματίες): 0% προμήθεια για τους πρώτους 3 μήνες, μετά 5% μόνο σε επιβεβαιωμένες κρατήσεις.',
+    professionalOffer: 'Δωρεάν εγγραφή και προβολή, χωρίς συνδρομή. Προμήθεια 5% μόνο σε επιβεβαιωμένες κρατήσεις. Όποιος μας συστήνει επαγγελματίες κερδίζει 30% της προμήθειάς μας, και 20% για κάθε ζευγάρι που αγοράζει πακέτο.',
     founding: 'Ιδρυτικός συνεργάτης', foundingAdmin: 'Ιδρυτικοί συνεργάτες', allocated: 'Θέσεις που έχουν δοθεί', expires: 'Λήξη προνομίου', save: 'Αποθήκευση', noExpiry: 'Χωρίς προνόμιο',
     free: { name: 'Δωρεάν', cta: 'Ξεκινήστε δωρεάν', features: ['Έως 40 καλεσμένοι', 'Ψηφιακό προσκλητήριο & ιδιωτικό RSVP', 'Κοινοποίηση συνδέσμου πρόσκλησης', 'Λίστα καλεσμένων & οδηγίες πρόσβασης', 'Διακριτικό σήμα Kalesma'] },
     pricingTitle: 'Πακέτα για κάθε εκδήλωση',
@@ -11,7 +11,7 @@ export const launchCopy = {
     trust: ['Ασφαλής πληρωμή με IRIS ή τραπεζική μεταφορά', 'Διαγραφή των δεδομένων των καλεσμένων σου με ένα κλικ', 'Ιδιωτικός σύνδεσμος για κάθε καλεσμένο', 'Επαγγελματίες εγκεκριμένοι από την ομάδα μας', 'Πολιτική επιστροφής'],
   },
   en: {
-    professionalOffer: 'Free registration. Founding partners (the first 30 professionals): 0% commission for the first 3 months, then 5% on confirmed bookings only.',
+    professionalOffer: 'Free registration and listing, no subscription. 5% commission on confirmed bookings only. Referrers earn 30% of our commission for professionals and 20% for every couple who buys a package.',
     founding: 'Founding partner', foundingAdmin: 'Founding partners', allocated: 'Places allocated', expires: 'Benefit expires', save: 'Save', noExpiry: 'No benefit',
     free: { name: 'Free', cta: 'Start free', features: ['Up to 40 guests', 'Digital invitation & private RSVP', 'Share your invitation link', 'Guest list & directions', 'Discreet Kalesma branding'] },
     pricingTitle: 'Packages for every celebration',
@@ -22,7 +22,7 @@ export const launchCopy = {
     trust: ['Secure payment via IRIS or bank transfer', 'Delete your guest data with one click', 'A private link for each guest', 'Professionals approved by our team', 'Refund policy'],
   },
   it: {
-    professionalOffer: 'Registrazione gratuita. Partner fondatori (i primi 30 professionisti): 0% di commissione per i primi 3 mesi, poi 5% solo sulle prenotazioni confermate.',
+    professionalOffer: 'Registrazione e visibilità gratuite, senza abbonamento. Commissione del 5% solo sulle prenotazioni confermate. Chi ci segnala professionisti guadagna il 30% della nostra commissione, e il 20% per ogni coppia che acquista un pacchetto.',
     founding: 'Partner fondatore', foundingAdmin: 'Partner fondatori', allocated: 'Posti assegnati', expires: 'Scadenza del vantaggio', save: 'Salva', noExpiry: 'Nessun vantaggio',
     free: { name: 'Gratis', cta: 'Inizia gratis', features: ['Fino a 40 invitati', 'Invito digitale & RSVP privato', 'Condivisione del link dell’invito', 'Lista invitati & indicazioni', 'Firma Kalesma discreta'] },
     pricingTitle: 'Pacchetti per ogni celebrazione',

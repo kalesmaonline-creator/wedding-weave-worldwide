@@ -24,9 +24,9 @@ export async function sendVendorWelcome(to: string | null | undefined, businessN
 <p>Η αίτηση της επιχείρησης <strong>${esc(businessName)}</strong> στο Kalesma εγκρίθηκε. Καλώς ήρθατε!</p>
 <p>Συνδεθείτε με <strong>αυτό το email</strong> (με Google ή με κωδικό) για να ολοκληρώσετε το προφίλ σας, να ανεβάσετε λογότυπο και φωτογραφίες:</p>
 <p><a href="${link}" style="display:inline-block;background:#c9a45c;color:#fff;padding:10px 22px;border-radius:6px;text-decoration:none;font-weight:600;">Είσοδος στο προφίλ μου</a></p>
-<p>Για τους πρώτους 30 ιδρυτικούς συνεργάτες ισχύει 0% προμήθεια για 3 μήνες· έπειτα 5% μόνο στις επιβεβαιωμένες κρατήσεις.</p>
+<p>Η εγγραφή και η προβολή είναι δωρεάν· προμήθεια 5% μόνο στις επιβεβαιωμένες κρατήσεις.</p>
 <p>Η ομάδα Kalesma</p>`;
-  const text = `Γεια σας,\n\nΗ αίτηση της επιχείρησης ${businessName} στο Kalesma εγκρίθηκε.\nΣυνδεθείτε με αυτό το email (Google ή κωδικός): ${link}\n\nΓια τους πρώτους 30 ιδρυτικούς συνεργάτες ισχύει 0% προμήθεια για 3 μήνες, έπειτα 5% στις επιβεβαιωμένες κρατήσεις.\n\nΗ ομάδα Kalesma`;
+  const text = `Γεια σας,\n\nΗ αίτηση της επιχείρησης ${businessName} στο Kalesma εγκρίθηκε.\nΣυνδεθείτε με αυτό το email (Google ή κωδικός): ${link}\n\nΗ εγγραφή και η προβολή είναι δωρεάν· προμήθεια 5% μόνο στις επιβεβαιωμένες κρατήσεις.\n\nΗ ομάδα Kalesma`;
   try {
     await sendTemplate(to, `Η αίτησή σας στο Kalesma εγκρίθηκε — ${businessName}`, { html, text });
   } catch (e) {
