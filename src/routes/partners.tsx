@@ -1,7 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell } from "@/components/site";
 import { CreatorsSection } from "@/components/CreatorsSection";
-import { PARTNERS_BODY, PARTNERS_DESC, PARTNERS_FAQ, PARTNERS_H1, PARTNERS_TITLE, PARTNERS_URL } from "@/lib/partner-copy";
+import { useI18n } from "@/lib/i18n";
+import { PARTNERS_PAGE } from "@/lib/partners-page-copy";
+import { PARTNERS_DESC, PARTNERS_FAQ, PARTNERS_TITLE, PARTNERS_URL } from "@/lib/partner-copy";
 
 export const Route = createFileRoute("/partners")({
   head: () => ({
@@ -29,22 +31,24 @@ export const Route = createFileRoute("/partners")({
 });
 
 function PartnersPage() {
+  const { lang } = useI18n();
+  const c = PARTNERS_PAGE[lang] ?? PARTNERS_PAGE.el;
   return (
     <PageShell>
       <article className="mx-auto max-w-3xl px-6 py-16 text-foreground">
-        <h1 className="font-display text-4xl md:text-5xl">{PARTNERS_H1}</h1>
+        <h1 className="font-display text-4xl md:text-5xl">{c.h1}</h1>
         <div className="mt-8 space-y-4 text-base leading-relaxed text-muted-foreground">
-          {PARTNERS_BODY.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
+          {c.body.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
         </div>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link to="/partner" className="btn-gold px-6 py-3">Κάνε αίτηση</Link>
-          <Link to="/partner-terms" className="rounded-md border px-6 py-3 text-foreground hover:bg-muted">Όροι προγράμματος</Link>
+          <Link to="/partner" className="btn-gold px-6 py-3">{c.apply}</Link>
+          <Link to="/partner-terms" className="rounded-md border px-6 py-3 text-foreground hover:bg-muted">{c.terms}</Link>
         </div>
         <CreatorsSection />
         <section className="mt-14" aria-labelledby="faq">
-          <h2 id="faq" className="font-display text-3xl">Συχνές ερωτήσεις</h2>
+          <h2 id="faq" className="font-display text-3xl">{c.faqTitle}</h2>
           <dl className="mt-6 space-y-5">
-            {PARTNERS_FAQ.map((f) => (
+            {c.faq.map((f) => (
               <div key={f.q} className="card-elegant p-5">
                 <dt className="font-medium text-foreground">{f.q}</dt>
                 <dd className="mt-2 text-sm text-muted-foreground">{f.a}</dd>
@@ -53,7 +57,7 @@ function PartnersPage() {
           </dl>
         </section>
         <p className="mt-10 text-sm text-muted-foreground">
-          Είστε επαγγελματίας και θέλετε προφίλ στον κατάλογο; <Link to="/vendor-apply" className="text-gold underline">Αίτηση επαγγελματία</Link>
+          {c.vendorQ} <Link to="/vendor-apply" className="text-gold underline">{c.vendorLink}</Link>
         </p>
       </article>
     </PageShell>
