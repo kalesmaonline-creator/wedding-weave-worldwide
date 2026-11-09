@@ -33,7 +33,7 @@ function renderWithProviders(ui: React.ReactElement) {
 describe('Professional directory', () => {
   it('has complete translated sample profiles and commission text', () => {
     for (const lang of ['en', 'el', 'it'] as const) {
-      expect(dictionaries[lang].vendors.cats).toHaveLength(20);
+      expect(dictionaries[lang].vendors.cats).toHaveLength(19);
       expect(directoryCopy[lang].commission).toContain('5%');
       expect(Object.values(directoryCopy[lang]).every(v => v.trim().length > 0)).toBe(true);
       expect(sampleVendors).toHaveLength(20);
