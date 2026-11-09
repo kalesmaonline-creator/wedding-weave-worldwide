@@ -1,3 +1,4 @@
+import { InvitationArt } from "@/components/InvitationArt";
 import { seoHead, langFromSearch } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
@@ -124,7 +125,7 @@ function CreatePage() {
               {THEMES_BY_KIND[kind].map((id) => (
                 <button key={id} type="button" aria-pressed={theme === id} onClick={() => pickTheme(id)}
                   className={`rounded-lg border-2 p-1.5 text-left text-xs transition ${theme === id ? "border-gold" : "border-transparent hover:border-border"}`}>
-                  <span className="block h-10 rounded-md" style={{ background: THEMES[id].bg, border: `1px solid ${THEMES[id].border}`, boxShadow: `inset 0 -6px 0 ${THEMES[id].accent}` }} />
+                  <span className="relative isolate block h-10 overflow-hidden rounded-md" style={{ background: THEMES[id].bg, border: `1px solid ${THEMES[id].border}` }}><InvitationArt th={THEMES[id]} compact /></span>
                   <span className="mt-1 block text-foreground">{THEME_LABELS[id][lang]}</span>
                 </button>
               ))}

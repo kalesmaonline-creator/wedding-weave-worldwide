@@ -18,7 +18,7 @@ const favLabel = { el: 'Αποθήκευση στα αγαπημένα', en: 'Sa
 /** Unified card for both approved real vendor profiles and the sample catalog. */
 type Card = {
   id: string; name: string; cats: number[]; location: string; description: string;
-  image: string | null; rating: number | string | null; real: boolean; images?: string[]; logo?: string | null;
+  image: string | null; rating: number | string | null; real: boolean; partner?: boolean; images?: string[]; logo?: string | null;
   priceFrom: number | null; packages: string | null; portfolioUrl: string | null; website?: string | null; social?: string | null;
   sample: SampleVendor | null;
 };
@@ -56,7 +56,7 @@ const safeUrl = (u?: string | null) => (u && /^https?:\/\//i.test(u) ? u : null)
 const visitCopy = { el: 'Επίσκεψη στην ιστοσελίδα', en: 'Visit website', it: 'Visita il sito' } as const;
 
 function sampleCard(v: SampleVendor, location: string, description: string): Card {
-  return { id: v.id, name: v.name, cats: v.categories, location, description, image: v.images[0] ?? null, rating: null, real: false, priceFrom: null, packages: null, portfolioUrl: null, sample: v };
+  return { id: v.id, name: v.name, cats: v.categories, location, description, image: v.images[0] ?? null, rating: null, real: false, partner: !!v.partner, website: v.website ?? null, social: v.social ?? null, priceFrom: null, packages: null, portfolioUrl: null, sample: v };
 }
 
 export function VendorDirectory({ initialCategory }: { initialCategory?: number | undefined } = {}) {
@@ -111,9 +111,9 @@ export function VendorDirectory({ initialCategory }: { initialCategory?: number 
       {visible.map(v => <article key={v.id} className="flex flex-col overflow-hidden rounded-lg border bg-card shadow-soft">
         <div className="relative">
           {v.image
-            ? <img src={v.image} alt={`${v.name} — ${v.real ? c.verified : c.sample}`} width={1024} height={768} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+            ? <img src={v.image} alt={`${v.name} — ${v.real || v.partner ? c.verified : c.sample}`} width={1024} height={768} loading="lazy" className="aspect-[4/3] w-full object-cover" />
             : <div aria-hidden="true" className="flex aspect-[4/3] w-full items-center justify-center bg-muted font-display text-3xl text-gold">{v.name.slice(0, 1)}</div>}
-          <span className="absolute bottom-3 left-3 rounded bg-card px-2 py-1 text-xs text-foreground">{v.real ? c.verified : c.sample}</span>
+          <span className="absolute bottom-3 left-3 rounded bg-card px-2 py-1 text-xs text-foreground">{v.real || v.partner ? c.verified : c.sample}</span>
           <Button type="button" size="icon" variant="outline" className="absolute right-3 top-3 z-10 bg-card" aria-label={favLabel[lang]} title={favLabel[lang]} aria-pressed={!!favs.data?.includes(v.id)} onClick={() => toggleFav(v.id)}><Heart className={favs.data?.includes(v.id) ? 'fill-gold text-gold' : ''} /></Button>
         </div>
         <div className="flex flex-1 flex-col p-5">

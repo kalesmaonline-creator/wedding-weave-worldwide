@@ -1,6 +1,7 @@
 import type { Draft } from "@/lib/draft";
 import { Button } from "@/components/ui/button";
 import { THEMES, type ThemeId } from "@/lib/invitation-themes";
+import { InvitationArt } from "@/components/InvitationArt";
 
 /** Live mobile-frame preview of the invitation as guests will see it. With a theme it shows that look; without, the site look. */
 export function PhonePreview({ d, placeholder, headline, rsvp, onRsvp, theme }: { d: Partial<Draft>; placeholder: string; headline: string; rsvp: string; onRsvp?: () => void; theme?: ThemeId }) {
@@ -9,7 +10,8 @@ export function PhonePreview({ d, placeholder, headline, rsvp, onRsvp, theme }: 
   const mute = th ? { color: th.fg, opacity: 0.8 } : undefined;
   return (
     <div className="mx-auto w-[240px] rounded-[2.2rem] border-[10px] border-foreground bg-background p-1 shadow-elegant" aria-live="polite">
-      <div className={`flex min-h-[400px] flex-col items-center justify-center rounded-[1.6rem] px-5 py-8 text-center ${th ? "" : "bg-secondary"}`} style={th ? { ...screen, border: `1px solid ${th.border}` } : undefined}>
+      <div className={`relative isolate flex min-h-[400px] flex-col items-center justify-center rounded-[1.6rem] px-5 py-8 text-center ${th ? "" : "bg-secondary"}`} style={th ? { ...screen, border: `1px solid ${th.border}` } : undefined}>
+        {th && <InvitationArt th={th} compact />}
         <p className={`text-[10px] uppercase tracking-[0.25em] ${th ? "" : "text-gold"}`} style={th ? { color: th.fg, opacity: 0.85 } : undefined}>{headline}</p>
         <p className={`mt-4 break-words font-display text-3xl leading-tight ${th ? "" : "text-foreground"}`}>{d.names?.trim() || placeholder}</p>
         <div className={`mx-auto my-4 h-px w-12 ${th ? "" : "bg-gold"}`} style={th ? { background: th.accent, height: 2 } : undefined} />
