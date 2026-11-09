@@ -240,7 +240,7 @@ function InvitationPage() {
                 {(Object.keys(THEMES) as ThemeId[]).map((id) => (
                   <button key={id} type="button" aria-pressed={form.theme === id} onClick={() => set("theme", id)}
                     className={`rounded-lg border-2 p-2 text-left text-xs transition ${form.theme === id ? "border-gold" : "border-transparent hover:border-border"}`}>
-                    <span className="relative flex h-12 items-center justify-center overflow-hidden rounded-md font-display text-sm" style={{ background: THEMES[id].bg, color: THEMES[id].fg, border: `1px solid ${THEMES[id].border}` }}>
+                    <span className="relative isolate flex h-12 items-center justify-center overflow-hidden rounded-md font-display text-sm" style={{ background: THEMES[id].bg, color: THEMES[id].fg, border: `1px solid ${THEMES[id].border}` }}>
                       <InvitationArt th={THEMES[id]} compact /><Heart className="relative mr-1 h-3 w-3" style={{ color: THEMES[id].accent, fill: THEMES[id].accent }} /> <span className="relative">A &amp; B</span>
                     </span>
                     <span className="mt-1 block text-foreground">{THEME_LABELS[id][lang]}</span>

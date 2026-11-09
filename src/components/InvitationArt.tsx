@@ -85,7 +85,7 @@ export function InvitationArt({ th, compact = false }: { th: Palette; compact?: 
       return null;
   }
   return (
-    <svg aria-hidden="true" viewBox="0 0 200 300" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full">
+    <svg aria-hidden="true" viewBox="0 0 200 300" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 -z-10 h-full w-full">
       {art}
     </svg>
   );
