@@ -1,3 +1,4 @@
+import { InvitationArt } from "@/components/InvitationArt";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
@@ -239,8 +240,8 @@ function InvitationPage() {
                 {(Object.keys(THEMES) as ThemeId[]).map((id) => (
                   <button key={id} type="button" aria-pressed={form.theme === id} onClick={() => set("theme", id)}
                     className={`rounded-lg border-2 p-2 text-left text-xs transition ${form.theme === id ? "border-gold" : "border-transparent hover:border-border"}`}>
-                    <span className="flex h-12 items-center justify-center rounded-md font-display text-sm" style={{ background: THEMES[id].bg, color: THEMES[id].fg, border: `1px solid ${THEMES[id].border}` }}>
-                      <Heart className="mr-1 h-3 w-3" style={{ color: THEMES[id].accent, fill: THEMES[id].accent }} /> A &amp; B
+                    <span className="relative flex h-12 items-center justify-center overflow-hidden rounded-md font-display text-sm" style={{ background: THEMES[id].bg, color: THEMES[id].fg, border: `1px solid ${THEMES[id].border}` }}>
+                      <InvitationArt th={THEMES[id]} compact /><Heart className="relative mr-1 h-3 w-3" style={{ color: THEMES[id].accent, fill: THEMES[id].accent }} /> <span className="relative">A &amp; B</span>
                     </span>
                     <span className="mt-1 block text-foreground">{THEME_LABELS[id][lang]}</span>
                   </button>
@@ -327,7 +328,8 @@ function InvitationPage() {
           <div id="invitation-print" className="space-y-6">
             <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground print:hidden">{c.front}</p>
             <div className={side} style={{ background: th.bg, color: th.fg }}>
-              <div className="mx-auto max-w-md rounded-lg px-6 py-10" style={{ border: `1px solid ${th.border}` }}>
+              <div className="relative isolate mx-auto max-w-md rounded-lg px-6 py-10" style={{ border: `1px solid ${th.border}` }}>
+                <InvitationArt th={th} />
                 {form.photo
                   ? <img src={form.photo} alt={names} className="mx-auto h-40 w-40 rounded-full object-cover" style={{ border: `3px solid ${th.accent}` }} />
                   : <Heart className="mx-auto h-8 w-8" style={{ color: th.accent, fill: th.accent }} />}
@@ -342,7 +344,8 @@ function InvitationPage() {
             </div>
             <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground print:hidden">{c.back}</p>
             <div className={side} style={{ background: th.bg, color: th.fg }}>
-              <div className="mx-auto max-w-md rounded-lg px-6 py-10" style={{ border: `1px solid ${th.border}` }}>
+              <div className="relative isolate mx-auto max-w-md rounded-lg px-6 py-10" style={{ border: `1px solid ${th.border}` }}>
+                <InvitationArt th={th} />
                 <p className="text-xs uppercase tracking-[0.3em]" style={{ color: th.accent }}>RSVP</p>
                 <h2 className="mt-3 text-2xl" style={{ fontFamily: th.font, color: th.fg }}>{t.rsvp.question}</h2>
                 {qr ? <img src={qr} alt="RSVP QR" className="mx-auto mt-6 h-44 w-44 rounded-lg" /> : <div className="mx-auto mt-6 h-44 w-44 animate-pulse rounded-lg opacity-20" style={{ background: th.fg }} />}
