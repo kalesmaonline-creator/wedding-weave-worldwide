@@ -9,6 +9,7 @@ import stationery from '@/assets/vendor-stationery.jpg';
 import bridal from '@/assets/vendor-bridal.jpg';
 import rings from '@/assets/vendor-rings.jpg';
 import yacht from '@/assets/vendor-yacht-skiathos.jpg';
+import boatParty from '@/assets/vendor-boat-party-skiathos.jpg';
 import type { Lang } from '@/lib/i18n';
 
 export const directoryCopy = {
@@ -109,7 +110,7 @@ export const sampleVendors: CatalogVendor[] = [
   { id: 'fireworks', name: 'Spark Wedding Effects', categories: [18], rating: '4.8', images: [music, hero],
     location: { el: 'Πάτρα, Αχαΐα', en: 'Patras, Achaia', it: 'Patrasso, Acaia' },
     description: { el: 'Πυροτεχνήματα και ειδικά εφέ για την είσοδο ή τον πρώτο χορό, ανάλογα με τις δυνατότητες του χώρου. Προηγείται έλεγχος ασφάλειας, αδειών και περιορισμών με τους υπεύθυνους της εκδήλωσης.', en: 'Fireworks and special effects for the entrance or first dance, subject to venue suitability. Safety, permits and restrictions are reviewed with the event organizers beforehand.', it: 'Fuochi d’artificio ed effetti speciali per l’ingresso o il primo ballo, secondo le possibilità della location. Sicurezza, permessi e limitazioni verificati prima con gli organizzatori.' } },
-  { id: 'prive-trips-skiathos', name: 'Prive Trips Skiathos', categories: [16], rating: '5.0', images: [yacht], partner: true,
+  { id: 'prive-trips-skiathos', name: 'Prive Trips Skiathos', categories: [16], rating: '5.0', images: [yacht, boatParty], partner: true,
     social: 'https://www.instagram.com/prive_trips_skiathos', website: 'https://youtube.com/@priveskiathos',
     location: { el: 'Σκιάθος, Σποράδες', en: 'Skiathos, Sporades', it: 'Skiathos, Sporadi' },
     description: { el: 'Ιδιωτικές θαλάσσιες μεταφορές και κρουαζιέρες στη Σκιάθο για γάμους και εκδηλώσεις: μεταφορά νεονύμφων και καλεσμένων με σκάφος, κρουαζιέρα ηλιοβασιλέματος για φωτογράφιση, bachelor / bachelorette εν πλω και εκδρομές στις παραλίες του νησιού. Εμπειρία σε συνεργασίες με wedding planners.', en: 'Private boat transfers and cruises in Skiathos for weddings and events: couple and guest transfers by boat, sunset photo-shoot cruises, bachelor / bachelorette parties on board and trips to the island’s beaches. Experienced in working with wedding planners.', it: 'Trasferimenti e crociere private in barca a Skiathos per matrimoni ed eventi: trasferimento di sposi e ospiti, crociere al tramonto per servizi fotografici, addii al celibato / nubilato a bordo e gite alle spiagge dell’isola. Esperienza con wedding planner.' } },
