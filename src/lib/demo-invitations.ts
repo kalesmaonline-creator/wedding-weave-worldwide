@@ -187,6 +187,7 @@ export const mapEmbedUrl = (q: string, lang: Lang) =>
 
 export const DEMO_UI = {
   el: {
+    bannerShort: "Ζωντανό δείγμα προσκλητηρίου",
     banner: "Ζωντανό δείγμα προσκλητηρίου Kalesma — όλα όσα βλέπετε τα φτιάχνετε και εσείς σε λίγα λεπτά.",
     create: "Φτιάξτε το δικό σας",
     createFree: "Φτιάξτε το δικό σας δωρεάν",
@@ -215,6 +216,7 @@ export const DEMO_UI = {
     other: "Δείτε και το άλλο δείγμα", allDemos: "Όλα τα δείγματα",
   },
   en: {
+    bannerShort: "Live invitation sample",
     banner: "Live Kalesma invitation sample — you can build everything you see in a few minutes.",
     create: "Create your own",
     createFree: "Create your own for free",
@@ -243,6 +245,7 @@ export const DEMO_UI = {
     other: "See the other sample", allDemos: "All samples",
   },
   it: {
+    bannerShort: "Esempio di invito dal vivo",
     banner: "Esempio dal vivo di invito Kalesma — tutto ciò che vedete potete crearlo in pochi minuti.",
     create: "Crea il tuo",
     createFree: "Crea il tuo gratis",

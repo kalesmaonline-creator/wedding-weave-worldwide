@@ -47,9 +47,9 @@ function DemoPage() {
   return (
     <PageShell>
       <aside className="sticky top-0 z-40 border-b border-gold/30 bg-card/95 px-4 py-2 backdrop-blur">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-4 gap-y-2 text-center">
-          <p className="text-sm text-foreground"><Sparkles className="mr-1 inline h-4 w-4 text-gold" />{u.banner}</p>
-          <Link to="/create" search={{ type: "wedding" }} className="btn-gold px-4 py-2 text-sm">{u.create}</Link>
+        <div className="mx-auto flex max-w-5xl items-center justify-center gap-3 text-center">
+          <p className="text-sm text-foreground"><Sparkles className="mr-1 inline h-4 w-4 text-gold" /><span className="sm:hidden">{u.bannerShort}</span><span className="hidden sm:inline">{u.banner}</span></p>
+          <Link to="/create" search={{ type: "wedding" }} className="btn-gold shrink-0 px-4 py-2 text-sm">{u.create}</Link>
         </div>
       </aside>
 
