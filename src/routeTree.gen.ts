@@ -48,6 +48,8 @@ import { Route as AuthenticatedSpaceRouteImport } from './routes/_authenticated.
 import { Route as AuthenticatedVendorRouteImport } from './routes/_authenticated.vendor'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as DemoIndexRouteImport } from './routes/demo.index'
+import { Route as DemoSlugRouteImport } from './routes/demo.$slug'
 import { Route as EventsTypeRouteImport } from './routes/events.$type'
 import { Route as GuestbookEventRouteImport } from './routes/guestbook.$event'
 import { Route as RsvpTokenRouteImport } from './routes/rsvp.$token'
@@ -267,6 +269,16 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DemoIndexRoute = DemoIndexRouteImport.update({
+  id: '/demo/',
+  path: '/demo/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemoSlugRoute = DemoSlugRouteImport.update({
+  id: '/demo/$slug',
+  path: '/demo/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EventsTypeRoute = EventsTypeRouteImport.update({
   id: '/events/$type',
   path: '/events/$type',
@@ -403,10 +415,12 @@ export interface FileRoutesByFullPath {
   '/space': typeof AuthenticatedSpaceRoute
   '/vendor': typeof AuthenticatedVendorRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/demo/$slug': typeof DemoSlugRoute
   '/events/$type': typeof EventsTypeRoute
   '/guestbook/$event': typeof GuestbookEventRoute
   '/rsvp/$token': typeof RsvpTokenRoute
   '/blog/': typeof BlogIndexRoute
+  '/demo/': typeof DemoIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/public/advisor': typeof ApiPublicAdvisorRoute
   '/api/public/contact': typeof ApiPublicContactRoute
@@ -461,10 +475,12 @@ export interface FileRoutesByTo {
   '/space': typeof AuthenticatedSpaceRoute
   '/vendor': typeof AuthenticatedVendorRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/demo/$slug': typeof DemoSlugRoute
   '/events/$type': typeof EventsTypeRoute
   '/guestbook/$event': typeof GuestbookEventRoute
   '/rsvp/$token': typeof RsvpTokenRoute
   '/blog': typeof BlogIndexRoute
+  '/demo': typeof DemoIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/public/advisor': typeof ApiPublicAdvisorRoute
   '/api/public/contact': typeof ApiPublicContactRoute
@@ -521,10 +537,12 @@ export interface FileRoutesById {
   '/_authenticated/space': typeof AuthenticatedSpaceRoute
   '/_authenticated/vendor': typeof AuthenticatedVendorRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/demo/$slug': typeof DemoSlugRoute
   '/events/$type': typeof EventsTypeRoute
   '/guestbook/$event': typeof GuestbookEventRoute
   '/rsvp/$token': typeof RsvpTokenRoute
   '/blog/': typeof BlogIndexRoute
+  '/demo/': typeof DemoIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/public/advisor': typeof ApiPublicAdvisorRoute
   '/api/public/contact': typeof ApiPublicContactRoute
@@ -581,10 +599,12 @@ export interface FileRouteTypes {
     | '/space'
     | '/vendor'
     | '/blog/$slug'
+    | '/demo/$slug'
     | '/events/$type'
     | '/guestbook/$event'
     | '/rsvp/$token'
     | '/blog/'
+    | '/demo/'
     | '/.lovable/oauth/consent'
     | '/api/public/advisor'
     | '/api/public/contact'
@@ -639,10 +659,12 @@ export interface FileRouteTypes {
     | '/space'
     | '/vendor'
     | '/blog/$slug'
+    | '/demo/$slug'
     | '/events/$type'
     | '/guestbook/$event'
     | '/rsvp/$token'
     | '/blog'
+    | '/demo'
     | '/.lovable/oauth/consent'
     | '/api/public/advisor'
     | '/api/public/contact'
@@ -698,10 +720,12 @@ export interface FileRouteTypes {
     | '/_authenticated/space'
     | '/_authenticated/vendor'
     | '/blog/$slug'
+    | '/demo/$slug'
     | '/events/$type'
     | '/guestbook/$event'
     | '/rsvp/$token'
     | '/blog/'
+    | '/demo/'
     | '/.lovable/oauth/consent'
     | '/api/public/advisor'
     | '/api/public/contact'
@@ -749,10 +773,12 @@ export interface RootRouteChildren {
   VendorsRoute: typeof VendorsRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   BlogSlugRoute: typeof BlogSlugRoute
+  DemoSlugRoute: typeof DemoSlugRoute
   EventsTypeRoute: typeof EventsTypeRoute
   GuestbookEventRoute: typeof GuestbookEventRoute
   RsvpTokenRoute: typeof RsvpTokenRoute
   BlogIndexRoute: typeof BlogIndexRoute
+  DemoIndexRoute: typeof DemoIndexRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   ApiPublicAdvisorRoute: typeof ApiPublicAdvisorRoute
   ApiPublicContactRoute: typeof ApiPublicContactRoute
@@ -1045,6 +1071,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/demo/': {
+      id: '/demo/'
+      path: '/demo'
+      fullPath: '/demo/'
+      preLoaderRoute: typeof DemoIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demo/$slug': {
+      id: '/demo/$slug'
+      path: '/demo/$slug'
+      fullPath: '/demo/$slug'
+      preLoaderRoute: typeof DemoSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/events/$type': {
       id: '/events/$type'
       path: '/events/$type'
@@ -1232,10 +1272,12 @@ const rootRouteChildren: RootRouteChildren = {
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
   BlogSlugRoute: BlogSlugRoute,
+  DemoSlugRoute: DemoSlugRoute,
   EventsTypeRoute: EventsTypeRoute,
   GuestbookEventRoute: GuestbookEventRoute,
   RsvpTokenRoute: RsvpTokenRoute,
   BlogIndexRoute: BlogIndexRoute,
+  DemoIndexRoute: DemoIndexRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   ApiPublicAdvisorRoute: ApiPublicAdvisorRoute,
   ApiPublicContactRoute: ApiPublicContactRoute,

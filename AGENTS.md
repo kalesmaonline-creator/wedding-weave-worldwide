@@ -26,3 +26,4 @@
 - Guest-made invitation drafts live in browser storage (src/lib/draft.ts) and are linked to the account on the couple space page after magic-link sign-in. Why: visitors create without an account.
 - Home pricing reuses the existing early-bird query and commission price helpers; home menu controls use shared accessible dropdown primitives. Why: avoids divergent prices and keeps touch navigation reliable.
 - Destination wedding content uses a browser-safe localized module, the shared public shell and existing creation flow; category URL aliases map to unchanged persisted indices. Why: keeps navigation and translations consistent without duplicating event workflows.
+- Showcase demo invitations live in the browser-safe module src/lib/demo-invitations.ts and render at /demo and /demo/$slug; their RSVP and guestbook stay in-page previews that never persist. Why: visitors must try the full flow without creating data or contacting anyone.
