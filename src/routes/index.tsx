@@ -141,7 +141,7 @@ function Index() {
           <p className="mx-auto mt-4 max-w-xl text-base text-hero-foreground/90 md:text-lg">{t.hero.subtitle}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Link to="/create" className="btn-gold px-8 py-4">{t.hero.plan}</Link>
-            <Link to="/rsvp/$token" params={{ token: "demo-token" }} className="btn-ghost-light px-8 py-4 font-semibold">▶ {t.hero.demo}</Link>
+            <Link to="/demo" className="btn-ghost-light px-8 py-4 font-semibold">▶ {t.hero.demo}</Link>
           </div>
           <p className="mt-4 text-sm text-hero-foreground/80">{t.hero.micro}</p>
           <nav aria-label={CHIPS_LABEL[lang]} className="mt-6 flex flex-wrap justify-center gap-2">
