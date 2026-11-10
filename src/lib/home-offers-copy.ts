@@ -33,7 +33,7 @@ export const OFFERS_COPY: Record<Lang, {
     vip: {
       badge: "VIP Concierge", title: "Το στήνουμε εμείς για εσάς",
       text: "Δεν έχετε χρόνο; Φτιάχνουμε το προσκλητήριο, τη λίστα καλεσμένων και το RSVP για λογαριασμό σας.",
-      items: ["Σχεδιασμός προσκλητηρίου με τα στοιχεία σας", "Εισαγωγή και οργάνωση της λίστας καλεσμένων", "Στήσιμο RSVP και υπενθυμίσεις", "Άμεση επικοινωνία μαζί μας στο WhatsApp"],
+      items: ["Σχεδιασμός προσκλητηρίου με τα στοιχεία σας", "Εισαγωγή και οργάνωση της λίστας καλεσμένων", "Στήσιμο RSVP και υπενθυμίσεις", "Εύρεση, προσφορές & κλείσιμο επαγγελματιών γάμου για εσάς (φωτογράφοι, DJ, χώροι κ.ά.)", "Άμεση επικοινωνία μαζί μας στο WhatsApp"],
       early: "Early bird για τα πρώτα {limit} ζευγάρια", regular: "Κανονική τιμή", left: "Μία φορά ανά εκδήλωση",
       cta: "Θέλω VIP Concierge", msg: "Γεια σας! Ενδιαφέρομαι για το πακέτο VIP Concierge του Kalesma.online.",
       note: "Η πληρωμή γίνεται μετά την επιβεβαίωση του πακέτου από εμάς.",
@@ -65,7 +65,7 @@ export const OFFERS_COPY: Record<Lang, {
     vip: {
       badge: "VIP Concierge", title: "We set it up for you",
       text: "No time? We build your invitation, guest list and RSVP for you.",
-      items: ["Invitation designed with your details", "Guest list imported and organised", "RSVP set up with reminders", "Direct line to us on WhatsApp"],
+      items: ["Invitation designed with your details", "Guest list imported and organised", "RSVP set up with reminders", "Finding, quotes & booking wedding vendors on your behalf (photographers, DJs, venues and more)", "Direct line to us on WhatsApp"],
       early: "Early bird for the first {limit} couples", regular: "Regular price", left: "One time per event",
       cta: "I want VIP Concierge", msg: "Hello! I'm interested in the VIP Concierge package at Kalesma.online.",
       note: "Payment is taken after we confirm the package with you.",
@@ -97,7 +97,7 @@ export const OFFERS_COPY: Record<Lang, {
     vip: {
       badge: "VIP Concierge", title: "Lo prepariamo noi per te",
       text: "Non hai tempo? Creiamo invito, lista invitati e RSVP al posto tuo.",
-      items: ["Invito creato con i tuoi dati", "Lista invitati importata e organizzata", "RSVP con promemoria", "Contatto diretto su WhatsApp"],
+      items: ["Invito creato con i tuoi dati", "Lista invitati importata e organizzata", "RSVP con promemoria", "Ricerca, preventivi e prenotazione dei fornitori per voi (fotografi, DJ, location e altro)", "Contatto diretto su WhatsApp"],
       early: "Early bird per le prime {limit} coppie", regular: "Prezzo regolare", left: "Una volta per evento",
       cta: "Voglio il VIP Concierge", msg: "Buongiorno! Mi interessa il pacchetto VIP Concierge di Kalesma.online.",
       note: "Il pagamento avviene dopo la conferma del pacchetto.",
