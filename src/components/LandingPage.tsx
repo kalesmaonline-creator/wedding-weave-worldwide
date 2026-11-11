@@ -6,7 +6,9 @@ import type { Landing } from "@/lib/landing-pages";
 export function LandingPage({ page }: { page: Landing }) {
   const demo = (
     <div className="mt-8 flex flex-wrap justify-center gap-3">
-      <Link to="/rsvp/$token" params={{ token: DEMO_TOKENS[page.kind] }} className="btn-gold px-8 py-4 text-base">▶ Δες το demo</Link>
+      {page.kind === "wedding"
+        ? <Link to="/demo/$slug" params={{ slug: "santorini" }} className="btn-gold px-8 py-4 text-base">▶ Δες το demo</Link>
+        : <Link to="/rsvp/$token" params={{ token: DEMO_TOKENS[page.kind] }} className="btn-gold px-8 py-4 text-base">▶ Δες το demo</Link>}
       <Link to="/create" search={{ type: page.kind }} className="rounded-md border border-gold px-8 py-4 text-base text-foreground hover:bg-muted">Ξεκινήστε δωρεάν</Link>
     </div>
   );
