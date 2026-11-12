@@ -84,11 +84,12 @@ export const createCardCheckout = createServerFn({ method: "POST" })
       const productId = typeof stripePrice.product === "string" ? stripePrice.product : stripePrice.product.id;
       const product = await stripe.products.retrieve(productId);
       const amountCents = Math.round(order.amount * 100);
-      // Prices are admin-editable; charge exactly the amount locked on the order.
-      const lineItem: NonNullable<Stripe.Checkout.SessionCreateParams["line_items"]>[number] =
-        stripePrice.unit_amount === amountCents
-          ? { price: stripePrice.id, quantity: 1 }
-          : { price_data: { currency: "eur", product: productId, unit_amount: amountCents }, quantity: 1 };
+      // Charge exactly the amount locked on the order (prices are admin-editable)
+      // and treat it as VAT-inclusive, since Greek consumer prices include VAT.
+      const lineItem: NonNullable<Stripe.Checkout.SessionCreateParams["line_items"]>[number] = {
+        price_data: { currency: "eur", product: productId, unit_amount: amountCents, tax_behavior: "inclusive" },
+        quantity: 1,
+      };
 
       const email = (context.claims as { email?: string } | undefined)?.email;
       const customerId = await resolveOrCreateCustomer(stripe, { email, userId: context.userId });
