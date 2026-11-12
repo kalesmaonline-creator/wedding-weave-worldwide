@@ -110,3 +110,29 @@ export const createCardCheckout = createServerFn({ method: "POST" })
       return { error: getStripeErrorMessage(error) };
     }
   });
+
+/**
+ * Return-page check: after the embedded checkout, the signed-in couple's page
+ * asks the provider for the session status and activates the plan if paid.
+ * Only sessions created for this same user are honoured.
+ */
+export const confirmCardPayment = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((v: { sessionId: string; environment: StripeEnv }) => {
+    if (typeof v.sessionId !== "string" || !/^cs_[A-Za-z0-9_]+$/.test(v.sessionId)) throw new Error("Invalid session");
+    if (v.environment !== "sandbox" && v.environment !== "live") throw new Error("Invalid environment");
+    return v;
+  })
+  .handler(async ({ data, context }): Promise<{ status: "paid" | "pending" } | { error: string }> => {
+    try {
+      const stripe = createStripeClient(data.environment);
+      const session = await stripe.checkout.sessions.retrieve(data.sessionId);
+      if (session.metadata?.["userId"] !== context.userId) return { error: "not_your_session" };
+      if (session.status !== "complete" || session.payment_status === "unpaid") return { status: "pending" };
+      const { markPurchasePaid } = await import("@/lib/card-payments.server");
+      await markPurchasePaid(session, data.environment);
+      return { status: "paid" };
+    } catch (error) {
+      return { error: getStripeErrorMessage(error) };
+    }
+  });
