@@ -18,7 +18,6 @@ import { SEO, SITE, OG_IMAGE } from "../lib/seo";
 import { ReferralCapture } from "../components/ReferralCapture";
 import DiscountPopup from "../components/DiscountPopup";
 import { WhatsAppButton } from "../components/WhatsAppButton";
-import { PaymentTestModeBanner } from "../components/PaymentTestModeBanner";
 import { CardPaymentReturn } from "../components/CardPaymentReturn";
 
 /** Keeps <title> and meta description in the visible language when it differs from the server default. */
@@ -159,7 +158,6 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <I18nProvider>
         <LocalizedHeadSync />
-        <PaymentTestModeBanner />
         <CardPaymentReturn />
         <Outlet />
         <ReferralCapture />
