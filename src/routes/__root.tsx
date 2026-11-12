@@ -19,6 +19,7 @@ import { ReferralCapture } from "../components/ReferralCapture";
 import DiscountPopup from "../components/DiscountPopup";
 import { WhatsAppButton } from "../components/WhatsAppButton";
 import { PaymentTestModeBanner } from "../components/PaymentTestModeBanner";
+import { CardPaymentReturn } from "../components/CardPaymentReturn";
 
 /** Keeps <title> and meta description in the visible language when it differs from the server default. */
 function LocalizedHeadSync() {
@@ -159,6 +160,7 @@ function RootComponent() {
       <I18nProvider>
         <LocalizedHeadSync />
         <PaymentTestModeBanner />
+        <CardPaymentReturn />
         <Outlet />
         <ReferralCapture />
         <DiscountPopup />

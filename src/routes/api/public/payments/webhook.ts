@@ -1,63 +1,34 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { verifyWebhook, EventName, type PaddleEnv } from "@/lib/paddle.server";
+import { type StripeEnv, verifyWebhook } from "@/lib/stripe.server";
+import { markPurchasePaid } from "@/lib/card-payments.server";
 
 /**
- * Paddle webhook: a completed card payment activates the couple's plan.
- * Security comes from verifying the Paddle signature on every request —
- * this route is intentionally public (Paddle never sends a session token).
+ * Card payment webhook: a completed card checkout activates the couple's plan.
+ * Security comes from verifying the signature on every request — this route
+ * is intentionally public (the payment provider never sends a session token).
  */
-async function handleTransactionCompleted(data: any, env: PaddleEnv) {
-  const purchaseId = data.customData?.purchaseId;
-  const userId = data.customData?.userId;
-  if (!purchaseId || !userId) {
-    console.error("[payments-webhook] missing customData", { purchaseId, userId });
-    return;
-  }
-  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const priceExternalId = data.items?.[0]?.price?.importMeta?.externalId ?? null;
-  const { error } = await supabaseAdmin
-    .from("event_purchases")
-    .update({
-      status: "paid",
-      paid_at: new Date().toISOString(),
-      paddle_transaction_id: data.id,
-      price_id: priceExternalId,
-      environment: env,
-    })
-    .eq("id", purchaseId)
-    .eq("user_id", userId)
-    .eq("status", "pending");
-  if (error) {
-    console.error("[payments-webhook] purchase update failed", error);
-    throw error;
-  }
-  // Best-effort: notify the admin team about the new paid order.
-  try {
-    const { notifyAdmins } = await import("@/lib/email/send.server");
-    await notifyAdmins(
-      `Νέα πληρωμή με κάρτα — ${data.id}`,
-      `Ολοκληρώθηκε πληρωμή με κάρτα.\n\nΣυναλλαγή: ${data.id}\nΠαραγγελία: ${purchaseId}\nΠεριβάλλον: ${env}`,
-    );
-  } catch (e) {
-    console.error("[payments-webhook] admin notify failed", e);
-  }
-}
-
 export const Route = createFileRoute("/api/public/payments/webhook")({
   server: {
     handlers: {
       POST: async ({ request }) => {
-        const url = new URL(request.url);
-        const env = (url.searchParams.get("env") || "sandbox") as PaddleEnv;
+        const rawEnv = new URL(request.url).searchParams.get("env");
+        if (rawEnv !== "sandbox" && rawEnv !== "live") {
+          console.error("[payments-webhook] invalid env:", rawEnv);
+          return Response.json({ received: true, ignored: "invalid env" });
+        }
+        const env: StripeEnv = rawEnv;
         try {
           const event = await verifyWebhook(request, env);
-          switch (event.eventType) {
-            case EventName.TransactionCompleted:
-              await handleTransactionCompleted(event.data, env);
+          switch (event.type) {
+            case "checkout.session.completed":
+              // Delayed methods stay "unpaid" until settlement → wait for async_payment_succeeded.
+              if (event.data.object.payment_status !== "unpaid") await markPurchasePaid(event.data.object, env);
+              break;
+            case "checkout.session.async_payment_succeeded":
+              await markPurchasePaid(event.data.object, env);
               break;
             default:
-              // Unhandled events (subscriptions, failures) — log and return 200.
-              console.log("[payments-webhook] unhandled event:", event.eventType);
+              console.log("[payments-webhook] unhandled event:", event.type);
           }
           return Response.json({ received: true });
         } catch (e) {

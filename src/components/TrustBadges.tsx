@@ -2,11 +2,10 @@ import { BadgeCheck, Lock, ShieldCheck } from "lucide-react";
 import { useI18n, type Lang } from "@/lib/i18n";
 
 /**
- * Set to true ONLY once Paddle checkout is actually live in this app.
- * Today payments are IRIS / bank transfer, confirmed manually by the Kalesma team,
- * so claiming "Verified payments via Paddle" would be false and misleading.
+ * Set to true ONLY once live card checkout (Stripe) is actually accepting real payments.
+ * Until then, claiming "Verified payments via Stripe" would be misleading.
  */
-export const PADDLE_CHECKOUT_LIVE = false;
+export const CARD_CHECKOUT_LIVE = false;
 
 type Badge = { icon: typeof Lock; title: string; sub: string };
 
@@ -16,21 +15,21 @@ const COPY: Record<Lang, { label: string; ssl: Badge; secure: Badge; verified: B
     ssl: { icon: Lock, title: "Κρυπτογράφηση SSL", sub: "Ασφαλής σύνδεση HTTPS" },
     secure: { icon: ShieldCheck, title: "Ασφαλής πληρωμή", sub: "IRIS ή κατάθεση, χωρίς στοιχεία κάρτας" },
     verified: { icon: BadgeCheck, title: "Επαληθευμένες πληρωμές", sub: "Επιβεβαίωση από την ομάδα Kalesma" },
-    paddle: { icon: BadgeCheck, title: "Επαληθευμένες πληρωμές", sub: "Μέσω Paddle" },
+    paddle: { icon: BadgeCheck, title: "Επαληθευμένες πληρωμές", sub: "Μέσω Stripe" },
   },
   en: {
     label: "Security and trust",
     ssl: { icon: Lock, title: "SSL encrypted", sub: "Secure HTTPS connection" },
     secure: { icon: ShieldCheck, title: "Secure checkout", sub: "IRIS or bank transfer, no card details" },
     verified: { icon: BadgeCheck, title: "Verified payments", sub: "Confirmed by the Kalesma team" },
-    paddle: { icon: BadgeCheck, title: "Verified payments", sub: "Via Paddle" },
+    paddle: { icon: BadgeCheck, title: "Verified payments", sub: "Via Stripe" },
   },
   it: {
     label: "Sicurezza e fiducia",
     ssl: { icon: Lock, title: "Crittografia SSL", sub: "Connessione HTTPS sicura" },
     secure: { icon: ShieldCheck, title: "Pagamento sicuro", sub: "IRIS o bonifico, nessun dato di carta" },
     verified: { icon: BadgeCheck, title: "Pagamenti verificati", sub: "Confermati dal team Kalesma" },
-    paddle: { icon: BadgeCheck, title: "Pagamenti verificati", sub: "Tramite Paddle" },
+    paddle: { icon: BadgeCheck, title: "Pagamenti verificati", sub: "Tramite Stripe" },
   },
 };
 
@@ -49,7 +48,7 @@ export function TrustBadges({
 }) {
   const { lang } = useI18n();
   const c = COPY[lang];
-  const badges = [c.ssl, c.secure, PADDLE_CHECKOUT_LIVE ? c.paddle : c.verified];
+  const badges = [c.ssl, c.secure, CARD_CHECKOUT_LIVE ? c.paddle : c.verified];
   const text = variant === "dark" ? "text-navy-foreground/70" : "text-muted-foreground";
   const strong = variant === "dark" ? "text-navy-foreground/90" : "text-foreground/80";
 
