@@ -1,29 +1,61 @@
 import { createServerFn } from "@tanstack/react-start";
+import type Stripe from "stripe";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { gatewayFetch, type PaddleEnv } from "@/lib/paddle.server";
+import { type StripeEnv, createStripeClient, getStripeErrorMessage } from "@/lib/stripe.server";
 import { asAdminDb, type PlanName } from "@/lib/admin-db";
 
-/** Resolves a human-readable price ID (e.g. "premium_early") to the Paddle internal ID. */
-export const resolvePaddlePrice = createServerFn({ method: "GET" })
-  .inputValidator((data: { priceId: string; environment: PaddleEnv }) => data)
-  .handler(async ({ data }) => {
-    const response = await gatewayFetch(data.environment, `/prices?external_id=${encodeURIComponent(data.priceId)}`);
-    const result = await response.json();
-    if (!result.data?.length) throw new Error("Price not found");
-    return result.data[0].id as string;
+type CheckoutSessionResult = { clientSecret: string } | { error: string };
+
+async function resolveOrCreateCustomer(
+  stripe: ReturnType<typeof createStripeClient>,
+  options: { email?: string; userId?: string },
+): Promise<string> {
+  if (options.userId && !/^[a-zA-Z0-9_-]+$/.test(options.userId)) {
+    throw new Error("Invalid userId");
+  }
+  if (options.userId) {
+    const found = await stripe.customers.search({
+      query: `metadata['userId']:'${options.userId}'`,
+      limit: 1,
+    });
+    if (found.data.length) return found.data[0].id;
+  }
+  if (options.email) {
+    const existing = await stripe.customers.list({ email: options.email, limit: 1 });
+    if (existing.data.length) {
+      const customer = existing.data[0];
+      if (options.userId && customer.metadata?.userId !== options.userId) {
+        await stripe.customers.update(customer.id, {
+          metadata: { ...customer.metadata, userId: options.userId },
+        });
+      }
+      return customer.id;
+    }
+  }
+  const created = await stripe.customers.create({
+    ...(options.email && { email: options.email }),
+    ...(options.userId && { metadata: { userId: options.userId } }),
   });
+  return created.id;
+}
 
 /**
  * Card checkout: reserves the early-bird spot and locks the price server-side
- * (same atomic RPC as the IRIS flow), then returns the Paddle price ID to open.
- * The webhook marks the purchase paid once the card payment completes.
+ * (same atomic RPC as the IRIS flow), then opens an embedded card checkout for
+ * exactly that locked amount. The webhook marks the purchase paid afterwards.
  */
-export const prepareCardPayment = createServerFn({ method: "POST" })
+export const createCardCheckout = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((v: { plan: PlanName }) => ({
-    plan: v.plan === "premium" ? "premium" : "standard",
-  }) as { plan: PlanName })
-  .handler(async ({ data, context }) => {
+  .inputValidator((v: { plan: PlanName; returnUrl: string; environment: StripeEnv }) => {
+    if (v.environment !== "sandbox" && v.environment !== "live") throw new Error("Invalid environment");
+    if (typeof v.returnUrl !== "string" || !/^https?:\/\//.test(v.returnUrl)) throw new Error("Invalid returnUrl");
+    return {
+      plan: (v.plan === "premium" ? "premium" : "standard") as PlanName,
+      returnUrl: v.returnUrl,
+      environment: v.environment,
+    };
+  })
+  .handler(async ({ data, context }): Promise<CheckoutSessionResult> => {
     const db = asAdminDb(context.supabase);
     // Reuse an existing, unexpired pending request for the same plan.
     const { data: existing } = await db
@@ -33,18 +65,46 @@ export const prepareCardPayment = createServerFn({ method: "POST" })
       .eq("plan", data.plan)
       .eq("status", "pending")
       .maybeSingle();
+    let order: { id: string; amount: number; is_early_bird: boolean };
     if (existing && (!existing.reserved_until || new Date(existing.reserved_until) > new Date())) {
-      return {
-        purchaseId: existing.id as string,
-        priceId: `${data.plan}_${existing.is_early_bird ? "early" : "regular"}`,
-        environment: (process.env["VITE_PAYMENTS_CLIENT_TOKEN"] ?? "").startsWith("test_") ? "sandbox" : "live",
-      };
+      order = { id: existing.id, amount: Number(existing.amount), is_early_bird: !!existing.is_early_bird };
+    } else {
+      const { data: created, error } = await db.rpc("create_plan_order", { _user_id: context.userId, _plan: data.plan });
+      if (error) return { error: error.message };
+      order = { id: created.id, amount: Number(created.amount), is_early_bird: !!created.is_early_bird };
     }
-    const { data: order, error } = await db.rpc("create_plan_order", { _user_id: context.userId, _plan: data.plan });
-    if (error) throw new Error(error.message);
-    return {
-      purchaseId: order.id as string,
-      priceId: `${data.plan}_${order.is_early_bird ? "early" : "regular"}`,
-      environment: (process.env["VITE_PAYMENTS_CLIENT_TOKEN"] ?? "").startsWith("test_") ? "sandbox" : "live",
-    };
+
+    try {
+      const stripe = createStripeClient(data.environment);
+      const priceId = `${data.plan}_${order.is_early_bird ? "early" : "regular"}`;
+      const prices = await stripe.prices.list({ lookup_keys: [priceId] });
+      if (!prices.data.length) throw new Error("Price not found");
+      const stripePrice = prices.data[0];
+      const productId = typeof stripePrice.product === "string" ? stripePrice.product : stripePrice.product.id;
+      const product = await stripe.products.retrieve(productId);
+      const amountCents = Math.round(order.amount * 100);
+      // Prices are admin-editable; charge exactly the amount locked on the order.
+      const lineItem: Stripe.Checkout.SessionCreateParams.LineItem =
+        stripePrice.unit_amount === amountCents
+          ? { price: stripePrice.id, quantity: 1 }
+          : { price_data: { currency: "eur", product: productId, unit_amount: amountCents }, quantity: 1 };
+
+      const email = (context.claims as { email?: string } | undefined)?.email;
+      const customerId = await resolveOrCreateCustomer(stripe, { email, userId: context.userId });
+
+      const session = await stripe.checkout.sessions.create({
+        line_items: [lineItem],
+        mode: "payment",
+        ui_mode: "embedded_page",
+        return_url: data.returnUrl,
+        customer: customerId,
+        payment_intent_data: { description: product.name },
+        managed_payments: { enabled: true },
+        metadata: { userId: context.userId, purchaseId: order.id, priceId, managed_payments: "true" },
+      } as Stripe.Checkout.SessionCreateParams);
+
+      return { clientSecret: session.client_secret ?? "" };
+    } catch (error) {
+      return { error: getStripeErrorMessage(error) };
+    }
   });
