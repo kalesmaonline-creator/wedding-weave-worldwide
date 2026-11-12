@@ -9,7 +9,7 @@ const PAGES: Entry[] = [
   "/vendors", "/digital-invitations", "/digital-christening-invitations",
   "/destination-weddings-greece", "/demo", "/demo/santorini", "/demo/athens",
   "/events/wedding", "/events/christening", "/events/kids-party", "/events/celebration",
-  "/budget", "/godparents", "/partners", "/partner-terms", "/reviews", "/terms", "/refund", "/privacy", "/contact",
+  "/budget", "/godparents", "/partners", "/partner-terms", "/reviews", "/terms", "/refund", "/privacy", "/contact", "/about",
   "/vendors?cat=stationery", "/vendors?cat=bridal", "/vendors?cat=jewelry", "/blog",
 ].map((path) => ({ path, lastmod: SEO[path]?.lastmod }));
 
