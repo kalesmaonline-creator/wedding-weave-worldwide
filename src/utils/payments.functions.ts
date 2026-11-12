@@ -8,7 +8,7 @@ type CheckoutSessionResult = { clientSecret: string } | { error: string };
 
 async function resolveOrCreateCustomer(
   stripe: ReturnType<typeof createStripeClient>,
-  options: { email?: string; userId?: string },
+  options: { email?: string | undefined; userId?: string | undefined },
 ): Promise<string> {
   if (options.userId && !/^[a-zA-Z0-9_-]+$/.test(options.userId)) {
     throw new Error("Invalid userId");
@@ -18,13 +18,14 @@ async function resolveOrCreateCustomer(
       query: `metadata['userId']:'${options.userId}'`,
       limit: 1,
     });
-    if (found.data.length) return found.data[0].id;
+    const hit = found.data[0];
+    if (hit) return hit.id;
   }
   if (options.email) {
     const existing = await stripe.customers.list({ email: options.email, limit: 1 });
-    if (existing.data.length) {
-      const customer = existing.data[0];
-      if (options.userId && customer.metadata?.userId !== options.userId) {
+    const customer = existing.data[0];
+    if (customer) {
+      if (options.userId && customer.metadata?.["userId"] !== options.userId) {
         await stripe.customers.update(customer.id, {
           metadata: { ...customer.metadata, userId: options.userId },
         });
@@ -78,13 +79,13 @@ export const createCardCheckout = createServerFn({ method: "POST" })
       const stripe = createStripeClient(data.environment);
       const priceId = `${data.plan}_${order.is_early_bird ? "early" : "regular"}`;
       const prices = await stripe.prices.list({ lookup_keys: [priceId] });
-      if (!prices.data.length) throw new Error("Price not found");
       const stripePrice = prices.data[0];
+      if (!stripePrice) throw new Error("Price not found");
       const productId = typeof stripePrice.product === "string" ? stripePrice.product : stripePrice.product.id;
       const product = await stripe.products.retrieve(productId);
       const amountCents = Math.round(order.amount * 100);
       // Prices are admin-editable; charge exactly the amount locked on the order.
-      const lineItem: Stripe.Checkout.SessionCreateParams.LineItem =
+      const lineItem: NonNullable<Stripe.Checkout.SessionCreateParams["line_items"]>[number] =
         stripePrice.unit_amount === amountCents
           ? { price: stripePrice.id, quantity: 1 }
           : { price_data: { currency: "eur", product: productId, unit_amount: amountCents }, quantity: 1 };
