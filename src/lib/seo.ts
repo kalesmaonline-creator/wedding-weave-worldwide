@@ -74,6 +74,11 @@ export const SEO: Record<string, SeoEntry> = {
     en: { t: "Apply as a professional | Kalesma", d: "Apply for free to be listed in the Kalesma directory of event professionals." },
     it: { t: "Candidatura professionisti | Kalesma", d: "Candidati gratis per comparire nella directory dei professionisti di Kalesma." },
   },
+  "/about": {
+    el: { t: "Ποιοι είμαστε | Kalesma", d: "Γνωρίστε την Αγγελική και την ιστορία πίσω από το Kalesma: ψηφιακά προσκλητήρια, RSVP και οργάνωση γάμου με ανθρώπινη φροντίδα από την Πάτρα." },
+    en: { t: "About us | Kalesma", d: "Meet Angeliki and the story behind Kalesma: digital invitations, RSVP and wedding planning with a personal touch from Patras, Greece." },
+    it: { t: "Chi siamo | Kalesma", d: "Conosci Angeliki e la storia di Kalesma: inviti digitali, RSVP e organizzazione del matrimonio con un tocco personale da Patrasso." },
+  },
   "/contact": {
     el: { t: "Επικοινωνία | Kalesma", d: "Επικοινωνήστε με την ομάδα του Kalesma για πακέτα, επαγγελματίες ή την εκδήλωσή σας." },
     en: { t: "Contact | Kalesma", d: "Contact the Kalesma team about plans, professionals or your event." },

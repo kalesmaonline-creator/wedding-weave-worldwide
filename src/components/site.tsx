@@ -11,6 +11,7 @@ import { ContactLinks } from "@/components/ContactLinks";
 import { DESTINATION_LABEL } from "@/lib/destination-weddings";
 
 const PARTNERS_LABEL = { el: "Πρόγραμμα συνεργατών", en: "Partner programme", it: "Programma partner" } as const;
+const ABOUT_LABEL = { el: "Ποιοι είμαστε", en: "About us", it: "Chi siamo" } as const;
 const REVIEW_LABEL = { el: "Αφήστε την κριτική σας", en: "Leave a review", it: "Lascia una recensione" } as const;
 
 export function Logo({ light = false, tagline = true }: { light?: boolean; tagline?: boolean }) {
@@ -208,6 +209,7 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
             <Link to="/vendors" onClick={close} className={row}>{t.nav.professionals}</Link>
             <Link to="/destination-weddings-greece" search={{ lang }} onClick={close} className={row}>{DESTINATION_LABEL[lang]}</Link>
             <Link to="/blog" onClick={close} className={row}>{BLOG_LABEL[lang]}</Link>
+            <Link to="/about" onClick={close} className={row}>{ABOUT_LABEL[lang]}</Link>
             <Link to="/reviews" onClick={close} className={row}>{REVIEW_LABEL[lang]}</Link>
 
             {session && (
@@ -330,6 +332,7 @@ export function Footer() {
         <div>
           <h2 className={head}>{t.footer.contact}</h2>
           <ul className="mt-4 space-y-2 text-sm">
+            <li><Link to="/about" className={link}>{ABOUT_LABEL[lang]}</Link></li>
             <li><Link to="/contact" className={link}>{t.footer.contact}</Link></li>
             <li><a href="mailto:kalesmaonline@gmail.com" className={link}>kalesmaonline@gmail.com</a></li>
             <li className="text-navy-foreground/70">kalesma.online</li>
