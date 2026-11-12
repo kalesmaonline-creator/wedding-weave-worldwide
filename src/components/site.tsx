@@ -372,7 +372,7 @@ export function LegalLine({ className = "" }: { className?: string }) {
     <p className={className}>
       Kalesma.online · Υπεύθυνη λειτουργίας: Αγγελική Καρβέλα · Καραϊσκάκη 4, Μιντιλόγλι, Πάτρα ·{" "}
       <a href="tel:+306934489451" className="hover:underline">+30 693 448 9451</a> ·{" "}
-      <a href="mailto:kalesmaonline@gmail.com" className="hover:underline">kalesmaonline@gmail.com</a> · Πληρωμές με κάρτα μέσω Paddle.com (Merchant of Record)
+      <a href="mailto:kalesmaonline@gmail.com" className="hover:underline">kalesmaonline@gmail.com</a> · Ασφαλείς πληρωμές με κάρτα μέσω Stripe ή με IRIS/τραπεζική κατάθεση
     </p>
   );
 }
