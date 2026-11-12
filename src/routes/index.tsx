@@ -23,7 +23,8 @@ import { ContactLinks } from "@/components/ContactLinks";
 import DestinationGrid from "@/components/home/DestinationGrid";
 import { PlanButton } from "@/components/PlanButton";
 import { ChecklistLead, VipConcierge } from "@/components/HomeOffers";
-import hero from "@/assets/hero.jpg";
+import hero from "@/assets/hero.webp";
+import heroSm from "@/assets/hero-768.webp";
 import { PhonePreview } from "@/components/PhonePreview";
 import { useI18n, type Lang } from "@/lib/i18n";
 import { EMPTY_DRAFT, loadDraft, saveDraft, track } from "@/lib/draft";
@@ -110,7 +111,7 @@ function Index() {
         {lang === "en" ? "★ Founding 30: free Premium with code VIP30 · Your opinion matters — leave us a review" : lang === "it" ? "★ I primi 30: Premium gratis con il codice VIP30 · La vostra opinione conta — lasciateci una recensione" : "★ Οι πρώτοι 30: δωρεάν Premium με τον κωδικό VIP30 · Η γνώμη σας μετράει — αφήστε μας κριτική"}
       </a>
       <div className="relative isolate overflow-hidden">
-      <img src={hero} alt={x.photoAlt} fetchPriority="high" loading="eager" decoding="async" width={1440} height={883} className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-center" />
+      <img src={hero} srcSet={`${heroSm} 768w, ${hero} 1440w`} sizes="100vw" alt={x.photoAlt} fetchPriority="high" loading="eager" width={1440} height={883} className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-center" />
       <div className="hero-overlay pointer-events-none absolute inset-0 -z-10" />
       <header className="relative z-20 mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-3 text-hero-foreground">
         <Link to="/" aria-label="Kalesma" className="font-serif text-3xl italic tracking-tight text-gold sm:text-4xl">kalesma</Link>
