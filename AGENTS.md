@@ -17,7 +17,7 @@
 - Day-of tools (seating, door check-in, timeline, music lists) persist in wedding_guests columns and the wedding_timeline / wedding_songs tables, all scoped by the signed-in user's id. Why: every couple manages only their own event data.
 
 - Quote requests are routed to the Kalesma admin team, who reply on the professional's behalf; professionals never receive couple contact details before a confirmed booking. Why: protects the 5% commission (no disintermediation).
-- Paid plans are recorded as pending in event_purchases by the signed-in couple and only an admin (server-verified) can mark them paid; only paid live rows count toward the early-bird limit. Why: payments are manual IRIS transfers and clients must not self-activate.
+- Paid plans are recorded as pending in event_purchases by the signed-in couple; only an admin (server-verified) or the signature-verified card webhook (Stripe, embedded checkout charging the order's locked amount) can mark them paid; only paid live rows count toward the early-bird limit. Why: clients must never self-activate a plan.
 - Guest RSVP is authorized by the 32-hex per-guest token alone (validated in /api/public/rsvp), not by sign-in; the gift registry (IBAN/IRIS) is returned only after the guest answers "yes". Why: guests have no accounts, and bank details must not leak to non-attendees.
 
 - MCP server: tools live in src/lib/mcp/tools (one per file), OAuth-protected via the backend issuer, queries run as the caller through src/lib/mcp/supabase.ts. Why: per-couple data must stay behind row-level security.
