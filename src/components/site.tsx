@@ -368,5 +368,11 @@ export function SectionHead({ eyebrow, title, subtitle, as: H = "h2" }: { eyebro
 }
 
 export function LegalLine({ className = "" }: { className?: string }) {
-  return <p className={className}>Kalesma.online · <a href="mailto:kalesmaonline@gmail.com" className="hover:underline">kalesmaonline@gmail.com</a></p>;
+  return (
+    <p className={className}>
+      Kalesma.online · Υπεύθυνη λειτουργίας: Αγγελική Καρβέλα · Καραϊσκάκη 4, Μιντιλόγλι, Πάτρα ·{" "}
+      <a href="tel:+306934489451" className="hover:underline">+30 693 448 9451</a> ·{" "}
+      <a href="mailto:kalesmaonline@gmail.com" className="hover:underline">kalesmaonline@gmail.com</a> · Πληρωμές με κάρτα μέσω Paddle.com (Merchant of Record)
+    </p>
+  );
 }
