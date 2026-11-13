@@ -7,7 +7,7 @@ import { ArrowRight, Armchair, BookOpen, Briefcase, Camera, Check, ClipboardList
 import { FEATURE_ORDER, HERO_IMAGES, HOME_V2 } from "@/lib/home-copy";
 const FEATURE_ICONS = { languages: Languages, rsvp: ClipboardList, travel: MapPin, seating: Armchair, photos: Camera, vendors: Landmark } as const;
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { LegalLine, SocialLinks } from "@/components/site";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
@@ -98,7 +98,7 @@ function Index() {
       <div className="relative isolate overflow-hidden">
       <picture>
         <source media="(max-width: 767px)" srcSet={HERO_IMAGES.mobile.src} width={HERO_IMAGES.mobile.width} height={HERO_IMAGES.mobile.height} />
-        <img src={HERO_IMAGES.desktop.src} alt={h.hero.imageAlt} fetchPriority="high" loading="eager" decoding="async" width={HERO_IMAGES.desktop.width} height={HERO_IMAGES.desktop.height} style={{ objectPosition: HERO_IMAGES.desktop.position }} className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover" />
+        <img src={HERO_IMAGES.desktop.src} alt={h.hero.imageAlt} fetchPriority="high" loading="eager" decoding="async" width={HERO_IMAGES.desktop.width} height={HERO_IMAGES.desktop.height} style={{ "--hero-pos-m": HERO_IMAGES.mobile.position, "--hero-pos-d": HERO_IMAGES.desktop.position } as CSSProperties} className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-[var(--hero-pos-m)] md:object-[var(--hero-pos-d)]" />
       </picture>
       <div className="hero-overlay-side pointer-events-none absolute inset-0 -z-10" />
       <header className="relative z-20 mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-3 text-hero-foreground">

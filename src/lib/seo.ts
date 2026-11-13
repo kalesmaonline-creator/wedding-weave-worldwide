@@ -16,10 +16,10 @@ export const SEO: Record<string, SeoEntry> = {
     lastmod: "2026-11-04",
   },
   "/": {
-    el: { t: "Kalesma — Ψηφιακές προσκλήσεις γάμου & βάπτισης", d: "Φτιάξτε δωρεάν ψηφιακή πρόσκληση με RSVP, λίστα καλεσμένων, budget και επαγγελματίες. Χωρίς πιστωτική κάρτα." },
-    en: { t: "Kalesma — Digital wedding & christening invitations", d: "Create a free digital invitation with RSVP, guest list, budget tools and professionals. No credit card needed." },
-    it: { t: "Kalesma — Inviti digitali per matrimonio e battesimo", d: "Crea gratis un invito digitale con RSVP, lista ospiti, budget e professionisti. Nessuna carta di credito." },
-    lastmod: "2026-10-28",
+    el: { t: "Ψηφιακά προσκλητήρια γάμου & RSVP για γάμους στην Ελλάδα | Kalesma", d: "Παντρεύεστε στην Ελλάδα; Φτιάξτε δωρεάν ψηφιακό προσκλητήριο στα ελληνικά, αγγλικά ή ιταλικά, με RSVP, ταξιδιωτικές πληροφορίες και φωτογραφίες σε ένα link." },
+    en: { t: "Digital wedding invitations & RSVP for weddings in Greece | Kalesma", d: "Getting married in Greece? Create a free digital wedding invitation in English, Greek or Italian and keep RSVPs, travel details and photos in one link." },
+    it: { t: "Inviti digitali di matrimonio & RSVP per matrimoni in Grecia | Kalesma", d: "Vi sposate in Grecia? Create gratis un invito digitale in italiano, inglese o greco e tenete RSVP, info di viaggio e foto in un solo link." },
+    lastmod: "2026-11-13",
   },
   "/psifiakes-prosklisis-gamou": {
     el: { t: "Ψηφιακή πρόσκληση γάμου με RSVP online | Kalesma", d: "Ψηφιακή πρόσκληση γάμου με RSVP online, υπολογιστή budget, επαγγελματίες και live photo stream. Ξεκινήστε δωρεάν." },
