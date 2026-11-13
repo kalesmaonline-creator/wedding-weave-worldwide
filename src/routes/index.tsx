@@ -3,10 +3,11 @@ import { DESTINATION_LABEL } from "@/lib/destination-weddings";
 import { AdvisorWidget } from "@/components/AdvisorWidget";
 import { seoHead, langFromSearch } from "@/lib/seo";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ArrowRight, Armchair, BookOpen, Camera, Check, ClipboardList, Globe, Landmark, Mail, MapPin, Menu, PenLine, Send, UserCheck } from "lucide-react";
-const TOOL_ICONS = [ClipboardList, Mail, Armchair, MapPin, Camera, Landmark];
+import { ArrowRight, Armchair, BookOpen, Briefcase, Camera, Check, ClipboardList, Globe, Heart, Languages, Landmark, MapPin, Menu, PenLine, Send, UserCheck } from "lucide-react";
+import { FEATURE_ORDER, HERO_IMAGES, HOME_V2 } from "@/lib/home-copy";
+const FEATURE_ICONS = { languages: Languages, rsvp: ClipboardList, travel: MapPin, seating: Armchair, photos: Camera, vendors: Landmark } as const;
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { LegalLine, SocialLinks } from "@/components/site";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
@@ -23,9 +24,6 @@ import { ContactLinks } from "@/components/ContactLinks";
 import DestinationGrid from "@/components/home/DestinationGrid";
 import { PlanButton } from "@/components/PlanButton";
 import { ChecklistLead, VipConcierge } from "@/components/HomeOffers";
-import hero from "@/assets/hero.webp";
-import heroSm from "@/assets/hero-768.webp";
-import { PhonePreview } from "@/components/PhonePreview";
 import { useI18n, type Lang } from "@/lib/i18n";
 import { EMPTY_DRAFT, loadDraft, saveDraft, track } from "@/lib/draft";
 
@@ -62,14 +60,6 @@ export const HOME_COPY: Record<Lang, {
   },
 };
 
-const HERO_CHIPS = [
-  { to: "/psifiakes-prosklisis-gamou", label: { el: "Γάμος", en: "Wedding", it: "Matrimonio" } },
-  { to: "/psifiakes-prosklisis-vaptisis", label: { el: "Βάπτιση", en: "Christening", it: "Battesimo" } },
-  { to: "/psifiakes-prosklisis-paidiko-party", label: { el: "Παιδικό πάρτι", en: "Kids' party", it: "Festa bambini" } },
-  { to: "/events/celebration" as "/psifiakes-prosklisis-gamou", label: { el: "Εκδήλωση", en: "Event", it: "Evento" } },
-] as const;
-const CHIPS_LABEL = { el: "Τύποι εκδήλωσης", en: "Event types", it: "Tipi di evento" } as const;
-
 const ICONS = [PenLine, Send, UserCheck];
 const EXTRA = {
   el: { names: "Τα ονόματά σας", category: "Ψηφιακό προσκλητήριο γάμου", tools: "Όλα τα εργαλεία οργάνωσης", pricing: "Τέλος στα τηλέφωνα και τα χαρτιά. Εφάπαξ πληρωμή, ανά εκδήλωση.", once: "Εφάπαξ, ανά εκδήλωση", basic: "Έως 150 καλεσμένοι · ψηφιακό προσκλητήριο, αυτόματο RSVP & διατροφικές προτιμήσεις", premium: "Η απόλυτη εμπειρία για Destination Weddings & μεγάλες εκδηλώσεις — Απεριόριστοι καλεσμένοι, διαδραστικοί χάρτες & ταξιδιωτικές πληροφορίες", pro: "Είστε επαγγελματίας γάμου;", apply: "Εγγραφείτε εδώ — δωρεάν", events: "Κάθε ξεχωριστή στιγμή", christening: "Βάπτιση", party: "Παιδικό πάρτι", celebration: "Εκδηλώσεις", blog: "Άρθρα & ιδέες", blogSub: "Μικρές ιδέες για τη μεγάλη σας μέρα.", blogCta: "Διαβάστε τα άρθρα", photoAlt: "Στολισμένο τραπέζι γαμήλιας δεξίωσης", early: "Early bird: πρώτα {limit} ζευγάρια" },
@@ -81,6 +71,7 @@ function Index() {
   const { lang, setLang, t } = useI18n();
   const c = HOME_COPY[lang];
   const x = EXTRA[lang];
+  const h = HOME_V2[lang];
   const launch = launchCopy[lang];
   const { data: early } = useSuspenseQuery(earlyBirdQueryOptions);
   const prices = {
@@ -104,21 +95,18 @@ function Index() {
 
   return (
     <div className="min-h-svh bg-background text-foreground">
-      <Link to="/partners" className="block bg-primary px-4 py-2 text-center text-sm font-medium text-primary-foreground">
-        {lang === "en" ? "★ Content creators wanted: 20% commission · 15% off for your followers · a free Premium gift → Join" : lang === "it" ? "★ Cerchiamo content creator: 20% di commissione · 15% di sconto per i tuoi follower · un Premium in regalo → Partecipa" : "★ Ψάχνουμε content creators: 20% προμήθεια · 15% έκπτωση στους ακολούθους σου · δώρο ένα Premium → Γίνε creator"}
-      </Link>
-      <a href="#pricing" className="block border-b border-border bg-secondary px-4 py-2 text-center text-sm font-medium text-secondary-foreground">
-        {lang === "en" ? "★ Founding 30: free Premium with code VIP30 · Your opinion matters — leave us a review" : lang === "it" ? "★ I primi 30: Premium gratis con il codice VIP30 · La vostra opinione conta — lasciateci una recensione" : "★ Οι πρώτοι 30: δωρεάν Premium με τον κωδικό VIP30 · Η γνώμη σας μετράει — αφήστε μας κριτική"}
-      </a>
       <div className="relative isolate overflow-hidden">
-      <img src={hero} srcSet={`${heroSm} 768w, ${hero} 1440w`} sizes="100vw" alt={x.photoAlt} fetchPriority="high" loading="eager" width={1440} height={883} className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-center" />
-      <div className="hero-overlay pointer-events-none absolute inset-0 -z-10" />
+      <picture>
+        <source media="(max-width: 767px)" srcSet={HERO_IMAGES.mobile.src} width={HERO_IMAGES.mobile.width} height={HERO_IMAGES.mobile.height} />
+        <img src={HERO_IMAGES.desktop.src} alt={h.hero.imageAlt} fetchPriority="high" loading="eager" decoding="async" width={HERO_IMAGES.desktop.width} height={HERO_IMAGES.desktop.height} style={{ "--hero-pos-m": HERO_IMAGES.mobile.position, "--hero-pos-d": HERO_IMAGES.desktop.position } as CSSProperties} className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-[var(--hero-pos-m)] md:object-[var(--hero-pos-d)]" />
+      </picture>
+      <div className="hero-overlay-side pointer-events-none absolute inset-0 -z-10" />
       <header className="relative z-20 mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-3 text-hero-foreground">
         <Link to="/" aria-label="Kalesma" className="font-serif text-3xl italic tracking-tight text-gold sm:text-4xl">kalesma</Link>
         <nav className="flex items-center gap-1 text-sm font-medium [&_button]:text-hero-foreground">
           <a href="#how" className="hidden min-h-12 items-center px-3 sm:flex">{c.how}</a>
           <Link to="/auth" className="flex min-h-12 items-center px-2">{c.login}</Link>
-          <DropdownMenu><DropdownMenuTrigger asChild><Button variant="ghost" className="h-12 w-12 p-0" aria-label={t.nav.language}><Globe /></Button></DropdownMenuTrigger><DropdownMenuContent align="end">{LANGS.map((l) => <DropdownMenuItem key={l.code} onSelect={() => setLang(l.code)} className="min-h-12">{l.label}{lang === l.code && <Check className="ml-auto" />}</DropdownMenuItem>)}</DropdownMenuContent></DropdownMenu>
+          <DropdownMenu><DropdownMenuTrigger asChild><Button variant="ghost" className="h-12 gap-1 px-2" aria-label={t.nav.language}><Globe /><span className="text-xs font-semibold uppercase">{lang}</span></Button></DropdownMenuTrigger><DropdownMenuContent align="end">{LANGS.map((l) => <DropdownMenuItem key={l.code} onSelect={() => setLang(l.code)} className="min-h-12">{l.label}{lang === l.code && <Check className="ml-auto" />}</DropdownMenuItem>)}</DropdownMenuContent></DropdownMenu>
           <DropdownMenu><DropdownMenuTrigger asChild><Button variant="ghost" className="h-12 w-12 p-0" aria-label={t.nav.menu}><Menu /></Button></DropdownMenuTrigger><DropdownMenuContent align="end" className="w-64">
             <DropdownMenuItem asChild className="min-h-12"><a href="#how">{c.how}</a></DropdownMenuItem>
             <DropdownMenuItem asChild className="min-h-12"><a href="#pricing">{t.nav.pricing}</a></DropdownMenuItem>
@@ -136,20 +124,48 @@ function Index() {
         </nav>
       </header>
 
-        <section className="relative z-10 mx-auto flex min-h-[min(680px,calc(100svh-72px))] max-w-3xl flex-col items-center justify-center px-6 pb-14 pt-10 text-center">
-          <h1 className="font-display text-[32px] leading-[1.15] text-hero-foreground sm:text-5xl md:text-6xl">Destination Wedding</h1>
-          <p className="mt-3 text-base font-light tracking-widest text-hero-foreground/80 sm:text-lg">Γάμος · Βάπτιση · Εκδήλωση</p>
-          <p className="mx-auto mt-4 max-w-xl text-base text-hero-foreground/90 md:text-lg">{t.hero.subtitle}</p>
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Link to="/create" className="btn-gold px-8 py-4">{t.hero.plan}</Link>
-            <Link to="/demo" className="btn-ghost-light px-8 py-4 font-semibold">▶ {t.hero.demo}</Link>
+        <section className="relative z-10 mx-auto flex max-w-5xl items-center px-5 pb-10 pt-2 sm:pb-16 sm:pt-8 md:min-h-[min(620px,calc(100svh-72px))]">
+          <div className="max-w-2xl text-hero-foreground">
+            <h1 className="max-w-xl font-display text-[28px] leading-[1.15] sm:text-5xl">{h.hero.title}</h1>
+            <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-hero-foreground/90 sm:text-lg">{h.hero.subtitle}</p>
+            <ul className="mt-4 space-y-2 text-sm text-hero-foreground/90 sm:text-base">
+              {h.hero.bullets.map((b) => <li key={b} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden />{b}</li>)}
+            </ul>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <Link to="/create" className="btn-gold px-6 py-3.5 text-center sm:whitespace-nowrap">{h.hero.primary}</Link>
+              <Link to="/demo/$slug" params={{ slug: "santorini" }} className="btn-ghost-light px-6 py-3.5 text-center font-semibold sm:whitespace-nowrap">▶ {h.hero.secondary}</Link>
+            </div>
+            <p className="mt-3 text-xs leading-relaxed text-hero-foreground/80 sm:text-sm">{h.hero.trust}</p>
           </div>
-          <p className="mt-4 text-sm text-hero-foreground/80">{t.hero.micro}</p>
-          <nav aria-label={CHIPS_LABEL[lang]} className="mt-6 flex flex-wrap justify-center gap-2">
-            {HERO_CHIPS.map((c) => <Link key={c.to} to={c.to} className="rounded-full border border-hero-foreground/50 px-4 py-2 text-sm text-hero-foreground hover:border-gold hover:text-gold">{c.label[lang]}</Link>)}
-          </nav>
         </section>
       </div>
+      <section aria-label={h.split.label} className="px-5 py-10 sm:py-12">
+        <div className="mx-auto grid max-w-5xl gap-4 md:grid-cols-2">
+          <article className="card-elegant flex flex-col p-6">
+            <Heart className="mb-3 h-7 w-7 text-gold" strokeWidth={1.5} aria-hidden />
+            <h2 className="font-display text-2xl">{h.split.couples.title}</h2>
+            <p className="mt-2 text-sm text-muted-foreground">{h.split.couples.lead}</p>
+            <ul className="mt-4 space-y-1.5 text-sm">
+              {h.split.couples.points.map((pt) => <li key={pt} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden />{pt}</li>)}
+            </ul>
+            <Button asChild className="btn-gold mt-6 min-h-12 whitespace-normal"><Link to="/create">{h.split.couples.cta}</Link></Button>
+          </article>
+          <article className="card-elegant flex flex-col p-6">
+            <Briefcase className="mb-3 h-7 w-7 text-gold" strokeWidth={1.5} aria-hidden />
+            <h2 className="font-display text-2xl">{h.split.pros.title}</h2>
+            <p className="mt-2 text-sm text-muted-foreground">{h.split.pros.lead}</p>
+            <Button asChild className="btn-gold mt-6 min-h-12 whitespace-normal"><Link to="/vendor-apply">{h.split.pros.cta}</Link></Button>
+            <p className="mt-5 border-t pt-4 text-sm text-muted-foreground">{h.split.pros.partner}</p>
+            <Button asChild variant="link" className="mt-1 h-auto min-h-12 justify-start whitespace-normal px-0"><Link to="/partners">{h.split.pros.partnerCta}<ArrowRight /></Link></Button>
+          </article>
+        </div>
+      </section>
+      <Link to="/partners" className="block bg-primary px-4 py-2.5 text-center text-sm font-medium text-primary-foreground">
+        {lang === "en" ? "★ Content creators wanted: 20% commission · 15% off for your followers · a free Premium gift → Join" : lang === "it" ? "★ Cerchiamo content creator: 20% di commissione · 15% di sconto per i tuoi follower · un Premium in regalo → Partecipa" : "★ Ψάχνουμε content creators: 20% προμήθεια · 15% έκπτωση στους ακολούθους σου · δώρο ένα Premium → Γίνε creator"}
+      </Link>
+      <a href="#pricing" className="block border-b border-border bg-secondary px-4 py-2 text-center text-sm font-medium text-secondary-foreground">
+        {lang === "en" ? "★ Founding 30: free Premium with code VIP30 · Your opinion matters — leave us a review" : lang === "it" ? "★ I primi 30: Premium gratis con il codice VIP30 · La vostra opinione conta — lasciateci una recensione" : "★ Οι πρώτοι 30: δωρεάν Premium με τον κωδικό VIP30 · Η γνώμη σας μετράει — αφήστε μας κριτική"}
+      </a>
       <main>
         <section id="how" className="scroll-mt-4 bg-card px-5 py-12">
           <h2 className="text-center font-display text-3xl">{c.stepsTitle}</h2>
@@ -171,12 +187,12 @@ function Index() {
         <section id="tools" className="scroll-mt-4 border-t px-5 py-14">
           <div className="mx-auto max-w-5xl">
             <p className="text-center text-xs font-medium uppercase tracking-widest text-gold">{t.features.eyebrow}</p>
-            <h2 className="mt-2 text-center font-display text-3xl">{t.features.title}</h2>
-            <p className="mx-auto mt-3 max-w-2xl text-center text-sm text-muted-foreground">{t.features.subtitle}</p>
+            <h2 className="mt-2 text-center font-display text-3xl">{h.features.title}</h2>
+            <p className="mx-auto mt-3 max-w-2xl text-center text-sm text-muted-foreground">{h.features.subtitle}</p>
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {t.features.items.map((f, i) => { const Icon = TOOL_ICONS[i % TOOL_ICONS.length] ?? ClipboardList; return (
-                <div key={f.t} className="card-elegant flex h-full flex-col p-6 transition hover:-translate-y-1">
-                  <Icon className="mb-4 h-7 w-7 text-navy" strokeWidth={1.5} />
+              {FEATURE_ORDER.map((key) => { const f = h.features.items[key]; const Icon = FEATURE_ICONS[key]; return (
+                <div key={key} className="card-elegant flex h-full flex-col p-6">
+                  <Icon className="mb-4 h-7 w-7 text-navy" strokeWidth={1.5} aria-hidden />
                   <h3 className="font-display text-lg">{f.t}</h3>
                   <p className="mt-2 text-sm text-muted-foreground">{f.d}</p>
                 </div>
@@ -187,7 +203,7 @@ function Index() {
         <section id="categories" className="scroll-mt-4 border-t bg-card px-5 py-14">
           <div className="mx-auto max-w-5xl text-center">
             <p className="text-xs font-medium uppercase tracking-widest text-gold">{t.vendors.eyebrow}</p>
-            <h2 className="mt-2 font-display text-3xl">{t.vendors.title}</h2>
+            <h2 className="mt-2 font-display text-3xl">{h.vendorsTitle}</h2>
             <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
               {t.vendors.cats.map((cat) => (
                 <Link key={cat} to="/vendors" className="flex min-h-14 items-center justify-center rounded-xl border bg-background px-3 py-3 text-sm font-medium hover:border-gold">{cat}</Link>
@@ -200,7 +216,7 @@ function Index() {
         <HomeExtras lang={lang} />
         <section id="pricing" className="scroll-mt-4 border-y bg-card px-5 py-12">
           <div className="mx-auto max-w-5xl">
-            <h2 className="text-center font-display text-3xl">{launch.pricingTitle}</h2>
+            <h2 className="text-center font-display text-3xl">{h.pricingTitle}</h2>
             <p className="mt-3 text-center text-sm text-muted-foreground">{x.pricing}</p>
             <div className="mt-8 grid gap-4 sm:grid-cols-3">
               <article className="flex flex-col rounded-lg border p-5"><h3 className="font-display text-2xl">{launch.free.name}</h3><p className="my-3 font-display text-4xl">0€</p><p className="mb-5 text-sm text-muted-foreground">{launch.free.features[0]} · {launch.free.features[1]}</p><Button asChild className="btn-gold mt-auto min-h-12 whitespace-normal"><Link to="/create">{launch.free.cta}</Link></Button></article>

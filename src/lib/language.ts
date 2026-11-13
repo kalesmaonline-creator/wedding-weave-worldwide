@@ -7,17 +7,12 @@ export function isCrawler(userAgent: string): boolean {
 
 /**
  * Picks the site language.
- * 1. A language the visitor chose (saved) always wins.
- * 2. Otherwise the first browser language we support (Greek, Italian, English) wins.
- * 3. Any other browser language (German, French, Spanish, ...) gets English.
+ * 1. A language the visitor chose (saved) always wins — including Italian.
+ * 2. Otherwise a Greek browser (any listed language starting with "el") gets Greek.
+ * 3. Every other browser language gets English.
  */
 export function preferredLanguage(saved: string | null, browser: string | readonly string[]): SiteLang {
   if (saved === 'el' || saved === 'en' || saved === 'it') return saved;
   const list = (typeof browser === 'string' ? [browser] : browser).map((l) => l.toLowerCase());
-  for (const language of list) {
-    if (language.startsWith('el')) return 'el';
-    if (language.startsWith('it')) return 'it';
-    if (language.startsWith('en')) return 'en';
-  }
-  return 'en';
+  return list.some((l) => l.startsWith('el')) ? 'el' : 'en';
 }

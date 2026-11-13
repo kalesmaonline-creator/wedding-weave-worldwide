@@ -8,10 +8,14 @@ describe("preferredLanguage", () => {
     expect(preferredLanguage("en", ["el-GR"])).toBe("en");
   });
 
-  it("maps Greek, Italian and English browsers to their own language", () => {
+  it("gives Greek browsers Greek and English browsers English", () => {
     expect(preferredLanguage(null, ["el-GR", "en"])).toBe("el");
-    expect(preferredLanguage(null, ["it-IT"])).toBe("it");
     expect(preferredLanguage(null, ["en-GB"])).toBe("en");
+  });
+
+  it("defaults an Italian browser to English unless Italian was chosen", () => {
+    expect(preferredLanguage(null, ["it-IT"])).toBe("en");
+    expect(preferredLanguage("it", ["it-IT"])).toBe("it");
   });
 
   it("falls back to English for every other browser language", () => {
@@ -20,12 +24,12 @@ describe("preferredLanguage", () => {
     expect(preferredLanguage(null, [])).toBe("en");
   });
 
-  it("uses the first supported language the browser lists", () => {
+  it("picks Greek when any listed browser language is Greek", () => {
     expect(preferredLanguage(null, ["de-DE", "el"])).toBe("el");
   });
 
   it("ignores an unknown saved value", () => {
-    expect(preferredLanguage("xx", ["it"])).toBe("it");
+    expect(preferredLanguage("xx", ["it"])).toBe("en");
   });
 });
 
