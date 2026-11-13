@@ -125,15 +125,15 @@ function Index() {
       </header>
 
         <section className="relative z-10 mx-auto flex max-w-5xl items-center px-5 pb-10 pt-2 sm:pb-16 sm:pt-8 md:min-h-[min(620px,calc(100svh-72px))]">
-          <div className="max-w-xl text-hero-foreground">
-            <h1 className="font-display text-[28px] leading-[1.15] sm:text-5xl">{h.hero.title}</h1>
-            <p className="mt-3 text-[15px] leading-relaxed text-hero-foreground/90 sm:text-lg">{h.hero.subtitle}</p>
+          <div className="max-w-2xl text-hero-foreground">
+            <h1 className="max-w-xl font-display text-[28px] leading-[1.15] sm:text-5xl">{h.hero.title}</h1>
+            <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-hero-foreground/90 sm:text-lg">{h.hero.subtitle}</p>
             <ul className="mt-4 space-y-2 text-sm text-hero-foreground/90 sm:text-base">
               {h.hero.bullets.map((b) => <li key={b} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden />{b}</li>)}
             </ul>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <Link to="/create" className="btn-gold px-6 py-3.5 text-center">{h.hero.primary}</Link>
-              <Link to="/demo/$slug" params={{ slug: "santorini" }} className="btn-ghost-light px-6 py-3.5 text-center font-semibold">▶ {h.hero.secondary}</Link>
+              <Link to="/create" className="btn-gold px-6 py-3.5 text-center sm:whitespace-nowrap">{h.hero.primary}</Link>
+              <Link to="/demo/$slug" params={{ slug: "santorini" }} className="btn-ghost-light px-6 py-3.5 text-center font-semibold sm:whitespace-nowrap">▶ {h.hero.secondary}</Link>
             </div>
             <p className="mt-3 text-xs leading-relaxed text-hero-foreground/80 sm:text-sm">{h.hero.trust}</p>
           </div>
