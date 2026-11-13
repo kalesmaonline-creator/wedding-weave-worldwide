@@ -77,9 +77,9 @@ export function VipConcierge({ lang }: { lang: Lang }) {
         </ul>
         <p className="mt-6 font-display text-5xl">
           {price}€
-          {CONCIERGE.earlyActive && <span className="ml-2 align-middle text-lg font-normal text-muted-foreground line-through">{CONCIERGE.regular}€</span>}
+          
         </p>
-        <p className="mt-1 text-xs text-muted-foreground">{CONCIERGE.earlyActive ? c.early.replace("{limit}", String(CONCIERGE.limit)) : c.regular} · {c.left}</p>
+        <p className="mt-1 text-xs text-muted-foreground">{c.left}</p>
         <Button asChild className="btn-gold mt-6 min-h-12 whitespace-normal px-6">
           <a href={waLink(c.msg)} target="_blank" rel="noopener noreferrer">{c.cta}</a>
         </Button>
