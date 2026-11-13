@@ -172,6 +172,12 @@
 @utility hero-overlay {
   background: linear-gradient(to bottom, oklch(0.2 0.03 260 / 0.55), oklch(0.2 0.03 260 / 0.45) 70%, var(--background));
 }
+@utility hero-overlay-side {
+  background: linear-gradient(to bottom, oklch(0.16 0.03 260 / 0.78), oklch(0.16 0.03 260 / 0.7) 75%, oklch(0.16 0.03 260 / 0.85));
+  @media (min-width: 768px) {
+    background: linear-gradient(to right, oklch(0.16 0.03 260 / 0.88), oklch(0.16 0.03 260 / 0.6) 50%, oklch(0.16 0.03 260 / 0.12));
+  }
+}
 @utility card-elegant {
   position: relative; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-xl);
   box-shadow: var(--shadow-soft); transition: box-shadow .25s, transform .25s;
