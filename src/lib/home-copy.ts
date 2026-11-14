@@ -4,6 +4,9 @@ import type { Lang } from "@/lib/i18n";
 import heroDesktop from "@/assets/hero.webp";
 import heroMobile from "@/assets/hero-768.webp";
 
+const founderImages = import.meta.glob<string>("/src/assets/founder.webp", { eager: true, query: "?url", import: "default" });
+export const FOUNDER_IMAGE = Object.values(founderImages)[0];
+
 export const HERO_IMAGES = {
   desktop: { src: heroDesktop, width: 1440, height: 883, position: "center" },
   mobile: { src: heroMobile, width: 768, height: 471, position: "center" },
@@ -13,6 +16,7 @@ type FeatureKey = "languages" | "rsvp" | "travel" | "seating" | "photos" | "vend
 
 export type HomeCopy = {
   hero: { title: string; subtitle: string; bullets: [string, string, string]; primary: string; secondary: string; trust: string; imageAlt: string };
+  about: { eyebrow: string; title: string; text: string; link: string; whatsapp: string; imageAlt: string };
   split: {
     label: string;
     couples: { title: string; lead: string; points: string[]; cta: string };
@@ -27,6 +31,14 @@ export const FEATURE_ORDER: FeatureKey[] = ["languages", "rsvp", "travel", "seat
 
 export const HOME_V2: Record<Lang, HomeCopy> = {
   en: {
+    about: {
+      eyebrow: "Who is behind Kalesma",
+      title: "Hi, I'm Angeliki.",
+      text: "I built Kalesma at home in Patras so couples can stop chasing replies and lost notes. When you need help, you talk to me — by phone or WhatsApp, not a robot.",
+      link: "Read my story",
+      whatsapp: "Message me on WhatsApp",
+      imageAlt: "Angeliki, founder of Kalesma",
+    },
     hero: {
       title: "Getting married in Greece? Invite guests from anywhere.",
       subtitle: "Create a digital invitation in English, Greek or Italian. Send it with one link, and keep RSVPs, travel details and photos in one place.",
@@ -72,6 +84,14 @@ export const HOME_V2: Record<Lang, HomeCopy> = {
     pricingTitle: "One-time price per event. No subscription.",
   },
   el: {
+    about: {
+      eyebrow: "Ποιος βρίσκεται πίσω από το Kalesma",
+      title: "Γεια σας, είμαι η Αγγελική.",
+      text: "Έφτιαξα το Kalesma από το σπίτι μου στην Πάτρα, για να σταματήσουν τα ζευγάρια να κυνηγούν απαντήσεις και χαρτάκια. Όταν χρειάζεστε βοήθεια, μιλάτε με εμένα — στο τηλέφωνο ή στο WhatsApp, όχι με ρομπότ.",
+      link: "Διαβάστε την ιστορία μου",
+      whatsapp: "Στείλτε μου στο WhatsApp",
+      imageAlt: "Η Αγγελική, δημιουργός του Kalesma",
+    },
     hero: {
       title: "Το προσκλητήριο του γάμου σας, έτοιμο σε 5 λεπτά.",
       subtitle: "Στείλτε το με ένα link σε WhatsApp ή email. Οι καλεσμένοι απαντούν online και η λίστα σας γεμίζει μόνη της — τέλος στα τηλέφωνα και στα χαρτιά.",
@@ -117,6 +137,14 @@ export const HOME_V2: Record<Lang, HomeCopy> = {
     pricingTitle: "Εφάπαξ τιμή ανά εκδήλωση. Χωρίς συνδρομή.",
   },
   it: {
+    about: {
+      eyebrow: "Chi c'è dietro Kalesma",
+      title: "Ciao, sono Angeliki.",
+      text: "Ho creato Kalesma a casa mia a Patrasso perché le coppie smettano di rincorrere risposte e foglietti. Quando hai bisogno di aiuto parli con me — al telefono o su WhatsApp, non con un robot.",
+      link: "Leggi la mia storia",
+      whatsapp: "Scrivimi su WhatsApp",
+      imageAlt: "Angeliki, fondatrice di Kalesma",
+    },
     hero: {
       title: "Vi sposate in Grecia? Invitate ospiti da ovunque.",
       subtitle: "Create un invito digitale in italiano, inglese o greco. Inviatelo con un solo link e tenete RSVP, informazioni di viaggio e foto in un unico posto.",
