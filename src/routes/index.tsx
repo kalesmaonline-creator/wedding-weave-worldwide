@@ -161,6 +161,20 @@ function Index() {
           </article>
         </div>
       </section>
+      <section aria-labelledby="founder-title" className="px-5 pb-10 sm:pb-12">
+        <div className={`card-elegant mx-auto max-w-5xl p-6 sm:p-8 ${FOUNDER_IMAGE ? "grid items-center gap-6 md:grid-cols-[1fr_2fr] md:gap-10" : "text-center"}`}>
+          {FOUNDER_IMAGE && <img src={FOUNDER_IMAGE} alt={h.about.imageAlt} loading="lazy" decoding="async" width={480} height={600} className="mx-auto aspect-[4/5] w-full max-w-xs rounded-lg object-cover" />}
+          <div className={FOUNDER_IMAGE ? "text-center md:text-left" : "mx-auto max-w-2xl"}>
+            <p className="text-xs font-medium text-gold">{h.about.eyebrow}</p>
+            <h2 id="founder-title" className="mt-2 font-display text-3xl">{h.about.title}</h2>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground">{h.about.text}</p>
+            <div className={`mt-5 flex flex-col items-stretch gap-3 sm:flex-row sm:justify-center ${FOUNDER_IMAGE ? "md:justify-start" : ""}`}>
+              <Button asChild variant="link" className="h-auto min-h-12 whitespace-normal"><Link to="/about">{h.about.link}<ArrowRight aria-hidden /></Link></Button>
+              <Button asChild variant="outline" className="h-auto min-h-12 whitespace-normal"><a href={CONTACT.whatsappHref}>{h.about.whatsapp}</a></Button>
+            </div>
+          </div>
+        </div>
+      </section>
       <Link to="/partners" className="block bg-primary px-4 py-2.5 text-center text-sm font-medium text-primary-foreground">
         {lang === "en" ? "★ Content creators wanted: 20% commission · 15% off for your followers · a free Premium gift → Join" : lang === "it" ? "★ Cerchiamo content creator: 20% di commissione · 15% di sconto per i tuoi follower · un Premium in regalo → Partecipa" : "★ Ψάχνουμε content creators: 20% προμήθεια · 15% έκπτωση στους ακολούθους σου · δώρο ένα Premium → Γίνε creator"}
       </Link>
