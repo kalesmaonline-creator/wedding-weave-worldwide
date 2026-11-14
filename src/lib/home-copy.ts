@@ -12,7 +12,7 @@ export const HERO_IMAGES = {
   mobile: { src: heroMobile, width: 768, height: 471, position: "center" },
 } as const;
 
-type FeatureKey = "languages" | "rsvp" | "travel" | "seating" | "photos" | "vendors";
+type FeatureKey = "savedate" | "languages" | "rsvp" | "travel" | "seating" | "photos" | "vendors";
 
 export type HomeCopy = {
   hero: { title: string; subtitle: string; bullets: [string, string, string]; primary: string; secondary: string; trust: string; imageAlt: string };
