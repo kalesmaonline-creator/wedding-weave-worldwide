@@ -12,7 +12,7 @@ export const HERO_IMAGES = {
   mobile: { src: heroMobile, width: 768, height: 471, position: "center" },
 } as const;
 
-type FeatureKey = "languages" | "rsvp" | "travel" | "seating" | "photos" | "vendors";
+type FeatureKey = "savedate" | "languages" | "rsvp" | "travel" | "seating" | "photos" | "vendors";
 
 export type HomeCopy = {
   hero: { title: string; subtitle: string; bullets: [string, string, string]; primary: string; secondary: string; trust: string; imageAlt: string };
@@ -27,7 +27,7 @@ export type HomeCopy = {
   pricingTitle: string;
 };
 
-export const FEATURE_ORDER: FeatureKey[] = ["languages", "rsvp", "travel", "seating", "photos", "vendors"];
+export const FEATURE_ORDER: FeatureKey[] = ["savedate", "rsvp", "seating", "photos", "travel", "languages"];
 
 export const HOME_V2: Record<Lang, HomeCopy> = {
   en: {
@@ -72,6 +72,7 @@ export const HOME_V2: Record<Lang, HomeCopy> = {
       title: "Everything your guests need, in one link",
       subtitle: "Built for weddings in Greece with guests travelling from abroad.",
       items: {
+        savedate: { t: "Save the Date", d: "Let your guests know the date early, with one link." },
         languages: { t: "Multilingual invitations", d: "Your invitation in English, Greek or Italian — guests read it in their language." },
         rsvp: { t: "RSVP with dietary needs & plus-ones", d: "Guests reply online; answers land in your guest list automatically." },
         travel: { t: "Travel & maps", d: "Ceremony and reception maps, plus travel and stay details for guests from abroad." },
@@ -125,6 +126,7 @@ export const HOME_V2: Record<Lang, HomeCopy> = {
       title: "Όλα όσα χρειάζονται οι καλεσμένοι σας, σε ένα link",
       subtitle: "Φτιαγμένο για γάμους στην Ελλάδα με καλεσμένους που ταξιδεύουν από το εξωτερικό.",
       items: {
+        savedate: { t: "Save the Date", d: "Ενημερώστε νωρίς τους καλεσμένους για την ημερομηνία, με ένα link." },
         languages: { t: "Πολύγλωσσα προσκλητήρια", d: "Το προσκλητήριό σας στα ελληνικά, αγγλικά ή ιταλικά — ο καθένας το διαβάζει στη γλώσσα του." },
         rsvp: { t: "RSVP με διατροφικές ανάγκες & συνοδούς", d: "Οι καλεσμένοι απαντούν online και οι απαντήσεις μπαίνουν αυτόματα στη λίστα σας." },
         travel: { t: "Ταξίδι & χάρτες", d: "Χάρτες τελετής και δεξίωσης, μαζί με πληροφορίες ταξιδιού και διαμονής." },
@@ -178,6 +180,7 @@ export const HOME_V2: Record<Lang, HomeCopy> = {
       title: "Tutto ciò che serve ai vostri ospiti, in un solo link",
       subtitle: "Pensato per i matrimoni in Grecia con ospiti che arrivano dall'estero.",
       items: {
+        savedate: { t: "Save the Date", d: "Avvisate presto gli ospiti della data, con un solo link." },
         languages: { t: "Inviti multilingue", d: "Il vostro invito in italiano, inglese o greco — ognuno lo legge nella sua lingua." },
         rsvp: { t: "RSVP con esigenze alimentari e accompagnatori", d: "Gli ospiti rispondono online e le risposte arrivano da sole nella vostra lista." },
         travel: { t: "Viaggio e mappe", d: "Mappe di cerimonia e ricevimento, con informazioni su viaggio e alloggio." },

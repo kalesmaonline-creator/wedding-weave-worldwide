@@ -3,10 +3,10 @@ import { DESTINATION_LABEL } from "@/lib/destination-weddings";
 import { AdvisorWidget } from "@/components/AdvisorWidget";
 import { seoHead, langFromSearch } from "@/lib/seo";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ArrowRight, Armchair, BookOpen, Briefcase, Camera, Check, ClipboardList, Globe, Heart, Languages, Landmark, MapPin, Menu, PenLine, Send, UserCheck } from "lucide-react";
+import { ArrowRight, Armchair, BookOpen, Briefcase, Camera, Check, ClipboardList, Globe, Heart, Languages, Landmark, MapPin, Menu, PenLine, Send, UserCheck, CalendarHeart, Star, ShieldCheck, Phone } from "lucide-react";
 import { FEATURE_ORDER, FOUNDER_IMAGE, HERO_IMAGES, HOME_V2 } from "@/lib/home-copy";
 import { CONTACT } from "@/lib/contact";
-const FEATURE_ICONS = { languages: Languages, rsvp: ClipboardList, travel: MapPin, seating: Armchair, photos: Camera, vendors: Landmark } as const;
+const FEATURE_ICONS = { savedate: CalendarHeart, languages: Languages, rsvp: ClipboardList, travel: MapPin, seating: Armchair, photos: Camera, vendors: Landmark } as const;
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { LegalLine, SocialLinks } from "@/components/site";
@@ -61,6 +61,16 @@ export const HOME_COPY: Record<Lang, {
   },
 };
 
+const NAV = {
+  el: { inv: "Προσκλητήρια", free: "Δωρεάν προσκλητήριο", finalTitle: "Ξεκινήστε το προσκλητήριό σας σήμερα" },
+  en: { inv: "Invitations", free: "Free invitation", finalTitle: "Start your invitation today" },
+  it: { inv: "Inviti", free: "Invito gratuito", finalTitle: "Iniziate oggi il vostro invito" },
+} as const;
+const TRUST = {
+  el: [["★★★★★ 5/5", "Από 2 πραγματικές κριτικές"], ["Δωρεάν έως 40 καλεσμένους", "Χωρίς πιστωτική κάρτα"], ["Εγγύηση 14 ημερών", "Επιστροφή χρημάτων στα επί πληρωμή"], ["Ελληνική ομάδα", "Τηλέφωνο και WhatsApp"]],
+  en: [["★★★★★ 5/5", "From 2 real reviews"], ["Free up to 40 guests", "No credit card"], ["14-day guarantee", "Refund on paid plans"], ["Greek team", "Phone and WhatsApp"]],
+  it: [["★★★★★ 5/5", "Da 2 recensioni reali"], ["Gratis fino a 40 invitati", "Nessuna carta di credito"], ["Garanzia di 14 giorni", "Rimborso sui piani a pagamento"], ["Team greco", "Telefono e WhatsApp"]],
+} as const;
 const ICONS = [PenLine, Send, UserCheck];
 const EXTRA = {
   el: { names: "Τα ονόματά σας", category: "Ψηφιακό προσκλητήριο γάμου", tools: "Όλα τα εργαλεία οργάνωσης", pricing: "Τέλος στα τηλέφωνα και τα χαρτιά. Εφάπαξ πληρωμή, ανά εκδήλωση.", once: "Εφάπαξ, ανά εκδήλωση", basic: "Έως 150 καλεσμένοι · ψηφιακό προσκλητήριο, αυτόματο RSVP & διατροφικές προτιμήσεις", premium: "Η απόλυτη εμπειρία για Destination Weddings & μεγάλες εκδηλώσεις — Απεριόριστοι καλεσμένοι, διαδραστικοί χάρτες & ταξιδιωτικές πληροφορίες", pro: "Είστε επαγγελματίας γάμου;", apply: "Εγγραφείτε εδώ — δωρεάν", events: "Κάθε ξεχωριστή στιγμή", christening: "Βάπτιση", party: "Παιδικό πάρτι", celebration: "Εκδηλώσεις", blog: "Άρθρα & ιδέες", blogSub: "Μικρές ιδέες για τη μεγάλη σας μέρα.", blogCta: "Διαβάστε τα άρθρα", photoAlt: "Στολισμένο τραπέζι γαμήλιας δεξίωσης", early: "Early bird: πρώτα {limit} ζευγάρια" },
@@ -102,11 +112,14 @@ function Index() {
         <img src={HERO_IMAGES.desktop.src} alt={h.hero.imageAlt} fetchPriority="high" loading="eager" decoding="async" width={HERO_IMAGES.desktop.width} height={HERO_IMAGES.desktop.height} style={{ "--hero-pos-m": HERO_IMAGES.mobile.position, "--hero-pos-d": HERO_IMAGES.desktop.position } as CSSProperties} className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-[var(--hero-pos-m)] md:object-[var(--hero-pos-d)]" />
       </picture>
       <div className="hero-overlay-side pointer-events-none absolute inset-0 -z-10" />
-      <header className="relative z-20 mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-3 text-hero-foreground">
+      <header className="relative z-20 mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 text-hero-foreground">
         <Link to="/" aria-label="Kalesma" className="font-serif text-3xl italic tracking-tight text-gold sm:text-4xl">kalesma</Link>
         <nav className="flex items-center gap-1 text-sm font-medium [&_button]:text-hero-foreground">
-          <a href="#how" className="hidden min-h-12 items-center px-3 sm:flex">{c.how}</a>
-          <Link to="/auth" className="flex min-h-12 items-center px-2">{c.login}</Link>
+          <a href="#tools" className="hidden min-h-12 items-center px-3 lg:flex">{NAV[lang].inv}</a>
+          <a href="#pricing" className="hidden min-h-12 items-center px-3 lg:flex">{t.nav.pricing}</a>
+          <Link to="/vendors" className="hidden min-h-12 items-center px-3 lg:flex">{t.nav.professionals}</Link>
+          <Link to="/blog" className="hidden min-h-12 items-center px-3 lg:flex">Blog</Link>
+          <Link to="/auth" className="hidden min-h-12 items-center px-2 sm:flex">{c.login}</Link>
           <DropdownMenu><DropdownMenuTrigger asChild><Button variant="ghost" className="h-12 gap-1 px-2" aria-label={t.nav.language}><Globe /><span className="text-xs font-semibold uppercase">{lang}</span></Button></DropdownMenuTrigger><DropdownMenuContent align="end">{LANGS.map((l) => <DropdownMenuItem key={l.code} onSelect={() => setLang(l.code)} className="min-h-12">{l.label}{lang === l.code && <Check className="ml-auto" />}</DropdownMenuItem>)}</DropdownMenuContent></DropdownMenu>
           <DropdownMenu><DropdownMenuTrigger asChild><Button variant="ghost" className="h-12 w-12 p-0" aria-label={t.nav.menu}><Menu /></Button></DropdownMenuTrigger><DropdownMenuContent align="end" className="w-64">
             <DropdownMenuItem asChild className="min-h-12"><a href="#how">{c.how}</a></DropdownMenuItem>
@@ -121,12 +134,15 @@ function Index() {
             {LANDING_LINKS.map((l) => <DropdownMenuItem key={l.to} asChild className="min-h-12"><Link to={l.to}>{l.label}</Link></DropdownMenuItem>)}
             <DropdownMenuItem asChild className="min-h-12"><Link to="/blog">{x.blog}</Link></DropdownMenuItem>
             <DropdownMenuItem asChild className="min-h-12"><Link to="/space">{x.tools}</Link></DropdownMenuItem>
+            <DropdownMenuItem asChild className="min-h-12 sm:hidden"><Link to="/auth">{c.login}</Link></DropdownMenuItem>
           </DropdownMenuContent></DropdownMenu>
+          <Link to="/create" className="btn-gold ml-1 hidden px-4 py-2.5 text-sm sm:inline-flex">{NAV[lang].free}</Link>
         </nav>
       </header>
 
-        <section className="relative z-10 mx-auto flex max-w-5xl items-center px-5 pb-10 pt-2 sm:pb-16 sm:pt-8 md:min-h-[min(620px,calc(100svh-72px))]">
+        <section className="relative z-10 mx-auto flex max-w-6xl items-center gap-10 px-5 pb-10 pt-2 sm:pb-16 sm:pt-8 md:min-h-[min(620px,calc(100svh-72px))]">
           <div className="max-w-2xl text-hero-foreground">
+            <p className="mb-3 text-xs font-medium uppercase tracking-[0.3em] text-gold">{x.category}</p>
             <h1 className="max-w-xl font-display text-[28px] leading-[1.15] sm:text-5xl">{h.hero.title}</h1>
             <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-hero-foreground/90 sm:text-lg">{h.hero.subtitle}</p>
             <ul className="mt-4 space-y-2 text-sm text-hero-foreground/90 sm:text-base">
@@ -138,8 +154,23 @@ function Index() {
             </div>
             <p className="mt-3 text-xs leading-relaxed text-hero-foreground/80 sm:text-sm">{h.hero.trust}</p>
           </div>
+          <div aria-hidden className="ml-auto hidden w-60 shrink-0 rotate-3 rounded-[2.5rem] border-8 border-foreground bg-background p-6 text-center text-foreground shadow-2xl lg:block">
+            <p className="text-[10px] uppercase tracking-[0.3em] text-gold">{c.head}</p>
+            <p className="mt-4 font-display text-3xl leading-tight">{c.ph.replace(" & ", " & ")}</p>
+            <p className="mt-3 text-xs text-muted-foreground">12.09.2027</p>
+            <div className="mx-auto my-4 h-px w-16 bg-gold" />
+            <p className="flex items-center justify-center gap-1 text-xs"><MapPin className="h-3 w-3 text-gold" />Santorini</p>
+            <span className="mt-5 block rounded-full bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground">{c.rsvp}</span>
+          </div>
         </section>
       </div>
+      <section aria-label="Trust" className="border-b bg-card px-5 py-6">
+        <ul className="mx-auto grid max-w-5xl grid-cols-2 gap-4 text-center text-sm md:grid-cols-4">
+          {TRUST[lang].map(([title, sub], i) => { const Icon = [Star, Heart, ShieldCheck, Phone][i]!; return (
+            <li key={title}><Icon className="mx-auto mb-1 h-5 w-5 text-gold" aria-hidden /><p className="font-semibold">{title}</p><p className="text-xs text-muted-foreground">{sub}</p></li>
+          ); })}
+        </ul>
+      </section>
       <section aria-label={h.split.label} className="px-5 py-10 sm:py-12">
         <div className="mx-auto grid max-w-5xl gap-4 md:grid-cols-2">
           <article className="card-elegant flex flex-col p-6">
@@ -161,26 +192,6 @@ function Index() {
           </article>
         </div>
       </section>
-      <section aria-labelledby="founder-title" className="px-5 pb-10 sm:pb-12">
-        <div className={`card-elegant mx-auto max-w-5xl p-6 sm:p-8 ${FOUNDER_IMAGE ? "grid items-center gap-6 md:grid-cols-[1fr_2fr] md:gap-10" : "text-center"}`}>
-          {FOUNDER_IMAGE && <img src={FOUNDER_IMAGE} alt={h.about.imageAlt} loading="lazy" decoding="async" width={480} height={600} className="mx-auto aspect-[4/5] w-full max-w-xs rounded-lg object-cover" />}
-          <div className={FOUNDER_IMAGE ? "text-center md:text-left" : "mx-auto max-w-2xl"}>
-            <p className="text-xs font-medium text-gold">{h.about.eyebrow}</p>
-            <h2 id="founder-title" className="mt-2 font-display text-3xl">{h.about.title}</h2>
-            <p className="mt-4 text-base leading-relaxed text-muted-foreground">{h.about.text}</p>
-            <div className={`mt-5 flex flex-col items-stretch gap-3 sm:flex-row sm:justify-center ${FOUNDER_IMAGE ? "md:justify-start" : ""}`}>
-              <Button asChild variant="link" className="h-auto min-h-12 whitespace-normal"><Link to="/about">{h.about.link}<ArrowRight aria-hidden /></Link></Button>
-              <Button asChild variant="outline" className="h-auto min-h-12 whitespace-normal"><a href={CONTACT.whatsappHref}>{h.about.whatsapp}</a></Button>
-            </div>
-          </div>
-        </div>
-      </section>
-      <Link to="/partners" className="block bg-primary px-4 py-2.5 text-center text-sm font-medium text-primary-foreground">
-        {lang === "en" ? "★ Content creators wanted: 20% commission · 15% off for your followers · a free Premium gift → Join" : lang === "it" ? "★ Cerchiamo content creator: 20% di commissione · 15% di sconto per i tuoi follower · un Premium in regalo → Partecipa" : "★ Ψάχνουμε content creators: 20% προμήθεια · 15% έκπτωση στους ακολούθους σου · δώρο ένα Premium → Γίνε creator"}
-      </Link>
-      <a href="#pricing" className="block border-b border-border bg-secondary px-4 py-2 text-center text-sm font-medium text-secondary-foreground">
-        {lang === "en" ? "★ Founding 30: free Premium with code VIP30 · Your opinion matters — leave us a review" : lang === "it" ? "★ I primi 30: Premium gratis con il codice VIP30 · La vostra opinione conta — lasciateci una recensione" : "★ Οι πρώτοι 30: δωρεάν Premium με τον κωδικό VIP30 · Η γνώμη σας μετράει — αφήστε μας κριτική"}
-      </a>
       <main>
         <section id="how" className="scroll-mt-4 bg-card px-5 py-12">
           <h2 className="text-center font-display text-3xl">{c.stepsTitle}</h2>
@@ -245,6 +256,20 @@ function Index() {
         <VipConcierge lang={lang} />
         <GoogleReviewCard lang={lang} />
         <HomeReviews lang={lang} />
+      <section aria-labelledby="founder-title" className="px-5 pb-10 sm:pb-12">
+        <div className={`card-elegant mx-auto max-w-5xl p-6 sm:p-8 ${FOUNDER_IMAGE ? "grid items-center gap-6 md:grid-cols-[1fr_2fr] md:gap-10" : "text-center"}`}>
+          {FOUNDER_IMAGE && <img src={FOUNDER_IMAGE} alt={h.about.imageAlt} loading="lazy" decoding="async" width={480} height={600} className="mx-auto aspect-[4/5] w-full max-w-xs rounded-lg object-cover" />}
+          <div className={FOUNDER_IMAGE ? "text-center md:text-left" : "mx-auto max-w-2xl"}>
+            <p className="text-xs font-medium text-gold">{h.about.eyebrow}</p>
+            <h2 id="founder-title" className="mt-2 font-display text-3xl">{h.about.title}</h2>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground">{h.about.text}</p>
+            <div className={`mt-5 flex flex-col items-stretch gap-3 sm:flex-row sm:justify-center ${FOUNDER_IMAGE ? "md:justify-start" : ""}`}>
+              <Button asChild variant="link" className="h-auto min-h-12 whitespace-normal"><Link to="/about">{h.about.link}<ArrowRight aria-hidden /></Link></Button>
+              <Button asChild variant="outline" className="h-auto min-h-12 whitespace-normal"><a href={CONTACT.whatsappHref}>{h.about.whatsapp}</a></Button>
+            </div>
+          </div>
+        </div>
+      </section>
         <ChecklistLead lang={lang} />
         <FaqSection lang={lang} />
         <section id="professionals" className="px-5 py-12"><div className="mx-auto max-w-3xl text-center"><h2 className="font-display text-3xl">{x.pro}</h2><p className="mt-4 text-sm leading-relaxed text-muted-foreground">{launch.professionalOffer}</p><div className="mt-6 flex flex-wrap justify-center gap-3"><Button asChild className="btn-gold min-h-12 whitespace-normal px-6"><Link to="/vendor-apply">{x.apply}</Link></Button><Button asChild variant="outline" className="min-h-12 whitespace-normal"><Link to="/vendors">{launch.browse}<ArrowRight /></Link></Button></div></div></section>
@@ -252,7 +277,18 @@ function Index() {
         <section id="events" className="border-y bg-card px-5 py-12"><div className="mx-auto max-w-4xl text-center"><h2 className="font-display text-3xl">{x.events}</h2><div className="mt-6 flex flex-wrap justify-center gap-3">{([['christening', x.christening], ['kids-party', x.party], ['celebration', x.celebration]] as const).map(([type, label]) => <Button key={type} asChild variant="outline" className="min-h-12"><Link to="/events/$type" params={{ type }}>{label}<ArrowRight /></Link></Button>)}</div></div></section>
         <section className="px-5 py-12 text-center"><BookOpen className="mx-auto mb-3 h-6 w-6 text-gold" /><h2 className="font-display text-3xl">{x.blog}</h2><p className="mt-3 text-sm text-muted-foreground">{x.blogSub}</p><Button asChild variant="link" className="mt-3 min-h-12"><Link to="/blog">{x.blogCta}<ArrowRight /></Link></Button></section>
       </main>
+      <Link to="/partners" className="block bg-primary px-4 py-2.5 text-center text-sm font-medium text-primary-foreground">
+        {lang === "en" ? "★ Content creators wanted: 20% commission · 15% off for your followers · a free Premium gift → Join" : lang === "it" ? "★ Cerchiamo content creator: 20% di commissione · 15% di sconto per i tuoi follower · un Premium in regalo → Partecipa" : "★ Ψάχνουμε content creators: 20% προμήθεια · 15% έκπτωση στους ακολούθους σου · δώρο ένα Premium → Γίνε creator"}
+      </Link>
+      <a href="#pricing" className="block border-b border-border bg-secondary px-4 py-2 text-center text-sm font-medium text-secondary-foreground">
+        {lang === "en" ? "★ Founding 30: free Premium with code VIP30 · Your opinion matters — leave us a review" : lang === "it" ? "★ I primi 30: Premium gratis con il codice VIP30 · La vostra opinione conta — lasciateci una recensione" : "★ Οι πρώτοι 30: δωρεάν Premium με τον κωδικό VIP30 · Η γνώμη σας μετράει — αφήστε μας κριτική"}
+      </a>
 
+      <section className="bg-secondary px-5 py-16 text-center">
+        <h2 className="font-display text-3xl sm:text-4xl">{NAV[lang].finalTitle}</h2>
+        <p className="mt-3 text-sm text-muted-foreground">{h.hero.trust}</p>
+        <Link to="/create" className="btn-gold mt-6 inline-flex px-6 py-3.5">{h.hero.primary}</Link>
+      </section>
       <footer className="border-t px-5 py-8 text-sm text-muted-foreground">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-6 gap-y-2">
           <Link to="/vendors" className="flex min-h-12 items-center">{c.pro}</Link>
