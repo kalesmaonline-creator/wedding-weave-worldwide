@@ -4,7 +4,8 @@ import { AdvisorWidget } from "@/components/AdvisorWidget";
 import { seoHead, langFromSearch } from "@/lib/seo";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, Armchair, BookOpen, Briefcase, Camera, Check, ClipboardList, Globe, Heart, Languages, Landmark, MapPin, Menu, PenLine, Send, UserCheck } from "lucide-react";
-import { FEATURE_ORDER, HERO_IMAGES, HOME_V2 } from "@/lib/home-copy";
+import { FEATURE_ORDER, FOUNDER_IMAGE, HERO_IMAGES, HOME_V2 } from "@/lib/home-copy";
+import { CONTACT } from "@/lib/contact";
 const FEATURE_ICONS = { languages: Languages, rsvp: ClipboardList, travel: MapPin, seating: Armchair, photos: Camera, vendors: Landmark } as const;
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
@@ -158,6 +159,20 @@ function Index() {
             <p className="mt-5 border-t pt-4 text-sm text-muted-foreground">{h.split.pros.partner}</p>
             <Button asChild variant="link" className="mt-1 h-auto min-h-12 justify-start whitespace-normal px-0"><Link to="/partners">{h.split.pros.partnerCta}<ArrowRight /></Link></Button>
           </article>
+        </div>
+      </section>
+      <section aria-labelledby="founder-title" className="px-5 pb-10 sm:pb-12">
+        <div className={`card-elegant mx-auto max-w-5xl p-6 sm:p-8 ${FOUNDER_IMAGE ? "grid items-center gap-6 md:grid-cols-[1fr_2fr] md:gap-10" : "text-center"}`}>
+          {FOUNDER_IMAGE && <img src={FOUNDER_IMAGE} alt={h.about.imageAlt} loading="lazy" decoding="async" width={480} height={600} className="mx-auto aspect-[4/5] w-full max-w-xs rounded-lg object-cover" />}
+          <div className={FOUNDER_IMAGE ? "text-center md:text-left" : "mx-auto max-w-2xl"}>
+            <p className="text-xs font-medium text-gold">{h.about.eyebrow}</p>
+            <h2 id="founder-title" className="mt-2 font-display text-3xl">{h.about.title}</h2>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground">{h.about.text}</p>
+            <div className={`mt-5 flex flex-col items-stretch gap-3 sm:flex-row sm:justify-center ${FOUNDER_IMAGE ? "md:justify-start" : ""}`}>
+              <Button asChild variant="link" className="h-auto min-h-12 whitespace-normal"><Link to="/about">{h.about.link}<ArrowRight aria-hidden /></Link></Button>
+              <Button asChild variant="outline" className="h-auto min-h-12 whitespace-normal"><a href={CONTACT.whatsappHref}>{h.about.whatsapp}</a></Button>
+            </div>
+          </div>
         </div>
       </section>
       <Link to="/partners" className="block bg-primary px-4 py-2.5 text-center text-sm font-medium text-primary-foreground">
