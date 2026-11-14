@@ -154,13 +154,13 @@ function Index() {
             </div>
             <p className="mt-3 text-xs leading-relaxed text-hero-foreground/80 sm:text-sm">{h.hero.trust}</p>
           </div>
-          <div aria-hidden className="ml-auto hidden w-60 shrink-0 rotate-3 rounded-[2.5rem] border-8 border-foreground bg-background p-6 text-center text-foreground shadow-2xl lg:block">
+          <div aria-hidden className="ml-auto hidden w-72 shrink-0 rounded-2xl border border-gold/40 bg-background p-8 text-center text-foreground shadow-2xl lg:block">
             <p className="text-[10px] uppercase tracking-[0.3em] text-gold">{c.head}</p>
             <p className="mt-4 font-display text-3xl leading-tight">{c.ph.replace(" & ", " & ")}</p>
             <p className="mt-3 text-xs text-muted-foreground">12.09.2027</p>
             <div className="mx-auto my-4 h-px w-16 bg-gold" />
             <p className="flex items-center justify-center gap-1 text-xs"><MapPin className="h-3 w-3 text-gold" />Santorini</p>
-            <span className="mt-5 block rounded-full bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground">{c.rsvp}</span>
+            <div className="mt-6 grid grid-cols-2 gap-2"><span className="rounded-full bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground">{c.rsvp}</span><span className="rounded-full border px-3 py-2 text-xs text-muted-foreground">{lang === "en" ? "Can't make it" : lang === "it" ? "Non possiamo" : "Δεν μπορούμε"}</span></div>
           </div>
         </section>
       </div>
@@ -255,25 +255,21 @@ function Index() {
         </section>
         <VipConcierge lang={lang} />
         <GoogleReviewCard lang={lang} />
-        <HomeReviews lang={lang} />
-      <section aria-labelledby="founder-title" className="px-5 pb-10 sm:pb-12">
-        <div className={`card-elegant mx-auto max-w-5xl p-6 sm:p-8 ${FOUNDER_IMAGE ? "grid items-center gap-6 md:grid-cols-[1fr_2fr] md:gap-10" : "text-center"}`}>
-          {FOUNDER_IMAGE && <img src={FOUNDER_IMAGE} alt={h.about.imageAlt} loading="lazy" decoding="async" width={480} height={600} className="mx-auto aspect-[4/5] w-full max-w-xs rounded-lg object-cover" />}
-          <div className={FOUNDER_IMAGE ? "text-center md:text-left" : "mx-auto max-w-2xl"}>
+        <HomeReviews lang={lang} extra={
+          <div aria-labelledby="founder-title" className="flex w-full flex-col rounded-lg border border-gold/40 bg-secondary p-5 text-center">
+            {FOUNDER_IMAGE && <img src={FOUNDER_IMAGE} alt={h.about.imageAlt} loading="lazy" decoding="async" width={160} height={160} className="mx-auto mb-3 h-24 w-24 rounded-full object-cover" />}
             <p className="text-xs font-medium text-gold">{h.about.eyebrow}</p>
-            <h2 id="founder-title" className="mt-2 font-display text-3xl">{h.about.title}</h2>
-            <p className="mt-4 text-base leading-relaxed text-muted-foreground">{h.about.text}</p>
-            <div className={`mt-5 flex flex-col items-stretch gap-3 sm:flex-row sm:justify-center ${FOUNDER_IMAGE ? "md:justify-start" : ""}`}>
-              <Button asChild variant="link" className="h-auto min-h-12 whitespace-normal"><Link to="/about">{h.about.link}<ArrowRight aria-hidden /></Link></Button>
+            <h2 id="founder-title" className="mt-1 font-display text-2xl">{h.about.title}</h2>
+            <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{h.about.text}</p>
+            <div className="mt-4 flex flex-col gap-2">
               <Button asChild variant="outline" className="h-auto min-h-12 whitespace-normal"><a href={CONTACT.whatsappHref}>{h.about.whatsapp}</a></Button>
+              <Button asChild variant="link" className="h-auto min-h-12 whitespace-normal"><Link to="/about">{h.about.link}<ArrowRight aria-hidden /></Link></Button>
             </div>
           </div>
-        </div>
-      </section>
+        } />
         <ChecklistLead lang={lang} />
         <FaqSection lang={lang} />
-        <section id="professionals" className="px-5 py-12"><div className="mx-auto max-w-3xl text-center"><h2 className="font-display text-3xl">{x.pro}</h2><p className="mt-4 text-sm leading-relaxed text-muted-foreground">{launch.professionalOffer}</p><div className="mt-6 flex flex-wrap justify-center gap-3"><Button asChild className="btn-gold min-h-12 whitespace-normal px-6"><Link to="/vendor-apply">{x.apply}</Link></Button><Button asChild variant="outline" className="min-h-12 whitespace-normal"><Link to="/vendors">{launch.browse}<ArrowRight /></Link></Button></div></div></section>
-        <section id="partners-program" className="px-5 pb-12"><div className="mx-auto max-w-3xl rounded-2xl border border-gold/40 bg-card p-6 text-center"><h2 className="font-display text-2xl">{lang === "en" ? "Become a Kalesma Partner" : lang === "it" ? "Diventa Partner di Kalesma" : "Γίνετε Συνεργάτης του Kalesma"}</h2><p className="mt-3 text-sm leading-relaxed text-muted-foreground">{lang === "en" ? "Earn 30% by referring wedding professionals and 20% by referring couples, paid monthly." : lang === "it" ? "Guadagna il 30% segnalando professionisti e il 20% segnalando coppie, con pagamento mensile." : "Κερδίστε 30% συστήνοντας επαγγελματίες και 20% συστήνοντας ζευγάρια, με πληρωμή μία φορά τον μήνα."}</p><Button asChild className="btn-gold mt-5 min-h-12 whitespace-normal px-6"><Link to="/partners">{lang === "en" ? "Learn more & join" : lang === "it" ? "Scopri di più e iscriviti" : "Μάθετε περισσότερα & Εγγραφή"}<ArrowRight /></Link></Button></div></section>
+        <section id="professionals" className="px-5 py-14"><div className="mx-auto grid max-w-5xl items-start gap-6 md:grid-cols-2"><div><h2 className="font-display text-3xl">{x.pro}</h2><p className="mt-4 text-sm leading-relaxed text-muted-foreground">{launch.professionalOffer}</p><div className="mt-6 flex flex-wrap gap-3"><Button asChild className="btn-gold min-h-12 whitespace-normal px-6"><Link to="/vendor-apply">{x.apply}</Link></Button><Button asChild variant="outline" className="min-h-12 whitespace-normal"><Link to="/vendors">{launch.browse}<ArrowRight /></Link></Button></div><div id="partners-program" className="rounded-2xl border border-gold/40 bg-card p-6"><h2 className="font-display text-2xl">{lang === "en" ? "Become a Kalesma Partner" : lang === "it" ? "Diventa Partner di Kalesma" : "Γίνετε Συνεργάτης του Kalesma"}</h2><p className="mt-3 text-sm leading-relaxed text-muted-foreground">{lang === "en" ? "Earn 30% by referring wedding professionals and 20% by referring couples, paid monthly." : lang === "it" ? "Guadagna il 30% segnalando professionisti e il 20% segnalando coppie, con pagamento mensile." : "Κερδίστε 30% συστήνοντας επαγγελματίες και 20% συστήνοντας ζευγάρια, με πληρωμή μία φορά τον μήνα."}</p><Button asChild className="btn-gold mt-5 min-h-12 whitespace-normal px-6"><Link to="/partners">{lang === "en" ? "Learn more & join" : lang === "it" ? "Scopri di più e iscriviti" : "Μάθετε περισσότερα & Εγγραφή"}<ArrowRight /></Link></Button></div></div></section>
         <section id="events" className="border-y bg-card px-5 py-12"><div className="mx-auto max-w-4xl text-center"><h2 className="font-display text-3xl">{x.events}</h2><div className="mt-6 flex flex-wrap justify-center gap-3">{([['christening', x.christening], ['kids-party', x.party], ['celebration', x.celebration]] as const).map(([type, label]) => <Button key={type} asChild variant="outline" className="min-h-12"><Link to="/events/$type" params={{ type }}>{label}<ArrowRight /></Link></Button>)}</div></div></section>
         <section className="px-5 py-12 text-center"><BookOpen className="mx-auto mb-3 h-6 w-6 text-gold" /><h2 className="font-display text-3xl">{x.blog}</h2><p className="mt-3 text-sm text-muted-foreground">{x.blogSub}</p><Button asChild variant="link" className="mt-3 min-h-12"><Link to="/blog">{x.blogCta}<ArrowRight /></Link></Button></section>
       </main>
