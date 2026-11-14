@@ -281,18 +281,31 @@ function Index() {
         <Link to="/create" className="btn-gold mt-6 inline-flex px-6 py-3.5">{h.hero.primary}</Link>
       </section>
       <footer className="border-t px-5 py-8 text-sm text-muted-foreground">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-6 gap-y-2">
-          <Link to="/vendors" className="flex min-h-12 items-center">{c.pro}</Link>
-          <Link to="/destination-weddings-greece" search={{ lang }} className="flex min-h-12 items-center">{DESTINATION_LABEL[lang]}</Link>
-          <Link to="/events/$type" params={{ type: "christening" }} className="flex min-h-12 items-center">{c.other}</Link>
-          {LANDING_LINKS.map((l) => <Link key={l.to} to={l.to} className="flex min-h-12 items-center">{l.label}</Link>)}
-          <Link to="/privacy" className="flex min-h-12 items-center">{t.footer.privacy}</Link>
-          <Link to="/terms" className="flex min-h-12 items-center">{t.footer.terms}</Link>
-          <Link to="/refund" className="flex min-h-12 items-center">{t.footer.refund}</Link>
-          <Link to="/contact" className="flex min-h-12 items-center">{t.footer.contact}</Link>
-          <SocialLinks />
+        <div className="mx-auto grid max-w-5xl gap-8 text-center sm:grid-cols-3 sm:text-left">
+          <div>
+            <p className="mb-2 font-display text-base text-foreground">{({ el: "Πλατφόρμα", en: "Platform", it: "Piattaforma" } as Record<string, string>)[lang]}</p>
+            <a href="#pricing" className="flex min-h-12 items-center justify-center sm:justify-start">{t.nav.pricing}</a>
+            <Link to="/vendors" className="flex min-h-12 items-center justify-center sm:justify-start">{c.pro}</Link>
+            <Link to="/destination-weddings-greece" search={{ lang }} className="flex min-h-12 items-center justify-center sm:justify-start">{DESTINATION_LABEL[lang]}</Link>
+            <Link to="/events/$type" params={{ type: "christening" }} className="flex min-h-12 items-center justify-center sm:justify-start">{c.other}</Link>
+          </div>
+          <div>
+            <p className="mb-2 font-display text-base text-foreground">{({ el: "Πληροφορίες", en: "Information", it: "Informazioni" } as Record<string, string>)[lang]}</p>
+            <Link to="/blog" className="flex min-h-12 items-center justify-center sm:justify-start">Blog</Link>
+            <Link to="/privacy" className="flex min-h-12 items-center justify-center sm:justify-start">{t.footer.privacy}</Link>
+            <Link to="/terms" className="flex min-h-12 items-center justify-center sm:justify-start">{t.footer.terms}</Link>
+            <Link to="/refund" className="flex min-h-12 items-center justify-center sm:justify-start">{t.footer.refund}</Link>
+          </div>
+          <div>
+            <p className="mb-2 font-display text-base text-foreground">{({ el: "Επικοινωνία", en: "Contact", it: "Contatti" } as Record<string, string>)[lang]}</p>
+            <Link to="/contact" className="flex min-h-12 items-center justify-center sm:justify-start">{t.footer.contact}</Link>
+            <ContactLinks lang={lang} className="flex flex-col items-center gap-2 sm:items-start" linkClass="hover:text-foreground" />
+            <div className="mt-3 flex justify-center sm:justify-start"><SocialLinks /></div>
+          </div>
         </div>
-        <ContactLinks lang={lang} className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2" linkClass="hover:text-foreground" />
+        <div className="mx-auto mt-6 flex max-w-5xl flex-wrap justify-center gap-x-6 gap-y-1 text-xs">
+          {LANDING_LINKS.map((l) => <Link key={l.to} to={l.to} className="flex min-h-12 items-center">{l.label}</Link>)}
+        </div>
         <TrustBadges compact className="mt-4" />
         <LegalLine className="mt-4 text-center text-xs" />
       </footer>
