@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { listApprovedReviews, type ApprovedReview } from "@/lib/reviews.functions";
 import type { Lang } from "@/lib/i18n";
+import type { ReactNode } from "react";
 
 const COPY: Record<Lang, { title: string; all: string; events: Record<string, string> }> = {
   el: {
@@ -27,7 +28,7 @@ const stars = (n: number) => "★".repeat(n) + "☆".repeat(Math.max(0, 5 - n));
  * Homepage block with admin-approved site reviews only (server filters status = approved).
  * Renders nothing while loading, on error, or when there are no approved reviews.
  */
-export function HomeReviews({ lang }: { lang: Lang }) {
+export function HomeReviews({ lang, extra }: { lang: Lang; extra?: ReactNode }) {
   const c = COPY[lang];
   const { data } = useQuery<ApprovedReview[]>({
     queryKey: ["approved-site-reviews"],
@@ -35,7 +36,7 @@ export function HomeReviews({ lang }: { lang: Lang }) {
     staleTime: 60_000,
   });
   const reviews = (data ?? []).slice(0, 3);
-  if (reviews.length === 0) return null;
+  if (reviews.length === 0) return extra ? <section className="px-5 py-12"><div className="mx-auto max-w-xl">{extra}</div></section> : null;
 
   return (
     <section id="reviews" className="px-5 py-12">
@@ -52,6 +53,7 @@ export function HomeReviews({ lang }: { lang: Lang }) {
               </div>
             </li>
           ))}
+          {extra && <li className="flex">{extra}</li>}
         </ul>
         <p className="mt-6 text-center">
           <Link to="/reviews" className="text-sm underline underline-offset-4 hover:text-gold">{c.all}</Link>
