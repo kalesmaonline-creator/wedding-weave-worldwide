@@ -108,6 +108,9 @@ export default function DiscountPopup() {
               Κλείδωσε <strong>20% Έκπτωση</strong> στο Premium Πακέτο &amp; Φτιάξε το
               Προσκλητήριό σου Δωρεάν σε 30 δευτερόλεπτα!
             </p>
+            <p className="mt-3 rounded-lg border border-[#D4AF37]/50 bg-white px-3 py-2 text-sm">
+              ★ Οι πρώτοι 30: δωρεάν Premium με τον κωδικό <strong>VIP30</strong> · Η γνώμη σας μετράει — αφήστε μας κριτική.
+            </p>
             <form onSubmit={submit} className="mt-5 space-y-3" noValidate>
               <input
                 type="email"

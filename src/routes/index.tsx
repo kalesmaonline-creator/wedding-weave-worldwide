@@ -117,6 +117,7 @@ function Index() {
         <nav className="flex items-center gap-1 text-sm font-medium [&_button]:text-hero-foreground">
           <a href="#tools" className="hidden min-h-12 items-center px-3 lg:flex">{NAV[lang].inv}</a>
           <a href="#pricing" className="hidden min-h-12 items-center px-3 lg:flex">{t.nav.pricing}</a>
+          <Link to="/destination-weddings-greece" search={{ lang }} className="hidden min-h-12 items-center px-3 lg:flex">{DESTINATION_LABEL[lang]}</Link>
           <Link to="/vendors" className="hidden min-h-12 items-center px-3 lg:flex">{t.nav.professionals}</Link>
           <Link to="/blog" className="hidden min-h-12 items-center px-3 lg:flex">Blog</Link>
           <Link to="/auth" className="hidden min-h-12 items-center px-2 sm:flex">{c.login}</Link>
@@ -273,12 +274,6 @@ function Index() {
         <section id="events" className="border-y bg-card px-5 py-12"><div className="mx-auto max-w-4xl text-center"><h2 className="font-display text-3xl">{x.events}</h2><div className="mt-6 flex flex-wrap justify-center gap-3">{([['christening', x.christening], ['kids-party', x.party], ['celebration', x.celebration]] as const).map(([type, label]) => <Button key={type} asChild variant="outline" className="min-h-12"><Link to="/events/$type" params={{ type }}>{label}<ArrowRight /></Link></Button>)}</div></div></section>
         <section className="px-5 py-12 text-center"><BookOpen className="mx-auto mb-3 h-6 w-6 text-gold" /><h2 className="font-display text-3xl">{x.blog}</h2><p className="mt-3 text-sm text-muted-foreground">{x.blogSub}</p><Button asChild variant="link" className="mt-3 min-h-12"><Link to="/blog">{x.blogCta}<ArrowRight /></Link></Button></section>
       </main>
-      <Link to="/partners" className="block bg-primary px-4 py-2.5 text-center text-sm font-medium text-primary-foreground">
-        {lang === "en" ? "★ Content creators wanted: 20% commission · 15% off for your followers · a free Premium gift → Join" : lang === "it" ? "★ Cerchiamo content creator: 20% di commissione · 15% di sconto per i tuoi follower · un Premium in regalo → Partecipa" : "★ Ψάχνουμε content creators: 20% προμήθεια · 15% έκπτωση στους ακολούθους σου · δώρο ένα Premium → Γίνε creator"}
-      </Link>
-      <a href="#pricing" className="block border-b border-border bg-secondary px-4 py-2 text-center text-sm font-medium text-secondary-foreground">
-        {lang === "en" ? "★ Founding 30: free Premium with code VIP30 · Your opinion matters — leave us a review" : lang === "it" ? "★ I primi 30: Premium gratis con il codice VIP30 · La vostra opinione conta — lasciateci una recensione" : "★ Οι πρώτοι 30: δωρεάν Premium με τον κωδικό VIP30 · Η γνώμη σας μετράει — αφήστε μας κριτική"}
-      </a>
 
       <section className="bg-secondary px-5 py-16 text-center">
         <h2 className="font-display text-3xl sm:text-4xl">{NAV[lang].finalTitle}</h2>
