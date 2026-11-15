@@ -117,18 +117,18 @@ function gypsophila(x: number, y: number, s: number, rot: number, key: string): 
   const florets: ReactNode[] = [];
   let seed = 7;
   const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
-  for (let i = 0; i < 9; i++) {
-    const a = -150 + i * 15 + (rnd() - 0.5) * 8;
-    const len = 34 + rnd() * 22;
+  for (let i = 0; i < 11; i++) {
+    const a = -155 + i * 13 + (rnd() - 0.5) * 8;
+    const len = 30 + rnd() * 26;
     const [ex, ey] = pt(0, 0, len, a);
     const [mx, my] = pt(0, 0, len * 0.55, a + (rnd() - 0.5) * 14);
     stems.push(<path key={`s${i}`} d={`M0 0 Q${f1(mx)} ${f1(my)} ${f1(ex)} ${f1(ey)}`} stroke="#8f9a6e" strokeWidth={0.7} fill="none" />);
-    for (let j = 0; j < 6; j++) {
-      const fa = a + (rnd() - 0.5) * 50;
-      const fr = 3 + rnd() * 9;
+    for (let j = 0; j < 12; j++) {
+      const fa = a + (rnd() - 0.5) * 110;
+      const fr = 2 + rnd() * 10;
       const [fx, fy] = pt(ex, ey, fr, fa);
-      stems.push(<line key={`t${i}${j}`} x1={f1(ex)} y1={f1(ey)} x2={f1(fx)} y2={f1(fy)} stroke="#a3ab82" strokeWidth={0.4} />);
-      florets.push(<circle key={`f${i}${j}`} cx={f1(fx)} cy={f1(fy)} r={f1(1.3 + rnd() * 1.1)} fill="#fffdf6" stroke="#d9d3bf" strokeWidth={0.35} />);
+      stems.push(<line key={`t${i}${j}`} x1={f1(ex)} y1={f1(ey)} x2={f1(fx)} y2={f1(fy)} stroke="#a3ab82" strokeWidth={0.35} strokeOpacity={0.7} />);
+      florets.push(<circle key={`f${i}${j}`} cx={f1(fx)} cy={f1(fy)} r={f1(1.6 + rnd() * 1.6)} fill="#fffef9" stroke="#cfc9b2" strokeWidth={0.45} />);
     }
   }
   return <g key={key} transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>{stems}{florets}</g>;
@@ -447,9 +447,10 @@ const DESIGNS: Record<SignatureId, Design> = {
     ),
     bottom: (c) => (
       <g>
-        {gypsophila(232, 640, 1.05, -8, "g1")}
-        {gypsophila(270, 642, 0.9, 14, "g2")}
-        <WaxSeal cx={250} cy={640} r={34} mono={c.mono} uid={c.uid} />
+        {gypsophila(226, 636, 1.25, -12, "g1")}
+        {gypsophila(276, 640, 1.05, 16, "g2")}
+        {gypsophila(250, 630, 0.9, 0, "g3")}
+        <WaxSeal cx={250} cy={636} r={38} mono={c.mono} uid={c.uid} />
       </g>
     ),
     backTop: { s: 0.7, dy: -10 },
