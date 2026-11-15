@@ -408,7 +408,7 @@ function Divider({ color }: { color: string }) {
 function Names({ names, color, accent, mini }: { names: string; color: string; accent: string; mini?: boolean }) {
   const greek = GREEK.test(names);
   const parts = names.split("&").map((p) => p.trim()).filter(Boolean);
-  const size = greek ? 8 : 10.5;
+  const size = greek ? 9.6 : 12;
   const font: CSSProperties = { fontFamily: greek ? SIG_BODY : SIG_SCRIPT, fontStyle: greek ? "italic" : "normal", fontWeight: greek ? 500 : 400, color, lineHeight: 1.08, overflowWrap: "anywhere" };
   const amp = <span style={{ color: accent, fontFamily: greek ? SIG_BODY : SIG_SCRIPT, fontStyle: "italic", fontSize: "0.72em" }}> &amp; </span>;
   if (parts.length === 2 && names.length > 18 && !mini) {
@@ -440,7 +440,7 @@ export type SignatureFrontProps = {
 
 export function SignatureFront({ id, names, eyebrow, message, dateText, timeText, places = [], photo, mini, className }: SignatureFrontProps) {
   const th = THEMES[id];
-  const eyebrowStyle: CSSProperties = { fontSize: "2.4cqw", letterSpacing: "0.32em", textTransform: "uppercase", color: th.accent, fontWeight: 500, margin: 0 };
+  const eyebrowStyle: CSSProperties = { fontSize: "2.8cqw", letterSpacing: "0.3em", textTransform: "uppercase", color: th.accent, fontWeight: 500, margin: 0 };
   return (
     <Card id={id} side="front" mono={monogramOf(names)} className={className}>
       {photo && !mini && (
@@ -448,19 +448,19 @@ export function SignatureFront({ id, names, eyebrow, message, dateText, timeText
       )}
       <p style={eyebrowStyle}>{caps(eyebrow)}</p>
       {message && !mini && (
-        <p style={{ fontSize: "3.1cqw", lineHeight: 1.45, fontStyle: "italic", opacity: 0.85, margin: "3cqw 0 3.4cqw", display: "-webkit-box", WebkitLineClamp: photo ? 2 : 4, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{message}</p>
+        <p style={{ fontSize: "3.6cqw", lineHeight: 1.45, fontStyle: "italic", opacity: 0.85, margin: "3cqw 0 3.4cqw", display: "-webkit-box", WebkitLineClamp: photo ? 2 : 4, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{message}</p>
       )}
       {(mini || !message) && <div style={{ height: "3cqw" }} />}
       <Names names={names} color={th.fg} accent={th.accent} mini={mini} />
       <Divider color={th.accent} />
       {!mini && dateText && (
-        <p style={{ fontSize: "3cqw", letterSpacing: "0.14em", textTransform: "uppercase", fontWeight: 500, margin: 0 }}>{caps(dateText)}</p>
+        <p style={{ fontSize: "3.4cqw", letterSpacing: "0.12em", textTransform: "uppercase", fontWeight: 500, margin: 0 }}>{caps(dateText)}</p>
       )}
-      {!mini && timeText && <p style={{ fontSize: "3cqw", margin: "0.8cqw 0 0", opacity: 0.85 }}>{timeText}</p>}
+      {!mini && timeText && <p style={{ fontSize: "3.4cqw", margin: "0.8cqw 0 0", opacity: 0.85 }}>{timeText}</p>}
       {!mini && places.filter((p) => p.value).map((p, i) => (
         <div key={i} style={{ marginTop: "2.6cqw" }}>
-          {p.label && <p style={{ fontSize: "2.1cqw", letterSpacing: "0.26em", textTransform: "uppercase", color: th.accent, margin: 0 }}>{caps(p.label)}</p>}
-          <p style={{ fontSize: "3.1cqw", lineHeight: 1.35, margin: "0.4cqw 0 0", overflowWrap: "anywhere" }}>{p.value}</p>
+          {p.label && <p style={{ fontSize: "2.5cqw", letterSpacing: "0.24em", textTransform: "uppercase", color: th.accent, margin: 0 }}>{caps(p.label)}</p>}
+          <p style={{ fontSize: "3.6cqw", lineHeight: 1.35, margin: "0.4cqw 0 0", overflowWrap: "anywhere" }}>{p.value}</p>
         </div>
       ))}
     </Card>
@@ -484,8 +484,8 @@ export function SignatureBack({ id, names, title, scanHint, qr, deadline, regist
   const tick = (pos: CSSProperties) => <span aria-hidden="true" className="absolute" style={{ width: "4cqw", height: "4cqw", borderColor: th.accent, borderStyle: "solid", borderWidth: 0, ...pos }} />;
   return (
     <Card id={id} side="back" mono={monogramOf(names)} className={className}>
-      <p style={{ fontSize: "2.6cqw", letterSpacing: "0.42em", textTransform: "uppercase", color: th.accent, fontWeight: 500, margin: 0 }}>RSVP</p>
-      <h2 style={{ fontFamily: greek ? SIG_BODY : SIG_SCRIPT, fontStyle: greek ? "italic" : "normal", fontSize: greek ? "6.2cqw" : "8cqw", lineHeight: 1.15, margin: "2cqw 0 3.4cqw", color: th.fg }}>{title}</h2>
+      <p style={{ fontSize: "3cqw", letterSpacing: "0.4em", textTransform: "uppercase", color: th.accent, fontWeight: 500, margin: 0 }}>RSVP</p>
+      <h2 style={{ fontFamily: greek ? SIG_BODY : SIG_SCRIPT, fontStyle: greek ? "italic" : "normal", fontSize: greek ? "7cqw" : "9cqw", lineHeight: 1.15, margin: "2cqw 0 3.4cqw", color: th.fg }}>{title}</h2>
       <div className="relative" style={{ padding: "2.6cqw", background: "#ffffff", borderRadius: "1.6cqw", boxShadow: `0 0 0 0.25cqw ${th.accent}55` }}>
         {tick({ top: "-1.4cqw", left: "-1.4cqw", borderTopWidth: "0.4cqw", borderLeftWidth: "0.4cqw" })}
         {tick({ top: "-1.4cqw", right: "-1.4cqw", borderTopWidth: "0.4cqw", borderRightWidth: "0.4cqw" })}
@@ -495,15 +495,15 @@ export function SignatureBack({ id, names, title, scanHint, qr, deadline, regist
           ? <img src={qr} alt="RSVP QR" style={{ width: "36cqw", height: "36cqw", display: "block" }} />
           : <div className="animate-pulse" style={{ width: "36cqw", height: "36cqw", background: th.fg, opacity: 0.12 }} />}
       </div>
-      <p style={{ fontSize: "2.7cqw", lineHeight: 1.45, opacity: 0.85, margin: "3.6cqw 0 0", maxWidth: "62cqw" }}>{scanHint}</p>
-      {deadline && <p style={{ fontSize: "3.4cqw", fontStyle: "italic", color: th.accent, margin: "2.6cqw 0 0" }}>{deadline}</p>}
+      <p style={{ fontSize: "3.1cqw", lineHeight: 1.45, opacity: 0.85, margin: "3.6cqw 0 0", maxWidth: "62cqw" }}>{scanHint}</p>
+      {deadline && <p style={{ fontSize: "3.8cqw", fontStyle: "italic", color: th.accent, margin: "2.6cqw 0 0" }}>{deadline}</p>}
       {registry.length > 0 && (
         <div style={{ marginTop: "2.6cqw" }}>
-          {registry.map((r) => <p key={r} style={{ fontSize: "2.3cqw", opacity: 0.75, margin: 0, overflowWrap: "anywhere" }}>{r}</p>)}
+          {registry.map((r) => <p key={r} style={{ fontSize: "2.7cqw", opacity: 0.75, margin: 0, overflowWrap: "anywhere" }}>{r}</p>)}
         </div>
       )}
       <Divider color={th.accent} />
-      <p style={{ fontSize: "2.2cqw", letterSpacing: "0.24em", textTransform: "uppercase", opacity: 0.6, margin: 0 }}>{caps(names)}</p>
+      <p style={{ fontSize: "2.6cqw", letterSpacing: "0.22em", textTransform: "uppercase", opacity: 0.6, margin: 0 }}>{caps(names)}</p>
     </Card>
   );
 }

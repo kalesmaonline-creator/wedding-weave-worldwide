@@ -10,7 +10,7 @@ export function PhonePreview({ d, placeholder, headline, rsvp, onRsvp, theme }: 
   const { lang } = useI18n();
   if (theme && isSignatureTheme(theme)) {
     return (
-      <div className="mx-auto w-[260px] rounded-[2.2rem] border-[10px] border-foreground bg-background p-2 shadow-elegant" aria-live="polite">
+      <div className="mx-auto w-full max-w-[320px] self-start rounded-[2.2rem] border-[10px] border-foreground bg-background p-2 shadow-elegant md:sticky md:top-6" aria-live="polite">
         <SignatureFront id={theme} className="rounded-[1.4rem]" names={d.names?.trim() || placeholder} eyebrow={headline} message={d.message}
           dateText={formatInviteDate(d.event_date ?? "", lang)} timeText={d.event_time}
           places={[{ value: d.ceremony ?? "" }, { value: d.reception ?? "" }]} />
