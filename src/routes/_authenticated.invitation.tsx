@@ -396,10 +396,10 @@ function InvitationPage() {
             const reg = [registry?.iban ? `${t.registry.iban}: ${registry.iban}` : "", registry?.iris ? `${t.registry.iris}: ${registry.iris}` : ""].filter(Boolean);
             return (
               <div id="invitation-print" className="mx-auto w-full max-w-[460px] space-y-6">
-                {sigId === "wax-seal" && (
+                {(sigId === "wax-seal" || sigId === "champagne-gold") && (
                   <div className="print:hidden">
                     <p className="mb-2 text-xs uppercase tracking-[0.2em] text-muted-foreground">{lang === "el" ? "Έτσι το ανοίγει ο καλεσμένος" : lang === "it" ? "Così lo apre l'ospite" : "How your guest opens it"}</p>
-                    <EnvelopeReveal key={names} mono={monogramOf(names)} label={lang === "el" ? "Πατήστε για να ανοίξει" : lang === "it" ? "Tocca per aprire" : "Tap to open"}>
+                    <EnvelopeReveal key={`${sigId}${names}`} variant={sigId === "champagne-gold" ? "champagne" : "ivory"} quote={sigId === "champagne-gold" ? (lang === "el" ? "Άξιζε να υπάρξουμε για να συναντηθούμε" : lang === "it" ? "Valeva la pena esistere per incontrarci" : "It was worth existing, just to meet") : undefined} mono={monogramOf(names)} label={lang === "el" ? "Πατήστε για να ανοίξει" : lang === "it" ? "Tocca per aprire" : "Tap to open"}>
                       <SignatureFront id={sigId} className="h-full rounded-xl shadow-elegant" names={names} eyebrow={sc.eyebrow[kind]}
                         message={form.message || sc.msg[kind] || c.defaultMsg} dateText={fmtDate(form.event_date, lang)} timeText={form.event_time}
                         places={[{ label: l1, value: form.ceremony }, { label: l2, value: form.reception }]} />

@@ -536,7 +536,6 @@ const DESIGNS: Record<SignatureId, Design> = {
     top: (c) => (
       <g fill="none" stroke={`url(#${c.uid}foil)`} strokeLinecap="round">
         <path d="M150 104 C190 104 205 86 228 92 M350 104 C310 104 295 86 272 92" strokeWidth="1.1" />
-        <path d="M238 96 C246 84 254 84 250 96 C246 108 254 108 262 96" strokeWidth="1.4" />
         <path d="M229 98 C236 86 244 86 250 96 C256 106 264 106 271 94 C264 84 256 86 250 96 C244 106 236 108 229 98Z" strokeWidth="1.6" />
         <circle cx="142" cy="104" r="2.2" fill={`url(#${c.uid}foil)`} stroke="none" />
         <circle cx="358" cy="104" r="2.2" fill={`url(#${c.uid}foil)`} stroke="none" />
