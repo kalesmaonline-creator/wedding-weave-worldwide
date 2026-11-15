@@ -1,6 +1,6 @@
 import { useId, type CSSProperties, type ReactNode } from "react";
 import type { Lang } from "@/lib/i18n";
-import { THEMES, type SignatureId, type ThemeId } from "@/lib/invitation-themes";
+import { THEMES, type SignatureId } from "@/lib/invitation-themes";
 
 /**
  * Signature invitation designs: detailed SVG artwork on an A5 (148×210 mm) card.
@@ -406,7 +406,7 @@ function Names({ names, color, accent, mini }: { names: string; color: string; a
   const size = greek ? 8 : 10.5;
   const font: CSSProperties = { fontFamily: greek ? SIG_BODY : SIG_SCRIPT, fontStyle: greek ? "italic" : "normal", fontWeight: greek ? 500 : 400, color, lineHeight: 1.08, overflowWrap: "anywhere" };
   const amp = <span style={{ color: accent, fontFamily: greek ? SIG_BODY : SIG_SCRIPT, fontStyle: "italic", fontSize: "0.72em" }}> &amp; </span>;
-  if (parts.length === 2 && (names.length > 18 || mini === false)) {
+  if (parts.length === 2 && names.length > 18 && !mini) {
     return (
       <h2 style={{ ...font, fontSize: `${size}cqw`, margin: 0 }}>
         <span className="block">{parts[0]}</span>
@@ -511,4 +511,3 @@ export const SAMPLE_NAMES: Record<"wedding" | "christening" | "kids-party" | "ce
   celebration: { el: "Άννα", en: "Anna", it: "Anna" },
 };
 
-export type { ThemeId };
