@@ -9,7 +9,8 @@ import { useI18n, type Lang } from "@/lib/i18n";
 import { EMPTY_DRAFT, loadDraft, saveDraft, track, type Draft } from "@/lib/draft";
 import { HOME_COPY } from "./index";
 import { MARKETING_LABEL, signupMeta } from "@/lib/marketing-consent";
-import { DEFAULT_THEME, THEMES, THEMES_BY_KIND, THEME_LABELS, isThemeId, type ThemeId } from "@/lib/invitation-themes";
+import { DEFAULT_THEME, SIGNATURE_BY_KIND, THEMES, THEMES_BY_KIND, THEME_LABELS, isSignatureTheme, isThemeId, type ThemeId } from "@/lib/invitation-themes";
+import { SAMPLE_NAMES, SignatureFront } from "@/components/invitation-designs";
 import { loadDraftTheme, saveDraftTheme } from "@/lib/draft";
 import { TemplatePickerModal } from "@/components/TemplatePickerModal";
 import type { InvitationTemplate } from "@/lib/invitation-templates";
@@ -61,6 +62,7 @@ const NAMES_LABEL: Record<Kind, Record<Lang, string>> = {
   celebration: { el: "Όνομα / Τίτλος εκδήλωσης", en: "Name / Event title", it: "Nome / Titolo dell'evento" },
 };
 const THEME_TITLE: Record<Lang, string> = { el: "Εμφάνιση", en: "Look", it: "Stile" };
+const MORE_STYLES: Record<Lang, string> = { el: "Περισσότερα απλά στυλ", en: "More simple styles", it: "Altri stili semplici" };
 
 const FIELDS: { k: keyof Draft; type: string }[] = [
   { k: "names", type: "text" }, { k: "event_date", type: "date" }, { k: "event_time", type: "time" },
@@ -121,8 +123,21 @@ function CreatePage() {
           <h1 className="font-display text-3xl">{c.title}</h1>
           <div className="mt-6">
             <span className="text-sm text-muted-foreground">{THEME_TITLE[lang]}</span>
+            {SIGNATURE_BY_KIND[kind].length > 0 && (
+              <div className="mt-2 grid grid-cols-3 gap-2" role="group" aria-label={THEME_TITLE[lang]}>
+                {SIGNATURE_BY_KIND[kind].map((id) => isSignatureTheme(id) && (
+                  <button key={id} type="button" aria-pressed={theme === id} onClick={() => pickTheme(id)}
+                    className={`min-h-12 rounded-lg border-2 p-1.5 text-left text-xs transition ${theme === id ? "border-gold" : "border-transparent hover:border-border"}`}>
+                    <SignatureFront id={id} mini names={SAMPLE_NAMES[kind][lang]} eyebrow={k.head} className="w-full rounded-md shadow-sm" />
+                    <span className="mt-1 block leading-snug text-foreground">{THEME_LABELS[id][lang]}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+            <details className="mt-3" open={SIGNATURE_BY_KIND[kind].length === 0 || !isSignatureTheme(theme)}>
+              {SIGNATURE_BY_KIND[kind].length > 0 && <summary className="flex min-h-12 cursor-pointer items-center text-sm text-muted-foreground hover:text-foreground">{MORE_STYLES[lang]}</summary>}
             <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4" role="group" aria-label={THEME_TITLE[lang]}>
-              {THEMES_BY_KIND[kind].map((id) => (
+              {THEMES_BY_KIND[kind].filter((id) => !isSignatureTheme(id)).map((id) => (
                 <button key={id} type="button" aria-pressed={theme === id} onClick={() => pickTheme(id)}
                   className={`rounded-lg border-2 p-1.5 text-left text-xs transition ${theme === id ? "border-gold" : "border-transparent hover:border-border"}`}>
                   <span className="relative isolate block h-10 overflow-hidden rounded-md" style={{ background: THEMES[id].bg, border: `1px solid ${THEMES[id].border}` }}><InvitationArt th={THEMES[id]} compact /></span>
@@ -130,6 +145,7 @@ function CreatePage() {
                 </button>
               ))}
             </div>
+            </details>
           </div>
           <div className="mt-6 space-y-4">
             {FIELDS.map(({ k, type }) => (

@@ -1,10 +1,27 @@
 import type { Draft } from "@/lib/draft";
 import { Button } from "@/components/ui/button";
-import { THEMES, type ThemeId } from "@/lib/invitation-themes";
+import { THEMES, isSignatureTheme, type ThemeId } from "@/lib/invitation-themes";
 import { InvitationArt } from "@/components/InvitationArt";
+import { SignatureFront, formatInviteDate } from "@/components/invitation-designs";
+import { useI18n } from "@/lib/i18n";
 
 /** Live mobile-frame preview of the invitation as guests will see it. With a theme it shows that look; without, the site look. */
 export function PhonePreview({ d, placeholder, headline, rsvp, onRsvp, theme }: { d: Partial<Draft>; placeholder: string; headline: string; rsvp: string; onRsvp?: () => void; theme?: ThemeId }) {
+  const { lang } = useI18n();
+  if (theme && isSignatureTheme(theme)) {
+    return (
+      <div className="mx-auto w-full max-w-[320px] self-start rounded-[2.2rem] border-[10px] border-foreground bg-background p-2 shadow-elegant md:sticky md:top-6" aria-live="polite">
+        <SignatureFront id={theme} className="rounded-[1.4rem]" names={d.names?.trim() || placeholder} eyebrow={headline} message={d.message}
+          dateText={formatInviteDate(d.event_date ?? "", lang)} timeText={d.event_time}
+          places={[{ value: d.ceremony ?? "" }, { value: d.reception ?? "" }]} />
+        <div className="flex justify-center pb-2 pt-3">
+          {onRsvp
+            ? <Button onClick={onRsvp} className="btn-gold min-h-12 px-5 text-xs">{rsvp}</Button>
+            : <span className="rounded-full px-5 py-2 text-xs font-semibold" style={{ background: THEMES[theme].fg, color: THEMES[theme].bg }}>{rsvp}</span>}
+        </div>
+      </div>
+    );
+  }
   const th = theme ? THEMES[theme] : null;
   const screen = th ? { background: th.bg, color: th.fg, fontFamily: th.font } : undefined;
   const mute = th ? { color: th.fg, opacity: 0.8 } : undefined;

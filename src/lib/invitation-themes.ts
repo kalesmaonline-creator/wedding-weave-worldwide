@@ -1,5 +1,13 @@
 import type { Lang } from "@/lib/i18n";
 
+/** Signature designs: detailed, print-ready (A5) artwork rendered by src/components/invitation-designs.tsx. Shown first; older looks stay selectable. */
+export const SIGNATURE_IDS = [
+  "olive-eucalyptus", "arch-monogram", "classic-gold",
+  "christening-blossom", "christening-sky",
+  "party-balloons", "party-rainbow",
+] as const;
+export type SignatureId = (typeof SIGNATURE_IDS)[number];
+
 /** Invitation looks. Each one is a self-contained artwork with fixed colours and a decorative motif, independent of the site theme. Ids are persisted: append only, never rename. */
 export const THEME_IDS = [
   "navy", "champagne", "olive", "minimal", "pastel", "blush", "sky", "party", "sunny", "gala",
@@ -12,12 +20,14 @@ export const THEME_IDS = [
   "prince-crown", "hot-air-balloon", "safari", "nautical", "little-stars", "teddy-blue", "mint-leaves", "aviator",
   // Events
   "confetti", "balloons", "art-deco", "golden-anniversary", "starry-night", "garden-party",
+  // Signature designs (appended)
+  ...SIGNATURE_IDS,
 ] as const;
 export type ThemeId = (typeof THEME_IDS)[number];
 export type EventKind = "wedding" | "christening" | "kids-party" | "celebration";
 export type Motif =
   | "none" | "watercolor" | "floral" | "olive" | "frame" | "crown" | "stars" | "butterflies" | "wreath"
-  | "hot-air" | "safari" | "anchor" | "confetti" | "balloons" | "deco" | "lemons" | "plane" | "leaves" | "bear";
+  | "hot-air" | "safari" | "anchor" | "confetti" | "balloons" | "deco" | "lemons" | "plane" | "leaves" | "bear" | "signature";
 export type Palette = { bg: string; fg: string; accent: string; border: string; font: string; motif: Motif; wash?: string[] | undefined };
 
 const SERIF = "var(--font-display, serif)";
@@ -76,6 +86,14 @@ export const THEMES: Record<ThemeId, Palette> = {
   "golden-anniversary": p("#fbf6e9", "#4a3a1c", "#c19a3c", "frame", SCRIPT),
   "starry-night": p("#141c33", "#f2ecdf", "#e3c578", "stars", SERIF),
   "garden-party": p("#f7f9f0", "#3d4a2a", "#e58a9c", "floral", SERIF),
+
+  "olive-eucalyptus": p("#f8f5ee", "#2f3b2c", "#6f7f55", "signature", SCRIPT),
+  "arch-monogram": p("#efe6da", "#3a2e28", "#a8875a", "signature", SCRIPT),
+  "classic-gold": p("#fffcf4", "#2a2418", "#a8843a", "signature", SCRIPT),
+  "christening-blossom": p("#fdf6f3", "#6a3e49", "#c97f8d", "signature", SCRIPT),
+  "christening-sky": p("#f1f6fa", "#22405f", "#b8964d", "signature", SCRIPT),
+  "party-balloons": p("#fff8ee", "#2c2858", "#e8604f", "signature", SANS),
+  "party-rainbow": p("#fffdf7", "#3a3566", "#e9786b", "signature", SANS),
 };
 
 type L = Record<Lang, string>;
@@ -125,17 +143,38 @@ export const THEME_LABELS: Record<ThemeId, L> = {
   "golden-anniversary": l("Χρυσή επέτειος", "Golden anniversary", "Anniversario d'oro"),
   "starry-night": l("Έναστρη βραδιά", "Starry night", "Notte stellata"),
   "garden-party": l("Garden party", "Garden party", "Garden party"),
+  "olive-eucalyptus": l("Ρομαντική Ελιά & Ευκάλυπτος", "Romantic Olive & Eucalyptus", "Ulivo ed eucalipto"),
+  "arch-monogram": l("Μοντέρνα Αψίδα με Μονόγραμμα", "Modern Arch Monogram", "Arco moderno con monogramma"),
+  "classic-gold": l("Κλασικό Χρυσό Πλαίσιο", "Classic Gold Frame", "Cornice oro classica"),
+  "christening-blossom": l("Ανθισμένο στεφάνι", "Blossom garland", "Ghirlanda in fiore"),
+  "christening-sky": l("Συννεφάκια & ελιά", "Clouds & olive", "Nuvole e ulivo"),
+  "party-balloons": l("Μπαλόνια & σημαιάκια", "Balloons & bunting", "Palloncini e bandierine"),
+  "party-rainbow": l("Ουράνιο τόξο", "Rainbow", "Arcobaleno"),
 };
+
+/** Signature designs per event type (the first is the default). Celebrations keep the older looks. */
+export const SIGNATURE_BY_KIND: Record<EventKind, ThemeId[]> = {
+  wedding: ["olive-eucalyptus", "arch-monogram", "classic-gold"],
+  christening: ["christening-blossom", "christening-sky"],
+  "kids-party": ["party-balloons", "party-rainbow"],
+  celebration: [],
+};
+export function isSignatureTheme(v: unknown): v is SignatureId {
+  return typeof v === "string" && (SIGNATURE_IDS as readonly string[]).includes(v);
+}
+export function signatureKind(id: ThemeId): EventKind {
+  return (Object.keys(SIGNATURE_BY_KIND) as EventKind[]).find((k) => SIGNATURE_BY_KIND[k].includes(id)) ?? "wedding";
+}
 
 /** The looks offered for each event type, first one is the default. */
 export const THEMES_BY_KIND: Record<EventKind, ThemeId[]> = {
-  wedding: ["navy", "lavender-watercolor", "navy-floral", "save-the-date", "rose-watercolor", "blue-watercolor", "blush-floral", "olive-branch", "aegean", "lemon-grove", "eucalyptus", "terracotta-boho", "gold-frame", "burgundy-rose", "champagne", "olive", "minimal"],
-  christening: ["pastel", "princess-crown", "prince-crown", "fairy-garden", "floral-wreath", "butterflies", "lilac-stars", "pink-balloon", "hot-air-balloon", "safari", "nautical", "little-stars", "teddy-blue", "mint-leaves", "aviator", "blush", "sky", "champagne"],
-  "kids-party": ["party", "confetti", "balloons", "safari", "hot-air-balloon", "aviator", "princess-crown", "prince-crown", "sunny", "sky", "blush"],
+  wedding: ["olive-eucalyptus", "arch-monogram", "classic-gold", "navy", "lavender-watercolor", "navy-floral", "save-the-date", "rose-watercolor", "blue-watercolor", "blush-floral", "olive-branch", "aegean", "lemon-grove", "eucalyptus", "terracotta-boho", "gold-frame", "burgundy-rose", "champagne", "olive", "minimal"],
+  christening: ["christening-blossom", "christening-sky", "pastel", "princess-crown", "prince-crown", "fairy-garden", "floral-wreath", "butterflies", "lilac-stars", "pink-balloon", "hot-air-balloon", "safari", "nautical", "little-stars", "teddy-blue", "mint-leaves", "aviator", "blush", "sky", "champagne"],
+  "kids-party": ["party-balloons", "party-rainbow", "party", "confetti", "balloons", "safari", "hot-air-balloon", "aviator", "princess-crown", "prince-crown", "sunny", "sky", "blush"],
   celebration: ["gala", "art-deco", "golden-anniversary", "starry-night", "garden-party", "confetti", "navy", "minimal", "champagne"],
 };
 export const DEFAULT_THEME: Record<EventKind, ThemeId> = {
-  wedding: "navy", christening: "pastel", "kids-party": "party", celebration: "gala",
+  wedding: "olive-eucalyptus", christening: "christening-blossom", "kids-party": "party-balloons", celebration: "gala",
 };
 
 export function isThemeId(v: unknown): v is ThemeId {
