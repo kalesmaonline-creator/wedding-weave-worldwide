@@ -377,7 +377,7 @@ export function signatureQrDark(id: SignatureId): string {
 }
 
 // ---------- card shell ----------
-function Card({ id, side, mono, className, children }: { id: SignatureId; side: "front" | "back"; mono: string[]; className?: string; children: ReactNode }) {
+function Card({ id, side, mono, className, children }: { id: SignatureId; side: "front" | "back"; mono: string[]; className?: string | undefined; children: ReactNode }) {
   const raw = useId();
   const uid = `sg${raw.replace(/[^a-zA-Z0-9]/g, "")}`;
   const th = THEMES[id];
@@ -410,7 +410,7 @@ function Divider({ color }: { color: string }) {
   );
 }
 
-function Names({ names, color, accent, mini, playful }: { names: string; color: string; accent: string; mini?: boolean; playful?: string }) {
+function Names({ names, color, accent, mini, playful }: { names: string; color: string; accent: string; mini?: boolean | undefined; playful?: string | undefined }) {
   const greek = GREEK.test(names);
   const parts = names.split("&").map((p) => p.trim()).filter(Boolean);
   const size = playful ? 8.4 : greek ? 9.6 : 12;
@@ -435,14 +435,14 @@ export type SignatureFrontProps = {
   id: SignatureId;
   names: string;
   eyebrow: string;
-  message?: string;
-  dateText?: string;
-  timeText?: string;
-  places?: { label?: string; value: string }[];
-  photo?: string | null;
+  message?: string | undefined;
+  dateText?: string | undefined;
+  timeText?: string | undefined;
+  places?: { label?: string | undefined; value: string }[] | undefined;
+  photo?: string | null | undefined;
   /** Thumbnail: only the eyebrow, names and ornament. */
-  mini?: boolean;
-  className?: string;
+  mini?: boolean | undefined;
+  className?: string | undefined;
 };
 
 export function SignatureFront({ id, names, eyebrow, message, dateText, timeText, places = [], photo, mini, className }: SignatureFrontProps) {
@@ -480,9 +480,9 @@ export type SignatureBackProps = {
   title: string;
   scanHint: string;
   qr: string;
-  deadline?: string;
-  registry?: string[];
-  className?: string;
+  deadline?: string | undefined;
+  registry?: string[] | undefined;
+  className?: string | undefined;
 };
 
 export function SignatureBack({ id, names, title, scanHint, qr, deadline, registry = [], className }: SignatureBackProps) {
