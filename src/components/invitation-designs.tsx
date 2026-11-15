@@ -447,10 +447,10 @@ const DESIGNS: Record<SignatureId, Design> = {
     ),
     bottom: (c) => (
       <g>
-        {gypsophila(226, 636, 1.25, -12, "g1")}
-        {gypsophila(276, 640, 1.05, 16, "g2")}
-        {gypsophila(250, 630, 0.9, 0, "g3")}
-        <WaxSeal cx={250} cy={636} r={38} mono={c.mono} uid={c.uid} />
+        {gypsophila(226, 618, 1.25, -12, "g1")}
+        {gypsophila(276, 622, 1.05, 16, "g2")}
+        {gypsophila(250, 612, 0.9, 0, "g3")}
+        <WaxSeal cx={250} cy={618} r={38} mono={c.mono} uid={c.uid} />
       </g>
     ),
     backTop: { s: 0.7, dy: -10 },
