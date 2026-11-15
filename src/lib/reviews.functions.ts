@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { assertAdmin } from "@/lib/admin.functions";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { summarizeRatings, type ReviewStats } from "@/lib/review-stats";
 
 // ─── submit (public) ─────────────────────────────────────────────────────────
 
@@ -58,6 +59,29 @@ export const listApprovedReviews = createServerFn({ method: "GET" }).handler(asy
     return [] as ApprovedReview[];
   }
   return (data ?? []) as ApprovedReview[];
+});
+
+// ─── public rating summary (approved only, read-only) ─────────────────────────
+
+export const getApprovedReviewStats = createServerFn({ method: "GET" }).handler(async (): Promise<ReviewStats> => {
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const ratings: number[] = [];
+  const PAGE = 1000;
+  for (let from = 0; from < 100_000; from += PAGE) {
+    const { data, error } = await (supabaseAdmin as any).from("site_reviews")
+      .select("rating")
+      .eq("status", "approved")
+      .order("id", { ascending: true })
+      .range(from, from + PAGE - 1);
+    if (error) {
+      console.error("getApprovedReviewStats failed:", error.message);
+      return { count: 0, average: 0 };
+    }
+    const rows = (data ?? []) as { rating: number }[];
+    ratings.push(...rows.map((r) => Number(r.rating)));
+    if (rows.length < PAGE) break;
+  }
+  return summarizeRatings(ratings);
 });
 
 export type ApprovedReview = {
