@@ -7,9 +7,9 @@ import { ArrowRight, Armchair, BookOpen, Briefcase, Camera, Check, ClipboardList
 import { FEATURE_ORDER, FOUNDER_IMAGE, HERO_IMAGES, HOME_V2 } from "@/lib/home-copy";
 import { CONTACT } from "@/lib/contact";
 const FEATURE_ICONS = { savedate: CalendarHeart, languages: Languages, rsvp: ClipboardList, travel: MapPin, seating: Armchair, photos: Camera, vendors: Landmark } as const;
-import { queryOptions, useQuery, useSuspenseQuery } from "@tanstack/react-query";
+import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { getApprovedReviewStats } from "@/lib/reviews.functions";
-import { reviewTrustItem } from "@/lib/review-stats";
+import { reviewTrustItem, type ReviewStats } from "@/lib/review-stats";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { LegalLine, SocialLinks } from "@/components/site";
 import { Button } from "@/components/ui/button";
@@ -32,8 +32,11 @@ import { EMPTY_DRAFT, loadDraft, saveDraft, track } from "@/lib/draft";
 
 export const Route = createFileRoute("/")({
   loader: async ({ context }) => {
-    await context.queryClient.prefetchQuery(reviewStatsQueryOptions);
-    return context.queryClient.ensureQueryData(earlyBirdQueryOptions);
+    const [early] = await Promise.all([
+      context.queryClient.ensureQueryData(earlyBirdQueryOptions),
+      context.queryClient.ensureQueryData(reviewStatsQueryOptions),
+    ]);
+    return early;
   },
   head: ({ match }) => seoHead("/", { lang: langFromSearch(match.search) }),
   component: Index,
@@ -79,7 +82,8 @@ const TRUST = {
 const ICONS = [PenLine, Send, UserCheck];
 const reviewStatsQueryOptions = queryOptions({
   queryKey: ["approved-site-review-stats"],
-  queryFn: () => getApprovedReviewStats(),
+  // A failed lookup hides the rating item instead of breaking the homepage.
+  queryFn: (): Promise<ReviewStats> => getApprovedReviewStats().catch(() => ({ count: 0, average: 0 })),
   staleTime: 60_000,
 });
 const EXTRA = {
@@ -95,7 +99,7 @@ function Index() {
   const h = HOME_V2[lang];
   const launch = launchCopy[lang];
   const { data: early } = useSuspenseQuery(earlyBirdQueryOptions);
-  const { data: reviewStats } = useQuery(reviewStatsQueryOptions);
+  const { data: reviewStats } = useSuspenseQuery(reviewStatsQueryOptions);
   const reviewItem = reviewTrustItem(reviewStats, lang);
   const trustItems = [
     ...(reviewItem ? [{ title: reviewItem[0], sub: reviewItem[1], Icon: Star }] : []),
