@@ -171,7 +171,7 @@ export function signatureKind(id: ThemeId): EventKind {
 
 /** The looks offered for each event type, first one is the default. */
 export const THEMES_BY_KIND: Record<EventKind, ThemeId[]> = {
-  wedding: ["wax-seal", "olive-eucalyptus", "arch-monogram", "classic-gold", "navy", "lavender-watercolor", "navy-floral", "save-the-date", "rose-watercolor", "blue-watercolor", "blush-floral", "olive-branch", "aegean", "lemon-grove", "eucalyptus", "terracotta-boho", "gold-frame", "burgundy-rose", "champagne", "olive", "minimal"],
+  wedding: ["wax-seal", "olive-eucalyptus", "arch-monogram", "classic-gold"],
   christening: ["christening-blossom", "christening-sky"],
   "kids-party": ["party-balloons", "party-rainbow"],
   celebration: ["gala", "art-deco", "golden-anniversary", "starry-night", "garden-party", "confetti", "navy", "minimal", "champagne"],
