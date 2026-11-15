@@ -417,7 +417,7 @@ function Names({ names, color, accent, mini, playful }: { names: string; color: 
   const font: CSSProperties = playful
     ? { fontFamily: playful, fontWeight: 700, color, lineHeight: 1.15, overflowWrap: "anywhere" }
     : { fontFamily: greek ? SIG_BODY : SIG_SCRIPT, fontStyle: greek ? "italic" : "normal", fontWeight: greek ? 500 : 400, color, lineHeight: 1.08, overflowWrap: "anywhere" };
-  const amp = <span style={{ color: accent, fontFamily: greek ? SIG_BODY : SIG_SCRIPT, fontStyle: "italic", fontSize: "0.72em" }}> &amp; </span>;
+  const amp = <span style={{ color: accent, fontFamily: playful ?? (greek ? SIG_BODY : SIG_SCRIPT), fontStyle: playful ? "normal" : "italic", fontSize: "0.72em" }}>{"\u00A0&\u00A0"}</span>;
   if (parts.length === 2 && names.length > 18 && !mini) {
     return (
       <h2 style={{ ...font, fontSize: `${size}cqw`, margin: 0 }}>
