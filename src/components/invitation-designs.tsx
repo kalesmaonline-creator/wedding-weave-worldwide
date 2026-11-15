@@ -553,6 +553,106 @@ const DESIGNS: Record<SignatureId, Design> = {
     qrDark: "#4a3b22",
     foil: "linear-gradient(115deg, #8a6a25 0%, #d9b763 28%, #a9822f 50%, #ecd28a 72%, #8a6a25 100%)",
   },
+  "black-tie": {
+    frame: (c) => (
+      <g>
+        <defs>
+          <linearGradient id={`${c.uid}bt`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#8a6a25" /><stop offset=".3" stopColor="#ecd28a" />
+            <stop offset=".5" stopColor="#a9822f" /><stop offset=".75" stopColor="#f3dc9a" /><stop offset="1" stopColor="#8a6a25" />
+          </linearGradient>
+          <radialGradient id={`${c.uid}btbg`} cx="50%" cy="40%" r="75%">
+            <stop offset="0" stopColor="#1d2438" /><stop offset="1" stopColor="#0c101c" />
+          </radialGradient>
+        </defs>
+        <rect x="0" y="0" width={W} height={H} fill={`url(#${c.uid}btbg)`} />
+        <g fill="none" stroke={`url(#${c.uid}bt)`}>
+          <rect x="22" y="22" width="456" height="666" strokeWidth="1.4" />
+          <rect x="30" y="30" width="440" height="650" strokeWidth=".5" />
+          {[[30, 30, 1, 1], [470, 30, -1, 1], [30, 680, 1, -1], [470, 680, -1, -1]].map(([x, y, sx, sy], i) => (
+            <g key={i} transform={`translate(${x} ${y}) scale(${sx} ${sy})`} strokeWidth=".9">
+              <path d="M0 46 L0 0 L46 0" /><path d="M8 38 L8 8 L38 8" />
+              <path d="M8 8 L26 26" /><circle cx="26" cy="26" r="2.4" fill={`url(#${c.uid}bt)`} stroke="none" />
+            </g>
+          ))}
+        </g>
+      </g>
+    ),
+    top: (c) => {
+      const [a = "", b = ""] = c.mono;
+      return (
+        <g fill="none" stroke="#c9a45c">
+          <ellipse cx="250" cy="102" rx="44" ry="54" strokeWidth="1.3" />
+          <ellipse cx="250" cy="102" rx="38" ry="48" strokeWidth=".5" />
+          <text x="250" y="114" textAnchor="middle" fill="#d9b763" stroke="none" style={{ fontFamily: SIG_BODY, fontSize: b ? 30 : 38, letterSpacing: 2 }}>{a}{b ? ` · ${b}` : ""}</text>
+          <path d="M170 102 H198 M302 102 H330" strokeWidth=".8" />
+        </g>
+      );
+    },
+    bottom: (c) => (
+      <g fill="none" stroke={`url(#${c.uid}bt)`} strokeWidth=".8">
+        {[0, 1, 2, 3].map((i) => <path key={i} d={`M${250 - 12 - i * 8} 664 A${12 + i * 8} ${12 + i * 8} 0 0 1 ${250 + 12 + i * 8} 664`} strokeOpacity={1 - i * 0.18} />)}
+        <path d="M190 664 H310" /><circle cx="250" cy="664" r="3" fill={`url(#${c.uid}bt)`} stroke="none" />
+      </g>
+    ),
+    backTop: { s: 0.8, dy: 0 },
+    front: { top: 26, bottom: 15, side: 13 },
+    back: { top: 22, bottom: 14, side: 13 },
+    qrDark: "#121726",
+    foil: "linear-gradient(115deg, #a9822f 0%, #ecd28a 28%, #c9a45c 50%, #f3dc9a 72%, #a9822f 100%)",
+  },
+
+  "deckled-silk": {
+    frame: (c) => {
+      let seed = 7;
+      const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+      const edge: string[] = [];
+      const j = () => f1(10 + rnd() * 6);
+      for (let x = 0; x <= W; x += 9) edge.push(`${edge.length ? "L" : "M"}${x} ${j()}`);
+      for (let y = 0; y <= H; y += 9) edge.push(`L${f1(W - +j())} ${y}`);
+      for (let x = W; x >= 0; x -= 9) edge.push(`L${x} ${f1(H - +j())}`);
+      for (let y = H; y >= 0; y -= 9) edge.push(`L${j()} ${y}`);
+      const fibers = Array.from({ length: 70 }, (_, i) => {
+        const x = 20 + rnd() * 460, y = 20 + rnd() * 670, a = rnd() * 180, l = 4 + rnd() * 9;
+        return <line key={i} x1={f1(x)} y1={f1(y)} x2={f1(x + Math.cos(rad(a)) * l)} y2={f1(y + Math.sin(rad(a)) * l)} stroke="#b8a78c" strokeOpacity=".28" strokeWidth=".5" />;
+      });
+      return (
+        <g>
+          <defs>
+            <filter id={`${c.uid}dsh`} x="-5%" y="-5%" width="110%" height="110%"><feDropShadow dx="0" dy="1.5" stdDeviation="2" floodColor="#5a4a36" floodOpacity=".25" /></filter>
+          </defs>
+          <rect x="0" y="0" width={W} height={H} fill="#e7dfd2" />
+          <path d={edge.join(" ") + "Z"} fill="#f6f1e8" filter={`url(#${c.uid}dsh)`} />
+          {fibers}
+          <rect x="44" y="44" width="412" height="622" fill="none" stroke={c.accent} strokeWidth=".6" strokeOpacity=".55" />
+        </g>
+      );
+    },
+    top: (c) => (
+      <g>
+        <path d="M0 150 C120 140 190 168 250 156 C310 144 380 166 500 150" fill="none" stroke="#d9c7ae" strokeWidth="14" strokeOpacity=".9" />
+        <path d="M0 147 C120 137 190 165 250 153 C310 141 380 163 500 147" fill="none" stroke="#fff" strokeWidth="2" strokeOpacity=".55" />
+        <g transform="translate(250 155)">
+          <path d="M0 0 C-40 -34 -62 -10 -44 8 C-30 20 -10 8 0 0Z" fill="#d4c0a4" stroke="#b9a283" strokeWidth=".8" />
+          <path d="M0 0 C40 -34 62 -10 44 8 C30 20 10 8 0 0Z" fill="#d4c0a4" stroke="#b9a283" strokeWidth=".8" />
+          <path d="M-3 2 C-14 26 -22 44 -30 58 L-20 54 L-16 64 C-8 44 -2 24 2 4Z" fill="#cdb898" stroke="#b9a283" strokeWidth=".7" />
+          <path d="M3 2 C14 26 22 44 30 58 L20 54 L16 64 C8 44 2 24 -2 4Z" fill="#cdb898" stroke="#b9a283" strokeWidth=".7" />
+          <ellipse cx="0" cy="1" rx="8" ry="7" fill="#c8b291" stroke="#b09878" strokeWidth=".8" />
+        </g>
+        <text x="250" y="96" textAnchor="middle" fill={c.accent} style={{ fontFamily: SIG_SCRIPT, fontSize: 30 }}>{c.mono.join(" & ")}</text>
+      </g>
+    ),
+    bottom: () => (
+      <g>
+        {gypsophila(234, 664, 0.7, -14, "dsg1", "#efe6d4", "#a89668")}
+        {gypsophila(266, 666, 0.62, 14, "dsg2", "#efe6d4", "#a89668")}
+      </g>
+    ),
+    backTop: { s: 0.75, dy: 0 },
+    front: { top: 30, bottom: 16, side: 14 },
+    back: { top: 27, bottom: 14, side: 14 },
+    qrDark: "#4a4038",
+  },
 };
 
 export function signatureQrDark(id: SignatureId): string {
@@ -595,7 +695,7 @@ function Divider({ color }: { color: string }) {
 
 function Names({ names, color, accent, mini, playful, foil }: { names: string; color: string; accent: string; mini?: boolean | undefined; playful?: string | undefined; foil?: string | undefined }) {
   const greek = GREEK.test(names);
-  const foilStyle: CSSProperties = foil ? { backgroundImage: foil, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", WebkitPrintColorAdjust: "exact", printColorAdjust: "exact" } : {};
+  const foilStyle: CSSProperties = foil ? { ["--foil-solid" as string]: accent, backgroundImage: foil, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", WebkitPrintColorAdjust: "exact", printColorAdjust: "exact" } : {};
   const parts = names.split("&").map((p) => p.trim()).filter(Boolean);
   const size = playful ? 8.4 : greek ? 9.6 : 12;
   const font: CSSProperties = playful
