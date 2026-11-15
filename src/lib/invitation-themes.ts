@@ -172,12 +172,12 @@ export function signatureKind(id: ThemeId): EventKind {
 /** The looks offered for each event type, first one is the default. */
 export const THEMES_BY_KIND: Record<EventKind, ThemeId[]> = {
   wedding: ["wax-seal", "olive-eucalyptus", "arch-monogram", "classic-gold", "navy", "lavender-watercolor", "navy-floral", "save-the-date", "rose-watercolor", "blue-watercolor", "blush-floral", "olive-branch", "aegean", "lemon-grove", "eucalyptus", "terracotta-boho", "gold-frame", "burgundy-rose", "champagne", "olive", "minimal"],
-  christening: ["christening-blossom", "christening-sky", "pastel", "princess-crown", "prince-crown", "fairy-garden", "floral-wreath", "butterflies", "lilac-stars", "pink-balloon", "hot-air-balloon", "safari", "nautical", "little-stars", "teddy-blue", "mint-leaves", "aviator", "blush", "sky", "champagne"],
-  "kids-party": ["party-balloons", "party-rainbow", "party", "confetti", "balloons", "safari", "hot-air-balloon", "aviator", "princess-crown", "prince-crown", "sunny", "sky", "blush"],
+  christening: ["christening-blossom", "christening-sky"],
+  "kids-party": ["party-balloons", "party-rainbow"],
   celebration: ["gala", "art-deco", "golden-anniversary", "starry-night", "garden-party", "confetti", "navy", "minimal", "champagne"],
 };
 export const DEFAULT_THEME: Record<EventKind, ThemeId> = {
-  wedding: "olive-eucalyptus", christening: "christening-blossom", "kids-party": "party-balloons", celebration: "gala",
+  wedding: "wax-seal", christening: "christening-blossom", "kids-party": "party-balloons", celebration: "gala",
 };
 
 export function isThemeId(v: unknown): v is ThemeId {
