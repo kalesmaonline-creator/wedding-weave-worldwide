@@ -134,7 +134,7 @@ function CreatePage() {
                 ))}
               </div>
             )}
-            <details className="mt-3" open={SIGNATURE_BY_KIND[kind].length === 0 || !isSignatureTheme(theme)}>
+            {THEMES_BY_KIND[kind].some((id) => !isSignatureTheme(id)) && (<details className="mt-3" open={SIGNATURE_BY_KIND[kind].length === 0 || !isSignatureTheme(theme)}>
               {SIGNATURE_BY_KIND[kind].length > 0 && <summary className="flex min-h-12 cursor-pointer items-center text-sm text-muted-foreground hover:text-foreground">{MORE_STYLES[lang]}</summary>}
             <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4" role="group" aria-label={THEME_TITLE[lang]}>
               {THEMES_BY_KIND[kind].filter((id) => !isSignatureTheme(id)).map((id) => (
@@ -145,7 +145,7 @@ function CreatePage() {
                 </button>
               ))}
             </div>
-            </details>
+            </details>)}
           </div>
           <div className="mt-6 space-y-4">
             {FIELDS.map(({ k, type }) => (

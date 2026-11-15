@@ -11,7 +11,7 @@ import { getMyPlan } from "@/lib/account.functions";
 import { getRegistry } from "@/lib/guests.functions";
 import { useI18n, type Lang } from "@/lib/i18n";
 import { launchCopy } from "@/lib/launch-copy";
-import { SIGNATURE_BY_KIND, THEMES, THEME_LABELS, isSignatureTheme, signatureKind, type EventKind, type ThemeId } from "@/lib/invitation-themes";
+import { SIGNATURE_BY_KIND, THEMES, THEMES_BY_KIND, THEME_LABELS, isSignatureTheme, signatureKind, type EventKind, type ThemeId } from "@/lib/invitation-themes";
 import { SAMPLE_NAMES, SignatureBack, SignatureFront, monogramOf, signatureQrDark } from "@/components/invitation-designs";
 import { EnvelopeReveal } from "@/components/EnvelopeReveal";
 import { TemplatePickerModal } from "@/components/TemplatePickerModal";
@@ -298,10 +298,10 @@ function InvitationPage() {
                   </div>
                 </div>
               ))}
-              <details className="mt-4" open={!sigId}>
+              {!sigId && (<details className="mt-4" open>
                 <summary className="flex min-h-12 cursor-pointer items-center text-sm text-muted-foreground hover:text-foreground">{sc.moreStyles}</summary>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                {(Object.keys(THEMES) as ThemeId[]).filter((id) => !isSignatureTheme(id)).map((id) => (
+                {(THEMES_BY_KIND.celebration.includes(form.theme as ThemeId) ? THEMES_BY_KIND.celebration : [form.theme as ThemeId]).filter((id) => !isSignatureTheme(id) && id in THEMES).map((id) => (
                   <button key={id} type="button" aria-pressed={form.theme === id} onClick={() => set("theme", id)}
                     className={`rounded-lg border-2 p-2 text-left text-xs transition ${form.theme === id ? "border-gold" : "border-transparent hover:border-border"}`}>
                     <span className="relative isolate flex h-12 items-center justify-center overflow-hidden rounded-md font-display text-sm" style={{ background: THEMES[id].bg, color: THEMES[id].fg, border: `1px solid ${THEMES[id].border}` }}>
@@ -311,7 +311,7 @@ function InvitationPage() {
                   </button>
                 ))}
               </div>
-              </details>
+              </details>)}
             </div>
             <label className="block"><span className={label}>{c.names}</span><input className={input} maxLength={120} value={form.names} onChange={(e) => set("names", e.target.value)} /></label>
             <div className="grid grid-cols-2 gap-3">
