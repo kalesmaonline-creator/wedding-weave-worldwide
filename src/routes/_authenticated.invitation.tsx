@@ -12,7 +12,8 @@ import { getRegistry } from "@/lib/guests.functions";
 import { useI18n, type Lang } from "@/lib/i18n";
 import { launchCopy } from "@/lib/launch-copy";
 import { SIGNATURE_BY_KIND, THEMES, THEME_LABELS, isSignatureTheme, signatureKind, type EventKind, type ThemeId } from "@/lib/invitation-themes";
-import { SAMPLE_NAMES, SignatureBack, SignatureFront, signatureQrDark } from "@/components/invitation-designs";
+import { SAMPLE_NAMES, SignatureBack, SignatureFront, monogramOf, signatureQrDark } from "@/components/invitation-designs";
+import { EnvelopeReveal } from "@/components/EnvelopeReveal";
 import { TemplatePickerModal } from "@/components/TemplatePickerModal";
 import type { InvitationTemplate } from "@/lib/invitation-templates";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -395,6 +396,16 @@ function InvitationPage() {
             const reg = [registry?.iban ? `${t.registry.iban}: ${registry.iban}` : "", registry?.iris ? `${t.registry.iris}: ${registry.iris}` : ""].filter(Boolean);
             return (
               <div id="invitation-print" className="mx-auto w-full max-w-[460px] space-y-6">
+                {sigId === "wax-seal" && (
+                  <div className="print:hidden">
+                    <p className="mb-2 text-xs uppercase tracking-[0.2em] text-muted-foreground">{lang === "el" ? "Έτσι το ανοίγει ο καλεσμένος" : lang === "it" ? "Così lo apre l'ospite" : "How your guest opens it"}</p>
+                    <EnvelopeReveal key={names} mono={monogramOf(names)} label={lang === "el" ? "Πατήστε για να ανοίξει" : lang === "it" ? "Tocca per aprire" : "Tap to open"}>
+                      <SignatureFront id={sigId} className="h-full rounded-xl shadow-elegant" names={names} eyebrow={sc.eyebrow[kind]}
+                        message={form.message || sc.msg[kind] || c.defaultMsg} dateText={fmtDate(form.event_date, lang)} timeText={form.event_time}
+                        places={[{ label: l1, value: form.ceremony }, { label: l2, value: form.reception }]} />
+                    </EnvelopeReveal>
+                  </div>
+                )}
                 <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground print:hidden">{c.front}</p>
                 <SignatureFront id={sigId} className="inv-side inv-signature rounded-xl shadow-elegant" names={names} eyebrow={sc.eyebrow[kind]}
                   message={form.message || sc.msg[kind] || c.defaultMsg} photo={form.photo}

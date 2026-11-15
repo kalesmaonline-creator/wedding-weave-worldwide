@@ -110,6 +110,67 @@ const balloon = (x: number, y: number, r: number, c: string, key: string) => (
 const mirrorX = (node: ReactNode) => <g transform={`translate(${W} 0) scale(-1 1)`}>{node}</g>;
 const mirrorY = (node: ReactNode) => <g transform={`translate(0 ${H}) scale(1 -1)`}>{node}</g>;
 
+
+/** A sprig of baby's breath (gypsophila): fine stems ending in tiny white florets. */
+function gypsophila(x: number, y: number, s: number, rot: number, key: string): ReactNode {
+  const stems: ReactNode[] = [];
+  const florets: ReactNode[] = [];
+  let seed = 7;
+  const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+  for (let i = 0; i < 11; i++) {
+    const a = -155 + i * 13 + (rnd() - 0.5) * 8;
+    const len = 30 + rnd() * 26;
+    const [ex, ey] = pt(0, 0, len, a);
+    const [mx, my] = pt(0, 0, len * 0.55, a + (rnd() - 0.5) * 14);
+    stems.push(<path key={`s${i}`} d={`M0 0 Q${f1(mx)} ${f1(my)} ${f1(ex)} ${f1(ey)}`} stroke="#8f9a6e" strokeWidth={0.7} fill="none" />);
+    for (let j = 0; j < 12; j++) {
+      const fa = a + (rnd() - 0.5) * 110;
+      const fr = 2 + rnd() * 10;
+      const [fx, fy] = pt(ex, ey, fr, fa);
+      stems.push(<line key={`t${i}${j}`} x1={f1(ex)} y1={f1(ey)} x2={f1(fx)} y2={f1(fy)} stroke="#a3ab82" strokeWidth={0.35} strokeOpacity={0.7} />);
+      florets.push(<circle key={`f${i}${j}`} cx={f1(fx)} cy={f1(fy)} r={f1(1.6 + rnd() * 1.6)} fill="#fffef9" stroke="#cfc9b2" strokeWidth={0.45} />);
+    }
+  }
+  return <g key={key} transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>{stems}{florets}</g>;
+}
+
+/** Realistic 3D wax seal with an embossed monogram. */
+export function WaxSeal({ cx, cy, r, mono, uid }: { cx: number; cy: number; r: number; mono: string[]; uid: string }) {
+  const [a = "", b = ""] = mono;
+  const blob = Array.from({ length: 18 }, (_, i) => {
+    const ang = i * 20;
+    const rr = r * (1 + (i % 3 === 0 ? 0.07 : i % 2 ? -0.02 : 0.04));
+    const [x, y] = pt(cx, cy, rr, ang);
+    return `${i ? "L" : "M"}${f1(x)} ${f1(y)}`;
+  }).join(" ") + "Z";
+  return (
+    <g>
+      <defs>
+        <radialGradient id={`${uid}wax`} cx="38%" cy="32%" r="75%">
+          <stop offset="0" stopColor="#ffffff" />
+          <stop offset=".45" stopColor="#f1eee6" />
+          <stop offset="1" stopColor="#cfc8b8" />
+        </radialGradient>
+        <radialGradient id={`${uid}well`} cx="60%" cy="65%" r="70%">
+          <stop offset="0" stopColor="#fbf9f3" />
+          <stop offset="1" stopColor="#ddd6c6" />
+        </radialGradient>
+        <filter id={`${uid}sh`} x="-30%" y="-30%" width="160%" height="160%">
+          <feDropShadow dx="1.5" dy="3" stdDeviation="3" floodColor="#5a5244" floodOpacity=".35" />
+        </filter>
+      </defs>
+      <path d={blob} fill={`url(#${uid}wax)`} filter={`url(#${uid}sh)`} strokeLinejoin="round" stroke="#e6e0d2" strokeWidth="2" />
+      <circle cx={cx} cy={cy} r={r * 0.72} fill={`url(#${uid}well)`} />
+      <circle cx={cx} cy={cy} r={r * 0.72} fill="none" stroke="#bdb5a3" strokeWidth="1.2" />
+      <circle cx={cx} cy={cy} r={r * 0.72 - 1.4} fill="none" stroke="#ffffff" strokeWidth="1" strokeOpacity=".9" />
+      <g style={{ fontFamily: SIG_BODY, fontSize: r * (b ? 0.52 : 0.7) }} textAnchor="middle">
+        <text x={cx + 0.8} y={cy + r * 0.2 + 1} fill="#ffffff">{a}{b && "|"}{b}</text>
+        <text x={cx} y={cy + r * 0.2} fill="#a79f8d">{a}{b && <tspan fill="#bfb8a7">|</tspan>}{b}</text>
+      </g>
+    </g>
+  );
+}
+
 // ---------- designs ----------
 type Box = { top: number; bottom: number; side: number };
 type Design = {
@@ -370,6 +431,33 @@ const DESIGNS: Record<SignatureId, Design> = {
     qrDark: "#3a3566",
     nameFont: PLAYFUL,
   },
+
+  "wax-seal": {
+    frame: (c) => (
+      <g fill="none" stroke={c.fg}>
+        <rect x="34" y="34" width="432" height="642" strokeWidth=".9" strokeOpacity=".75" />
+      </g>
+    ),
+    top: (c) => (
+      <g style={{ fontFamily: SIG_BODY }} fill={c.fg} textAnchor="middle">
+        <text x="250" y="98" style={{ fontSize: 22, letterSpacing: 6 }}>SAVE</text>
+        <text x="250" y="122" style={{ fontFamily: SIG_SCRIPT, fontSize: 22 }} fill={c.accent}>the</text>
+        <text x="250" y="148" style={{ fontSize: 22, letterSpacing: 6 }}>DATE</text>
+      </g>
+    ),
+    bottom: (c) => (
+      <g>
+        {gypsophila(226, 618, 1.25, -12, "g1")}
+        {gypsophila(276, 622, 1.05, 16, "g2")}
+        {gypsophila(250, 612, 0.9, 0, "g3")}
+        <WaxSeal cx={250} cy={618} r={38} mono={c.mono} uid={c.uid} />
+      </g>
+    ),
+    backTop: { s: 0.7, dy: -10 },
+    front: { top: 24, bottom: 19, side: 13 },
+    back: { top: 14, bottom: 19, side: 13 },
+    qrDark: "#26262a",
+  },
 };
 
 export function signatureQrDark(id: SignatureId): string {
@@ -390,7 +478,7 @@ function Card({ id, side, mono, className, children }: { id: SignatureId; side: 
     <div className={`relative overflow-hidden ${className ?? ""}`} style={style}>
       <svg aria-hidden="true" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full">
         {d.frame(ctx)}
-        {side === "front" || s === 1 ? <g transform={`translate(0 ${dy})`}>{d.top(ctx)}</g> : <g transform={`translate(250 ${dy}) scale(${s}) translate(-250 0)`}>{d.top(ctx)}</g>}
+        {side === "back" && id === "wax-seal" ? null : side === "front" || s === 1 ? <g transform={`translate(0 ${dy})`}>{d.top(ctx)}</g> : <g transform={`translate(250 ${dy}) scale(${s}) translate(-250 0)`}>{d.top(ctx)}</g>}
         {d.bottom(ctx)}
       </svg>
       <div className="absolute flex flex-col items-center justify-center overflow-hidden text-center" style={{ top: `${box.top}%`, bottom: `${box.bottom}%`, left: `${box.side}%`, right: `${box.side}%` }}>

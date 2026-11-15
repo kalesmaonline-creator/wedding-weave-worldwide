@@ -5,6 +5,7 @@ export const SIGNATURE_IDS = [
   "olive-eucalyptus", "arch-monogram", "classic-gold",
   "christening-blossom", "christening-sky",
   "party-balloons", "party-rainbow",
+  "wax-seal",
 ] as const;
 export type SignatureId = (typeof SIGNATURE_IDS)[number];
 
@@ -94,6 +95,7 @@ export const THEMES: Record<ThemeId, Palette> = {
   "christening-sky": p("#f1f6fa", "#22405f", "#b8964d", "signature", SCRIPT),
   "party-balloons": p("#fff8ee", "#2c2858", "#e8604f", "signature", SANS),
   "party-rainbow": p("#fffdf7", "#3a3566", "#e9786b", "signature", SANS),
+  "wax-seal": p("#fbfaf7", "#26262a", "#8c8577", "signature", SCRIPT),
 };
 
 type L = Record<Lang, string>;
@@ -150,11 +152,12 @@ export const THEME_LABELS: Record<ThemeId, L> = {
   "christening-sky": l("Συννεφάκια & ελιά", "Clouds & olive", "Nuvole e ulivo"),
   "party-balloons": l("Μπαλόνια & σημαιάκια", "Balloons & bunting", "Palloncini e bandierine"),
   "party-rainbow": l("Ουράνιο τόξο", "Rainbow", "Arcobaleno"),
+  "wax-seal": l("Βουλοκέρι & Γυψοφίλη", "Wax Seal & Baby's Breath", "Ceralacca e gypsophila"),
 };
 
 /** Signature designs per event type (the first is the default). Celebrations keep the older looks. */
 export const SIGNATURE_BY_KIND: Record<EventKind, ThemeId[]> = {
-  wedding: ["olive-eucalyptus", "arch-monogram", "classic-gold"],
+  wedding: ["wax-seal", "olive-eucalyptus", "arch-monogram", "classic-gold"],
   christening: ["christening-blossom", "christening-sky"],
   "kids-party": ["party-balloons", "party-rainbow"],
   celebration: [],
@@ -168,7 +171,7 @@ export function signatureKind(id: ThemeId): EventKind {
 
 /** The looks offered for each event type, first one is the default. */
 export const THEMES_BY_KIND: Record<EventKind, ThemeId[]> = {
-  wedding: ["olive-eucalyptus", "arch-monogram", "classic-gold", "navy", "lavender-watercolor", "navy-floral", "save-the-date", "rose-watercolor", "blue-watercolor", "blush-floral", "olive-branch", "aegean", "lemon-grove", "eucalyptus", "terracotta-boho", "gold-frame", "burgundy-rose", "champagne", "olive", "minimal"],
+  wedding: ["wax-seal", "olive-eucalyptus", "arch-monogram", "classic-gold", "navy", "lavender-watercolor", "navy-floral", "save-the-date", "rose-watercolor", "blue-watercolor", "blush-floral", "olive-branch", "aegean", "lemon-grove", "eucalyptus", "terracotta-boho", "gold-frame", "burgundy-rose", "champagne", "olive", "minimal"],
   christening: ["christening-blossom", "christening-sky", "pastel", "princess-crown", "prince-crown", "fairy-garden", "floral-wreath", "butterflies", "lilac-stars", "pink-balloon", "hot-air-balloon", "safari", "nautical", "little-stars", "teddy-blue", "mint-leaves", "aviator", "blush", "sky", "champagne"],
   "kids-party": ["party-balloons", "party-rainbow", "party", "confetti", "balloons", "safari", "hot-air-balloon", "aviator", "princess-crown", "prince-crown", "sunny", "sky", "blush"],
   celebration: ["gala", "art-deco", "golden-anniversary", "starry-night", "garden-party", "confetti", "navy", "minimal", "champagne"],
