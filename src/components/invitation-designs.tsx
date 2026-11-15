@@ -591,13 +591,13 @@ const DESIGNS: Record<SignatureId, Design> = {
     },
     bottom: (c) => (
       <g fill="none" stroke={`url(#${c.uid}bt)`} strokeWidth=".8">
-        {[0, 1, 2, 3, 4].map((i) => <path key={i} d={`M${250 - 18 - i * 10} 650 A${18 + i * 10} ${18 + i * 10} 0 0 1 ${250 + 18 + i * 10} 650`} strokeOpacity={1 - i * 0.15} />)}
-        <path d="M180 650 H320" /><circle cx="250" cy="650" r="3" fill={`url(#${c.uid}bt)`} stroke="none" />
+        {[0, 1, 2, 3].map((i) => <path key={i} d={`M${250 - 12 - i * 8} 664 A${12 + i * 8} ${12 + i * 8} 0 0 1 ${250 + 12 + i * 8} 664`} strokeOpacity={1 - i * 0.18} />)}
+        <path d="M190 664 H310" /><circle cx="250" cy="664" r="3" fill={`url(#${c.uid}bt)`} stroke="none" />
       </g>
     ),
     backTop: { s: 0.8, dy: 0 },
     front: { top: 26, bottom: 15, side: 13 },
-    back: { top: 25, bottom: 20, side: 13 },
+    back: { top: 22, bottom: 14, side: 13 },
     qrDark: "#121726",
     foil: "linear-gradient(115deg, #a9822f 0%, #ecd28a 28%, #c9a45c 50%, #f3dc9a 72%, #a9822f 100%)",
   },
@@ -644,13 +644,13 @@ const DESIGNS: Record<SignatureId, Design> = {
     ),
     bottom: () => (
       <g>
-        {gypsophila(232, 652, 0.85, -14, "dsg1", "#efe6d4", "#a89668")}
-        {gypsophila(268, 654, 0.75, 14, "dsg2", "#efe6d4", "#a89668")}
+        {gypsophila(234, 664, 0.7, -14, "dsg1", "#efe6d4", "#a89668")}
+        {gypsophila(266, 666, 0.62, 14, "dsg2", "#efe6d4", "#a89668")}
       </g>
     ),
     backTop: { s: 0.75, dy: 0 },
     front: { top: 30, bottom: 16, side: 14 },
-    back: { top: 28, bottom: 20, side: 14 },
+    back: { top: 27, bottom: 14, side: 14 },
     qrDark: "#4a4038",
   },
 };
