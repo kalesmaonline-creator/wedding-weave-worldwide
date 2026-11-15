@@ -36,8 +36,8 @@ const PRINT_CSS = `
 const PRINT_A5_CSS = `
 @media print {
   @page { size: 148mm 210mm; margin: 0; }
-  html, body { margin: 0 !important; padding: 0 !important; }
-  #invitation-print { left: 0; top: 0; right: auto; bottom: auto; width: 148mm; }
+  html, body { margin: 0 !important; padding: 0 !important; height: 420mm !important; overflow: hidden !important; background: #fff !important; }
+  #invitation-print { left: 0; top: 0; right: auto; bottom: auto; width: 148mm !important; max-width: none !important; }
   #invitation-print > * { margin: 0 !important; }
   .inv-signature { width: 148mm !important; height: 210mm !important; max-width: none !important; border-radius: 0 !important; box-shadow: none !important; }
 }
