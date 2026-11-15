@@ -112,7 +112,7 @@ const mirrorY = (node: ReactNode) => <g transform={`translate(0 ${H}) scale(1 -1
 
 
 /** A sprig of baby's breath (gypsophila): fine stems ending in tiny white florets. */
-function gypsophila(x: number, y: number, s: number, rot: number, key: string): ReactNode {
+function gypsophila(x: number, y: number, s: number, rot: number, key: string, floret = "#fffef9", stem = "#8f9a6e"): ReactNode {
   const stems: ReactNode[] = [];
   const florets: ReactNode[] = [];
   let seed = 7;
@@ -122,21 +122,65 @@ function gypsophila(x: number, y: number, s: number, rot: number, key: string): 
     const len = 30 + rnd() * 26;
     const [ex, ey] = pt(0, 0, len, a);
     const [mx, my] = pt(0, 0, len * 0.55, a + (rnd() - 0.5) * 14);
-    stems.push(<path key={`s${i}`} d={`M0 0 Q${f1(mx)} ${f1(my)} ${f1(ex)} ${f1(ey)}`} stroke="#8f9a6e" strokeWidth={0.7} fill="none" />);
+    stems.push(<path key={`s${i}`} d={`M0 0 Q${f1(mx)} ${f1(my)} ${f1(ex)} ${f1(ey)}`} stroke={stem} strokeWidth={0.7} fill="none" />);
     for (let j = 0; j < 12; j++) {
       const fa = a + (rnd() - 0.5) * 110;
       const fr = 2 + rnd() * 10;
       const [fx, fy] = pt(ex, ey, fr, fa);
       stems.push(<line key={`t${i}${j}`} x1={f1(ex)} y1={f1(ey)} x2={f1(fx)} y2={f1(fy)} stroke="#a3ab82" strokeWidth={0.35} strokeOpacity={0.7} />);
-      florets.push(<circle key={`f${i}${j}`} cx={f1(fx)} cy={f1(fy)} r={f1(1.6 + rnd() * 1.6)} fill="#fffef9" stroke="#cfc9b2" strokeWidth={0.45} />);
+      florets.push(<circle key={`f${i}${j}`} cx={f1(fx)} cy={f1(fy)} r={f1(1.6 + rnd() * 1.6)} fill={floret} stroke="#cfc9b2" strokeWidth={0.45} />);
     }
   }
   return <g key={key} transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>{stems}{florets}</g>;
 }
 
+/** A dried bunny-tail grass (lagurus): a thin stem ending in a soft, fluffy oval head. */
+function lagurus(x: number, y: number, len: number, rot: number, key: string): ReactNode {
+  let seed = Math.round(len * 13 + rot * 7) % 233280;
+  const rnd = () => ((seed = (Math.abs(seed) * 9301 + 49297) % 233280) / 233280);
+  const hy = -len - 15;
+  const hairs: ReactNode[] = [];
+  for (let i = 0; i < 46; i++) {
+    const a = rnd() * 360;
+    const r0 = rnd() * 0.6;
+    const [sx, sy] = [Math.cos(rad(a)) * 6 * r0, hy + Math.sin(rad(a)) * 16 * r0];
+    const [ex, ey] = [Math.cos(rad(a)) * (7 + rnd() * 3.5), hy + Math.sin(rad(a)) * (18 + rnd() * 5)];
+    hairs.push(<line key={i} x1={f1(sx)} y1={f1(sy)} x2={f1(ex)} y2={f1(ey)} stroke="#d9c7a0" strokeWidth={0.55} strokeOpacity={0.85} strokeLinecap="round" />);
+  }
+  return (
+    <g key={key} transform={`translate(${x} ${y}) rotate(${rot})`}>
+      <path d={`M0 0 Q${f1(len * 0.08)} ${f1(-len * 0.5)} 0 ${f1(-len)}`} stroke="#b9a274" strokeWidth={1} fill="none" />
+      <ellipse cx={0} cy={hy} rx={7} ry={18} fill="#f3e9d2" />
+      <ellipse cx={-1.6} cy={hy - 3} rx={4} ry={12} fill="#fffaf0" fillOpacity={0.8} />
+      {hairs}
+    </g>
+  );
+}
+
+/** Dried bouquet (bunny tails + beige baby's breath) that sits under a wax seal. */
+export function DriedBouquet({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      {gypsophila(-6, 4, 1.1, -14, "dg1", "#f2e6c9", "#a89668")}
+      {gypsophila(10, 6, 0.95, 18, "dg2", "#efe0bd", "#a89668")}
+      {lagurus(-4, 6, 44, -38, "l1")}
+      {lagurus(4, 6, 52, -10, "l2")}
+      {lagurus(8, 6, 40, 30, "l3")}
+      {gypsophila(2, 2, 0.8, 2, "dg3", "#fbf3df", "#a89668")}
+    </g>
+  );
+}
+
+const SEAL_TONES = {
+  ivory: { hi: "#ffffff", mid: "#f1eee6", lo: "#cfc8b8", well0: "#fbf9f3", well1: "#ddd6c6", ring: "#bdb5a3", edge: "#e6e0d2", text: "#a79f8d", bar: "#bfb8a7", shadow: "#5a5244" },
+  gold: { hi: "#fff4c9", mid: "#dcb866", lo: "#9a7530", well0: "#f2d98f", well1: "#b48c3c", ring: "#8a6a2a", edge: "#c9a24f", text: "#7a5a1f", bar: "#8f6d2c", shadow: "#4a3712" },
+} as const;
+export type SealTone = keyof typeof SEAL_TONES;
+
 /** Realistic 3D wax seal with an embossed monogram. */
-export function WaxSeal({ cx, cy, r, mono, uid }: { cx: number; cy: number; r: number; mono: string[]; uid: string }) {
+export function WaxSeal({ cx, cy, r, mono, uid, tone = "ivory" }: { cx: number; cy: number; r: number; mono: string[]; uid: string; tone?: SealTone }) {
   const [a = "", b = ""] = mono;
+  const T = SEAL_TONES[tone];
   const blob = Array.from({ length: 18 }, (_, i) => {
     const ang = i * 20;
     const rr = r * (1 + (i % 3 === 0 ? 0.07 : i % 2 ? -0.02 : 0.04));
@@ -147,25 +191,25 @@ export function WaxSeal({ cx, cy, r, mono, uid }: { cx: number; cy: number; r: n
     <g>
       <defs>
         <radialGradient id={`${uid}wax`} cx="38%" cy="32%" r="75%">
-          <stop offset="0" stopColor="#ffffff" />
-          <stop offset=".45" stopColor="#f1eee6" />
-          <stop offset="1" stopColor="#cfc8b8" />
+          <stop offset="0" stopColor={T.hi} />
+          <stop offset=".45" stopColor={T.mid} />
+          <stop offset="1" stopColor={T.lo} />
         </radialGradient>
         <radialGradient id={`${uid}well`} cx="60%" cy="65%" r="70%">
-          <stop offset="0" stopColor="#fbf9f3" />
-          <stop offset="1" stopColor="#ddd6c6" />
+          <stop offset="0" stopColor={T.well0} />
+          <stop offset="1" stopColor={T.well1} />
         </radialGradient>
         <filter id={`${uid}sh`} x="-30%" y="-30%" width="160%" height="160%">
-          <feDropShadow dx="1.5" dy="3" stdDeviation="3" floodColor="#5a5244" floodOpacity=".35" />
+          <feDropShadow dx="1.5" dy="3" stdDeviation="3" floodColor={T.shadow} floodOpacity=".35" />
         </filter>
       </defs>
-      <path d={blob} fill={`url(#${uid}wax)`} filter={`url(#${uid}sh)`} strokeLinejoin="round" stroke="#e6e0d2" strokeWidth="2" />
+      <path d={blob} fill={`url(#${uid}wax)`} filter={`url(#${uid}sh)`} strokeLinejoin="round" stroke={T.edge} strokeWidth="2" />
       <circle cx={cx} cy={cy} r={r * 0.72} fill={`url(#${uid}well)`} />
-      <circle cx={cx} cy={cy} r={r * 0.72} fill="none" stroke="#bdb5a3" strokeWidth="1.2" />
+      <circle cx={cx} cy={cy} r={r * 0.72} fill="none" stroke={T.ring} strokeWidth="1.2" />
       <circle cx={cx} cy={cy} r={r * 0.72 - 1.4} fill="none" stroke="#ffffff" strokeWidth="1" strokeOpacity=".9" />
       <g style={{ fontFamily: SIG_BODY, fontSize: r * (b ? 0.52 : 0.7) }} textAnchor="middle">
-        <text x={cx + 0.8} y={cy + r * 0.2 + 1} fill="#ffffff">{a}{b && "|"}{b}</text>
-        <text x={cx} y={cy + r * 0.2} fill="#a79f8d">{a}{b && <tspan fill="#bfb8a7">|</tspan>}{b}</text>
+        <text x={cx + 0.8} y={cy + r * 0.2 + 1} fill={T.hi}>{a}{b && "|"}{b}</text>
+        <text x={cx} y={cy + r * 0.2} fill={T.text}>{a}{b && <tspan fill={T.bar}>|</tspan>}{b}</text>
       </g>
     </g>
   );
@@ -183,6 +227,8 @@ type Design = {
   qrDark: string;
   /** Optional playful display font (Greek-capable) instead of the script/italic serif. */
   nameFont?: string;
+  /** Optional metallic foil gradient for the names. */
+  foil?: string;
 };
 const PLAYFUL = "'Comfortaa', 'EB Garamond', sans-serif";
 
@@ -458,6 +504,55 @@ const DESIGNS: Record<SignatureId, Design> = {
     back: { top: 14, bottom: 19, side: 13 },
     qrDark: "#26262a",
   },
+
+  "champagne-gold": {
+    frame: (c) => (
+      <g>
+        <defs>
+          <linearGradient id={`${c.uid}pearl`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#f6efe3" />
+            <stop offset=".45" stopColor="#ece2d1" />
+            <stop offset=".7" stopColor="#f4ecdf" />
+            <stop offset="1" stopColor="#e3d6c1" />
+          </linearGradient>
+          <linearGradient id={`${c.uid}foil`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#8a6a25" />
+            <stop offset=".3" stopColor="#e6c879" />
+            <stop offset=".5" stopColor="#a9822f" />
+            <stop offset=".75" stopColor="#f0d78f" />
+            <stop offset="1" stopColor="#8a6a25" />
+          </linearGradient>
+          <pattern id={`${c.uid}grain`} width="9" height="9" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="3" r=".55" fill="#ffffff" fillOpacity=".55" />
+            <circle cx="6.5" cy="7" r=".45" fill="#b9a57f" fillOpacity=".25" />
+          </pattern>
+        </defs>
+        <rect x="0" y="0" width={W} height={H} fill={`url(#${c.uid}pearl)`} />
+        <rect x="0" y="0" width={W} height={H} fill={`url(#${c.uid}grain)`} />
+        <rect x="24" y="24" width="452" height="662" fill="none" stroke={`url(#${c.uid}foil)`} strokeWidth="1.6" />
+        <rect x="31" y="31" width="438" height="648" fill="none" stroke={`url(#${c.uid}foil)`} strokeWidth=".6" strokeOpacity=".8" />
+      </g>
+    ),
+    top: (c) => (
+      <g fill="none" stroke={`url(#${c.uid}foil)`} strokeLinecap="round">
+        <path d="M150 104 C190 104 205 86 228 92 M350 104 C310 104 295 86 272 92" strokeWidth="1.1" />
+        <path d="M229 98 C236 86 244 86 250 96 C256 106 264 106 271 94 C264 84 256 86 250 96 C244 106 236 108 229 98Z" strokeWidth="1.6" />
+        <circle cx="142" cy="104" r="2.2" fill={`url(#${c.uid}foil)`} stroke="none" />
+        <circle cx="358" cy="104" r="2.2" fill={`url(#${c.uid}foil)`} stroke="none" />
+      </g>
+    ),
+    bottom: (c) => (
+      <g>
+        <DriedBouquet x={250} y={630} s={1.05} />
+        <WaxSeal cx={250} cy={628} r={34} mono={c.mono} uid={c.uid} tone="gold" />
+      </g>
+    ),
+    backTop: { s: 0.8, dy: 0 },
+    front: { top: 19, bottom: 21, side: 13 },
+    back: { top: 18, bottom: 21, side: 13 },
+    qrDark: "#4a3b22",
+    foil: "linear-gradient(115deg, #8a6a25 0%, #d9b763 28%, #a9822f 50%, #ecd28a 72%, #8a6a25 100%)",
+  },
 };
 
 export function signatureQrDark(id: SignatureId): string {
@@ -498,19 +593,20 @@ function Divider({ color }: { color: string }) {
   );
 }
 
-function Names({ names, color, accent, mini, playful }: { names: string; color: string; accent: string; mini?: boolean | undefined; playful?: string | undefined }) {
+function Names({ names, color, accent, mini, playful, foil }: { names: string; color: string; accent: string; mini?: boolean | undefined; playful?: string | undefined; foil?: string | undefined }) {
   const greek = GREEK.test(names);
+  const foilStyle: CSSProperties = foil ? { backgroundImage: foil, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", WebkitPrintColorAdjust: "exact", printColorAdjust: "exact" } : {};
   const parts = names.split("&").map((p) => p.trim()).filter(Boolean);
   const size = playful ? 8.4 : greek ? 9.6 : 12;
   const font: CSSProperties = playful
     ? { fontFamily: playful, fontWeight: 700, color, lineHeight: 1.15, overflowWrap: "anywhere" }
-    : { fontFamily: greek ? SIG_BODY : SIG_SCRIPT, fontStyle: greek ? "italic" : "normal", fontWeight: greek ? 500 : 400, color, lineHeight: 1.08, overflowWrap: "anywhere" };
-  const amp = <span style={{ color: accent, fontFamily: playful ?? (greek ? SIG_BODY : SIG_SCRIPT), fontStyle: playful ? "normal" : "italic", fontSize: "0.72em" }}>{"\u00A0&\u00A0"}</span>;
+    : { fontFamily: greek ? SIG_BODY : SIG_SCRIPT, fontStyle: greek ? "italic" : "normal", fontWeight: greek ? 500 : 400, color, lineHeight: 1.08, overflowWrap: "anywhere", ...foilStyle };
+  const amp = <span style={{ color: accent, fontFamily: playful ?? (greek ? SIG_BODY : SIG_SCRIPT), fontStyle: playful ? "normal" : "italic", fontSize: "0.72em", ...foilStyle }}>{"\u00A0&\u00A0"}</span>;
   if (parts.length === 2 && names.length > 18 && !mini) {
     return (
       <h2 style={{ ...font, fontSize: `${size}cqw`, margin: 0 }}>
         <span className="block">{parts[0]}</span>
-        <span className="block" style={{ color: accent, fontSize: "0.6em", lineHeight: 1.2 }}>&amp;</span>
+        <span className="block" style={{ color: accent, fontSize: "0.6em", lineHeight: 1.2, ...foilStyle }}>&amp;</span>
         <span className="block">{parts[1]}</span>
       </h2>
     );
@@ -546,7 +642,7 @@ export function SignatureFront({ id, names, eyebrow, message, dateText, timeText
         <p style={{ fontSize: "3.6cqw", lineHeight: 1.45, fontStyle: "italic", opacity: 0.85, margin: "3cqw 0 3.4cqw", display: "-webkit-box", WebkitLineClamp: photo ? 2 : 4, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{message}</p>
       )}
       {(mini || !message) && <div style={{ height: "3cqw" }} />}
-      <Names names={names} color={th.fg} accent={th.accent} mini={mini} playful={DESIGNS[id].nameFont} />
+      <Names names={names} color={th.fg} accent={th.accent} mini={mini} playful={DESIGNS[id].nameFont} foil={DESIGNS[id].foil} />
       <Divider color={th.accent} />
       {!mini && dateText && (
         <p style={{ fontSize: "3.4cqw", letterSpacing: "0.12em", textTransform: "uppercase", fontWeight: 500, margin: 0 }}>{caps(dateText)}</p>
