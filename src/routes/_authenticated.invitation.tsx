@@ -11,7 +11,8 @@ import { getMyPlan } from "@/lib/account.functions";
 import { getRegistry } from "@/lib/guests.functions";
 import { useI18n, type Lang } from "@/lib/i18n";
 import { launchCopy } from "@/lib/launch-copy";
-import { THEMES, THEME_LABELS, type ThemeId } from "@/lib/invitation-themes";
+import { SIGNATURE_BY_KIND, THEMES, THEME_LABELS, isSignatureTheme, signatureKind, type EventKind, type ThemeId } from "@/lib/invitation-themes";
+import { SAMPLE_NAMES, SignatureBack, SignatureFront, signatureQrDark } from "@/components/invitation-designs";
 import { TemplatePickerModal } from "@/components/TemplatePickerModal";
 import type { InvitationTemplate } from "@/lib/invitation-templates";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -31,6 +32,43 @@ const PRINT_CSS = `
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 `;
+/** Signature designs print edge to edge on A5 (148×210 mm), one side per page. */
+const PRINT_A5_CSS = `
+@media print {
+  @page { size: 148mm 210mm; margin: 0; }
+  html, body { margin: 0 !important; padding: 0 !important; }
+  #invitation-print { left: 0; top: 0; right: auto; bottom: auto; width: 148mm; }
+  #invitation-print > * { margin: 0 !important; }
+  .inv-signature { width: 148mm !important; height: 210mm !important; max-width: none !important; border-radius: 0 !important; box-shadow: none !important; }
+}
+`;
+const SIG_KINDS: EventKind[] = ["wedding", "christening", "kids-party"];
+const SIG_COPY = {
+  el: {
+    newDesigns: "Νέα σχέδια", newHint: "Κομψά, έτοιμα για εκτύπωση σε Α5 μπρος-πίσω.", moreStyles: "Περισσότερα απλά στυλ",
+    kinds: { wedding: "Γάμος", christening: "Βάπτιση", "kids-party": "Πάρτι", celebration: "Εκδήλωση" },
+    eyebrow: { wedding: "Παντρευόμαστε", christening: "Βάπτιση", "kids-party": "Ελάτε στο πάρτι!", celebration: "Σας προσκαλούμε" },
+    places: { wedding: ["Τελετή", "Δεξίωση"], christening: ["Μυστήριο", "Δεξίωση"], "kids-party": ["Πού", "Λεπτομέρειες"], celebration: ["Πού", "Λεπτομέρειες"] },
+    msg: { wedding: "", christening: "Με χαρά σας προσκαλούμε στη βάπτιση του παιδιού μας.", "kids-party": "Ελάτε να γιορτάσουμε μαζί με παιχνίδι, γλυκά και πολλή χαρά!", celebration: "" },
+    scan: "Σκανάρετε με την κάμερα του κινητού σας για να μας πείτε αν θα έρθετε.",
+  },
+  en: {
+    newDesigns: "New designs", newHint: "Elegant and ready to print double-sided on A5.", moreStyles: "More simple styles",
+    kinds: { wedding: "Wedding", christening: "Christening", "kids-party": "Party", celebration: "Event" },
+    eyebrow: { wedding: "We're getting married", christening: "Christening", "kids-party": "Join the party!", celebration: "You're invited" },
+    places: { wedding: ["Ceremony", "Reception"], christening: ["Ceremony", "Reception"], "kids-party": ["Where", "Details"], celebration: ["Where", "Details"] },
+    msg: { wedding: "", christening: "We joyfully invite you to our child's christening.", "kids-party": "Come celebrate with games, treats and lots of fun!", celebration: "" },
+    scan: "Scan with your phone camera to let us know if you can come.",
+  },
+  it: {
+    newDesigns: "Nuovi design", newHint: "Eleganti e pronti da stampare fronte-retro in A5.", moreStyles: "Altri stili semplici",
+    kinds: { wedding: "Matrimonio", christening: "Battesimo", "kids-party": "Festa", celebration: "Evento" },
+    eyebrow: { wedding: "Ci sposiamo", christening: "Battesimo", "kids-party": "Vieni alla festa!", celebration: "Siete invitati" },
+    places: { wedding: ["Cerimonia", "Ricevimento"], christening: ["Cerimonia", "Ricevimento"], "kids-party": ["Dove", "Dettagli"], celebration: ["Dove", "Dettagli"] },
+    msg: { wedding: "", christening: "Con gioia vi invitiamo al battesimo del nostro bambino.", "kids-party": "Vieni a festeggiare con giochi, dolci e tanta allegria!", celebration: "" },
+    scan: "Inquadra con la fotocamera del telefono per dirci se verrai.",
+  },
+} satisfies Record<Lang, unknown>;
 
 const COPY = {
   el: {
@@ -72,7 +110,7 @@ const COPY = {
 } satisfies Record<Lang, unknown>;
 
 type Form = { names: string; event_date: string; event_time: string; ceremony: string; reception: string; message: string; rsvp_deadline: string; theme: ThemeId; photo: string | null };
-const EMPTY: Form = { names: "", event_date: "", event_time: "", ceremony: "", reception: "", message: "", rsvp_deadline: "", theme: "navy", photo: null };
+const EMPTY: Form = { names: "", event_date: "", event_time: "", ceremony: "", reception: "", message: "", rsvp_deadline: "", theme: "olive-eucalyptus", photo: null };
 const LOCALE: Record<Lang, string> = { el: "el-GR", en: "en-GB", it: "it-IT" };
 
 function fmtDate(d: string, lang: Lang) {
@@ -142,6 +180,7 @@ async function downloadStory(_k: string, names: string, date: string, photo: str
 function InvitationPage() {
   const { t, lang } = useI18n();
   const c = COPY[lang];
+  const sc = SIG_COPY[lang];
   const { session } = useSession();
   const userId = session?.user.id;
   const getRegFn = useServerFn(getRegistry);
@@ -175,13 +214,16 @@ function InvitationPage() {
 
   const rsvpUrl = typeof window === "undefined" ? "" : `${window.location.origin}/rsvp/${guestToken || "demo"}`;
   const th = THEMES[form.theme];
+  const sigId = isSignatureTheme(form.theme) ? form.theme : null;
+  const qrDark = sigId ? signatureQrDark(sigId) : th.fg;
+  const qrLight = sigId ? "#ffffff" : th.bg;
 
   useEffect(() => {
     if (!rsvpUrl) return;
     import("qrcode").then(async (mod) => {
-      setQr(await mod.default.toDataURL(rsvpUrl, { width: 320, margin: 1, color: { dark: th.fg, light: th.bg } }));
+      setQr(await mod.default.toDataURL(rsvpUrl, { width: 480, margin: 1, color: { dark: qrDark, light: qrLight } }));
     }).catch(() => {});
-  }, [rsvpUrl, th.fg, th.bg]);
+  }, [rsvpUrl, qrDark, qrLight]);
 
   const set = <K extends keyof Form>(k: K, v: Form[K]) => { setForm((f) => ({ ...f, [k]: v })); setStatus("idle"); };
 
@@ -214,6 +256,7 @@ function InvitationPage() {
   return (
     <PageShell>
       <style>{PRINT_CSS}</style>
+      {sigId && <style>{PRINT_A5_CSS}</style>}
       <section className="mx-auto max-w-6xl px-6 py-12">
         <div className="flex items-start justify-between gap-4">
           <div>
@@ -236,8 +279,26 @@ function InvitationPage() {
           <div className="card-elegant space-y-4 p-6">
             <div>
               <span className={label}>{c.style}</span>
+              <p className="text-sm font-medium text-foreground">{sc.newDesigns}</p>
+              <p className="text-xs text-muted-foreground">{sc.newHint}</p>
+              {SIG_KINDS.map((kind) => (
+                <div key={kind} className="mt-3">
+                  <p className="mb-1.5 text-xs uppercase tracking-[0.15em] text-muted-foreground">{sc.kinds[kind]}</p>
+                  <div className="grid grid-cols-3 gap-2">
+                    {SIGNATURE_BY_KIND[kind].map((id) => isSignatureTheme(id) && (
+                      <button key={id} type="button" aria-pressed={form.theme === id} onClick={() => set("theme", id)}
+                        className={`min-h-12 rounded-lg border-2 p-1.5 text-left text-xs transition ${form.theme === id ? "border-gold" : "border-transparent hover:border-border"}`}>
+                        <SignatureFront id={id} mini names={SAMPLE_NAMES[kind][lang]} eyebrow={sc.eyebrow[kind]} className="w-full rounded-md shadow-sm" />
+                        <span className="mt-1 block leading-snug text-foreground">{THEME_LABELS[id][lang]}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ))}
+              <details className="mt-4" open={!sigId}>
+                <summary className="flex min-h-12 cursor-pointer items-center text-sm text-muted-foreground hover:text-foreground">{sc.moreStyles}</summary>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                {(Object.keys(THEMES) as ThemeId[]).map((id) => (
+                {(Object.keys(THEMES) as ThemeId[]).filter((id) => !isSignatureTheme(id)).map((id) => (
                   <button key={id} type="button" aria-pressed={form.theme === id} onClick={() => set("theme", id)}
                     className={`rounded-lg border-2 p-2 text-left text-xs transition ${form.theme === id ? "border-gold" : "border-transparent hover:border-border"}`}>
                     <span className="relative isolate flex h-12 items-center justify-center overflow-hidden rounded-md font-display text-sm" style={{ background: THEMES[id].bg, color: THEMES[id].fg, border: `1px solid ${THEMES[id].border}` }}>
@@ -247,6 +308,7 @@ function InvitationPage() {
                   </button>
                 ))}
               </div>
+              </details>
             </div>
             <label className="block"><span className={label}>{c.names}</span><input className={input} maxLength={120} value={form.names} onChange={(e) => set("names", e.target.value)} /></label>
             <div className="grid grid-cols-2 gap-3">
@@ -325,6 +387,23 @@ function InvitationPage() {
           </div>
 
           {/* Live preview */}
+          {sigId ? (() => {
+            const kind = signatureKind(sigId);
+            const [l1, l2] = sc.places[kind];
+            const reg = [registry?.iban ? `${t.registry.iban}: ${registry.iban}` : "", registry?.iris ? `${t.registry.iris}: ${registry.iris}` : ""].filter(Boolean);
+            return (
+              <div id="invitation-print" className="mx-auto w-full max-w-[460px] space-y-6">
+                <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground print:hidden">{c.front}</p>
+                <SignatureFront id={sigId} className="inv-side inv-signature rounded-xl shadow-elegant" names={names} eyebrow={sc.eyebrow[kind]}
+                  message={form.message || sc.msg[kind] || c.defaultMsg} photo={form.photo}
+                  dateText={fmtDate(form.event_date, lang)} timeText={form.event_time}
+                  places={[{ label: l1, value: form.ceremony }, { label: l2, value: form.reception }]} />
+                <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground print:hidden">{c.back}</p>
+                <SignatureBack id={sigId} className="inv-side inv-signature rounded-xl shadow-elegant" names={names} title={t.rsvp.question}
+                  scanHint={sc.scan} qr={qr} deadline={form.rsvp_deadline ? `${c.rsvpBy} ${fmtDate(form.rsvp_deadline, lang)}` : undefined} registry={reg} />
+              </div>
+            );
+          })() : (
           <div id="invitation-print" className="space-y-6">
             <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground print:hidden">{c.front}</p>
             <div className={side} style={{ background: th.bg, color: th.fg }}>
@@ -356,6 +435,7 @@ function InvitationPage() {
               </div>
             </div>
           </div>
+          )}
         </div>
       </section>
       <TemplatePickerModal

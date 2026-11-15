@@ -21,6 +21,11 @@ export function formatInviteDate(iso: string, lang: Lang): string {
   return Number.isNaN(dt.getTime()) ? iso : dt.toLocaleDateString(LOCALE[lang], { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 }
 
+/** Greek capitals are written without accents; other scripts are returned unchanged (CSS uppercases them). */
+export function caps(s: string): string {
+  return GREEK.test(s) ? s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleUpperCase("el") : s;
+}
+
 /** Initials for the monogram, e.g. "Ελένη & Γιώργος" → ["Ε", "Γ"]. */
 export function monogramOf(names: string): string[] {
   return names
@@ -441,7 +446,7 @@ export function SignatureFront({ id, names, eyebrow, message, dateText, timeText
       {photo && !mini && (
         <img src={photo} alt={names} className="rounded-full object-cover" style={{ width: "22cqw", height: "22cqw", border: `0.5cqw solid ${th.accent}`, marginBottom: "3cqw" }} />
       )}
-      <p style={eyebrowStyle}>{eyebrow}</p>
+      <p style={eyebrowStyle}>{caps(eyebrow)}</p>
       {message && !mini && (
         <p style={{ fontSize: "3.1cqw", lineHeight: 1.45, fontStyle: "italic", opacity: 0.85, margin: "3cqw 0 3.4cqw", display: "-webkit-box", WebkitLineClamp: photo ? 2 : 4, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{message}</p>
       )}
@@ -449,12 +454,12 @@ export function SignatureFront({ id, names, eyebrow, message, dateText, timeText
       <Names names={names} color={th.fg} accent={th.accent} mini={mini} />
       <Divider color={th.accent} />
       {!mini && dateText && (
-        <p style={{ fontSize: "3cqw", letterSpacing: "0.14em", textTransform: "uppercase", fontWeight: 500, margin: 0 }}>{dateText}</p>
+        <p style={{ fontSize: "3cqw", letterSpacing: "0.14em", textTransform: "uppercase", fontWeight: 500, margin: 0 }}>{caps(dateText)}</p>
       )}
       {!mini && timeText && <p style={{ fontSize: "3cqw", margin: "0.8cqw 0 0", opacity: 0.85 }}>{timeText}</p>}
       {!mini && places.filter((p) => p.value).map((p, i) => (
         <div key={i} style={{ marginTop: "2.6cqw" }}>
-          {p.label && <p style={{ fontSize: "2.1cqw", letterSpacing: "0.26em", textTransform: "uppercase", color: th.accent, margin: 0 }}>{p.label}</p>}
+          {p.label && <p style={{ fontSize: "2.1cqw", letterSpacing: "0.26em", textTransform: "uppercase", color: th.accent, margin: 0 }}>{caps(p.label)}</p>}
           <p style={{ fontSize: "3.1cqw", lineHeight: 1.35, margin: "0.4cqw 0 0", overflowWrap: "anywhere" }}>{p.value}</p>
         </div>
       ))}
@@ -498,7 +503,7 @@ export function SignatureBack({ id, names, title, scanHint, qr, deadline, regist
         </div>
       )}
       <Divider color={th.accent} />
-      <p style={{ fontSize: "2.2cqw", letterSpacing: "0.24em", textTransform: "uppercase", opacity: 0.6, margin: 0 }}>{names}</p>
+      <p style={{ fontSize: "2.2cqw", letterSpacing: "0.24em", textTransform: "uppercase", opacity: 0.6, margin: 0 }}>{caps(names)}</p>
     </Card>
   );
 }
