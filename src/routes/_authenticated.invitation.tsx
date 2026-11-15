@@ -42,6 +42,7 @@ const PRINT_A5_CSS = `
   body *:has(#invitation-print) { display: block !important; position: static !important; margin: 0 !important; padding: 0 !important; min-height: 0 !important; height: auto !important; border: 0 !important; box-shadow: none !important; background: none !important; transform: none !important; }
   #invitation-print { position: static !important; width: 148mm !important; max-width: none !important; }
   #invitation-print > * { margin: 0 !important; }
+  .inv-signature [style*="--foil-solid"] { background-image: none !important; color: var(--foil-solid) !important; }
   .inv-signature { width: 148mm !important; height: 210mm !important; max-width: none !important; border-radius: 0 !important; box-shadow: none !important; }
 }
 `;

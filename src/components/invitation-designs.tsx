@@ -581,11 +581,11 @@ const DESIGNS: Record<SignatureId, Design> = {
     top: (c) => {
       const [a = "", b = ""] = c.mono;
       return (
-        <g>
-          <ellipse cx="250" cy="102" rx="44" ry="54" fill="none" stroke={`url(#${c.uid}bt)`} strokeWidth="1.3" />
-          <ellipse cx="250" cy="102" rx="38" ry="48" fill="none" stroke={`url(#${c.uid}bt)`} strokeWidth=".5" />
-          <text x="250" y="114" textAnchor="middle" fill={`url(#${c.uid}bt)`} style={{ fontFamily: SIG_BODY, fontSize: b ? 30 : 38, letterSpacing: 2 }}>{a}{b && <tspan style={{ fontSize: 18 }} dy="-4">·</tspan>}{b && <tspan dy="4">{b}</tspan>}</text>
-          <path d="M170 102 H198 M302 102 H330" stroke={`url(#${c.uid}bt)`} strokeWidth=".8" />
+        <g fill="none" stroke="#c9a45c">
+          <ellipse cx="250" cy="102" rx="44" ry="54" strokeWidth="1.3" />
+          <ellipse cx="250" cy="102" rx="38" ry="48" strokeWidth=".5" />
+          <text x="250" y="114" textAnchor="middle" fill="#d9b763" stroke="none" style={{ fontFamily: SIG_BODY, fontSize: b ? 30 : 38, letterSpacing: 2 }}>{a}{b ? ` · ${b}` : ""}</text>
+          <path d="M170 102 H198 M302 102 H330" strokeWidth=".8" />
         </g>
       );
     },
@@ -597,7 +597,7 @@ const DESIGNS: Record<SignatureId, Design> = {
     ),
     backTop: { s: 0.8, dy: 0 },
     front: { top: 26, bottom: 15, side: 13 },
-    back: { top: 25, bottom: 15, side: 13 },
+    back: { top: 25, bottom: 20, side: 13 },
     qrDark: "#121726",
     foil: "linear-gradient(115deg, #a9822f 0%, #ecd28a 28%, #c9a45c 50%, #f3dc9a 72%, #a9822f 100%)",
   },
@@ -644,13 +644,13 @@ const DESIGNS: Record<SignatureId, Design> = {
     ),
     bottom: () => (
       <g>
-        {gypsophila(232, 640, 0.9, -14, "dsg1", "#efe6d4", "#a89668")}
-        {gypsophila(268, 642, 0.8, 14, "dsg2", "#efe6d4", "#a89668")}
+        {gypsophila(232, 652, 0.85, -14, "dsg1", "#efe6d4", "#a89668")}
+        {gypsophila(268, 654, 0.75, 14, "dsg2", "#efe6d4", "#a89668")}
       </g>
     ),
     backTop: { s: 0.75, dy: 0 },
     front: { top: 30, bottom: 16, side: 14 },
-    back: { top: 28, bottom: 16, side: 14 },
+    back: { top: 28, bottom: 20, side: 14 },
     qrDark: "#4a4038",
   },
 };
@@ -695,7 +695,7 @@ function Divider({ color }: { color: string }) {
 
 function Names({ names, color, accent, mini, playful, foil }: { names: string; color: string; accent: string; mini?: boolean | undefined; playful?: string | undefined; foil?: string | undefined }) {
   const greek = GREEK.test(names);
-  const foilStyle: CSSProperties = foil ? { backgroundImage: foil, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", WebkitPrintColorAdjust: "exact", printColorAdjust: "exact" } : {};
+  const foilStyle: CSSProperties = foil ? { ["--foil-solid" as string]: accent, backgroundImage: foil, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", WebkitPrintColorAdjust: "exact", printColorAdjust: "exact" } : {};
   const parts = names.split("&").map((p) => p.trim()).filter(Boolean);
   const size = playful ? 8.4 : greek ? 9.6 : 12;
   const font: CSSProperties = playful
