@@ -477,7 +477,7 @@ function Card({ id, side, mono, className, children }: { id: SignatureId; side: 
     <div className={`relative overflow-hidden ${className ?? ""}`} style={style}>
       <svg aria-hidden="true" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full">
         {d.frame(ctx)}
-        {side === "front" || s === 1 ? <g transform={`translate(0 ${dy})`}>{d.top(ctx)}</g> : <g transform={`translate(250 ${dy}) scale(${s}) translate(-250 0)`}>{d.top(ctx)}</g>}
+        {side === "back" && id === "wax-seal" ? null : side === "front" || s === 1 ? <g transform={`translate(0 ${dy})`}>{d.top(ctx)}</g> : <g transform={`translate(250 ${dy}) scale(${s}) translate(-250 0)`}>{d.top(ctx)}</g>}
         {d.bottom(ctx)}
       </svg>
       <div className="absolute flex flex-col items-center justify-center overflow-hidden text-center" style={{ top: `${box.top}%`, bottom: `${box.bottom}%`, left: `${box.side}%`, right: `${box.side}%` }}>
