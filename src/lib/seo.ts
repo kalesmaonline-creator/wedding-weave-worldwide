@@ -16,7 +16,7 @@ export const SEO: Record<string, SeoEntry> = {
     lastmod: "2026-11-04",
   },
   "/": {
-    el: { t: "Ψηφιακό προσκλητήριο γάμου με RSVP online | Kalesma", d: "Φτιάξτε δωρεάν ψηφιακό προσκλητήριο γάμου και στείλτε το με ένα link. RSVP online, λίστα καλεσμένων και πολλές γλώσσες για καλεσμένους από το εξωτερικό." },
+    el: { t: "Ψηφιακό προσκλητήριο γάμου με RSVP online | Kalesma", d: "Φτιάξτε δωρεάν ψηφιακό προσκλητήριο γάμου και στείλτε το με ένα link. RSVP online, λίστα καλεσμένων και ελληνικά, αγγλικά και ιταλικά για καλεσμένους από το εξωτερικό." },
     en: { t: "Digital wedding invitations & RSVP for weddings in Greece | Kalesma", d: "Getting married in Greece? Create a free digital wedding invitation in English, Greek or Italian and keep RSVPs, travel details and photos in one link." },
     it: { t: "Inviti digitali di matrimonio & RSVP per matrimoni in Grecia | Kalesma", d: "Vi sposate in Grecia? Create gratis un invito digitale in italiano, inglese o greco e tenete RSVP, info di viaggio e foto in un solo link." },
     lastmod: "2026-11-13",

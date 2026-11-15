@@ -7,7 +7,9 @@ import { ArrowRight, Armchair, BookOpen, Briefcase, Camera, Check, ClipboardList
 import { FEATURE_ORDER, FOUNDER_IMAGE, HERO_IMAGES, HOME_V2 } from "@/lib/home-copy";
 import { CONTACT } from "@/lib/contact";
 const FEATURE_ICONS = { savedate: CalendarHeart, languages: Languages, rsvp: ClipboardList, travel: MapPin, seating: Armchair, photos: Camera, vendors: Landmark } as const;
-import { useSuspenseQuery } from "@tanstack/react-query";
+import { queryOptions, useQuery, useSuspenseQuery } from "@tanstack/react-query";
+import { getApprovedReviewStats } from "@/lib/reviews.functions";
+import { reviewTrustItem } from "@/lib/review-stats";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { LegalLine, SocialLinks } from "@/components/site";
 import { Button } from "@/components/ui/button";
@@ -29,7 +31,10 @@ import { useI18n, type Lang } from "@/lib/i18n";
 import { EMPTY_DRAFT, loadDraft, saveDraft, track } from "@/lib/draft";
 
 export const Route = createFileRoute("/")({
-  loader: ({ context }) => context.queryClient.ensureQueryData(earlyBirdQueryOptions),
+  loader: async ({ context }) => {
+    await context.queryClient.prefetchQuery(reviewStatsQueryOptions);
+    return context.queryClient.ensureQueryData(earlyBirdQueryOptions);
+  },
   head: ({ match }) => seoHead("/", { lang: langFromSearch(match.search) }),
   component: Index,
 });
@@ -67,11 +72,16 @@ const NAV = {
   it: { inv: "Inviti", free: "Invito gratuito", finalTitle: "Iniziate oggi il vostro invito" },
 } as const;
 const TRUST = {
-  el: [["★★★★★ 5/5", "Από 2 πραγματικές κριτικές"], ["Δωρεάν έως 40 καλεσμένους", "Χωρίς πιστωτική κάρτα"], ["Εγγύηση 14 ημερών", "Επιστροφή χρημάτων στα επί πληρωμή"], ["Ελληνική ομάδα", "Τηλέφωνο και WhatsApp"]],
-  en: [["★★★★★ 5/5", "From 2 real reviews"], ["Free up to 40 guests", "No credit card"], ["14-day guarantee", "Refund on paid plans"], ["Greek team", "Phone and WhatsApp"]],
-  it: [["★★★★★ 5/5", "Da 2 recensioni reali"], ["Gratis fino a 40 invitati", "Nessuna carta di credito"], ["Garanzia di 14 giorni", "Rimborso sui piani a pagamento"], ["Team greco", "Telefono e WhatsApp"]],
+  el: [["Δωρεάν έως 40 καλεσμένους", "Χωρίς πιστωτική κάρτα"], ["Εγγύηση 14 ημερών", "Επιστροφή χρημάτων στα επί πληρωμή"], ["Ελληνική ομάδα", "Τηλέφωνο και WhatsApp"]],
+  en: [["Free up to 40 guests", "No credit card"], ["14-day guarantee", "Refund on paid plans"], ["Greek team", "Phone and WhatsApp"]],
+  it: [["Gratis fino a 40 invitati", "Nessuna carta di credito"], ["Garanzia di 14 giorni", "Rimborso sui piani a pagamento"], ["Team greco", "Telefono e WhatsApp"]],
 } as const;
 const ICONS = [PenLine, Send, UserCheck];
+const reviewStatsQueryOptions = queryOptions({
+  queryKey: ["approved-site-review-stats"],
+  queryFn: () => getApprovedReviewStats(),
+  staleTime: 60_000,
+});
 const EXTRA = {
   el: { names: "Τα ονόματά σας", category: "Ψηφιακό προσκλητήριο γάμου", tools: "Όλα τα εργαλεία οργάνωσης", pricing: "Τέλος στα τηλέφωνα και τα χαρτιά. Εφάπαξ πληρωμή, ανά εκδήλωση.", once: "Εφάπαξ, ανά εκδήλωση", basic: "Έως 150 καλεσμένοι · ψηφιακό προσκλητήριο, αυτόματο RSVP & διατροφικές προτιμήσεις", premium: "Η απόλυτη εμπειρία για Destination Weddings & μεγάλες εκδηλώσεις — Απεριόριστοι καλεσμένοι, διαδραστικοί χάρτες & ταξιδιωτικές πληροφορίες", pro: "Είστε επαγγελματίας γάμου;", apply: "Εγγραφείτε εδώ — δωρεάν", events: "Κάθε ξεχωριστή στιγμή", christening: "Βάπτιση", party: "Παιδικό πάρτι", celebration: "Εκδηλώσεις", blog: "Άρθρα & ιδέες", blogSub: "Μικρές ιδέες για τη μεγάλη σας μέρα.", blogCta: "Διαβάστε τα άρθρα", photoAlt: "Στολισμένο τραπέζι γαμήλιας δεξίωσης", early: "Early bird: πρώτα {limit} ζευγάρια" },
   en: { names: "Your names", category: "Digital wedding invitation", tools: "All planning tools", pricing: "No more phone calls and paperwork. One payment, per event.", once: "One payment, per event", basic: "Up to 150 guests · digital invitation, automatic RSVP & dietary preferences", premium: "The ultimate experience for Destination Weddings & large events — Unlimited guests, interactive maps & travel info", pro: "Are you a wedding professional?", apply: "Join here — free", events: "Every special moment", christening: "Christening", party: "Kids’ party", celebration: "Celebrations", blog: "Articles & ideas", blogSub: "Little ideas for your big day.", blogCta: "Read the articles", photoAlt: "Decorated wedding reception table", early: "Early bird: first {limit} couples" },
@@ -166,10 +176,10 @@ function Index() {
         </section>
       </div>
       <section aria-label="Trust" className="border-b bg-card px-5 py-6">
-        <ul className="mx-auto grid max-w-5xl grid-cols-2 gap-4 text-center text-sm md:grid-cols-4">
-          {TRUST[lang].map(([title, sub], i) => { const Icon = [Star, Heart, ShieldCheck, Phone][i]!; return (
+        <ul className={`mx-auto grid max-w-5xl grid-cols-2 gap-4 text-center text-sm ${trustItems.length === 4 ? "md:grid-cols-4" : "md:grid-cols-3"}`}>
+          {trustItems.map(({ title, sub, Icon }) => (
             <li key={title}><Icon className="mx-auto mb-1 h-5 w-5 text-gold" aria-hidden /><p className="font-semibold">{title}</p><p className="text-xs text-muted-foreground">{sub}</p></li>
-          ); })}
+          ))}
         </ul>
       </section>
       <section aria-label={h.split.label} className="px-5 py-10 sm:py-12">
@@ -270,7 +280,7 @@ function Index() {
         } />
         <ChecklistLead lang={lang} />
         <FaqSection lang={lang} />
-        <section id="professionals" className="px-5 py-14"><div className="mx-auto grid max-w-5xl items-start gap-6 md:grid-cols-2"><div><h2 className="font-display text-3xl">{x.pro}</h2><p className="mt-4 text-sm leading-relaxed text-muted-foreground">{launch.professionalOffer}</p><div className="mt-6 flex flex-wrap gap-3"><Button asChild className="btn-gold min-h-12 whitespace-normal px-6"><Link to="/vendor-apply">{x.apply}</Link></Button><Button asChild variant="outline" className="min-h-12 whitespace-normal"><Link to="/vendors">{launch.browse}<ArrowRight /></Link></Button></div></div><div id="partners-program" className="rounded-2xl border border-gold/40 bg-card p-6"><h2 className="font-display text-2xl">{lang === "en" ? "Become a Kalesma Partner" : lang === "it" ? "Diventa Partner di Kalesma" : "Γίνετε Συνεργάτης του Kalesma"}</h2><p className="mt-3 text-sm leading-relaxed text-muted-foreground">{lang === "en" ? "Earn 30% by referring wedding professionals and 20% by referring couples, paid monthly." : lang === "it" ? "Guadagna il 30% segnalando professionisti e il 20% segnalando coppie, con pagamento mensile." : "Κερδίστε 30% συστήνοντας επαγγελματίες και 20% συστήνοντας ζευγάρια, με πληρωμή μία φορά τον μήνα."}</p><Button asChild className="btn-gold mt-5 min-h-12 whitespace-normal px-6"><Link to="/partners">{lang === "en" ? "Learn more & join" : lang === "it" ? "Scopri di più e iscriviti" : "Μάθετε περισσότερα & Εγγραφή"}<ArrowRight /></Link></Button></div></div></section>
+        <section id="professionals" className="px-5 py-14"><div className="mx-auto grid max-w-5xl items-start gap-6 md:grid-cols-2"><div><h2 className="font-display text-3xl">{x.pro}</h2><p className="mt-4 text-sm leading-relaxed text-muted-foreground">{launch.professionalOffer}</p><div className="mt-6 flex flex-wrap gap-3"><Button asChild className="btn-gold min-h-12 whitespace-normal px-6"><Link to="/vendor-apply">{x.apply}</Link></Button><Button asChild variant="outline" className="min-h-12 whitespace-normal"><Link to="/vendors">{launch.browse}<ArrowRight /></Link></Button></div></div><div id="partners-program" className="rounded-2xl border border-gold/40 bg-card p-6"><h2 className="font-display text-2xl">{lang === "en" ? "Become a Kalesma Partner" : lang === "it" ? "Diventa Partner di Kalesma" : "Γίνετε Συνεργάτης του Kalesma"}</h2><p className="mt-3 text-sm leading-relaxed text-muted-foreground">{lang === "en" ? "Earn 20% of the package price (net of VAT) when a couple you refer buys a plan, and 30% of Kalesma's 5% commission on each confirmed booking of a professional you refer. Paid monthly." : lang === "it" ? "Guadagna il 20% del prezzo del pacchetto (IVA esclusa) acquistato da una coppia che segnali e il 30% della commissione del 5% di Kalesma su ogni prenotazione confermata di un professionista che segnali. Pagamento mensile." : "Κερδίστε 20% της τιμής του πακέτου (χωρίς ΦΠΑ) που αγοράζει ένα ζευγάρι που συστήσατε και 30% της προμήθειας 5% του Kalesma σε κάθε επιβεβαιωμένη κράτηση επαγγελματία που συστήσατε. Πληρωμή μία φορά τον μήνα."}</p><Button asChild className="btn-gold mt-5 min-h-12 whitespace-normal px-6"><Link to="/partners">{lang === "en" ? "Learn more & join" : lang === "it" ? "Scopri di più e iscriviti" : "Μάθετε περισσότερα & Εγγραφή"}<ArrowRight /></Link></Button></div></div></section>
         <section id="events" className="border-y bg-card px-5 py-12"><div className="mx-auto max-w-4xl text-center"><h2 className="font-display text-3xl">{x.events}</h2><div className="mt-6 flex flex-wrap justify-center gap-3">{([['christening', x.christening], ['kids-party', x.party], ['celebration', x.celebration]] as const).map(([type, label]) => <Button key={type} asChild variant="outline" className="min-h-12"><Link to="/events/$type" params={{ type }}>{label}<ArrowRight /></Link></Button>)}</div></div></section>
         <section className="px-5 py-12 text-center"><BookOpen className="mx-auto mb-3 h-6 w-6 text-gold" /><h2 className="font-display text-3xl">{x.blog}</h2><p className="mt-3 text-sm text-muted-foreground">{x.blogSub}</p><Button asChild variant="link" className="mt-3 min-h-12"><Link to="/blog">{x.blogCta}<ArrowRight /></Link></Button></section>
       </main>
