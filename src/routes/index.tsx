@@ -95,6 +95,12 @@ function Index() {
   const h = HOME_V2[lang];
   const launch = launchCopy[lang];
   const { data: early } = useSuspenseQuery(earlyBirdQueryOptions);
+  const { data: reviewStats } = useQuery(reviewStatsQueryOptions);
+  const reviewItem = reviewTrustItem(reviewStats, lang);
+  const trustItems = [
+    ...(reviewItem ? [{ title: reviewItem[0], sub: reviewItem[1], Icon: Star }] : []),
+    ...TRUST[lang].map(([title, sub], i) => ({ title, sub, Icon: [Heart, ShieldCheck, Phone][i]! })),
+  ];
   const prices = {
     standard: displayPrice(early.prices, "standard", early.active),
     premium: displayPrice(early.prices, "premium", early.active),
