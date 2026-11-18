@@ -2,7 +2,7 @@
 import type { Lang } from "@/lib/i18n";
 
 type L = Record<Lang, string>;
-export type BlogSection = { h: L; p: L[] };
+export type BlogSection = { h: L; p: L[]; link?: string };
 export type BlogPost = { slug: string; date: string; minutes: number; title: L; desc: L; tag: L; sections: BlogSection[] };
 
 export const BLOG_LABEL: L = { el: "Blog", en: "Blog", it: "Blog" };
@@ -31,10 +31,61 @@ export const BLOG_PAGE = {
     it: "Create un account Kalesma gratuito e provate partecipazione, RSVP e disposizione dei tavoli.",
   } as L,
   ctaBtn: { el: "Ξεκινήστε δωρεάν", en: "Start for free", it: "Inizia gratis" } as L,
+  readMore: { el: "Διαβάστε αναλυτικά →", en: "Read the full guide →", it: "Leggi la guida completa →" } as L,
   notFound: { el: "Το άρθρο δεν βρέθηκε.", en: "Article not found.", it: "Articolo non trovato." } as L,
 };
 
 export const BLOG_POSTS: BlogPost[] = [
+  {
+    slug: "odigos-organosis-gamou",
+    date: "2026-11-18",
+    minutes: 9,
+    tag: { el: "Οδηγός", en: "Guide", it: "Guida" },
+    title: {
+      el: "Οργάνωση γάμου βήμα-βήμα: ο πλήρης οδηγός 12 μηνών",
+      en: "Wedding planning step by step: the complete 12-month guide",
+      it: "Organizzare un matrimonio passo dopo passo: la guida completa di 12 mesi",
+    },
+    desc: {
+      el: "Τι να κάνετε και πότε: χώρος, επαγγελματίες, προσκλητήρια, RSVP, δώρα και τραπέζια, σε ένα απλό χρονοδιάγραμμα 12 μηνών.",
+      en: "What to do and when: venue, vendors, invitations, RSVP, gifts and seating in one simple 12-month timeline.",
+      it: "Cosa fare e quando: location, fornitori, partecipazioni, RSVP, regali e tavoli in un semplice programma di 12 mesi.",
+    },
+    sections: [
+      {
+        h: { el: '12 μήνες πριν: ημερομηνία, προϋπολογισμός και χώρος', en: '12 months before: date, budget and venue', it: '12 mesi prima: data, budget e location' },
+        p: [{ el: 'Ορίστε ημερομηνία και συνολικό προϋπολογισμό, φτιάξτε μια πρώτη λίστα καλεσμένων και κλείστε εκκλησία ή δημαρχείο και χώρο δεξίωσης. Οι δημοφιλείς ημερομηνίες του καλοκαιριού κλείνουν νωρίς.', en: 'Set the date and overall budget, draft a first guest list and book the church or town hall and the reception venue. Popular summer dates fill up early.', it: 'Fissate data e budget complessivo, preparate una prima lista ospiti e prenotate chiesa o municipio e location del ricevimento. Le date estive più richieste si esauriscono presto.' }],
+      },
+      {
+        h: { el: '10–8 μήνες πριν: επαγγελματίες', en: '10–8 months before: vendors', it: '10–8 mesi prima: fornitori' },
+        p: [{ el: 'Κλείστε φωτογράφο, catering, μουσική και ανθοστολισμό. Ζητήστε προσφορές από 2–3 επαγγελματίες ανά κατηγορία και συγκρίνετε τι ακριβώς περιλαμβάνει η κάθε τιμή.', en: 'Book the photographer, catering, music and florist. Ask 2–3 vendors per category for quotes and compare exactly what each price includes.', it: 'Prenotate fotografo, catering, musica e fiorista. Chiedete preventivi a 2–3 fornitori per categoria e confrontate cosa include ogni prezzo.' }],
+      },
+      {
+        h: { el: 'Γάμος στην Ελλάδα από το εξωτερικό', en: 'Getting married in Greece from abroad', it: "Sposarsi in Grecia dall'estero" },
+        p: [{ el: 'Αν ζείτε εκτός Ελλάδας, ξεκινήστε νωρίτερα τα χαρτιά και ενημερώστε τους καλεσμένους 4–6 μήνες πριν, ώστε να κλείσουν πτήσεις.', en: 'If you live outside Greece, start the paperwork earlier and tell guests 4–6 months ahead so they can book flights.', it: 'Se vivete fuori dalla Grecia, iniziate prima i documenti e avvisate gli ospiti 4–6 mesi prima per prenotare i voli.' }], link: "destination-wedding-stin-ellada",
+      },
+      {
+        h: { el: '4–3 μήνες πριν: προσκλητήρια', en: '4–3 months before: invitations', it: '4–3 mesi prima: partecipazioni' },
+        p: [{ el: 'Αποφασίστε αν θα στείλετε έντυπο ή ψηφιακό προσκλητήριο. Το ψηφιακό στέλνεται με WhatsApp ή email, αλλάζει εύκολα και μειώνει το κόστος εκτύπωσης και ταχυδρομείου.', en: 'Decide between printed and digital invitations. A digital one is sent via WhatsApp or email, is easy to update and cuts printing and postage costs.', it: 'Scegliete tra partecipazione stampata o digitale. Quella digitale si invia via WhatsApp o email, si aggiorna facilmente e riduce i costi di stampa e spedizione.' }], link: "psifiako-vs-entypo-prosklitirio",
+      },
+      {
+        h: { el: 'Δώρο γάμου με διακριτικότητα', en: 'Wedding gifts, discreetly', it: 'Regali di nozze con discrezione' },
+        p: [{ el: 'Πολλά ζευγάρια προτιμούν δώρο σε τραπεζικό λογαριασμό. Μια κομψή διατύπωση και ο αριθμός IBAN ή IRIS μόνο για όσους επιβεβαιώνουν παρουσία αποφεύγουν τις αμήχανες στιγμές.', en: 'Many couples prefer a gift to a bank account. Elegant wording and sharing the IBAN or IRIS details only with confirmed guests avoids awkward moments.', it: "Molte coppie preferiscono un regalo su conto bancario. Una formula elegante e l'IBAN o IRIS condivisi solo con chi conferma evitano imbarazzi." }], link: "doro-gamou-se-logariasmo",
+      },
+      {
+        h: { el: '2–1 μήνες πριν: απαντήσεις καλεσμένων', en: '2–1 months before: guest replies', it: '2–1 mesi prima: risposte degli ospiti' },
+        p: [{ el: 'Ορίστε προθεσμία απάντησης περίπου 4 εβδομάδες πριν και στείλτε υπενθύμιση σε όσους δεν απάντησαν. Καταγράψτε συνοδούς, παιδιά και διατροφικές ανάγκες για το catering.', en: "Set a reply deadline about 4 weeks before and remind those who haven't answered. Note plus-ones, children and dietary needs for the caterer.", it: 'Fissate una scadenza circa 4 settimane prima e ricordatela a chi non ha risposto. Annotate accompagnatori, bambini ed esigenze alimentari per il catering.' }], link: "rsvp-gamou-odigos",
+      },
+      {
+        h: { el: '2 εβδομάδες πριν: πλάνο τραπεζιών', en: '2 weeks before: seating plan', it: '2 settimane prima: disposizione dei tavoli' },
+        p: [{ el: 'Με τις τελικές απαντήσεις, χωρίστε τους καλεσμένους σε τραπέζια ανά οικογένεια και παρέα και δώστε την τελική λίστα στον χώρο και στο catering.', en: 'With final replies, group guests at tables by family and friends, then give the final list to the venue and caterer.', it: 'Con le risposte definitive, raggruppate gli ospiti per famiglia e amici e consegnate la lista finale a location e catering.' }], link: "plano-trapezion-gamou",
+      },
+      {
+        h: { el: 'Η ημέρα του γάμου', en: 'The wedding day', it: 'Il giorno del matrimonio' },
+        p: [{ el: 'Μοιραστείτε ένα απλό πρόγραμμα ωρών με τους επαγγελματίες και ορίστε ένα άτομο εμπιστοσύνης για τα απρόοπτα, ώστε εσείς να απολαύσετε τη μέρα σας.', en: 'Share a simple timeline with your vendors and name one trusted person for surprises, so you can enjoy your day.', it: 'Condividete un semplice programma orario con i fornitori e scegliete una persona di fiducia per gli imprevisti, così potrete godervi la giornata.' }],
+      },
+    ],
+  },
   {
     slug: "psifiako-vs-entypo-prosklitirio",
     date: "2026-10-16",

@@ -56,6 +56,7 @@ function BlogPostPage() {
           <section key={i} className="mt-10">
             <h2 className="font-display text-2xl text-foreground">{s.h[lang]}</h2>
             {s.p.map((para, j) => <p key={j} className="mt-3 leading-relaxed text-foreground/90">{para[lang]}</p>)}
+            {s.link && <Link to="/blog/$slug" params={{ slug: s.link }} className="mt-3 inline-block font-medium text-gold hover:underline">{BLOG_PAGE.readMore[lang]}</Link>}
           </section>
         ))}
         <div className="card-elegant mt-14 p-8 text-center">
