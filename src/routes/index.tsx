@@ -21,6 +21,7 @@ import { launchCopy } from "@/lib/launch-copy";
 import { HomeExtras } from "@/components/HomeExtras";
 import { HomeReviews } from "@/components/HomeReviews";
 import { GoogleReviewCard } from "@/components/GoogleReviewCard";
+import { PlanComparison } from "@/components/PlanComparison";
 import { TrustBadges } from "@/components/TrustBadges";
 import { FaqSection } from "@/components/FaqSection";
 import { ContactLinks } from "@/components/ContactLinks";
@@ -38,7 +39,7 @@ export const Route = createFileRoute("/")({
     ]);
     return early;
   },
-  head: ({ match }) => seoHead("/", { lang: langFromSearch(match.search) }),
+  head: ({ match }) => { const base = seoHead("/", { lang: langFromSearch(match.search) }); return { ...base, links: [...(base.links ?? []), { rel: "preload", as: "image", href: HERO_IMAGES.mobile.src, media: "(max-width: 767px)", fetchPriority: "high" }, { rel: "preload", as: "image", href: HERO_IMAGES.desktop.src, media: "(min-width: 768px)", fetchPriority: "high" }] }; },
   component: Index,
 });
 
@@ -129,7 +130,7 @@ function Index() {
       <div className="relative isolate overflow-hidden">
       <picture>
         <source media="(max-width: 767px)" srcSet={HERO_IMAGES.mobile.src} width={HERO_IMAGES.mobile.width} height={HERO_IMAGES.mobile.height} />
-        <img src={HERO_IMAGES.desktop.src} alt={h.hero.imageAlt} fetchPriority="high" loading="eager" decoding="async" width={HERO_IMAGES.desktop.width} height={HERO_IMAGES.desktop.height} style={{ "--hero-pos-m": HERO_IMAGES.mobile.position, "--hero-pos-d": HERO_IMAGES.desktop.position } as CSSProperties} className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-[var(--hero-pos-m)] md:object-[var(--hero-pos-d)]" />
+        <img src={HERO_IMAGES.desktop.src} alt={h.hero.imageAlt} fetchPriority="high" loading="eager" decoding="sync" width={HERO_IMAGES.desktop.width} height={HERO_IMAGES.desktop.height} style={{ "--hero-pos-m": HERO_IMAGES.mobile.position, "--hero-pos-d": HERO_IMAGES.desktop.position } as CSSProperties} className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-[var(--hero-pos-m)] md:object-[var(--hero-pos-d)]" />
       </picture>
       <div className="hero-overlay-side pointer-events-none absolute inset-0 -z-10" />
       <header className="relative z-20 mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 text-hero-foreground">
@@ -271,6 +272,7 @@ function Index() {
             </div>
             <p className="mt-5 text-center text-xs text-muted-foreground">{x.once} · {launch.celebrations}</p>
             <p className="mt-2 text-center text-xs text-muted-foreground">{launch.trust[0]}</p>
+            <PlanComparison lang={lang} />
             <TrustBadges className="mt-6" />
           </div>
         </section>
