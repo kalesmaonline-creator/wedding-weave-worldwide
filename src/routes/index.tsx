@@ -27,6 +27,7 @@ import { TrustBadges } from "@/components/TrustBadges";
 import { FaqSection } from "@/components/FaqSection";
 import { ContactLinks } from "@/components/ContactLinks";
 import DestinationGrid from "@/components/home/DestinationGrid";
+import { WeddingMoments } from "@/components/home/WeddingMoments";
 import { PlanButton } from "@/components/PlanButton";
 import { ChecklistLead, VipConcierge } from "@/components/HomeOffers";
 import { useI18n, type Lang } from "@/lib/i18n";
@@ -215,6 +216,7 @@ function Index() {
           </article>
         </div>
       </section>
+      <WeddingMoments lang={lang} />
       <main>
         <section id="how" className="scroll-mt-4 bg-card px-5 py-12">
           <h2 className="text-center font-display text-3xl">{c.stepsTitle}</h2>
