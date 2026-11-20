@@ -10,8 +10,8 @@ export const TEAM_PACKAGE_RATE = 0.05;
 export const DIRECT_BOOKING_SHARE = 0.3;
 /** Team bonus on a booking: share of Kalesma's booking fee. */
 export const TEAM_BOOKING_SHARE = 0.1;
-/** The team bonus counts for this many months after the member joined the team. */
-export const TEAM_MONTHS = 12;
+/** The team bonus has no time limit. */
+export const TEAM_MONTHS = Infinity;
 
 const r2 = (n: number) => Math.round(n * 100) / 100;
 

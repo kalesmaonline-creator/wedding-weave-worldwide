@@ -169,6 +169,13 @@
       "when": 1795167572525,
       "tag": "0023_partner_team_two_levels",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1795168533692,
+      "tag": "0024_partner_team_bonus_no_time_limit",
+      "breakpoints": true
     }
   ]
 }

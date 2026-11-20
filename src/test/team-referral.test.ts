@@ -20,7 +20,7 @@ describe("two-level partner team", () => {
     expect(teamLevel(0)).toBe("member");
     expect(teamLevel(1)).toBe("leader");
   });
-  it("the team bonus lasts 12 months", () => {
-    expect(TEAM_MONTHS).toBe(12);
+  it("the team bonus has no time limit", () => {
+    expect(TEAM_MONTHS).toBe(Infinity);
   });
 });
