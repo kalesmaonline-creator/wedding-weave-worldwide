@@ -9,6 +9,7 @@ import { CONTACT } from "@/lib/contact";
 const FEATURE_ICONS = { savedate: CalendarHeart, languages: Languages, rsvp: ClipboardList, travel: MapPin, seating: Armchair, photos: Camera, vendors: Landmark } as const;
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { getApprovedReviewStats } from "@/lib/reviews.functions";
+import { GoogleReviews } from "@/components/GoogleReviews";
 import { reviewTrustItem, type ReviewStats } from "@/lib/review-stats";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { LegalLine, SocialLinks } from "@/components/site";
@@ -290,6 +291,7 @@ function Index() {
             </div>
           </div>
         } />
+        <GoogleReviews lang={lang} />
         <ChecklistLead lang={lang} />
         <FaqSection lang={lang} />
         <section id="professionals" className="px-5 py-14"><div className="mx-auto grid max-w-5xl items-start gap-6 md:grid-cols-2"><div><h2 className="font-display text-3xl">{x.pro}</h2><p className="mt-4 text-sm leading-relaxed text-muted-foreground">{launch.professionalOffer}</p><div className="mt-6 flex flex-wrap gap-3"><Button asChild className="btn-gold min-h-12 whitespace-normal px-6"><Link to="/vendor-apply">{x.apply}</Link></Button><Button asChild variant="outline" className="min-h-12 whitespace-normal"><Link to="/vendors">{launch.browse}<ArrowRight /></Link></Button></div></div><div id="partners-program" className="rounded-2xl border border-gold/40 bg-card p-6"><h2 className="font-display text-2xl">{lang === "en" ? "Become a Kalesma Partner" : lang === "it" ? "Diventa Partner di Kalesma" : "Γίνετε Συνεργάτης του Kalesma"}</h2><p className="mt-3 text-sm leading-relaxed text-muted-foreground">{lang === "en" ? "Earn 20% of the package price (net of VAT) when a couple you refer buys a plan, and 30% of Kalesma's 5% commission on each confirmed booking of a professional you refer. Paid monthly." : lang === "it" ? "Guadagna il 20% del prezzo del pacchetto (IVA esclusa) acquistato da una coppia che segnali e il 30% della commissione del 5% di Kalesma su ogni prenotazione confermata di un professionista che segnali. Pagamento mensile." : "Κερδίστε 20% της τιμής του πακέτου (χωρίς ΦΠΑ) που αγοράζει ένα ζευγάρι που συστήσατε και 30% της προμήθειας 5% του Kalesma σε κάθε επιβεβαιωμένη κράτηση επαγγελματία που συστήσατε. Πληρωμή μία φορά τον μήνα."}</p><Button asChild className="btn-gold mt-5 min-h-12 whitespace-normal px-6"><Link to="/partners">{lang === "en" ? "Learn more & join" : lang === "it" ? "Scopri di più e iscriviti" : "Μάθετε περισσότερα & Εγγραφή"}<ArrowRight /></Link></Button></div></div></section>

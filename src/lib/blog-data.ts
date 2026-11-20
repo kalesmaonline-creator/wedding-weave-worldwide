@@ -92,7 +92,7 @@ export const BLOG_POSTS: BlogPost[] = [
     minutes: 5,
     tag: { el: "Προσκλητήρια", en: "Invitations", it: "Partecipazioni" },
     title: {
-      el: "Ψηφιακό ή έντυπο προσκλητήριο γάμου; Κόστος και πλεονεκτήματα",
+      el: "Ψηφιακό προσκλητήριο γάμου ή έντυπο; Κόστος και πλεονεκτήματα",
       en: "Digital or printed wedding invitations? Cost and benefits",
       it: "Partecipazioni di nozze digitali o cartacee? Costi e vantaggi",
     },
