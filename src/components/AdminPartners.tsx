@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import {
-  getReferralAdmin, markCommissionsPaid, reviewCommission, reviewPartner, setPartnerRate, allocateCreatorVip, getVipSeats, updateReferralSettings,
+  getReferralAdmin, markCommissionsPaid, reviewCommission, reviewPartner, setPartnerRate, setPartnerSponsor, allocateCreatorVip, getVipSeats, updateReferralSettings,
 } from "@/lib/referral.functions";
 
 type Data = Awaited<ReturnType<typeof getReferralAdmin>>;
@@ -28,6 +28,7 @@ export function AdminPartners() {
   const saveSettings = useServerFn(updateReferralSettings);
   const reviewP = useServerFn(reviewPartner);
   const rateP = useServerFn(setPartnerRate);
+  const sponsorP = useServerFn(setPartnerSponsor);
   const reviewC = useServerFn(reviewCommission);
   const payC = useServerFn(markCommissionsPaid);
   const allocVip = useServerFn(allocateCreatorVip);
@@ -46,14 +47,14 @@ export function AdminPartners() {
   const [payDate, setPayDate] = useState(() => new Date().toISOString().slice(0, 10));
   const [force, setForce] = useState(false);
   const [rates, setRates] = useState<Record<string, string>>({});
-  const [form, setForm] = useState({ rate: "20", window: "60", hold: "14", min: "30", base: "gross", vat: "24" });
+  const [form, setForm] = useState({ rate: "20", window: "60", hold: "14", min: "30", base: "gross", vat: "24", team: "5", teamMonths: "12" });
 
   const refresh = useCallback(() => {
     setError("");
     load({ data: { scope: "referral-admin" } }).then((d) => {
       setData(d);
       const s = d.settings;
-      setForm({ rate: String(+(s.commission_rate * 100).toFixed(2)), window: String(s.attribution_window_days), hold: String(s.hold_days), min: String(s.min_payout), base: s.commission_base, vat: String(+(s.vat_rate * 100).toFixed(2)) });
+      setForm({ rate: String(+(s.commission_rate * 100).toFixed(2)), window: String(s.attribution_window_days), hold: String(s.hold_days), min: String(s.min_payout), base: s.commission_base, vat: String(+(s.vat_rate * 100).toFixed(2)), team: String(+(s.team_rate * 100).toFixed(2)), teamMonths: String(s.team_months) });
     }).catch(() => setError("Δεν φορτώθηκαν τα δεδομένα συνεργατών."));
   }, [load]);
   useEffect(refresh, [refresh]);
@@ -65,6 +66,7 @@ export function AdminPartners() {
     try { await fn(); setNote(ok); refresh(); } catch (e) {
       const m = e instanceof Error ? e.message : "";
       setNote(m.includes("below_min_payout") ? "Το ποσό είναι κάτω από το ελάχιστο όριο πληρωμής (τσεκάρετε «Πληρωμή κάτω από το όριο» για να το παρακάμψετε)."
+        : m.includes("invalid_sponsor") ? "Δεν μπορεί να μπει σε αυτή την ομάδα (ο αρχηγός πρέπει να είναι εγκεκριμένος και χωρίς κύκλο)."
         : m.includes("not_payable") ? "Μόνο εγκεκριμένες προμήθειες χωρίς σήμανση ελέγχου μπορούν να σημειωθούν ως πληρωμένες."
           : "Η ενέργεια απέτυχε. Δοκιμάστε ξανά.");
     }
@@ -76,8 +78,8 @@ export function AdminPartners() {
   const payable = commissions.filter((c) => c.status === "approved" && !c.needsReview);
 
   const exportCsv = () => {
-    const head = ["Αρ. παραγγελίας", "Συνεργάτης", "Κωδικός", "Αγοραστής", "Πακέτο", "Βάση", "Ποσοστό %", "Προμήθεια", "Κατάσταση", "Πηγή", "Προς έλεγχο", "Λόγος ελέγχου", "Δημιουργία", "Αναμονή έως", "Ημ. πληρωμής", "Αναφορά πληρωμής"];
-    const rows = commissions.map((c) => [c.orderNo, c.partnerName, c.partnerCode, c.buyer, PLAN[c.plan] ?? c.plan, c.base, +(c.rate * 100).toFixed(2), c.amount, C_STATUS[c.status] ?? c.status, c.source === "code" ? "κωδικός" : "σύνδεσμος", c.needsReview ? "ναι" : "όχι", c.reviewReason ?? "", day(c.createdAt), day(c.holdUntil), c.paidOutAt ?? "", c.payoutReference ?? ""]);
+    const head = ["Αρ. παραγγελίας", "Συνεργάτης", "Κωδικός", "Αγοραστής", "Πακέτο", "Βάση", "Ποσοστό %", "Προμήθεια", "Κατάσταση", "Πηγή", "Προς έλεγχο", "Λόγος ελέγχου", "Δημιουργία", "Αναμονή έως", "Ημ. πληρωμής", "Αναφορά πληρωμής", "Επίπεδο"];
+    const rows = commissions.map((c) => [c.orderNo, c.partnerName, c.partnerCode, c.buyer, PLAN[c.plan] ?? c.plan, c.base, +(c.rate * 100).toFixed(2), c.amount, C_STATUS[c.status] ?? c.status, c.source === "code" ? "κωδικός" : "σύνδεσμος", c.needsReview ? "ναι" : "όχι", c.reviewReason ?? "", day(c.createdAt), day(c.holdUntil), c.paidOutAt ?? "", c.payoutReference ?? "", c.tier === 2 ? "μπόνους ομάδας" : "άμεση σύσταση"]);
     const csv = "﻿" + [head, ...rows].map((r) => r.map(csvCell).join(";")).join("\r\n");
     const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
     const a = document.createElement("a");
@@ -100,7 +102,7 @@ export function AdminPartners() {
         <h3 className="mt-6 font-medium">Ρυθμίσεις</h3>
         <p className="text-xs text-[var(--muted-foreground)]">Οι αλλαγές ισχύουν για νέες παραγγελίες. Οι παλιές κρατούν το ποσοστό και το ποσό που είχαν καταγραφεί.</p>
         <div className="mt-3 grid gap-3 sm:grid-cols-3">
-          {([["Ποσοστό προμήθειας %", "rate"], ["Ημέρες απόδοσης (attribution)", "window"], ["Ημέρες αναμονής (hold)", "hold"], ["Ελάχιστη πληρωμή €", "min"], ["ΦΠΑ % (αν η βάση είναι χωρίς ΦΠΑ)", "vat"]] as const).map(([label, k]) => (
+          {([["Ποσοστό προμήθειας %", "rate"], ["Ημέρες απόδοσης (attribution)", "window"], ["Ημέρες αναμονής (hold)", "hold"], ["Ελάχιστη πληρωμή €", "min"], ["ΦΠΑ % (αν η βάση είναι χωρίς ΦΠΑ)", "vat"], ["Μπόνους ομάδας % (2ο επίπεδο)", "team"], ["Μήνες μπόνους ομάδας", "teamMonths"]] as const).map(([label, k]) => (
             <label key={k} className="text-sm"><span className="block text-xs text-[var(--muted-foreground)]">{label}</span>
               <input className={`${input} w-full`} inputMode="decimal" value={form[k]} onChange={(e) => setForm({ ...form, [k]: e.target.value })} /></label>
           ))}
@@ -110,7 +112,8 @@ export function AdminPartners() {
         </div>
         <button type="button" className={`${btn} mt-3`} onClick={() => run(() => saveSettings({ data: {
           commissionRate: Number(form.rate.replace(",", ".")) / 100, attributionWindowDays: Math.round(Number(form.window)), holdDays: Math.round(Number(form.hold)),
-          minPayout: Number(form.min.replace(",", ".")), commissionBase: form.base as "gross" | "net_of_vat", vatRate: Number(form.vat.replace(",", ".")) / 100 } }))}>Αποθήκευση ρυθμίσεων</button>
+          minPayout: Number(form.min.replace(",", ".")), commissionBase: form.base as "gross" | "net_of_vat", vatRate: Number(form.vat.replace(",", ".")) / 100,
+          teamRate: Number(form.team.replace(",", ".")) / 100, teamMonths: Math.round(Number(form.teamMonths)) } }))}>Αποθήκευση ρυθμίσεων</button>
 
         <p className="mt-8 text-sm">Θέσεις VIP30 διαθέσιμες: <strong>{vip?.left ?? "—"}</strong> / 30 (περιλαμβάνονται οι κωδικοί που έχουν αποδοθεί σε δημιουργούς)</p>
         <h3 className="mt-4 font-medium">Αιτήσεις και συνεργάτες ({partners.length})</h3>
@@ -131,6 +134,15 @@ export function AdminPartners() {
                 {p.status === "approved" && <button type="button" className={btn} onClick={() => run(() => reviewP({ data: { id: p.id, status: "suspended" } }), "Σε αναστολή.")}>Αναστολή</button>}
                 {p.status === "approved" && <button type="button" className={btn} onClick={() => run(async () => { const r = await allocVip({ data: { partnerId: p.id } }); refreshVip(); return r; }, "Αποδόθηκε κωδικός VIP30.")}>Απόδοση VIP30 δώρου</button>}
               </div>
+              <label className="mt-2 flex flex-wrap items-center gap-2 text-xs">Ομάδα του:
+                <select className={input} value={p.sponsorId ?? ""} aria-label={`Αρχηγός ομάδας για ${p.businessName}`}
+                  onChange={(e) => { const v = e.target.value || null; void run(() => sponsorP({ data: { id: p.id, sponsorId: v } }), v ? "Μπήκε στην ομάδα." : "Βγήκε από την ομάδα."); }}>
+                  <option value="">— Χωρίς ομάδα —</option>
+                  {data.partners.filter((o) => o.id !== p.id && o.status === "approved").map((o) => <option key={o.id} value={o.id}>{o.businessName}</option>)}
+                </select>
+                {p.sponsorSetAt && <span className="text-[var(--muted-foreground)]">από {day(p.sponsorSetAt)}</span>}
+                <span className="text-[var(--muted-foreground)]">· μέλη: {data.partners.filter((o) => o.sponsorId === p.id).length}</span>
+              </label>
               <div>
                 {(vip?.codes ?? []).filter((v) => v.partner_id === p.id).map((v) => (
                   <p key={v.code} className="mt-1 text-xs text-[var(--muted-foreground)]">{v.code} · {v.redeemed_at ? `εξαργυρώθηκε ${day(v.redeemed_at)}${v.feedback ? ` · «${v.feedback}»` : ""}` : "ενεργός"}</p>
@@ -163,7 +175,7 @@ export function AdminPartners() {
                 <tr key={c.id} className={`border-t ${c.needsReview ? "bg-[var(--secondary)]" : ""}`}>
                   <td className="py-2 pr-2">{c.status === "approved" && !c.needsReview && <input type="checkbox" checked={selected.includes(c.id)} onChange={() => toggle(c.id)} aria-label={`Επιλογή προμήθειας #${c.orderNo}`} />}</td>
                   <td className="pr-3">{c.orderNo}</td>
-                  <td className="pr-3">{c.partnerName}<span className="block text-xs text-[var(--muted-foreground)]">{c.buyer}</span></td>
+                  <td className="pr-3">{c.partnerName}{c.tier === 2 && <span className="ml-1 rounded-full border px-1.5 text-xs">μπόνους ομάδας</span>}<span className="block text-xs text-[var(--muted-foreground)]">{c.buyer}</span></td>
                   <td className="pr-3">{PLAN[c.plan] ?? c.plan}</td><td className="pr-3">{euro(c.base)}</td>
                   <td className="pr-3">{euro(c.amount)} <span className="text-xs text-[var(--muted-foreground)]">({+(c.rate * 100).toFixed(2)}%)</span></td>
                   <td className="pr-3">{C_STATUS[c.status] ?? c.status}{c.status === "paid" && <span className="block text-xs text-[var(--muted-foreground)]">{day(c.paidOutAt)} · {c.payoutReference}</span>}

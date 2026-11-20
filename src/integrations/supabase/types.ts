@@ -341,6 +341,7 @@ export type Database = {
           review_reason: string | null
           source: string
           status: string
+          tier: number
         }
         Insert: {
           amount: number
@@ -363,6 +364,7 @@ export type Database = {
           review_reason?: string | null
           source: string
           status?: string
+          tier?: number
         }
         Update: {
           amount?: number
@@ -385,6 +387,7 @@ export type Database = {
           review_reason?: string | null
           source?: string
           status?: string
+          tier?: number
         }
         Relationships: [
           {
@@ -397,7 +400,7 @@ export type Database = {
           {
             foreignKeyName: "partner_commissions_purchase_id_fkey"
             columns: ["purchase_id"]
-            isOneToOne: true
+            isOneToOne: false
             referencedRelation: "event_purchases"
             referencedColumns: ["id"]
           },
@@ -420,6 +423,8 @@ export type Database = {
           reviewed_by: string | null
           service_type: string
           source: string
+          sponsor_partner_id: string | null
+          sponsor_set_at: string | null
           status: string
           terms_accepted_at: string
           user_id: string | null
@@ -441,6 +446,8 @@ export type Database = {
           reviewed_by?: string | null
           service_type: string
           source?: string
+          sponsor_partner_id?: string | null
+          sponsor_set_at?: string | null
           status?: string
           terms_accepted_at: string
           user_id?: string | null
@@ -462,12 +469,22 @@ export type Database = {
           reviewed_by?: string | null
           service_type?: string
           source?: string
+          sponsor_partner_id?: string | null
+          sponsor_set_at?: string | null
           status?: string
           terms_accepted_at?: string
           user_id?: string | null
           website?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "partners_sponsor_partner_id_fkey"
+            columns: ["sponsor_partner_id"]
+            isOneToOne: false
+            referencedRelation: "partners"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       pricing_config: {
         Row: {
@@ -703,6 +720,8 @@ export type Database = {
           hold_days: number
           id: number
           min_payout: number
+          team_months: number
+          team_rate: number
           updated_at: string
           vat_rate: number
         }
@@ -713,6 +732,8 @@ export type Database = {
           hold_days?: number
           id?: number
           min_payout?: number
+          team_months?: number
+          team_rate?: number
           updated_at?: string
           vat_rate?: number
         }
@@ -723,6 +744,8 @@ export type Database = {
           hold_days?: number
           id?: number
           min_payout?: number
+          team_months?: number
+          team_rate?: number
           updated_at?: string
           vat_rate?: number
         }

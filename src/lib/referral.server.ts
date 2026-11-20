@@ -14,6 +14,8 @@ export type ReferralSettings = {
   min_payout: number;
   commission_base: CommissionBase;
   vat_rate: number;
+  team_rate: number; // 0.05 = 5% team bonus for the person who invited the partner
+  team_months: number;
 };
 export const DEFAULT_REFERRAL_SETTINGS: ReferralSettings = {
   commission_rate: 0.2,
@@ -22,6 +24,8 @@ export const DEFAULT_REFERRAL_SETTINGS: ReferralSettings = {
   min_payout: 30,
   commission_base: "gross",
   vat_rate: 0.24,
+  team_rate: 0.05,
+  team_months: 12,
 };
 
 const CODE_RE = /^[A-Z0-9]{5,12}$/;
@@ -49,6 +53,8 @@ export async function getReferralSettings(): Promise<ReferralSettings> {
     min_payout: Number(data.min_payout),
     commission_base: data.commission_base === "net_of_vat" ? "net_of_vat" : "gross",
     vat_rate: Number(data.vat_rate),
+    team_rate: data.team_rate === undefined || data.team_rate === null ? DEFAULT_REFERRAL_SETTINGS.team_rate : Number(data.team_rate),
+    team_months: data.team_months === undefined || data.team_months === null ? DEFAULT_REFERRAL_SETTINGS.team_months : Number(data.team_months),
   };
 }
 
@@ -146,7 +152,7 @@ export type PartnerInput = {
   website: string; instagram: string; email: string; phone: string;
 };
 const PARTNER_COLUMNS =
-  "id, user_id, code, status, contact_name, business_name, service_type, website, instagram, email, phone, commission_rate, payout_iban, review_note, source, created_at, reviewed_at, terms_accepted_at";
+  "id, user_id, code, status, contact_name, business_name, service_type, website, instagram, email, phone, commission_rate, payout_iban, review_note, source, created_at, reviewed_at, terms_accepted_at, sponsor_partner_id, sponsor_set_at";
 
 /**
  * A partner row created from the vendor application form has no account yet. When the person later signs in with a
@@ -164,7 +170,7 @@ export async function getPartnerForUser(userId: string): Promise<any | null> {
   return linked ?? null;
 }
 
-export async function createPartner(userId: string | null, input: PartnerInput, source: "partner_form" | "vendor_form"): Promise<{ partner: any | null; error: "exists" | "failed" | null }> {
+export async function createPartner(userId: string | null, input: PartnerInput, source: "partner_form" | "vendor_form", sponsorPartnerId: string | null = null): Promise<{ partner: any | null; error: "exists" | "failed" | null }> {
   for (let attempt = 0; attempt < 6; attempt++) {
     const { data, error } = await db.from("partners").insert({
       user_id: userId,
@@ -179,6 +185,7 @@ export async function createPartner(userId: string | null, input: PartnerInput, 
       phone: input.phone,
       terms_accepted_at: new Date().toISOString(),
       source,
+      sponsor_partner_id: sponsorPartnerId,
     }).select(PARTNER_COLUMNS).single();
     if (!error) return { partner: data, error: null };
     if (error.code === "23505") {

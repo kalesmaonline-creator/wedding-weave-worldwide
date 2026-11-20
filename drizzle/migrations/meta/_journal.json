@@ -162,6 +162,13 @@
       "when": 1793958214868,
       "tag": "0022_creator_vip30_allocations",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1795167572525,
+      "tag": "0023_partner_team_two_levels",
+      "breakpoints": true
     }
   ]
 }
