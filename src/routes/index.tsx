@@ -1,4 +1,3 @@
-import { FreeStartHighlight } from "@/components/FreeStartHighlight";
 import { LANDING_LINKS } from "@/lib/landing-pages";
 import { DESTINATION_LABEL } from "@/lib/destination-weddings";
 import { AdvisorWidget } from "@/components/AdvisorWidget";
@@ -266,7 +265,6 @@ function Index() {
         </section>
         <DestinationGrid />
         <HomeExtras lang={lang} />
-        <FreeStartHighlight lang={lang} />
         <section id="pricing" className="scroll-mt-4 border-y bg-card px-5 py-12">
           <div className="mx-auto max-w-5xl">
             <h2 className="text-center font-display text-3xl">{h.pricingTitle}</h2>
