@@ -11,6 +11,7 @@ const COPY: Record<Lang, { title: string; feature: string; cols: [string, string
     ["Διαδραστικοί χάρτες", [false, false, true]],
     ["Ταξιδιωτικές πληροφορίες", [false, false, true]],
     ["Πληρωμή", ["—", "Εφάπαξ", "Εφάπαξ"]],
+    ["Για ποιον είναι", ["Δοκιμή και μικρές εκδηλώσεις", "Γάμοι και βαπτίσεις έως 150 καλεσμένους", "Μεγάλες λίστες και destination γάμοι"]],
   ] },
   en: { title: "Detailed plan comparison", feature: "Feature", cols: ["Free", "Basic", "Premium"], rows: [
     ["Guests", ["up to 40", "up to 150", "Unlimited"]],
@@ -20,6 +21,7 @@ const COPY: Record<Lang, { title: string; feature: string; cols: [string, string
     ["Interactive maps", [false, false, true]],
     ["Travel info", [false, false, true]],
     ["Payment", ["—", "One-off", "One-off"]],
+    ["Best for", ["Trying it out and small events", "Weddings and christenings up to 150 guests", "Large guest lists and destination weddings"]],
   ] },
   it: { title: "Confronto dettagliato dei piani", feature: "Funzione", cols: ["Gratis", "Basic", "Premium"], rows: [
     ["Invitati", ["fino a 40", "fino a 150", "Illimitati"]],
@@ -29,6 +31,7 @@ const COPY: Record<Lang, { title: string; feature: string; cols: [string, string
     ["Mappe interattive", [false, false, true]],
     ["Info di viaggio", [false, false, true]],
     ["Pagamento", ["—", "Una tantum", "Una tantum"]],
+    ["Ideale per", ["Provare e piccoli eventi", "Matrimoni e battesimi fino a 150 invitati", "Liste grandi e matrimoni di destinazione"]],
   ] },
 };
 

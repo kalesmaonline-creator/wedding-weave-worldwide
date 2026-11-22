@@ -236,8 +236,11 @@ export const requestIrisPayment = createServerFn({ method: "POST" })
   }) as { plan: PlanName; partnerCode: string })
   .handler(async ({ data, context }) => {
     const db = asAdminDb(context.supabase);
-    // Only approved creator/partner codes give the 15% discount; there is no public code.
-    const referralCode = data.partnerCode;
+    // A public coupon (src/lib/coupons.ts) is checked first and replaces a partner code: the two never stack.
+    const { findCoupon, applyCoupon } = await import("@/lib/coupons");
+    const coupon = findCoupon(data.partnerCode, data.plan);
+    // Otherwise only approved creator/partner codes give the 15% discount.
+    const referralCode = coupon ? "" : data.partnerCode;
     // A typed partner code is validated BEFORE anything is created, so a typo never silently loses the credit.
     if (referralCode) {
       const { findApprovedPartner } = await import("@/lib/referral.server");
@@ -255,16 +258,17 @@ export const requestIrisPayment = createServerFn({ method: "POST" })
       // Same pending order: still let the couple add or change the partner code on it.
       const { attachPurchaseReferral } = await import("@/lib/referral.server");
       await attachPurchaseReferral(context.userId, existing.id, referralCode).catch(() => undefined);
-      return { ok: true, amount: Number(existing.amount), already: true };
+      // The price of an existing pending order is already locked, so a coupon typed now is not applied (it would risk discounting twice).
+      return { ok: true, amount: Number(existing.amount), already: true, couponIgnored: Boolean(coupon) };
     }
     // Atomic spot reservation + price lock; also expires stale 72h reservations.
     const { data: order, error } = await db.rpc("create_plan_order", { _user_id: context.userId, _plan: data.plan });
     if (error) throw new Error(error.message);
     let amount = Number(order.amount);
-    // A valid typed partner/creator code gives the buyer 15% off (validated above).
-    if (data.partnerCode) {
+    // A valid coupon, or a valid typed partner/creator code (validated above), takes its discount off the locked price.
+    if (coupon || referralCode) {
       const { applyCreatorDiscount } = await import("@/lib/creator-discount");
-      const discounted = applyCreatorDiscount(amount);
+      const discounted = coupon ? applyCoupon(amount, coupon) : applyCreatorDiscount(amount);
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
       const { error: upErr } = await supabaseAdmin.from("event_purchases").update({ amount: discounted }).eq("id", order.id);
       if (!upErr) amount = discounted;
