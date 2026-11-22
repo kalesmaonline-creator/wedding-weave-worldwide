@@ -50,7 +50,9 @@ import { Route as AuthenticatedVendorRouteImport } from './routes/_authenticated
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as DemoIndexRouteImport } from './routes/demo.index'
+import { Route as YpiresiesIndexRouteImport } from './routes/ypiresies.index'
 import { Route as DemoSlugRouteImport } from './routes/demo.$slug'
+import { Route as YpiresiesCategorySlugCitySlugRouteImport } from './routes/ypiresies.$categorySlug.$citySlug'
 import { Route as EventsTypeRouteImport } from './routes/events.$type'
 import { Route as GuestbookEventRouteImport } from './routes/guestbook.$event'
 import { Route as RsvpTokenRouteImport } from './routes/rsvp.$token'
@@ -280,9 +282,19 @@ const DemoIndexRoute = DemoIndexRouteImport.update({
   path: '/demo/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const YpiresiesIndexRoute = YpiresiesIndexRouteImport.update({
+  id: '/ypiresies/',
+  path: '/ypiresies/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DemoSlugRoute = DemoSlugRouteImport.update({
   id: '/demo/$slug',
   path: '/demo/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const YpiresiesCategorySlugCitySlugRoute = YpiresiesCategorySlugCitySlugRouteImport.update({
+  id: '/ypiresies/$categorySlug/$citySlug',
+  path: '/ypiresies/$categorySlug/$citySlug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EventsTypeRoute = EventsTypeRouteImport.update({
@@ -423,11 +435,13 @@ export interface FileRoutesByFullPath {
   '/vendor': typeof AuthenticatedVendorRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/demo/$slug': typeof DemoSlugRoute
+  '/ypiresies/$categorySlug/$citySlug': typeof YpiresiesCategorySlugCitySlugRoute
   '/events/$type': typeof EventsTypeRoute
   '/guestbook/$event': typeof GuestbookEventRoute
   '/rsvp/$token': typeof RsvpTokenRoute
   '/blog/': typeof BlogIndexRoute
   '/demo/': typeof DemoIndexRoute
+  '/ypiresies/': typeof YpiresiesIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/public/advisor': typeof ApiPublicAdvisorRoute
   '/api/public/contact': typeof ApiPublicContactRoute
@@ -484,11 +498,13 @@ export interface FileRoutesByTo {
   '/vendor': typeof AuthenticatedVendorRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/demo/$slug': typeof DemoSlugRoute
+  '/ypiresies/$categorySlug/$citySlug': typeof YpiresiesCategorySlugCitySlugRoute
   '/events/$type': typeof EventsTypeRoute
   '/guestbook/$event': typeof GuestbookEventRoute
   '/rsvp/$token': typeof RsvpTokenRoute
   '/blog': typeof BlogIndexRoute
   '/demo': typeof DemoIndexRoute
+  '/ypiresies': typeof YpiresiesIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/public/advisor': typeof ApiPublicAdvisorRoute
   '/api/public/contact': typeof ApiPublicContactRoute
@@ -547,11 +563,13 @@ export interface FileRoutesById {
   '/_authenticated/vendor': typeof AuthenticatedVendorRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/demo/$slug': typeof DemoSlugRoute
+  '/ypiresies/$categorySlug/$citySlug': typeof YpiresiesCategorySlugCitySlugRoute
   '/events/$type': typeof EventsTypeRoute
   '/guestbook/$event': typeof GuestbookEventRoute
   '/rsvp/$token': typeof RsvpTokenRoute
   '/blog/': typeof BlogIndexRoute
   '/demo/': typeof DemoIndexRoute
+  '/ypiresies/': typeof YpiresiesIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/public/advisor': typeof ApiPublicAdvisorRoute
   '/api/public/contact': typeof ApiPublicContactRoute
@@ -610,11 +628,13 @@ export interface FileRouteTypes {
     | '/vendor'
     | '/blog/$slug'
     | '/demo/$slug'
+    | '/ypiresies/$categorySlug/$citySlug'
     | '/events/$type'
     | '/guestbook/$event'
     | '/rsvp/$token'
     | '/blog/'
     | '/demo/'
+    | '/ypiresies/'
     | '/.lovable/oauth/consent'
     | '/api/public/advisor'
     | '/api/public/contact'
@@ -671,11 +691,13 @@ export interface FileRouteTypes {
     | '/vendor'
     | '/blog/$slug'
     | '/demo/$slug'
+    | '/ypiresies/$categorySlug/$citySlug'
     | '/events/$type'
     | '/guestbook/$event'
     | '/rsvp/$token'
     | '/blog'
     | '/demo'
+    | '/ypiresies'
     | '/.lovable/oauth/consent'
     | '/api/public/advisor'
     | '/api/public/contact'
@@ -733,11 +755,13 @@ export interface FileRouteTypes {
     | '/_authenticated/vendor'
     | '/blog/$slug'
     | '/demo/$slug'
+    | '/ypiresies/$categorySlug/$citySlug'
     | '/events/$type'
     | '/guestbook/$event'
     | '/rsvp/$token'
     | '/blog/'
     | '/demo/'
+    | '/ypiresies/'
     | '/.lovable/oauth/consent'
     | '/api/public/advisor'
     | '/api/public/contact'
@@ -787,11 +811,13 @@ export interface RootRouteChildren {
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   BlogSlugRoute: typeof BlogSlugRoute
   DemoSlugRoute: typeof DemoSlugRoute
+  YpiresiesCategorySlugCitySlugRoute: typeof YpiresiesCategorySlugCitySlugRoute
   EventsTypeRoute: typeof EventsTypeRoute
   GuestbookEventRoute: typeof GuestbookEventRoute
   RsvpTokenRoute: typeof RsvpTokenRoute
   BlogIndexRoute: typeof BlogIndexRoute
   DemoIndexRoute: typeof DemoIndexRoute
+  YpiresiesIndexRoute: typeof YpiresiesIndexRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   ApiPublicAdvisorRoute: typeof ApiPublicAdvisorRoute
   ApiPublicContactRoute: typeof ApiPublicContactRoute
@@ -1098,11 +1124,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DemoIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ypiresies/': {
+      id: '/ypiresies/'
+      path: '/ypiresies'
+      fullPath: '/ypiresies/'
+      preLoaderRoute: typeof YpiresiesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/demo/$slug': {
       id: '/demo/$slug'
       path: '/demo/$slug'
       fullPath: '/demo/$slug'
       preLoaderRoute: typeof DemoSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ypiresies/$categorySlug/$citySlug': {
+      id: '/ypiresies/$categorySlug/$citySlug'
+      path: '/ypiresies/$categorySlug/$citySlug'
+      fullPath: '/ypiresies/$categorySlug/$citySlug'
+      preLoaderRoute: typeof YpiresiesCategorySlugCitySlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/events/$type': {
@@ -1294,11 +1334,13 @@ const rootRouteChildren: RootRouteChildren = {
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
   BlogSlugRoute: BlogSlugRoute,
   DemoSlugRoute: DemoSlugRoute,
+  YpiresiesCategorySlugCitySlugRoute: YpiresiesCategorySlugCitySlugRoute,
   EventsTypeRoute: EventsTypeRoute,
   GuestbookEventRoute: GuestbookEventRoute,
   RsvpTokenRoute: RsvpTokenRoute,
   BlogIndexRoute: BlogIndexRoute,
   DemoIndexRoute: DemoIndexRoute,
+  YpiresiesIndexRoute: YpiresiesIndexRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   ApiPublicAdvisorRoute: ApiPublicAdvisorRoute,
   ApiPublicContactRoute: ApiPublicContactRoute,
