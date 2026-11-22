@@ -9,6 +9,7 @@ import { BLOG_LABEL } from "@/lib/blog-data";
 import { TrustBadges } from "@/components/TrustBadges";
 import { ContactLinks } from "@/components/ContactLinks";
 import { DESTINATION_LABEL } from "@/lib/destination-weddings";
+import { BlackFridayBanner } from "@/components/BlackFridayBanner";
 
 const PARTNERS_LABEL = { el: "Πρόγραμμα συνεργατών", en: "Partner programme", it: "Programma partner" } as const;
 const ABOUT_LABEL = { el: "Ποιοι είμαστε", en: "About us", it: "Chi siamo" } as const;
@@ -353,6 +354,7 @@ export function Footer() {
 export function PageShell({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col bg-background">
+      <BlackFridayBanner />
       <Header />
       <main className="flex-1">{children}</main>
       <Footer />

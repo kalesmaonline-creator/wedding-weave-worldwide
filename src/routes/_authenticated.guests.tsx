@@ -36,8 +36,14 @@ function CopyBtn({ value, label }: { value: string; label: string }) {
   );
 }
 
+const NEAR_CAP = {
+  el: (n: number, cap: number) => `Έχετε ${n} από ${cap} καλεσμένους. Όταν φτάσετε το όριο δεν θα μπορείτε να προσθέσετε άλλους, οπότε αξίζει να δείτε από τώρα το επόμενο πακέτο.`,
+  en: (n: number, cap: number) => `You have ${n} of ${cap} guests. Once you reach the limit you cannot add more, so it is worth looking at the next plan now.`,
+  it: (n: number, cap: number) => `Hai ${n} invitati su ${cap}. Una volta raggiunto il limite non potrai aggiungerne altri, quindi vale la pena vedere subito il pacchetto successivo.`,
+} as const;
+
 function GuestsPage() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const g = t.guests;
   const listFn = useServerFn(listGuests);
   const addFn = useServerFn(addGuest);
@@ -141,6 +147,8 @@ function GuestsPage() {
   const plan: Plan = planQ.data?.isAdmin ? "premium" : planQ.data?.plan ?? "free";
   const cap = planQ.data ? guestCap(plan) : Number.POSITIVE_INFINITY;
   const atCap = guestRows.length >= cap;
+  // Nudge at 75% of a finite limit (30 of 40 on the free plan), before the list is blocked.
+  const nearCap = !atCap && Number.isFinite(cap) && guestRows.length >= Math.ceil(cap * 0.75);
 
   const exportCsv = () => {
     const esc = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
@@ -168,6 +176,11 @@ function GuestsPage() {
             <p className="mt-1 text-xs text-muted-foreground">
               {guestRows.length} / {cap === Number.POSITIVE_INFINITY ? "∞" : cap}
             </p>
+          )}
+          {nearCap && (
+            <div className="mt-3 rounded-md border border-gold/40 bg-gold/5 p-4 text-sm">
+              <p className="text-muted-foreground">{NEAR_CAP[lang](guestRows.length, cap)} <Link to="/" hash="pricing" className="text-gold underline">{t.upgrade.cta}</Link></p>
+            </div>
           )}
           {atCap && (
             <div className="mt-3 rounded-md border border-gold/40 bg-gold/5 p-4 text-sm">
