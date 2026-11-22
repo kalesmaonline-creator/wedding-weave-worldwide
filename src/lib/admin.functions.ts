@@ -238,7 +238,7 @@ export const requestIrisPayment = createServerFn({ method: "POST" })
     const db = asAdminDb(context.supabase);
     // A public coupon (src/lib/coupons.ts) is checked first and replaces a partner code: the two never stack.
     const { findCoupon, applyCoupon } = await import("@/lib/coupons");
-    const coupon = findCoupon(data.partnerCode, data.plan);
+    const coupon = data.plan === "free" ? null : findCoupon(data.partnerCode, data.plan);
     // Otherwise only approved creator/partner codes give the 15% discount.
     const referralCode = coupon ? "" : data.partnerCode;
     // A typed partner code is validated BEFORE anything is created, so a typo never silently loses the credit.
