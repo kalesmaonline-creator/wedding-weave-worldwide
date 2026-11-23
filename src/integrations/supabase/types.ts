@@ -155,6 +155,7 @@ export type Database = {
           is_early_bird: boolean
           paddle_transaction_id: string | null
           paid_at: string | null
+          parent_purchase_id: string | null
           plan: string
           price_id: string | null
           price_set_at: string | null
@@ -171,6 +172,7 @@ export type Database = {
           is_early_bird?: boolean
           paddle_transaction_id?: string | null
           paid_at?: string | null
+          parent_purchase_id?: string | null
           plan: string
           price_id?: string | null
           price_set_at?: string | null
@@ -187,6 +189,7 @@ export type Database = {
           is_early_bird?: boolean
           paddle_transaction_id?: string | null
           paid_at?: string | null
+          parent_purchase_id?: string | null
           plan?: string
           price_id?: string | null
           price_set_at?: string | null
@@ -194,7 +197,15 @@ export type Database = {
           status?: string
           user_id?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "event_purchases_parent_purchase_id_fkey"
+            columns: ["parent_purchase_id"]
+            isOneToOne: false
+            referencedRelation: "event_purchases"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       favorite_vendors: {
         Row: {
@@ -486,10 +497,31 @@ export type Database = {
           },
         ]
       }
+      photo_streams: {
+        Row: {
+          created_at: string
+          slug: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          slug: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          slug?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       pricing_config: {
         Row: {
+          basic_lps_bundle_price: number
           early_bird_limit: number
           id: number
+          live_photo_stream_bump_price: number
+          live_photo_stream_price: number
           offer_mode: string
           premium_early: number
           premium_regular: number
@@ -498,8 +530,11 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          basic_lps_bundle_price?: number
           early_bird_limit?: number
           id?: number
+          live_photo_stream_bump_price?: number
+          live_photo_stream_price?: number
           offer_mode?: string
           premium_early?: number
           premium_regular?: number
@@ -508,8 +543,11 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          basic_lps_bundle_price?: number
           early_bird_limit?: number
           id?: number
+          live_photo_stream_bump_price?: number
+          live_photo_stream_price?: number
           offer_mode?: string
           premium_early?: number
           premium_regular?: number
@@ -1285,6 +1323,32 @@ export type Database = {
         Args: { _key: string }
         Returns: boolean
       }
+      create_addon_order: {
+        Args: { _parent?: string; _product: string; _user_id: string }
+        Returns: {
+          amount: number
+          created_at: string
+          currency: string
+          environment: string
+          id: string
+          is_early_bird: boolean
+          paddle_transaction_id: string | null
+          paid_at: string | null
+          parent_purchase_id: string | null
+          plan: string
+          price_id: string | null
+          price_set_at: string | null
+          reserved_until: string | null
+          status: string
+          user_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "event_purchases"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       create_partner_commission: {
         Args: { _purchase_id: string }
         Returns: string
@@ -1300,6 +1364,7 @@ export type Database = {
           is_early_bird: boolean
           paddle_transaction_id: string | null
           paid_at: string | null
+          parent_purchase_id: string | null
           plan: string
           price_id: string | null
           price_set_at: string | null

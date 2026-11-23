@@ -50,18 +50,18 @@ import { Route as AuthenticatedVendorRouteImport } from './routes/_authenticated
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as DemoIndexRouteImport } from './routes/demo.index'
-import { Route as YpiresiesIndexRouteImport } from './routes/ypiresies.index'
 import { Route as DemoSlugRouteImport } from './routes/demo.$slug'
-import { Route as YpiresiesCategorySlugCitySlugRouteImport } from './routes/ypiresies.$categorySlug.$citySlug'
 import { Route as EventsTypeRouteImport } from './routes/events.$type'
 import { Route as GuestbookEventRouteImport } from './routes/guestbook.$event'
 import { Route as RsvpTokenRouteImport } from './routes/rsvp.$token'
+import { Route as YpiresiesIndexRouteImport } from './routes/ypiresies.index'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 import { Route as ApiPublicAdvisorRouteImport } from './routes/api/public/advisor'
 import { Route as ApiPublicContactRouteImport } from './routes/api/public/contact'
 import { Route as ApiPublicGuestbookPhotoRouteImport } from './routes/api/public/guestbook-photo'
 import { Route as ApiPublicRsvpRouteImport } from './routes/api/public/rsvp'
 import { Route as ApiPublicVendorMediaRouteImport } from './routes/api/public/vendor-media'
+import { Route as YpiresiesCategorySlugCitySlugRouteImport } from './routes/ypiresies.$categorySlug.$citySlug'
 import { Route as ApiPublicJobsDraftReminderRouteImport } from './routes/api/public/jobs/draft-reminder'
 import { Route as ApiPublicJobsPostEventReviewRouteImport } from './routes/api/public/jobs/post-event-review'
 import { Route as ApiPublicJobsVendorActivationReminderRouteImport } from './routes/api/public/jobs/vendor-activation-reminder'
@@ -282,19 +282,9 @@ const DemoIndexRoute = DemoIndexRouteImport.update({
   path: '/demo/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const YpiresiesIndexRoute = YpiresiesIndexRouteImport.update({
-  id: '/ypiresies/',
-  path: '/ypiresies/',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const DemoSlugRoute = DemoSlugRouteImport.update({
   id: '/demo/$slug',
   path: '/demo/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const YpiresiesCategorySlugCitySlugRoute = YpiresiesCategorySlugCitySlugRouteImport.update({
-  id: '/ypiresies/$categorySlug/$citySlug',
-  path: '/ypiresies/$categorySlug/$citySlug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EventsTypeRoute = EventsTypeRouteImport.update({
@@ -310,6 +300,11 @@ const GuestbookEventRoute = GuestbookEventRouteImport.update({
 const RsvpTokenRoute = RsvpTokenRouteImport.update({
   id: '/rsvp/$token',
   path: '/rsvp/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const YpiresiesIndexRoute = YpiresiesIndexRouteImport.update({
+  id: '/ypiresies/',
+  path: '/ypiresies/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
@@ -342,6 +337,12 @@ const ApiPublicVendorMediaRoute = ApiPublicVendorMediaRouteImport.update({
   path: '/api/public/vendor-media',
   getParentRoute: () => rootRouteImport,
 } as any)
+const YpiresiesCategorySlugCitySlugRoute =
+  YpiresiesCategorySlugCitySlugRouteImport.update({
+    id: '/ypiresies/$categorySlug/$citySlug',
+    path: '/ypiresies/$categorySlug/$citySlug',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicJobsDraftReminderRoute =
   ApiPublicJobsDraftReminderRouteImport.update({
     id: '/api/public/jobs/draft-reminder',
@@ -435,7 +436,6 @@ export interface FileRoutesByFullPath {
   '/vendor': typeof AuthenticatedVendorRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/demo/$slug': typeof DemoSlugRoute
-  '/ypiresies/$categorySlug/$citySlug': typeof YpiresiesCategorySlugCitySlugRoute
   '/events/$type': typeof EventsTypeRoute
   '/guestbook/$event': typeof GuestbookEventRoute
   '/rsvp/$token': typeof RsvpTokenRoute
@@ -448,6 +448,7 @@ export interface FileRoutesByFullPath {
   '/api/public/guestbook-photo': typeof ApiPublicGuestbookPhotoRoute
   '/api/public/rsvp': typeof ApiPublicRsvpRoute
   '/api/public/vendor-media': typeof ApiPublicVendorMediaRoute
+  '/ypiresies/$categorySlug/$citySlug': typeof YpiresiesCategorySlugCitySlugRoute
   '/api/public/jobs/draft-reminder': typeof ApiPublicJobsDraftReminderRoute
   '/api/public/jobs/post-event-review': typeof ApiPublicJobsPostEventReviewRoute
   '/api/public/jobs/vendor-activation-reminder': typeof ApiPublicJobsVendorActivationReminderRoute
@@ -498,7 +499,6 @@ export interface FileRoutesByTo {
   '/vendor': typeof AuthenticatedVendorRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/demo/$slug': typeof DemoSlugRoute
-  '/ypiresies/$categorySlug/$citySlug': typeof YpiresiesCategorySlugCitySlugRoute
   '/events/$type': typeof EventsTypeRoute
   '/guestbook/$event': typeof GuestbookEventRoute
   '/rsvp/$token': typeof RsvpTokenRoute
@@ -511,6 +511,7 @@ export interface FileRoutesByTo {
   '/api/public/guestbook-photo': typeof ApiPublicGuestbookPhotoRoute
   '/api/public/rsvp': typeof ApiPublicRsvpRoute
   '/api/public/vendor-media': typeof ApiPublicVendorMediaRoute
+  '/ypiresies/$categorySlug/$citySlug': typeof YpiresiesCategorySlugCitySlugRoute
   '/api/public/jobs/draft-reminder': typeof ApiPublicJobsDraftReminderRoute
   '/api/public/jobs/post-event-review': typeof ApiPublicJobsPostEventReviewRoute
   '/api/public/jobs/vendor-activation-reminder': typeof ApiPublicJobsVendorActivationReminderRoute
@@ -563,7 +564,6 @@ export interface FileRoutesById {
   '/_authenticated/vendor': typeof AuthenticatedVendorRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/demo/$slug': typeof DemoSlugRoute
-  '/ypiresies/$categorySlug/$citySlug': typeof YpiresiesCategorySlugCitySlugRoute
   '/events/$type': typeof EventsTypeRoute
   '/guestbook/$event': typeof GuestbookEventRoute
   '/rsvp/$token': typeof RsvpTokenRoute
@@ -576,6 +576,7 @@ export interface FileRoutesById {
   '/api/public/guestbook-photo': typeof ApiPublicGuestbookPhotoRoute
   '/api/public/rsvp': typeof ApiPublicRsvpRoute
   '/api/public/vendor-media': typeof ApiPublicVendorMediaRoute
+  '/ypiresies/$categorySlug/$citySlug': typeof YpiresiesCategorySlugCitySlugRoute
   '/api/public/jobs/draft-reminder': typeof ApiPublicJobsDraftReminderRoute
   '/api/public/jobs/post-event-review': typeof ApiPublicJobsPostEventReviewRoute
   '/api/public/jobs/vendor-activation-reminder': typeof ApiPublicJobsVendorActivationReminderRoute
@@ -628,7 +629,6 @@ export interface FileRouteTypes {
     | '/vendor'
     | '/blog/$slug'
     | '/demo/$slug'
-    | '/ypiresies/$categorySlug/$citySlug'
     | '/events/$type'
     | '/guestbook/$event'
     | '/rsvp/$token'
@@ -641,6 +641,7 @@ export interface FileRouteTypes {
     | '/api/public/guestbook-photo'
     | '/api/public/rsvp'
     | '/api/public/vendor-media'
+    | '/ypiresies/$categorySlug/$citySlug'
     | '/api/public/jobs/draft-reminder'
     | '/api/public/jobs/post-event-review'
     | '/api/public/jobs/vendor-activation-reminder'
@@ -691,7 +692,6 @@ export interface FileRouteTypes {
     | '/vendor'
     | '/blog/$slug'
     | '/demo/$slug'
-    | '/ypiresies/$categorySlug/$citySlug'
     | '/events/$type'
     | '/guestbook/$event'
     | '/rsvp/$token'
@@ -704,6 +704,7 @@ export interface FileRouteTypes {
     | '/api/public/guestbook-photo'
     | '/api/public/rsvp'
     | '/api/public/vendor-media'
+    | '/ypiresies/$categorySlug/$citySlug'
     | '/api/public/jobs/draft-reminder'
     | '/api/public/jobs/post-event-review'
     | '/api/public/jobs/vendor-activation-reminder'
@@ -755,7 +756,6 @@ export interface FileRouteTypes {
     | '/_authenticated/vendor'
     | '/blog/$slug'
     | '/demo/$slug'
-    | '/ypiresies/$categorySlug/$citySlug'
     | '/events/$type'
     | '/guestbook/$event'
     | '/rsvp/$token'
@@ -768,6 +768,7 @@ export interface FileRouteTypes {
     | '/api/public/guestbook-photo'
     | '/api/public/rsvp'
     | '/api/public/vendor-media'
+    | '/ypiresies/$categorySlug/$citySlug'
     | '/api/public/jobs/draft-reminder'
     | '/api/public/jobs/post-event-review'
     | '/api/public/jobs/vendor-activation-reminder'
@@ -811,7 +812,6 @@ export interface RootRouteChildren {
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   BlogSlugRoute: typeof BlogSlugRoute
   DemoSlugRoute: typeof DemoSlugRoute
-  YpiresiesCategorySlugCitySlugRoute: typeof YpiresiesCategorySlugCitySlugRoute
   EventsTypeRoute: typeof EventsTypeRoute
   GuestbookEventRoute: typeof GuestbookEventRoute
   RsvpTokenRoute: typeof RsvpTokenRoute
@@ -824,6 +824,7 @@ export interface RootRouteChildren {
   ApiPublicGuestbookPhotoRoute: typeof ApiPublicGuestbookPhotoRoute
   ApiPublicRsvpRoute: typeof ApiPublicRsvpRoute
   ApiPublicVendorMediaRoute: typeof ApiPublicVendorMediaRoute
+  YpiresiesCategorySlugCitySlugRoute: typeof YpiresiesCategorySlugCitySlugRoute
   ApiPublicJobsDraftReminderRoute: typeof ApiPublicJobsDraftReminderRoute
   ApiPublicJobsPostEventReviewRoute: typeof ApiPublicJobsPostEventReviewRoute
   ApiPublicJobsVendorActivationReminderRoute: typeof ApiPublicJobsVendorActivationReminderRoute
@@ -1124,25 +1125,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DemoIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/ypiresies/': {
-      id: '/ypiresies/'
-      path: '/ypiresies'
-      fullPath: '/ypiresies/'
-      preLoaderRoute: typeof YpiresiesIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/demo/$slug': {
       id: '/demo/$slug'
       path: '/demo/$slug'
       fullPath: '/demo/$slug'
       preLoaderRoute: typeof DemoSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ypiresies/$categorySlug/$citySlug': {
-      id: '/ypiresies/$categorySlug/$citySlug'
-      path: '/ypiresies/$categorySlug/$citySlug'
-      fullPath: '/ypiresies/$categorySlug/$citySlug'
-      preLoaderRoute: typeof YpiresiesCategorySlugCitySlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/events/$type': {
@@ -1164,6 +1151,13 @@ declare module '@tanstack/react-router' {
       path: '/rsvp/$token'
       fullPath: '/rsvp/$token'
       preLoaderRoute: typeof RsvpTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ypiresies/': {
+      id: '/ypiresies/'
+      path: '/ypiresies'
+      fullPath: '/ypiresies/'
+      preLoaderRoute: typeof YpiresiesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/.lovable/oauth/consent': {
@@ -1206,6 +1200,13 @@ declare module '@tanstack/react-router' {
       path: '/api/public/vendor-media'
       fullPath: '/api/public/vendor-media'
       preLoaderRoute: typeof ApiPublicVendorMediaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ypiresies/$categorySlug/$citySlug': {
+      id: '/ypiresies/$categorySlug/$citySlug'
+      path: '/ypiresies/$categorySlug/$citySlug'
+      fullPath: '/ypiresies/$categorySlug/$citySlug'
+      preLoaderRoute: typeof YpiresiesCategorySlugCitySlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/jobs/draft-reminder': {
@@ -1334,7 +1335,6 @@ const rootRouteChildren: RootRouteChildren = {
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
   BlogSlugRoute: BlogSlugRoute,
   DemoSlugRoute: DemoSlugRoute,
-  YpiresiesCategorySlugCitySlugRoute: YpiresiesCategorySlugCitySlugRoute,
   EventsTypeRoute: EventsTypeRoute,
   GuestbookEventRoute: GuestbookEventRoute,
   RsvpTokenRoute: RsvpTokenRoute,
@@ -1347,6 +1347,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicGuestbookPhotoRoute: ApiPublicGuestbookPhotoRoute,
   ApiPublicRsvpRoute: ApiPublicRsvpRoute,
   ApiPublicVendorMediaRoute: ApiPublicVendorMediaRoute,
+  YpiresiesCategorySlugCitySlugRoute: YpiresiesCategorySlugCitySlugRoute,
   ApiPublicJobsDraftReminderRoute: ApiPublicJobsDraftReminderRoute,
   ApiPublicJobsPostEventReviewRoute: ApiPublicJobsPostEventReviewRoute,
   ApiPublicJobsVendorActivationReminderRoute:

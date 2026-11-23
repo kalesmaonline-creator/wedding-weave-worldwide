@@ -176,6 +176,13 @@
       "when": 1795168533692,
       "tag": "0024_partner_team_bonus_no_time_limit",
       "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1795412738411,
+      "tag": "0025_live_photo_stream_addon",
+      "breakpoints": true
     }
   ]
 }

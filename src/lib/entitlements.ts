@@ -27,6 +27,12 @@ export function seatingAllowed(plan: Plan, isAdmin: boolean): boolean {
 export function planFromPurchases(rows: Array<{ plan: string; status: string }>): Plan {
   const paid = rows.filter((r) => r.status === "paid");
   if (paid.some((r) => r.plan === "premium")) return "premium";
-  if (paid.some((r) => r.plan === "standard")) return "standard";
+  // The "Basic + Live Photo Stream" bundle unlocks Basic as well.
+  if (paid.some((r) => r.plan === "standard" || r.plan === "basic_lps")) return "standard";
   return "free";
+}
+
+/** Live Photo Stream: included in Premium, or bought as the add-on / bundle. Only paid rows count. */
+export function hasLivePhotoStream(rows: Array<{ plan: string; status: string }>): boolean {
+  return rows.some((r) => r.status === "paid" && (r.plan === "premium" || r.plan === "live_photo_stream" || r.plan === "basic_lps"));
 }
