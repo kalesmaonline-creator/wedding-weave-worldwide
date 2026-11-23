@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { PhotoStreamOffer } from "@/components/PhotoStreamOffer";
+import { PhotoStreamAlbum } from "@/components/PhotoStreamAlbum";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { Check, Copy, Link2, Lock, Trash2 } from "lucide-react";
@@ -202,6 +203,7 @@ function GuestsPage() {
           {err && <p className="mt-2 text-sm text-destructive">{err}</p>}
           <button type="submit" disabled={atCap} className="btn-gold mt-4 px-6 py-2.5 text-sm disabled:opacity-50">{g.add}</button>
         </form>
+        {planQ.data && hasLivePhotoStream(planQ.data.purchases) && <PhotoStreamAlbum />}
         {planQ.data && <PhotoStreamOffer plan={plan} hasStream={hasLivePhotoStream(planQ.data.purchases)} email="" />}
 
         <div className="mt-8">
