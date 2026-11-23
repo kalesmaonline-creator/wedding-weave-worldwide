@@ -227,13 +227,53 @@ export const submitVendorApplication = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
+import { orderTotal, LPS_SALES_ENABLED } from "@/lib/addons";
+
+/** Order bump on a pending Basic order. Returns its fixed price, or null when off, not Basic, or sales are switched off. */
+async function applyBump(db: ReturnType<typeof asAdminDb>, userId: string, parentId: string, plan: PlanName, want: boolean): Promise<number | null> {
+  if (!LPS_SALES_ENABLED || plan !== "standard") return null;
+  const { syncBump } = await import("@/lib/addon-orders.server");
+  const r = await syncBump(db as never, userId, parentId, want);
+  return r ? r.amount : null;
+}
+
+/** Live Photo Stream on its own, or the Basic + Live Photo Stream bundle. IRIS/bank only; the admin confirms it. */
+export const requestAddonPayment = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((v: { product: "live_photo_stream" | "basic_lps" }) => ({
+    product: v.product === "basic_lps" ? "basic_lps" : "live_photo_stream",
+  }) as { product: "live_photo_stream" | "basic_lps" })
+  .handler(async ({ data, context }) => {
+    if (!LPS_SALES_ENABLED) throw new Error("sales_disabled");
+    const { getOrCreateAddonOrder } = await import("@/lib/addon-orders.server");
+    const order = await getOrCreateAddonOrder(asAdminDb(context.supabase) as never, context.userId, data.product);
+    const { productLabel } = await import("@/lib/addons");
+    const label = productLabel(data.product);
+    const { notifyAdmins, sendTemplate } = await import("@/lib/email/send.server");
+    const { tplIrisPaymentRequest, tplPaymentInstructions } = await import("@/lib/email/templates");
+    const { data: profile } = await context.supabase.from("profiles").select("full_name,email").eq("id", context.userId).maybeSingle();
+    const p = profile as { full_name: string | null; email: string | null } | null;
+    const person = p?.full_name || p?.email || "Ζευγάρι";
+    const rendered = tplIrisPaymentRequest({ person, plan: label, amount: order.amount });
+    await notifyAdmins(`Νέο αίτημα πληρωμής ${order.amount}€ — ${label}`, rendered.text, rendered);
+    if (p?.email) {
+      const { PAYEE } = await import("@/lib/payee");
+      await sendTemplate(p.email, `Οδηγίες πληρωμής ${order.amount}€ — Kalesma`, tplPaymentInstructions({
+        plan: label, amount: order.amount, payeeName: PAYEE.name, iban: PAYEE.iban, iris: PAYEE.iris,
+        reference: `Kalesma ${label} — ${p.email}`,
+      })).catch(() => undefined);
+    }
+    return { ok: true, amount: order.amount };
+  });
+
 /** Couple declares an IRIS/bank payment; the price is locked atomically on the server and stays pending until an admin confirms it. */
 export const requestIrisPayment = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((v: { plan: "standard" | "premium"; partnerCode?: string | undefined }) => ({
+  .inputValidator((v: { plan: "standard" | "premium"; partnerCode?: string | undefined; bump?: boolean | undefined }) => ({
     plan: v.plan === "premium" ? "premium" : "standard",
     partnerCode: typeof v.partnerCode === "string" ? v.partnerCode.trim().slice(0, 20) : "",
-  }) as { plan: PlanName; partnerCode: string })
+    bump: v.bump === true,
+  }) as { plan: PlanName; partnerCode: string; bump: boolean })
   .handler(async ({ data, context }) => {
     const db = asAdminDb(context.supabase);
     // A public coupon (src/lib/coupons.ts) is checked first and replaces a partner code: the two never stack.
@@ -258,8 +298,9 @@ export const requestIrisPayment = createServerFn({ method: "POST" })
       // Same pending order: still let the couple add or change the partner code on it.
       const { attachPurchaseReferral } = await import("@/lib/referral.server");
       await attachPurchaseReferral(context.userId, existing.id, referralCode).catch(() => undefined);
+      const existingBump = await applyBump(db, context.userId, existing.id, data.plan, data.bump);
       // The price of an existing pending order is already locked, so a coupon typed now is not applied (it would risk discounting twice).
-      return { ok: true, amount: Number(existing.amount), already: true, couponIgnored: Boolean(coupon) };
+      return { ok: true, amount: orderTotal(Number(existing.amount), existingBump), already: true, couponIgnored: Boolean(coupon) };
     }
     // Atomic spot reservation + price lock; also expires stale 72h reservations.
     const { data: order, error } = await db.rpc("create_plan_order", { _user_id: context.userId, _plan: data.plan });
@@ -274,6 +315,9 @@ export const requestIrisPayment = createServerFn({ method: "POST" })
       if (!upErr) amount = discounted;
       else console.error("[discount] update failed", upErr);
     }
+    // Optional order bump (Basic only): fixed server-side price, never discounted by a coupon or partner code.
+    const bumpAmount = await applyBump(db, context.userId, order.id, data.plan, data.bump);
+    const total = orderTotal(amount, bumpAmount);
     // Credit the partner for this order (typed code wins, otherwise the stored link). Never blocks the payment request.
     try {
       const { attachPurchaseReferral } = await import("@/lib/referral.server");
@@ -285,20 +329,20 @@ export const requestIrisPayment = createServerFn({ method: "POST" })
     const { data: profile } = await context.supabase.from("profiles").select("full_name,email").eq("id", context.userId).maybeSingle();
     const person = (profile as { full_name: string | null; email: string | null } | null)?.full_name
       || (profile as { email: string | null } | null)?.email || "Ζευγάρι";
-    const rendered = tplIrisPaymentRequest({ person, plan: data.plan, amount });
-    await notifyAdmins(`Νέο αίτημα πληρωμής ${amount}€ — ${data.plan}`, rendered.text, rendered);
+    const rendered = tplIrisPaymentRequest({ person, plan: bumpAmount ? `${data.plan} + Live Photo Stream` : data.plan, amount: total });
+    await notifyAdmins(`Νέο αίτημα πληρωμής ${total}€ — ${data.plan}${bumpAmount ? " + Live Photo Stream" : ""}`, rendered.text, rendered);
     // Best-effort: send the couple their payment instructions too.
     const email = (profile as { email: string | null } | null)?.email;
     if (email) {
       const { sendTemplate } = await import("@/lib/email/send.server");
       const { tplPaymentInstructions } = await import("@/lib/email/templates");
       const { PAYEE } = await import("@/lib/payee");
-      await sendTemplate(email, `Οδηγίες πληρωμής ${amount}€ — Kalesma`, tplPaymentInstructions({
-        plan: data.plan, amount, payeeName: PAYEE.name, iban: PAYEE.iban, iris: PAYEE.iris,
+      await sendTemplate(email, `Οδηγίες πληρωμής ${total}€ — Kalesma`, tplPaymentInstructions({
+        plan: bumpAmount ? `${data.plan} + Live Photo Stream` : data.plan, amount: total, payeeName: PAYEE.name, iban: PAYEE.iban, iris: PAYEE.iris,
         reference: `Kalesma ${data.plan} — ${email}`,
       })).catch(() => undefined);
     }
-    return { ok: true, amount, earlyBird: Boolean(order.is_early_bird) };
+    return { ok: true, amount: total, earlyBird: Boolean(order.is_early_bird) };
   });
 
 /** Admin edits the early-bird limit, the four prices, or closes/extends the offer manually. */
@@ -348,6 +392,8 @@ export const rejectPurchase = createServerFn({ method: "POST" })
       .update({ status: "refunded", paid_at: null })
       .eq("id", data.id);
     if (error) throw new Error(error.message);
+    // An order-bump row follows its plan order.
+    await asAdminDb(context.supabase).from("event_purchases").update({ status: "refunded", paid_at: null }).eq("parent_purchase_id", data.id);
     const { cancelCommissionForPurchase } = await import("@/lib/referral.server");
     await cancelCommissionForPurchase(data.id, "Επιστροφή ή απόρριψη παραγγελίας");
     return { ok: true };
@@ -363,11 +409,21 @@ export const confirmPurchase = createServerFn({ method: "POST" })
       .update({ status: "paid", paid_at: new Date().toISOString() })
       .eq("id", data.id);
     if (error) throw new Error(error.message);
-    const { createCommissionForPurchase } = await import("@/lib/referral.server");
-    await createCommissionForPurchase(data.id);
-    // Best-effort: tell the couple their plan is active.
+    // An order-bump row is paid together with its plan order.
+    const paidAt = new Date().toISOString();
+    await asAdminDb(context.supabase).from("event_purchases").update({ status: "paid", paid_at: paidAt }).eq("parent_purchase_id", data.id).eq("status", "pending");
     const { data: row } = await asAdminDb(context.supabase)
       .from("event_purchases").select("user_id,plan,amount").eq("id", data.id).maybeSingle();
+    // Commission counts only Basic and Premium orders, never the add-on or the bundle.
+    if (row && ((row as { plan: string }).plan === "standard" || (row as { plan: string }).plan === "premium")) {
+      const { createCommissionForPurchase } = await import("@/lib/referral.server");
+      await createCommissionForPurchase(data.id);
+    }
+    if (row) {
+      // Whoever now holds a Live Photo Stream gets their private album slug (idempotent).
+      const { ensurePhotoStream } = await import("@/lib/addon-orders.server");
+      await ensurePhotoStream((row as { user_id: string }).user_id).catch((e) => console.error("[photo-stream] slug failed", e));
+    }
     if (row) {
       const { notifyUser } = await import("@/lib/email/send.server");
       const { tplPaymentConfirmed } = await import("@/lib/email/templates");

@@ -1,4 +1,5 @@
 import { AdminLeads } from "@/components/AdminLeads";
+import { productLabel } from "@/lib/addons";
 import { AdminQuotes } from "@/components/AdminQuotes";
 import { AdminMarketing } from "@/components/AdminMarketing";
 import { AdminPartners } from "@/components/AdminPartners";
@@ -369,7 +370,7 @@ function AdminPage() {
             {data.purchases.map((p) => (
               <li key={p.id} className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius)] border border-[var(--border)] px-4 py-3 text-sm">
                 <span className="text-[var(--muted-foreground)]">{data.purchaseUsers?.[p.user_id] ?? p.user_id.slice(0, 8)}</span>
-                <span className="uppercase tracking-[0.15em] text-[var(--navy)]">{p.plan}</span>
+                <span className="uppercase tracking-[0.15em] text-[var(--navy)]">{productLabel(p.plan, Boolean(p.parent_purchase_id))}</span>
                 <span className="text-[var(--gold)]">{money(Number(p.amount))}</span>
                 <span className="text-[var(--muted-foreground)]">{p.created_at.slice(0, 10)}</span>
                 {p.status === "paid" ? (

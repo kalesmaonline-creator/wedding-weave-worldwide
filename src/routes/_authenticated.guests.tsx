@@ -1,11 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { PhotoStreamOffer } from "@/components/PhotoStreamOffer";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { Check, Copy, Link2, Lock, Trash2 } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 import { PageShell } from "@/components/site";
 import { getMyPlan } from "@/lib/account.functions";
-import { guestCap, type Plan } from "@/lib/entitlements";
+import { guestCap, hasLivePhotoStream, type Plan } from "@/lib/entitlements";
 import {
   addGuest, deleteAllGuests, deleteGuest, getLogistics, getRegistry, listGuests, saveLogistics, saveRegistry, setThanked,
 } from "@/lib/guests.functions";
@@ -201,6 +202,7 @@ function GuestsPage() {
           {err && <p className="mt-2 text-sm text-destructive">{err}</p>}
           <button type="submit" disabled={atCap} className="btn-gold mt-4 px-6 py-2.5 text-sm disabled:opacity-50">{g.add}</button>
         </form>
+        {planQ.data && <PhotoStreamOffer plan={plan} hasStream={hasLivePhotoStream(planQ.data.purchases)} email="" />}
 
         <div className="mt-8">
           {q.isError ? <p className="text-sm text-muted-foreground">{g.err}</p>
