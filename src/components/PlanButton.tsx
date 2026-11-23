@@ -6,7 +6,7 @@ import { useI18n } from "@/lib/i18n";
 import { requestIrisPayment, redeemPromoCode } from "@/lib/admin.functions";
 import { isCardPaymentAvailable } from "@/lib/stripe";
 import { StripeEmbeddedCheckout } from "@/components/StripeEmbeddedCheckout";
-import { PAYEE } from "@/lib/payee";
+import { PAYEE, paypalUrl } from "@/lib/payee";
 import { TrustBadges } from "@/components/TrustBadges";
 import { ADDON_FALLBACK, LPS_SALES_ENABLED, PHOTO_STREAM_COPY } from "@/lib/addons";
 
@@ -83,6 +83,11 @@ export function PlanButton({ plan, early, label, className, amount }: { plan: "f
             {row("IBAN", PAYEE.iban)}
             {row(c.iris, PAYEE.iris)}
             {row(c.ref, ref)}
+            {state === "sent" && (finalAmount ?? shownAmount) !== undefined && (
+              <a href={paypalUrl((finalAmount ?? shownAmount) as number)} target="_blank" rel="noreferrer" className="mt-3 block rounded-[var(--radius)] border border-[var(--border)] px-4 py-3 text-center text-sm text-[var(--navy)] underline">
+                {lang === "el" ? "Ή πληρώστε με PayPal" : lang === "it" ? "Oppure paga con PayPal" : "Or pay with PayPal"} · {(finalAmount ?? shownAmount)}€
+              </a>
+            )}
             {bumpOffered && state !== "sent" && state !== "vip" && (
               <label className="mt-4 flex items-start gap-3 rounded-lg border border-[var(--border)] p-3 text-sm">
                 <input type="checkbox" className="mt-1" checked={bump} onChange={(e) => setBump(e.target.checked)} />

@@ -173,7 +173,7 @@ export const tplNewCustomerSignup = (p: { name: string; email: string }) =>
   });
 
 /** Sent to the couple right after they request a paid plan: how to pay by IRIS / bank transfer. */
-export const tplPaymentInstructions = (p: { plan: string; amount: number; payeeName: string; iban: string; iris: string; reference: string }) =>
+export const tplPaymentInstructions = (p: { plan: string; amount: number; payeeName: string; iban: string; iris: string; reference: string; paypalUrl?: string }) =>
   renderEmail({
     title: `Οδηγίες πληρωμής — ${p.amount}€`,
     titleEn: `Payment instructions — €${p.amount}`,
@@ -187,6 +187,7 @@ export const tplPaymentInstructions = (p: { plan: string; amount: number; payeeN
       { label: "Δικαιούχος / Payee", value: p.payeeName },
       { label: "IBAN", value: p.iban },
       { label: "IRIS (κινητό)", value: p.iris },
+      ...(p.paypalUrl ? [{ label: "PayPal", value: p.paypalUrl }] : []),
       { label: "Αιτιολογία / Reference", value: p.reference },
     ],
     ctaLabel: "Ο λογαριασμός μου",
