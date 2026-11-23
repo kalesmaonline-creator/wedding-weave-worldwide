@@ -65,6 +65,7 @@ import { Route as ApiPublicRsvpRouteImport } from './routes/api/public/rsvp'
 import { Route as ApiPublicVendorMediaRouteImport } from './routes/api/public/vendor-media'
 import { Route as YpiresiesCategorySlugCitySlugRouteImport } from './routes/ypiresies.$categorySlug.$citySlug'
 import { Route as ApiPublicJobsDraftReminderRouteImport } from './routes/api/public/jobs/draft-reminder'
+import { Route as ApiPublicJobsPendingPaymentReminderRouteImport } from './routes/api/public/jobs/pending-payment-reminder'
 import { Route as ApiPublicJobsPostEventReviewRouteImport } from './routes/api/public/jobs/post-event-review'
 import { Route as ApiPublicJobsVendorActivationReminderRouteImport } from './routes/api/public/jobs/vendor-activation-reminder'
 import { Route as ApiPublicJobsVendorPhotoReminderRouteImport } from './routes/api/public/jobs/vendor-photo-reminder'
@@ -361,6 +362,12 @@ const ApiPublicJobsDraftReminderRoute =
     path: '/api/public/jobs/draft-reminder',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicJobsPendingPaymentReminderRoute =
+  ApiPublicJobsPendingPaymentReminderRouteImport.update({
+    id: '/api/public/jobs/pending-payment-reminder',
+    path: '/api/public/jobs/pending-payment-reminder',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicJobsPostEventReviewRoute =
   ApiPublicJobsPostEventReviewRouteImport.update({
     id: '/api/public/jobs/post-event-review',
@@ -464,6 +471,7 @@ export interface FileRoutesByFullPath {
   '/api/public/vendor-media': typeof ApiPublicVendorMediaRoute
   '/ypiresies/$categorySlug/$citySlug': typeof YpiresiesCategorySlugCitySlugRoute
   '/api/public/jobs/draft-reminder': typeof ApiPublicJobsDraftReminderRoute
+  '/api/public/jobs/pending-payment-reminder': typeof ApiPublicJobsPendingPaymentReminderRoute
   '/api/public/jobs/post-event-review': typeof ApiPublicJobsPostEventReviewRoute
   '/api/public/jobs/vendor-activation-reminder': typeof ApiPublicJobsVendorActivationReminderRoute
   '/api/public/jobs/vendor-photo-reminder': typeof ApiPublicJobsVendorPhotoReminderRoute
@@ -529,6 +537,7 @@ export interface FileRoutesByTo {
   '/api/public/vendor-media': typeof ApiPublicVendorMediaRoute
   '/ypiresies/$categorySlug/$citySlug': typeof YpiresiesCategorySlugCitySlugRoute
   '/api/public/jobs/draft-reminder': typeof ApiPublicJobsDraftReminderRoute
+  '/api/public/jobs/pending-payment-reminder': typeof ApiPublicJobsPendingPaymentReminderRoute
   '/api/public/jobs/post-event-review': typeof ApiPublicJobsPostEventReviewRoute
   '/api/public/jobs/vendor-activation-reminder': typeof ApiPublicJobsVendorActivationReminderRoute
   '/api/public/jobs/vendor-photo-reminder': typeof ApiPublicJobsVendorPhotoReminderRoute
@@ -596,6 +605,7 @@ export interface FileRoutesById {
   '/api/public/vendor-media': typeof ApiPublicVendorMediaRoute
   '/ypiresies/$categorySlug/$citySlug': typeof YpiresiesCategorySlugCitySlugRoute
   '/api/public/jobs/draft-reminder': typeof ApiPublicJobsDraftReminderRoute
+  '/api/public/jobs/pending-payment-reminder': typeof ApiPublicJobsPendingPaymentReminderRoute
   '/api/public/jobs/post-event-review': typeof ApiPublicJobsPostEventReviewRoute
   '/api/public/jobs/vendor-activation-reminder': typeof ApiPublicJobsVendorActivationReminderRoute
   '/api/public/jobs/vendor-photo-reminder': typeof ApiPublicJobsVendorPhotoReminderRoute
@@ -663,6 +673,7 @@ export interface FileRouteTypes {
     | '/api/public/vendor-media'
     | '/ypiresies/$categorySlug/$citySlug'
     | '/api/public/jobs/draft-reminder'
+    | '/api/public/jobs/pending-payment-reminder'
     | '/api/public/jobs/post-event-review'
     | '/api/public/jobs/vendor-activation-reminder'
     | '/api/public/jobs/vendor-photo-reminder'
@@ -728,6 +739,7 @@ export interface FileRouteTypes {
     | '/api/public/vendor-media'
     | '/ypiresies/$categorySlug/$citySlug'
     | '/api/public/jobs/draft-reminder'
+    | '/api/public/jobs/pending-payment-reminder'
     | '/api/public/jobs/post-event-review'
     | '/api/public/jobs/vendor-activation-reminder'
     | '/api/public/jobs/vendor-photo-reminder'
@@ -794,6 +806,7 @@ export interface FileRouteTypes {
     | '/api/public/vendor-media'
     | '/ypiresies/$categorySlug/$citySlug'
     | '/api/public/jobs/draft-reminder'
+    | '/api/public/jobs/pending-payment-reminder'
     | '/api/public/jobs/post-event-review'
     | '/api/public/jobs/vendor-activation-reminder'
     | '/api/public/jobs/vendor-photo-reminder'
@@ -852,6 +865,7 @@ export interface RootRouteChildren {
   ApiPublicVendorMediaRoute: typeof ApiPublicVendorMediaRoute
   YpiresiesCategorySlugCitySlugRoute: typeof YpiresiesCategorySlugCitySlugRoute
   ApiPublicJobsDraftReminderRoute: typeof ApiPublicJobsDraftReminderRoute
+  ApiPublicJobsPendingPaymentReminderRoute: typeof ApiPublicJobsPendingPaymentReminderRoute
   ApiPublicJobsPostEventReviewRoute: typeof ApiPublicJobsPostEventReviewRoute
   ApiPublicJobsVendorActivationReminderRoute: typeof ApiPublicJobsVendorActivationReminderRoute
   ApiPublicJobsVendorPhotoReminderRoute: typeof ApiPublicJobsVendorPhotoReminderRoute
@@ -1256,6 +1270,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicJobsDraftReminderRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/jobs/pending-payment-reminder': {
+      id: '/api/public/jobs/pending-payment-reminder'
+      path: '/api/public/jobs/pending-payment-reminder'
+      fullPath: '/api/public/jobs/pending-payment-reminder'
+      preLoaderRoute: typeof ApiPublicJobsPendingPaymentReminderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/jobs/post-event-review': {
       id: '/api/public/jobs/post-event-review'
       path: '/api/public/jobs/post-event-review'
@@ -1391,6 +1412,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicVendorMediaRoute: ApiPublicVendorMediaRoute,
   YpiresiesCategorySlugCitySlugRoute: YpiresiesCategorySlugCitySlugRoute,
   ApiPublicJobsDraftReminderRoute: ApiPublicJobsDraftReminderRoute,
+  ApiPublicJobsPendingPaymentReminderRoute: ApiPublicJobsPendingPaymentReminderRoute,
   ApiPublicJobsPostEventReviewRoute: ApiPublicJobsPostEventReviewRoute,
   ApiPublicJobsVendorActivationReminderRoute:
     ApiPublicJobsVendorActivationReminderRoute,
