@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { paypalUrl } from "@/lib/payee";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { Database } from "@/integrations/supabase/types";
@@ -338,7 +339,7 @@ export const requestIrisPayment = createServerFn({ method: "POST" })
       const { tplPaymentInstructions } = await import("@/lib/email/templates");
       const { PAYEE } = await import("@/lib/payee");
       await sendTemplate(email, `Οδηγίες πληρωμής ${total}€ — Kalesma`, tplPaymentInstructions({
-        plan: bumpAmount ? `${data.plan} + Live Photo Stream` : data.plan, amount: total, payeeName: PAYEE.name, iban: PAYEE.iban, iris: PAYEE.iris,
+        plan: bumpAmount ? `${data.plan} + Live Photo Stream` : data.plan, amount: total, paypalUrl: paypalUrl(total), payeeName: PAYEE.name, iban: PAYEE.iban, iris: PAYEE.iris,
         reference: `Kalesma ${data.plan} — ${email}`,
       })).catch(() => undefined);
     }
