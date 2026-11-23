@@ -51,6 +51,8 @@ import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as DemoIndexRouteImport } from './routes/demo.index'
 import { Route as DemoSlugRouteImport } from './routes/demo.$slug'
+import { Route as AlbumSlugRouteImport } from './routes/album.$slug'
+import { Route as AlbumLiveSlugRouteImport } from './routes/album-live.$slug'
 import { Route as EventsTypeRouteImport } from './routes/events.$type'
 import { Route as GuestbookEventRouteImport } from './routes/guestbook.$event'
 import { Route as RsvpTokenRouteImport } from './routes/rsvp.$token'
@@ -287,6 +289,16 @@ const DemoSlugRoute = DemoSlugRouteImport.update({
   path: '/demo/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AlbumSlugRoute = AlbumSlugRouteImport.update({
+  id: '/album/$slug',
+  path: '/album/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AlbumLiveSlugRoute = AlbumLiveSlugRouteImport.update({
+  id: '/album-live/$slug',
+  path: '/album-live/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EventsTypeRoute = EventsTypeRouteImport.update({
   id: '/events/$type',
   path: '/events/$type',
@@ -436,6 +448,8 @@ export interface FileRoutesByFullPath {
   '/vendor': typeof AuthenticatedVendorRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/demo/$slug': typeof DemoSlugRoute
+  '/album/$slug': typeof AlbumSlugRoute
+  '/album-live/$slug': typeof AlbumLiveSlugRoute
   '/events/$type': typeof EventsTypeRoute
   '/guestbook/$event': typeof GuestbookEventRoute
   '/rsvp/$token': typeof RsvpTokenRoute
@@ -499,6 +513,8 @@ export interface FileRoutesByTo {
   '/vendor': typeof AuthenticatedVendorRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/demo/$slug': typeof DemoSlugRoute
+  '/album/$slug': typeof AlbumSlugRoute
+  '/album-live/$slug': typeof AlbumLiveSlugRoute
   '/events/$type': typeof EventsTypeRoute
   '/guestbook/$event': typeof GuestbookEventRoute
   '/rsvp/$token': typeof RsvpTokenRoute
@@ -564,6 +580,8 @@ export interface FileRoutesById {
   '/_authenticated/vendor': typeof AuthenticatedVendorRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/demo/$slug': typeof DemoSlugRoute
+  '/album/$slug': typeof AlbumSlugRoute
+  '/album-live/$slug': typeof AlbumLiveSlugRoute
   '/events/$type': typeof EventsTypeRoute
   '/guestbook/$event': typeof GuestbookEventRoute
   '/rsvp/$token': typeof RsvpTokenRoute
@@ -629,6 +647,8 @@ export interface FileRouteTypes {
     | '/vendor'
     | '/blog/$slug'
     | '/demo/$slug'
+    | '/album/$slug'
+    | '/album-live/$slug'
     | '/events/$type'
     | '/guestbook/$event'
     | '/rsvp/$token'
@@ -692,6 +712,8 @@ export interface FileRouteTypes {
     | '/vendor'
     | '/blog/$slug'
     | '/demo/$slug'
+    | '/album/$slug'
+    | '/album-live/$slug'
     | '/events/$type'
     | '/guestbook/$event'
     | '/rsvp/$token'
@@ -756,6 +778,8 @@ export interface FileRouteTypes {
     | '/_authenticated/vendor'
     | '/blog/$slug'
     | '/demo/$slug'
+    | '/album/$slug'
+    | '/album-live/$slug'
     | '/events/$type'
     | '/guestbook/$event'
     | '/rsvp/$token'
@@ -812,6 +836,8 @@ export interface RootRouteChildren {
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   BlogSlugRoute: typeof BlogSlugRoute
   DemoSlugRoute: typeof DemoSlugRoute
+  AlbumSlugRoute: typeof AlbumSlugRoute
+  AlbumLiveSlugRoute: typeof AlbumLiveSlugRoute
   EventsTypeRoute: typeof EventsTypeRoute
   GuestbookEventRoute: typeof GuestbookEventRoute
   RsvpTokenRoute: typeof RsvpTokenRoute
@@ -1132,6 +1158,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DemoSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/album/$slug': {
+      id: '/album/$slug'
+      path: '/album/$slug'
+      fullPath: '/album/$slug'
+      preLoaderRoute: typeof AlbumSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/album-live/$slug': {
+      id: '/album-live/$slug'
+      path: '/album-live/$slug'
+      fullPath: '/album-live/$slug'
+      preLoaderRoute: typeof AlbumLiveSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/events/$type': {
       id: '/events/$type'
       path: '/events/$type'
@@ -1335,6 +1375,8 @@ const rootRouteChildren: RootRouteChildren = {
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
   BlogSlugRoute: BlogSlugRoute,
   DemoSlugRoute: DemoSlugRoute,
+  AlbumSlugRoute: AlbumSlugRoute,
+  AlbumLiveSlugRoute: AlbumLiveSlugRoute,
   EventsTypeRoute: EventsTypeRoute,
   GuestbookEventRoute: GuestbookEventRoute,
   RsvpTokenRoute: RsvpTokenRoute,
