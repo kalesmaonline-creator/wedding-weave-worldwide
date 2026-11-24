@@ -7,6 +7,11 @@ export type Json =
   | Json[]
 
 export type Database = {
+  // Allows to automatically instantiate createClient with right options
+  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
+  __InternalSupabase: {
+    PostgrestVersion: "14.18"
+  }
   public: {
     Tables: {
       ai_leads: {
@@ -1504,14 +1509,21 @@ export type Database = {
         Args: { _key: string }
         Returns: boolean
       }
+      coupon_context: { Args: { _code: string }; Returns: Json }
       create_addon_order: {
         Args: { _parent?: string; _product: string; _user_id: string }
         Returns: {
+          addon_photo_stream: boolean
           amount: number
+          base_amount: number | null
+          bundle: string | null
+          coupon_code: string | null
           created_at: string
           currency: string
+          discount_amount: number
           environment: string
           id: string
+          iris_declared_at: string | null
           is_early_bird: boolean
           paddle_transaction_id: string | null
           paid_at: string | null
@@ -1530,7 +1542,6 @@ export type Database = {
           isSetofReturn: false
         }
       }
-      coupon_context: { Args: { _code: string }; Returns: Json }
       create_partner_commission: {
         Args: { _purchase_id: string }
         Returns: string
@@ -1738,4 +1749,3 @@ export const Constants = {
     },
   },
 } as const
-
