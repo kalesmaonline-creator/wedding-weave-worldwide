@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { QRCodeSVG } from "qrcode.react";
+import { Button } from "@/components/ui/button";
 import { useSession } from "@/lib/auth";
 import { useI18n } from "@/lib/i18n";
 import { requestIrisPayment, redeemPromoCode } from "@/lib/admin.functions";
@@ -83,10 +84,12 @@ export function PlanButton({ plan, early, label, className, amount }: { plan: "f
             {row("IBAN", PAYEE.iban)}
             {row(c.iris, PAYEE.iris)}
             {row(c.ref, ref)}
-            {state === "sent" && (finalAmount ?? shownAmount) !== undefined && (
-              <a href={paypalUrl((finalAmount ?? shownAmount) as number)} target="_blank" rel="noreferrer" className="mt-3 block rounded-[var(--radius)] border border-[var(--border)] px-4 py-3 text-center text-sm text-[var(--navy)] underline">
-                {lang === "el" ? "Ή πληρώστε με PayPal" : lang === "it" ? "Oppure paga con PayPal" : "Or pay with PayPal"} · {(finalAmount ?? shownAmount)}€
-              </a>
+            {state !== "vip" && (finalAmount ?? shownAmount) !== undefined && (
+              <Button asChild variant="outline" className="mt-3 min-h-12 w-full whitespace-normal text-center">
+                <a href={paypalUrl((finalAmount ?? shownAmount) as number)} target="_blank" rel="noreferrer">
+                  {lang === "el" ? "Πληρωμή με PayPal" : lang === "it" ? "Paga con PayPal" : "Pay with PayPal"} · {(finalAmount ?? shownAmount)}€
+                </a>
+              </Button>
             )}
             {bumpOffered && state !== "sent" && state !== "vip" && (
               <label className="mt-4 flex items-start gap-3 rounded-lg border border-[var(--border)] p-3 text-sm">
