@@ -5,6 +5,7 @@ import {
   type SeoCategory, type SeoCity,
 } from "@/data/seoLocationsAndCategories";
 import { OG_IMAGE, SITE } from "@/lib/seo";
+import { getLocalVendors, type LocalVendor } from "@/lib/local-vendors.functions";
 
 const titleFor = (cat: SeoCategory, city: SeoCity) => `${cat.plural} ${city.inLocation}: επαγγελματίες για γάμο και βάπτιση | Kalesma`;
 const descFor = (cat: SeoCategory, city: SeoCity) =>
@@ -17,7 +18,15 @@ export const Route = createFileRoute("/ypiresies/$categorySlug/$citySlug")({
       throw redirect({ to: "/vendors", statusCode: 301 });
     }
   },
-  head: ({ params }) => {
+  // Real approved professionals for this page. A failure only means an empty list, never a broken page.
+  loader: async ({ params }): Promise<{ vendors: LocalVendor[] }> => {
+    try {
+      return await getLocalVendors({ data: { category: params.categorySlug, city: params.citySlug } });
+    } catch {
+      return { vendors: [] };
+    }
+  },
+  head: ({ params, loaderData }) => {
     const cat = getCategory(params.categorySlug);
     const city = getCity(params.citySlug);
     if (!cat || !city) return {};
@@ -25,7 +34,8 @@ export const Route = createFileRoute("/ypiresies/$categorySlug/$citySlug")({
     const url = `${SITE}${path}`;
     const title = titleFor(cat, city);
     const description = descFor(cat, city);
-    const indexable = isIndexableCombo(cat.slug, city.slug);
+    // Indexable once the page lists at least one real professional (or is on the manual allowlist).
+    const indexable = isIndexableCombo(cat.slug, city.slug) || (loaderData?.vendors.length ?? 0) > 0;
     const faqLd = {
       "@context": "https://schema.org", "@type": "FAQPage",
       mainEntity: cat.faqs.map((f) => ({ "@type": "Question", name: fillIn(f.q, city), acceptedAnswer: { "@type": "Answer", text: fillIn(f.a, city) } })),
@@ -72,6 +82,7 @@ function LocalVendorLanding() {
   const { categorySlug, citySlug } = Route.useParams();
   const cat = getCategory(categorySlug);
   const city = getCity(citySlug);
+  const { vendors } = Route.useLoaderData();
   if (!cat || !city) return null;
 
   const otherCities = SEO_CITIES.filter((c) => c.slug !== city.slug);
@@ -112,8 +123,20 @@ function LocalVendorLanding() {
 
         <section className="mt-12" aria-labelledby="directory">
           <h2 id="directory" className="font-display text-3xl">Επαγγελματίες στον κατάλογο</h2>
+          {vendors.length > 0 && (
+            <ul className="mt-5 grid gap-4 md:grid-cols-2">
+              {vendors.map((v) => (
+                <li key={v.name} className="card-elegant p-5">
+                  <h3 className="font-display text-xl">{v.name}</h3>
+                  {v.description && <p className="mt-2 text-sm text-muted-foreground">{v.description}</p>}
+                  {v.priceFrom !== null && <p className="mt-2 text-sm text-foreground">Από {formatEur(v.priceFrom)}</p>}
+                  <Link to="/contact" className="mt-3 inline-block text-sm text-gold underline">Ζητήστε προσφορά μέσω Kalesma</Link>
+                </li>
+              ))}
+            </ul>
+          )}
           <p className="mt-4 leading-relaxed text-muted-foreground">
-            Ο κατάλογος του Kalesma γεμίζει σταδιακά με επαγγελματίες που εγγράφονται οι ίδιοι. Δεν εμφανίζουμε εδώ ενδεικτικά προφίλ σαν να ήταν πραγματικοί επαγγελματίες {city.inLocation}. Δείτε τις διαθέσιμες καταχωρίσεις στον κατάλογο ή ζητήστε από την ομάδα μας να βρει προσφορές για εσάς.
+            {vendors.length > 0 ? "Οι επαγγελματίες παραπάνω έχουν εγγραφεί και εγκριθεί στον κατάλογο του Kalesma. " : ""}Ο κατάλογος του Kalesma γεμίζει σταδιακά με επαγγελματίες που εγγράφονται οι ίδιοι. Δεν εμφανίζουμε εδώ ενδεικτικά προφίλ σαν να ήταν πραγματικοί επαγγελματίες {city.inLocation}. Δείτε τις διαθέσιμες καταχωρίσεις στον κατάλογο ή ζητήστε από την ομάδα μας να βρει προσφορές για εσάς.
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
             {cat.vendorsCat
