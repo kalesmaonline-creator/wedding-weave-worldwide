@@ -71,10 +71,10 @@ export async function syncBump(db: Db, userId: string, parentId: string, want: b
 }
 
 /** Creates the private album slug once the account holds a paid Live Photo Stream (Premium, add-on or bundle). */
-export async function ensurePhotoStream(userId: string): Promise<void> {
+export async function ensurePhotoStream(userId: string, opts: { force?: boolean } = {}): Promise<void> {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const { data: rows } = await supabaseAdmin.from("event_purchases").select("plan, status").eq("user_id", userId);
-  if (!hasLivePhotoStream(rows ?? [])) return;
+  if (!opts.force && !hasLivePhotoStream(rows ?? [])) return;
   const hex = Array.from(crypto.getRandomValues(new Uint8Array(16))).map((b) => b.toString(16).padStart(2, "0")).join("");
   // user_id is the primary key, so a second call changes nothing.
   const { error } = await supabaseAdmin.from("photo_streams").upsert({ user_id: userId, slug: `lps-${hex}` }, { onConflict: "user_id", ignoreDuplicates: true });

@@ -11,9 +11,12 @@ export const getMyPhotoStream = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: rows, error } = await supabaseAdmin.from("event_purchases").select("plan, status").eq("user_id", context.userId);
     if (error) throw new Error(error.message);
-    if (!hasLivePhotoStream(rows ?? [])) return { slug: null };
+    // Admins can use the album without a purchase so the feature can be tested end to end.
+    const { data: admin } = await (context.supabase as unknown as { rpc: (f: string) => Promise<{ data: unknown }> }).rpc("is_admin");
+    const isAdmin = admin === true;
+    if (!isAdmin && !hasLivePhotoStream(rows ?? [])) return { slug: null };
     const { ensurePhotoStream } = await import("@/lib/addon-orders.server");
-    await ensurePhotoStream(context.userId);
+    await ensurePhotoStream(context.userId, { force: isAdmin });
     const { data } = await supabaseAdmin.from("photo_streams").select("slug").eq("user_id", context.userId).maybeSingle();
     return { slug: data?.slug ?? null };
   });
