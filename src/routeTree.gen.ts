@@ -47,12 +47,12 @@ import { Route as AuthenticatedPlannerRouteImport } from './routes/_authenticate
 import { Route as AuthenticatedRequestsRouteImport } from './routes/_authenticated.requests'
 import { Route as AuthenticatedSpaceRouteImport } from './routes/_authenticated.space'
 import { Route as AuthenticatedVendorRouteImport } from './routes/_authenticated.vendor'
+import { Route as AlbumLiveSlugRouteImport } from './routes/album-live.$slug'
+import { Route as AlbumSlugRouteImport } from './routes/album.$slug'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as DemoIndexRouteImport } from './routes/demo.index'
 import { Route as DemoSlugRouteImport } from './routes/demo.$slug'
-import { Route as AlbumSlugRouteImport } from './routes/album.$slug'
-import { Route as AlbumLiveSlugRouteImport } from './routes/album-live.$slug'
 import { Route as EventsTypeRouteImport } from './routes/events.$type'
 import { Route as GuestbookEventRouteImport } from './routes/guestbook.$event'
 import { Route as RsvpTokenRouteImport } from './routes/rsvp.$token'
@@ -270,6 +270,16 @@ const AuthenticatedVendorRoute = AuthenticatedVendorRouteImport.update({
   path: '/vendor',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AlbumLiveSlugRoute = AlbumLiveSlugRouteImport.update({
+  id: '/album-live/$slug',
+  path: '/album-live/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AlbumSlugRoute = AlbumSlugRouteImport.update({
+  id: '/album/$slug',
+  path: '/album/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
   id: '/blog/',
   path: '/blog/',
@@ -288,16 +298,6 @@ const DemoIndexRoute = DemoIndexRouteImport.update({
 const DemoSlugRoute = DemoSlugRouteImport.update({
   id: '/demo/$slug',
   path: '/demo/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AlbumSlugRoute = AlbumSlugRouteImport.update({
-  id: '/album/$slug',
-  path: '/album/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AlbumLiveSlugRoute = AlbumLiveSlugRouteImport.update({
-  id: '/album-live/$slug',
-  path: '/album-live/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EventsTypeRoute = EventsTypeRouteImport.update({
@@ -453,10 +453,10 @@ export interface FileRoutesByFullPath {
   '/requests': typeof AuthenticatedRequestsRoute
   '/space': typeof AuthenticatedSpaceRoute
   '/vendor': typeof AuthenticatedVendorRoute
+  '/album-live/$slug': typeof AlbumLiveSlugRoute
+  '/album/$slug': typeof AlbumSlugRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/demo/$slug': typeof DemoSlugRoute
-  '/album/$slug': typeof AlbumSlugRoute
-  '/album-live/$slug': typeof AlbumLiveSlugRoute
   '/events/$type': typeof EventsTypeRoute
   '/guestbook/$event': typeof GuestbookEventRoute
   '/rsvp/$token': typeof RsvpTokenRoute
@@ -519,10 +519,10 @@ export interface FileRoutesByTo {
   '/requests': typeof AuthenticatedRequestsRoute
   '/space': typeof AuthenticatedSpaceRoute
   '/vendor': typeof AuthenticatedVendorRoute
+  '/album-live/$slug': typeof AlbumLiveSlugRoute
+  '/album/$slug': typeof AlbumSlugRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/demo/$slug': typeof DemoSlugRoute
-  '/album/$slug': typeof AlbumSlugRoute
-  '/album-live/$slug': typeof AlbumLiveSlugRoute
   '/events/$type': typeof EventsTypeRoute
   '/guestbook/$event': typeof GuestbookEventRoute
   '/rsvp/$token': typeof RsvpTokenRoute
@@ -587,10 +587,10 @@ export interface FileRoutesById {
   '/_authenticated/requests': typeof AuthenticatedRequestsRoute
   '/_authenticated/space': typeof AuthenticatedSpaceRoute
   '/_authenticated/vendor': typeof AuthenticatedVendorRoute
+  '/album-live/$slug': typeof AlbumLiveSlugRoute
+  '/album/$slug': typeof AlbumSlugRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/demo/$slug': typeof DemoSlugRoute
-  '/album/$slug': typeof AlbumSlugRoute
-  '/album-live/$slug': typeof AlbumLiveSlugRoute
   '/events/$type': typeof EventsTypeRoute
   '/guestbook/$event': typeof GuestbookEventRoute
   '/rsvp/$token': typeof RsvpTokenRoute
@@ -655,10 +655,10 @@ export interface FileRouteTypes {
     | '/requests'
     | '/space'
     | '/vendor'
+    | '/album-live/$slug'
+    | '/album/$slug'
     | '/blog/$slug'
     | '/demo/$slug'
-    | '/album/$slug'
-    | '/album-live/$slug'
     | '/events/$type'
     | '/guestbook/$event'
     | '/rsvp/$token'
@@ -721,10 +721,10 @@ export interface FileRouteTypes {
     | '/requests'
     | '/space'
     | '/vendor'
+    | '/album-live/$slug'
+    | '/album/$slug'
     | '/blog/$slug'
     | '/demo/$slug'
-    | '/album/$slug'
-    | '/album-live/$slug'
     | '/events/$type'
     | '/guestbook/$event'
     | '/rsvp/$token'
@@ -788,10 +788,10 @@ export interface FileRouteTypes {
     | '/_authenticated/requests'
     | '/_authenticated/space'
     | '/_authenticated/vendor'
+    | '/album-live/$slug'
+    | '/album/$slug'
     | '/blog/$slug'
     | '/demo/$slug'
-    | '/album/$slug'
-    | '/album-live/$slug'
     | '/events/$type'
     | '/guestbook/$event'
     | '/rsvp/$token'
@@ -847,10 +847,10 @@ export interface RootRouteChildren {
   VendorApplyRoute: typeof VendorApplyRoute
   VendorsRoute: typeof VendorsRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  AlbumLiveSlugRoute: typeof AlbumLiveSlugRoute
+  AlbumSlugRoute: typeof AlbumSlugRoute
   BlogSlugRoute: typeof BlogSlugRoute
   DemoSlugRoute: typeof DemoSlugRoute
-  AlbumSlugRoute: typeof AlbumSlugRoute
-  AlbumLiveSlugRoute: typeof AlbumLiveSlugRoute
   EventsTypeRoute: typeof EventsTypeRoute
   GuestbookEventRoute: typeof GuestbookEventRoute
   RsvpTokenRoute: typeof RsvpTokenRoute
@@ -1144,6 +1144,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedVendorRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/album-live/$slug': {
+      id: '/album-live/$slug'
+      path: '/album-live/$slug'
+      fullPath: '/album-live/$slug'
+      preLoaderRoute: typeof AlbumLiveSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/album/$slug': {
+      id: '/album/$slug'
+      path: '/album/$slug'
+      fullPath: '/album/$slug'
+      preLoaderRoute: typeof AlbumSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/': {
       id: '/blog/'
       path: '/blog'
@@ -1170,20 +1184,6 @@ declare module '@tanstack/react-router' {
       path: '/demo/$slug'
       fullPath: '/demo/$slug'
       preLoaderRoute: typeof DemoSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/album/$slug': {
-      id: '/album/$slug'
-      path: '/album/$slug'
-      fullPath: '/album/$slug'
-      preLoaderRoute: typeof AlbumSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/album-live/$slug': {
-      id: '/album-live/$slug'
-      path: '/album-live/$slug'
-      fullPath: '/album-live/$slug'
-      preLoaderRoute: typeof AlbumLiveSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/events/$type': {
@@ -1394,10 +1394,10 @@ const rootRouteChildren: RootRouteChildren = {
   VendorsRoute: VendorsRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
+  AlbumLiveSlugRoute: AlbumLiveSlugRoute,
+  AlbumSlugRoute: AlbumSlugRoute,
   BlogSlugRoute: BlogSlugRoute,
   DemoSlugRoute: DemoSlugRoute,
-  AlbumSlugRoute: AlbumSlugRoute,
-  AlbumLiveSlugRoute: AlbumLiveSlugRoute,
   EventsTypeRoute: EventsTypeRoute,
   GuestbookEventRoute: GuestbookEventRoute,
   RsvpTokenRoute: RsvpTokenRoute,
@@ -1412,7 +1412,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicVendorMediaRoute: ApiPublicVendorMediaRoute,
   YpiresiesCategorySlugCitySlugRoute: YpiresiesCategorySlugCitySlugRoute,
   ApiPublicJobsDraftReminderRoute: ApiPublicJobsDraftReminderRoute,
-  ApiPublicJobsPendingPaymentReminderRoute: ApiPublicJobsPendingPaymentReminderRoute,
+  ApiPublicJobsPendingPaymentReminderRoute:
+    ApiPublicJobsPendingPaymentReminderRoute,
   ApiPublicJobsPostEventReviewRoute: ApiPublicJobsPostEventReviewRoute,
   ApiPublicJobsVendorActivationReminderRoute:
     ApiPublicJobsVendorActivationReminderRoute,
