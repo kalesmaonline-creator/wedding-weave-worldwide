@@ -6,10 +6,10 @@
 import type { Lang } from "@/lib/i18n";
 
 /**
- * Master switch for selling the Live Photo Stream. Keep it false until the guest album (upload, storage,
+ * Master switch for selling the Live Photo Stream. Was false until the guest album (upload, storage,
  * QR and live screen) is built and tested: nobody should pay for something that is not delivered yet.
  */
-export const LPS_SALES_ENABLED = false;
+export const LPS_SALES_ENABLED = true;
 
 export type AddonProduct = "live_photo_stream" | "basic_lps";
 export type AddonPrices = { standalone: number; bump: number; bundle: number };
