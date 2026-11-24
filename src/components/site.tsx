@@ -1,4 +1,5 @@
 import { LANDING_LINKS } from "@/lib/landing-pages";
+import { ConsentBanner } from "@/components/ConsentBanner";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Check, ChevronDown, Globe, Heart, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
@@ -360,6 +361,7 @@ export function PageShell({ children }: { children: ReactNode }) {
       <Header />
       <main className="flex-1">{children}</main>
       <Footer />
+      <ConsentBanner />
     </div>
   );
 }
