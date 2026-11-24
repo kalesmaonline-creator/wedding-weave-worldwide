@@ -3,7 +3,7 @@
  * Set META_PIXEL_ID (Meta Business > Events Manager) to switch it on; while it is empty nothing loads
  * and no banner is shown. The pixel only gets event names and the order value, never names or emails.
  */
-export const META_PIXEL_ID = "";
+export const META_PIXEL_ID = "2022683695036940";
 
 export const CONSENT_KEY = "kalesma-ads-consent";
 export type Consent = "granted" | "denied" | null;
