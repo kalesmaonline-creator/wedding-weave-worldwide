@@ -8,6 +8,7 @@ import { requestIrisPayment, redeemPromoCode } from "@/lib/admin.functions";
 import { isCardPaymentAvailable } from "@/lib/stripe";
 import { StripeEmbeddedCheckout } from "@/components/StripeEmbeddedCheckout";
 import { PAYEE, paypalUrl } from "@/lib/payee";
+import { trackMeta } from "@/lib/meta-pixel";
 import { TrustBadges } from "@/components/TrustBadges";
 import { ADDON_FALLBACK, LPS_SALES_ENABLED, PHOTO_STREAM_COPY } from "@/lib/addons";
 
@@ -133,7 +134,7 @@ export function PlanButton({ plan, early, label, className, amount }: { plan: "f
                     catch (e) { setState(e instanceof Error && e.message.includes("vip30_exhausted") ? "vipfull" : e instanceof Error && /code_used|invalid_promo_code|own_code|already_vip/.test(e.message) ? "badcode" : "error"); }
                     return;
                   }
-                  try { const r = await requestIrisPayment({ data: { plan, partnerCode: partnerCode.trim(), bump: bumpOffered && bump } }); setFinalAmount(r.amount); setCouponLate("couponIgnored" in r && r.couponIgnored === true); setState("sent"); } catch (e) { console.error(e); setState(e instanceof Error && e.message.includes("invalid_partner_code") ? "badcode" : "error"); }
+                  try { const r = await requestIrisPayment({ data: { plan, partnerCode: partnerCode.trim(), bump: bumpOffered && bump } }); setFinalAmount(r.amount); trackMeta("InitiateCheckout", { value: r.amount, currency: "EUR" }); setCouponLate("couponIgnored" in r && r.couponIgnored === true); setState("sent"); } catch (e) { console.error(e); setState(e instanceof Error && e.message.includes("invalid_partner_code") ? "badcode" : "error"); }
                 }}
               >{isVip ? "VIP30 ✓" : c.paid}</button>
             )}
