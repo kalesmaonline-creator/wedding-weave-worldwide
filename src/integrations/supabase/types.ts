@@ -7,11 +7,6 @@ export type Json =
   | Json[]
 
 export type Database = {
-  // Allows to automatically instantiate createClient with right options
-  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
-  __InternalSupabase: {
-    PostgrestVersion: "14.18"
-  }
   public: {
     Tables: {
       ai_leads: {
@@ -104,6 +99,124 @@ export type Database = {
         }
         Relationships: []
       }
+      checkout_starts: {
+        Row: {
+          addon_photo_stream: boolean
+          amount: number
+          bundle: string | null
+          coupon_code: string | null
+          created_at: string
+          id: string
+          phone: string | null
+          plan: string
+          purchase_id: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          addon_photo_stream?: boolean
+          amount?: number
+          bundle?: string | null
+          coupon_code?: string | null
+          created_at?: string
+          id: string
+          phone?: string | null
+          plan: string
+          purchase_id?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          addon_photo_stream?: boolean
+          amount?: number
+          bundle?: string | null
+          coupon_code?: string | null
+          created_at?: string
+          id?: string
+          phone?: string | null
+          plan?: string
+          purchase_id?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "checkout_starts_purchase_id_fkey"
+            columns: ["purchase_id"]
+            isOneToOne: false
+            referencedRelation: "event_purchases"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      coupon_unlocks: {
+        Row: {
+          code: string
+          unlocked_at: string
+          user_id: string
+        }
+        Insert: {
+          code: string
+          unlocked_at?: string
+          user_id: string
+        }
+        Update: {
+          code?: string
+          unlocked_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "coupon_unlocks_code_fkey"
+            columns: ["code"]
+            isOneToOne: false
+            referencedRelation: "coupons"
+            referencedColumns: ["code"]
+          },
+        ]
+      }
+      coupons: {
+        Row: {
+          active: boolean
+          amount_off: number | null
+          code: string
+          created_at: string
+          description: string | null
+          expires_at: string | null
+          percent_off: number | null
+          plan: string | null
+          starts_at: string | null
+          unlock_trigger: string | null
+          valid_hours: number | null
+        }
+        Insert: {
+          active?: boolean
+          amount_off?: number | null
+          code: string
+          created_at?: string
+          description?: string | null
+          expires_at?: string | null
+          percent_off?: number | null
+          plan?: string | null
+          starts_at?: string | null
+          unlock_trigger?: string | null
+          valid_hours?: number | null
+        }
+        Update: {
+          active?: boolean
+          amount_off?: number | null
+          code?: string
+          created_at?: string
+          description?: string | null
+          expires_at?: string | null
+          percent_off?: number | null
+          plan?: string | null
+          starts_at?: string | null
+          unlock_trigger?: string | null
+          valid_hours?: number | null
+        }
+        Relationships: []
+      }
       creator_vip_codes: {
         Row: {
           code: string
@@ -147,11 +260,17 @@ export type Database = {
       }
       event_purchases: {
         Row: {
+          addon_photo_stream: boolean
           amount: number
+          base_amount: number | null
+          bundle: string | null
+          coupon_code: string | null
           created_at: string
           currency: string
+          discount_amount: number
           environment: string
           id: string
+          iris_declared_at: string | null
           is_early_bird: boolean
           paddle_transaction_id: string | null
           paid_at: string | null
@@ -164,11 +283,17 @@ export type Database = {
           user_id: string
         }
         Insert: {
+          addon_photo_stream?: boolean
           amount?: number
+          base_amount?: number | null
+          bundle?: string | null
+          coupon_code?: string | null
           created_at?: string
           currency?: string
+          discount_amount?: number
           environment?: string
           id?: string
+          iris_declared_at?: string | null
           is_early_bird?: boolean
           paddle_transaction_id?: string | null
           paid_at?: string | null
@@ -181,11 +306,17 @@ export type Database = {
           user_id: string
         }
         Update: {
+          addon_photo_stream?: boolean
           amount?: number
+          base_amount?: number | null
+          bundle?: string | null
+          coupon_code?: string | null
           created_at?: string
           currency?: string
+          discount_amount?: number
           environment?: string
           id?: string
+          iris_declared_at?: string | null
           is_early_bird?: boolean
           paddle_transaction_id?: string | null
           paid_at?: string | null
@@ -828,6 +959,39 @@ export type Database = {
         }
         Relationships: []
       }
+      site_visits: {
+        Row: {
+          created_at: string
+          id: string
+          landing_path: string
+          referrer_host: string | null
+          utm_campaign: string | null
+          utm_medium: string | null
+          utm_source: string | null
+          visitor_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          landing_path: string
+          referrer_host?: string | null
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          visitor_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          landing_path?: string
+          referrer_host?: string | null
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          visitor_id?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string
@@ -1297,6 +1461,23 @@ export type Database = {
       }
     }
     Functions: {
+      admin_abandoned_checkouts: {
+        Args: never
+        Returns: {
+          addon_photo_stream: boolean
+          amount: number
+          bundle: string
+          coupon_code: string
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          phone: string
+          plan: string
+          user_id: string
+        }[]
+      }
+      admin_funnel_stats: { Args: { _since: string }; Returns: Json }
       admin_unpaid_users: {
         Args: never
         Returns: {
@@ -1349,6 +1530,7 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      coupon_context: { Args: { _code: string }; Returns: Json }
       create_partner_commission: {
         Args: { _purchase_id: string }
         Returns: string
@@ -1356,11 +1538,17 @@ export type Database = {
       create_plan_order: {
         Args: { _plan: string; _user_id: string }
         Returns: {
+          addon_photo_stream: boolean
           amount: number
+          base_amount: number | null
+          bundle: string | null
+          coupon_code: string | null
           created_at: string
           currency: string
+          discount_amount: number
           environment: string
           id: string
+          iris_declared_at: string | null
           is_early_bird: boolean
           paddle_transaction_id: string | null
           paid_at: string | null
@@ -1399,6 +1587,7 @@ export type Database = {
         Returns: boolean
       }
       is_admin: { Args: never; Returns: boolean }
+      mark_guest_limit_reached: { Args: never; Returns: string }
       redeem_creator_vip: {
         Args: { _code: string; _feedback: string; _user_id: string }
         Returns: Json
@@ -1549,3 +1738,4 @@ export const Constants = {
     },
   },
 } as const
+
