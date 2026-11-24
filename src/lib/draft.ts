@@ -1,3 +1,5 @@
+import { trackMeta } from "@/lib/meta-pixel";
+
 /** Guest-made invitation draft kept on the device until the couple signs in. Browser-only helpers: call from effects/handlers. */
 export type Draft = { names: string; event_date: string; event_time: string; ceremony: string; reception: string; message: string };
 export const EMPTY_DRAFT: Draft = { names: "", event_date: "", event_time: "", ceremony: "", reception: "", message: "" };
@@ -15,7 +17,12 @@ export function loadDraftTheme(): string | null { try { return localStorage.getI
 export function saveDraftTheme(id: string) { try { localStorage.setItem(THEME_KEY, id); } catch { /* storage blocked */ } }
 
 /** Funnel events: typed_names → saw_preview → clicked_send → gave_email → opened_space. */
+// Funnel step -> Meta standard event (no-op until the Pixel is active and consented). No personal data is sent.
+const META_EVENT: Record<string, string> = { saw_preview: "ViewContent", clicked_send: "CustomizeProduct", gave_email: "Lead" };
+
 export function track(event: string) {
+  const m = META_EVENT[event];
+  if (m) trackMeta(m);
   try {
     const w = window as unknown as { dataLayer?: unknown[] };
     (w.dataLayer ??= []).push({ event, at: Date.now() });
