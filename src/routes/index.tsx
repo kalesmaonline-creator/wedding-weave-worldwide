@@ -28,6 +28,7 @@ import { FaqSection } from "@/components/FaqSection";
 import { ContactLinks } from "@/components/ContactLinks";
 import DestinationGrid from "@/components/home/DestinationGrid";
 import { WeddingMoments } from "@/components/home/WeddingMoments";
+import { HomePaymentOptions } from "@/components/home/HomePaymentOptions";
 import { PlanButton } from "@/components/PlanButton";
 import { ChecklistLead, VipConcierge } from "@/components/HomeOffers";
 import { useI18n, type Lang } from "@/lib/i18n";
@@ -275,6 +276,7 @@ function Index() {
             </div>
             <p className="mt-5 text-center text-xs text-muted-foreground">{x.once} · {launch.celebrations}</p>
             <p className="mt-2 text-center text-xs text-muted-foreground">{launch.trust[0]}</p>
+            <HomePaymentOptions lang={lang} />
             <PlanComparison lang={lang} />
             <TrustBadges className="mt-6" />
           </div>
