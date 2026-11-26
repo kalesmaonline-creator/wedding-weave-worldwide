@@ -3,7 +3,9 @@ import { QRCodeSVG } from "qrcode.react";
 import { CalendarPlus, Check, Clock, Heart, MapPin, Sparkles, Users } from "lucide-react";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { InviteFooter } from "@/components/InviteFooter";
-import { PageShell } from "@/components/site";
+import { LanguageSwitcher } from "@/components/site";
+import { ConsentBanner } from "@/components/ConsentBanner";
+import { Button } from "@/components/ui/button";
 import { useI18n } from "@/lib/i18n";
 import { mapLinks } from "@/lib/event-info";
 import { seoHead } from "@/lib/seo";
@@ -45,11 +47,13 @@ function DemoPage() {
   const [answer, setAnswer] = useState<{ attend: boolean; name: string; party: number; diets: Diet[] } | null>(null);
 
   return (
-    <PageShell>
+    <div className="min-h-screen bg-background">
+      <main>
       <aside className="sticky top-0 z-40 border-b border-gold/30 bg-card/95 px-4 py-2 backdrop-blur">
-        <div className="mx-auto flex max-w-5xl items-center justify-center gap-3 text-center">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center">
           <p className="text-sm text-foreground"><Sparkles className="mr-1 inline h-4 w-4 text-gold" /><span className="sm:hidden">{u.bannerShort}</span><span className="hidden sm:inline">{u.banner}</span></p>
-          <Link to="/create" search={{ type: "wedding" }} className="btn-gold shrink-0 px-4 py-2 text-sm">{u.create}</Link>
+          <Button asChild className="btn-gold min-h-12 whitespace-normal px-4 py-2 text-sm"><Link to="/create" search={{ type: "wedding" }}>{u.create}</Link></Button>
+          <LanguageSwitcher />
         </div>
       </aside>
 
@@ -161,7 +165,9 @@ function DemoPage() {
         </section>
       </div>
       <InviteFooter />
-    </PageShell>
+      </main>
+      <ConsentBanner />
+    </div>
   );
 }
 
