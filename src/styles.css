@@ -193,6 +193,11 @@
   border: 2px solid var(--hero-foreground); color: var(--hero-foreground); transition: background .2s;
   &:hover { background: oklch(1 0 0 / 0.12); }
 }
+@utility btn-outline-gold {
+  position: relative; z-index: 1; display: inline-block; cursor: pointer; border-radius: var(--radius-md); font-weight: 500;
+  border: 2px solid var(--gold); color: var(--foreground); transition: background .2s, color .2s;
+  &:hover { background: var(--gold); color: var(--gold-foreground); }
+}
 @utility btn-outline-navy {
   position: relative; z-index: 1; display: inline-block; cursor: pointer; border-radius: var(--radius-md); font-weight: 500;
   border: 2px solid var(--navy); color: var(--navy); transition: background .2s, color .2s;

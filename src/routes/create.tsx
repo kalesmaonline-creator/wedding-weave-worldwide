@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { Logo } from "@/components/site";
 import { PhonePreview } from "@/components/PhonePreview";
 import { supabase } from "@/integrations/supabase/client";
-import { useI18n, type Lang } from "@/lib/i18n";
+import { LANGS, useI18n, type Lang } from "@/lib/i18n";
 import { EMPTY_DRAFT, loadDraft, saveDraft, track, type Draft } from "@/lib/draft";
 import { HOME_COPY } from "./index";
 import { MARKETING_LABEL, signupMeta } from "@/lib/marketing-consent";
@@ -14,6 +14,7 @@ import { SAMPLE_NAMES, SignatureFront } from "@/components/invitation-designs";
 import { loadDraftTheme, saveDraftTheme } from "@/lib/draft";
 import { TemplatePickerModal } from "@/components/TemplatePickerModal";
 import type { InvitationTemplate } from "@/lib/invitation-templates";
+import { lovable } from "@/integrations/lovable/index";
 
 const TPL_BTN: Record<Lang, string> = { el: "📝 Πρότυπα κειμένων (30+)", en: "📝 Text templates (30+)", it: "📝 Modelli di testo (30+)" };
 
@@ -64,14 +65,16 @@ const NAMES_LABEL: Record<Kind, Record<Lang, string>> = {
 const THEME_TITLE: Record<Lang, string> = { el: "Εμφάνιση", en: "Look", it: "Stile" };
 const MORE_STYLES: Record<Lang, string> = { el: "Περισσότερα απλά στυλ", en: "More simple styles", it: "Altri stili semplici" };
 
-const FIELDS: { k: keyof Draft; type: string }[] = [
-  { k: "names", type: "text" }, { k: "event_date", type: "date" }, { k: "event_time", type: "time" },
-  { k: "ceremony", type: "text" }, { k: "reception", type: "text" }, { k: "message", type: "text" },
-];
-const LABEL: Record<keyof Draft, keyof typeof C.el> = { names: "names", event_date: "date", event_time: "time", ceremony: "ceremony", reception: "reception", message: "message" };
+const WIZ: Record<Lang, { stepWord: string; steps: [string, string, string]; langTitle: string; next: string; back: string; location: string; locationPh: string; more: string; saveShare: string; google: string; orEmail: string; googleErr: string; edit: string }> = {
+  el: { stepWord: "Βήμα", steps: ["Στιλ & γλώσσα", "Βασικά στοιχεία", "Αποθήκευση"], langTitle: "Γλώσσα", next: "Συνέχεια →", back: "← Πίσω", location: "Τοποθεσία", locationPh: "π.χ. Σαντορίνη", more: "+ Προσθήκη ώρας, δεξίωσης & λεπτομερειών (προαιρετικά τώρα)", saveShare: "Αποθήκευση & Κοινοποίηση →", google: "Συνέχεια με Google", orEmail: "ή με email", googleErr: "Η σύνδεση με Google δεν ολοκληρώθηκε. Δοκιμάστε ξανά.", edit: "← Επεξεργασία" },
+  en: { stepWord: "Step", steps: ["Style & language", "Basics", "Save"], langTitle: "Language", next: "Continue →", back: "← Back", location: "Location", locationPh: "e.g. Santorini", more: "+ Add time, reception & details (optional for now)", saveShare: "Save & Share →", google: "Continue with Google", orEmail: "or with email", googleErr: "Google sign-in didn't complete. Please try again.", edit: "← Keep editing" },
+  it: { stepWord: "Passo", steps: ["Stile e lingua", "Dati essenziali", "Salva"], langTitle: "Lingua", next: "Continua →", back: "← Indietro", location: "Luogo", locationPh: "es. Santorini", more: "+ Aggiungi ora, ricevimento e dettagli (facoltativo per ora)", saveShare: "Salva e condividi →", google: "Continua con Google", orEmail: "oppure con email", googleErr: "Accesso con Google non completato. Riprova.", edit: "← Continua a modificare" },
+};
+const INPUT = "mt-1 h-12 w-full rounded-xl border border-input bg-background px-4 text-base outline-none focus:border-gold";
 
 function CreatePage() {
-  const { lang } = useI18n();
+  const { lang, setLang } = useI18n();
+  const w = WIZ[lang];
   const { type } = Route.useSearch();
   const kind: Kind = KINDS.includes(type as Kind) ? (type as Kind) : "wedding";
   const k = KIND_COPY[kind][lang];
@@ -85,8 +88,17 @@ function CreatePage() {
   const [fullTplOpen, setFullTplOpen] = useState(false);
   const [theme, setTheme] = useState<ThemeId>(DEFAULT_THEME[kind]);
   const [state, setState] = useState<"" | "sending" | "sent" | "err">("");
+  const [step, setStep] = useState<1 | 2>(1);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const [gBusy, setGBusy] = useState(false);
+  const [gErr, setGErr] = useState(false);
 
-  useEffect(() => { setD(loadDraft() ?? EMPTY_DRAFT); track("saw_preview"); }, []);
+  useEffect(() => {
+    const ld = loadDraft();
+    setD(ld ?? EMPTY_DRAFT);
+    if (ld && (ld.event_time || ld.reception || ld.message)) setMoreOpen(true);
+    track("saw_preview");
+  }, []);
   useEffect(() => {
     const saved = loadDraftTheme();
     setTheme(isThemeId(saved) && THEMES_BY_KIND[kind].includes(saved) ? saved : DEFAULT_THEME[kind]);
@@ -99,16 +111,33 @@ function CreatePage() {
     setFullTplOpen(false);
   };
 
+  const shownStep = ask && step === 2 ? 3 : step;
+
   async function sendLink(e: React.FormEvent) {
     e.preventDefault();
     setState("sending");
     saveDraft(d);
+    saveDraftTheme(theme);
     track("gave_email");
     const { error } = await supabase.auth.signInWithOtp({
       email: email.trim(),
       options: { shouldCreateUser: true, emailRedirectTo: `${window.location.origin}/space`, data: signupMeta(marketing, "create", kind) },
     });
     setState(error ? "err" : "sent");
+  }
+
+  async function goGoogle() {
+    setGBusy(true);
+    setGErr(false);
+    saveDraft(d);
+    saveDraftTheme(theme);
+    track("gave_email"); // the Lead event fires for both sign-in paths
+    // /auth sends the visitor on to /space after Google, where the saved draft is linked to the new account.
+    try { sessionStorage.setItem("kalesma_next", "/space"); } catch { /* ignore */ }
+    const result = await lovable.auth.signInWithOAuth("google", { redirect_uri: `${window.location.origin}/auth` });
+    if (result.error) { setGErr(true); setGBusy(false); return; }
+    if (result.redirected) return;
+    window.location.assign("/space");
   }
 
   return (
@@ -121,6 +150,27 @@ function CreatePage() {
       <main className="mx-auto grid max-w-5xl gap-10 px-5 pb-28 pt-4 md:grid-cols-2">
         <section>
           <h1 className="font-display text-3xl">{c.title}</h1>
+          <ol className="mt-4 flex items-start gap-2 text-xs" aria-label={`${w.stepWord} ${shownStep}/3`}>
+            {w.steps.map((s, i) => (
+              <li key={s} className="flex flex-1 flex-col gap-1" aria-current={shownStep === i + 1 ? "step" : undefined}>
+                <span className={`h-1.5 rounded-full ${shownStep >= i + 1 ? "bg-gold" : "bg-border"}`} />
+                <span className={shownStep === i + 1 ? "font-medium text-foreground" : "text-muted-foreground"}>{i + 1}. {s}</span>
+              </li>
+            ))}
+          </ol>
+          {step === 1 && (
+            <>
+              <div className="mt-6">
+                <span className="text-sm text-muted-foreground">{w.langTitle}</span>
+                <div className="mt-2 flex gap-2" role="group" aria-label={w.langTitle}>
+                  {LANGS.map((l) => (
+                    <button key={l.code} type="button" aria-pressed={l.code === lang} onClick={() => setLang(l.code)}
+                      className={`min-h-11 flex-1 rounded-lg border-2 px-3 text-sm transition ${l.code === lang ? "border-gold bg-gold/10 font-medium" : "border-transparent bg-muted/50 hover:border-border"}`}>
+                      {l.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
           <div className="mt-6">
             <span className="text-sm text-muted-foreground">{THEME_TITLE[lang]}</span>
             {SIGNATURE_BY_KIND[kind].length > 0 && (
@@ -147,45 +197,85 @@ function CreatePage() {
             </div>
             </details>)}
           </div>
-          <div className="mt-6 space-y-4">
-            {FIELDS.map(({ k, type }) => (
-              <label key={k} className="block">
-                <span className="text-sm text-muted-foreground">{c[LABEL[k]]}</span>
-                <input type={type} value={d[k]} maxLength={k === "message" ? 300 : 120} onChange={(e) => set(k, e.target.value)}
-                  placeholder={k === "names" ? h.ph : ""}
-                  className="mt-1 h-12 w-full rounded-xl border border-input bg-background px-4 text-base outline-none focus:border-gold" />
-                {k === "message" && (
-                  <span className="mt-2 block">
-                    <button type="button" onClick={(e) => { e.preventDefault(); setFullTplOpen(true); }}
-                      className="min-h-10 rounded-full border border-gold/50 px-4 text-sm text-gold hover:bg-gold/10">{TPL_BTN[lang]}</button>
-                  </span>
-                )}
-              </label>
-            ))}
-          </div>
+            </>
+          )}
+          {step === 2 && (
+            <>
+              <div className="mt-6 space-y-4">
+                <label className="block">
+                  <span className="text-sm text-muted-foreground">{c.names}</span>
+                  <input type="text" value={d.names} maxLength={120} onChange={(e) => set("names", e.target.value)} placeholder={h.ph} className={INPUT} />
+                </label>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <label className="block">
+                    <span className="text-sm text-muted-foreground">{c.date}</span>
+                    <input type="date" value={d.event_date} onChange={(e) => set("event_date", e.target.value)} className={INPUT} />
+                  </label>
+                  <label className="block">
+                    <span className="text-sm text-muted-foreground">{w.location}</span>
+                    <input type="text" value={d.ceremony} maxLength={120} onChange={(e) => set("ceremony", e.target.value)} placeholder={w.locationPh} className={INPUT} />
+                  </label>
+                </div>
+              </div>
+              <details className="mt-5 rounded-xl border border-input px-4" open={moreOpen} onToggle={(e) => setMoreOpen(e.currentTarget.open)}>
+                <summary className="flex min-h-12 cursor-pointer items-center text-sm font-medium text-gold">{w.more}</summary>
+                <div className="space-y-4 pb-4">
+                  <label className="block">
+                    <span className="text-sm text-muted-foreground">{c.time}</span>
+                    <input type="time" value={d.event_time} onChange={(e) => set("event_time", e.target.value)} className={INPUT} />
+                  </label>
+                  <label className="block">
+                    <span className="text-sm text-muted-foreground">{c.reception}</span>
+                    <input type="text" value={d.reception} maxLength={120} onChange={(e) => set("reception", e.target.value)} className={INPUT} />
+                  </label>
+                  <label className="block">
+                    <span className="text-sm text-muted-foreground">{c.message}</span>
+                    <input type="text" value={d.message} maxLength={300} onChange={(e) => set("message", e.target.value)} className={INPUT} />
+                    <span className="mt-2 block">
+                      <button type="button" onClick={(e) => { e.preventDefault(); setFullTplOpen(true); }}
+                        className="min-h-10 rounded-full border border-gold/50 px-4 text-sm text-gold hover:bg-gold/10">{TPL_BTN[lang]}</button>
+                    </span>
+                  </label>
+                </div>
+              </details>
+              <button type="button" onClick={() => { setStep(1); setAsk(false); }} className="mt-4 min-h-11 text-sm text-muted-foreground underline">{w.back}</button>
+            </>
+          )}
           <p className="mt-3 text-xs text-muted-foreground">{c.saved}</p>
         </section>
         <PhonePreview d={d} placeholder={h.ph} headline={h.head} rsvp={h.rsvp} theme={theme} />
       </main>
 
-      <div className="fixed inset-x-0 bottom-0 border-t bg-background p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+      <div className="fixed inset-x-0 bottom-0 max-h-[85svh] overflow-y-auto border-t bg-background p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
         <div className="mx-auto max-w-md">
-          {!ask ? (
-            <button type="button" className="btn-gold min-h-14 w-full text-base" onClick={() => { setAsk(true); track("clicked_send"); }}>{c.send}</button>
+          {step === 1 ? (
+            <button type="button" className="btn-gold min-h-14 w-full text-base" onClick={() => { saveDraftTheme(theme); setStep(2); window.scrollTo({ top: 0, behavior: "smooth" }); }}>{w.next}</button>
+          ) : !ask ? (
+            <button type="button" className="btn-gold min-h-14 w-full text-base" onClick={() => { setAsk(true); track("clicked_send"); }}>{w.saveShare}</button>
           ) : state === "sent" ? (
             <p className="text-center text-sm" role="status">{c.sent}</p>
           ) : (
-            <form onSubmit={sendLink} className="space-y-2">
-              <input type="email" required autoComplete="email" inputMode="email" value={email} onChange={(e) => setEmail(e.target.value)}
-                placeholder={c.email} aria-label={c.email}
-                className="h-12 w-full rounded-xl border border-input bg-background px-4 text-base outline-none focus:border-gold" />
-              <label className="flex items-start gap-2 text-left text-xs text-muted-foreground">
-                <input type="checkbox" checked={marketing} onChange={(e) => setMarketing(e.target.checked)} className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--gold)]" />
-                <span>{MARKETING_LABEL[lang]}</span>
-              </label>
-              <button type="submit" disabled={state === "sending"} className="btn-gold min-h-12 w-full">{c.sendLink}</button>
-              <p className="text-center text-xs text-muted-foreground">{state === "err" ? c.err : c.emailHint}</p>
-            </form>
+            <div className="space-y-3">
+              <button type="button" onClick={goGoogle} disabled={gBusy}
+                className="flex min-h-12 w-full items-center justify-center gap-3 rounded-md border bg-background text-sm font-medium text-foreground hover:bg-muted">
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+                {w.google}
+              </button>
+              {gErr && <p className="text-center text-sm text-destructive" role="alert">{w.googleErr}</p>}
+              <p className="text-center text-xs text-muted-foreground">{w.orEmail}</p>
+              <form onSubmit={sendLink} className="space-y-2">
+                <input type="email" required autoComplete="email" inputMode="email" value={email} onChange={(e) => setEmail(e.target.value)}
+                  placeholder={c.email} aria-label={c.email}
+                  className="h-12 w-full rounded-xl border border-input bg-background px-4 text-base outline-none focus:border-gold" />
+                <label className="flex items-start gap-2 text-left text-xs text-muted-foreground">
+                  <input type="checkbox" checked={marketing} onChange={(e) => setMarketing(e.target.checked)} className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--gold)]" />
+                  <span>{MARKETING_LABEL[lang]}</span>
+                </label>
+                <button type="submit" disabled={state === "sending"} className="btn-gold min-h-12 w-full">{c.sendLink}</button>
+                <p className="text-center text-xs text-muted-foreground">{state === "err" ? c.err : c.emailHint}</p>
+              </form>
+              <button type="button" onClick={() => setAsk(false)} className="min-h-10 w-full text-sm text-muted-foreground underline">{w.edit}</button>
+            </div>
           )}
         </div>
       </div>
