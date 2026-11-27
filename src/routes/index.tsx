@@ -29,6 +29,7 @@ import { ContactLinks } from "@/components/ContactLinks";
 import DestinationGrid from "@/components/home/DestinationGrid";
 import { WeddingMoments } from "@/components/home/WeddingMoments";
 import { HomePaymentOptions } from "@/components/home/HomePaymentOptions";
+import { BlackFridayBanner } from "@/components/BlackFridayBanner";
 import { PlanButton } from "@/components/PlanButton";
 import { ChecklistLead, VipConcierge } from "@/components/HomeOffers";
 import { useI18n, type Lang } from "@/lib/i18n";
@@ -130,6 +131,7 @@ function Index() {
 
   return (
     <div className="min-h-svh bg-background text-foreground">
+      <BlackFridayBanner />
       <div className="relative isolate overflow-hidden">
       <picture>
         <source media="(max-width: 767px)" srcSet={HERO_IMAGES.mobile.src} width={HERO_IMAGES.mobile.width} height={HERO_IMAGES.mobile.height} />

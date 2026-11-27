@@ -19,6 +19,7 @@ import { ReferralCapture } from "../components/ReferralCapture";
 import DiscountPopup from "../components/DiscountPopup";
 import { WhatsAppButton } from "../components/WhatsAppButton";
 import { CardPaymentReturn } from "../components/CardPaymentReturn";
+import { ConsentBanner } from "../components/ConsentBanner";
 
 /** Keeps <title> and meta description in the visible language when it differs from the server default. */
 function LocalizedHeadSync() {
@@ -163,6 +164,7 @@ function RootComponent() {
         <ReferralCapture />
         <DiscountPopup />
         <WhatsAppButton />
+        <ConsentBanner />
       </I18nProvider>
     </QueryClientProvider>
   );

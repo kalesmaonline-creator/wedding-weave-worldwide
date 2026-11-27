@@ -4,7 +4,6 @@ import { CalendarPlus, Check, Clock, Heart, MapPin, Sparkles, Users } from "luci
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { InviteFooter } from "@/components/InviteFooter";
 import { LanguageSwitcher } from "@/components/site";
-import { ConsentBanner } from "@/components/ConsentBanner";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/lib/i18n";
 import { mapLinks } from "@/lib/event-info";
@@ -166,7 +165,6 @@ function DemoPage() {
       </div>
       <InviteFooter />
       </main>
-      <ConsentBanner />
     </div>
   );
 }
