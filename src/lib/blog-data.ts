@@ -386,6 +386,124 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "psifiaki-prosklisi-gamou-whatsapp",
+    date: "2026-11-29",
+    minutes: 5,
+    tag: { el: "Οδηγός", en: "Guide", it: "Guida" },
+    title: {
+      el: "Πώς να στείλετε ψηφιακή πρόσκληση γάμου στο WhatsApp (και να μαζέψετε RSVP)",
+      en: "How to send a digital wedding invitation on WhatsApp and collect RSVPs",
+      it: "Come inviare una partecipazione di nozze digitale su WhatsApp e raccogliere gli RSVP",
+    },
+    desc: {
+      el: "Βήμα-βήμα: φτιάχνετε το προσκλητήριο, το στέλνετε με ένα link σε WhatsApp ή email και βλέπετε ποιος έρχεται, με διαιτητικές ανάγκες και συνοδούς.",
+      en: "Step by step: create the invitation, send it as one link on WhatsApp or email and see who is coming, including dietary needs and plus-ones.",
+      it: "Passo dopo passo: create la partecipazione, inviatela con un link su WhatsApp o email e scoprite chi viene, con esigenze alimentari e accompagnatori.",
+    },
+    sections: [
+      {
+        h: { el: "Τι χρειάζεστε", en: "What you need", it: "Cosa serve" },
+        p: [{
+          el: "Μια λίστα καλεσμένων με τα ονόματα και, αν θέλετε, τα τηλέφωνα ή τα email τους. Το προσκλητήριο στέλνεται ως σύνδεσμος, οπότε δεν χρειάζεται εκτύπωση ούτε ταχυδρομείο.",
+          en: "A guest list with names and, if you like, phone numbers or emails. The invitation is sent as a link, so there is no printing or postage.",
+          it: "Una lista ospiti con i nomi e, se volete, telefoni o email. La partecipazione si invia come link, quindi niente stampa né posta.",
+        }],
+      },
+      {
+        h: { el: "Βήμα 1: φτιάξτε το προσκλητήριο", en: "Step 1: create the invitation", it: "Passo 1: create la partecipazione" },
+        p: [{
+          el: "Διαλέξτε σχέδιο, γράψτε ονόματα, ημερομηνία και τοποθεσία. Στο Kalesma το προσκλητήριο μπορεί να είναι στα ελληνικά, στα αγγλικά και στα ιταλικά, ώστε να το διαβάσουν και οι καλεσμένοι από το εξωτερικό. Το δωρεάν πακέτο καλύπτει έως 40 καλεσμένους.",
+          en: "Pick a design and add names, date and venue. In Kalesma the invitation can be in Greek, English and Italian, so guests abroad can read it too. The free package covers up to 40 guests.",
+          it: "Scegliete un modello e inserite nomi, data e luogo. In Kalesma la partecipazione può essere in greco, inglese e italiano, così la leggono anche gli ospiti all'estero. Il pacchetto gratuito copre fino a 40 invitati.",
+        }],
+      },
+      {
+        h: { el: "Βήμα 2: στείλτε το με ένα link", en: "Step 2: send it with one link", it: "Passo 2: inviatela con un link" },
+        p: [{
+          el: "Κάθε καλεσμένος παίρνει δικό του ιδιωτικό σύνδεσμο. Τον στέλνετε σε μήνυμα WhatsApp ή σε email, και ανοίγει σε κινητό χωρίς εφαρμογή και χωρίς λογαριασμό.",
+          en: "Each guest gets their own private link. You send it in a WhatsApp message or an email, and it opens on a phone with no app and no account.",
+          it: "Ogni ospite riceve un link privato. Lo inviate in un messaggio WhatsApp o in una email e si apre sul telefono senza app e senza account.",
+        }],
+      },
+      {
+        h: { el: "Βήμα 3: μαζέψτε τα RSVP", en: "Step 3: collect the RSVPs", it: "Passo 3: raccogliete gli RSVP" },
+        p: [{
+          el: "Ο καλεσμένος απαντά με ένα πάτημα αν έρχεται, δηλώνει συνοδούς και διαιτητικές ανάγκες, και η απάντηση μπαίνει αυτόματα στη λίστα σας. Έτσι δεν ψάχνετε μηνύματα στο WhatsApp για να μετρήσετε ποιος έρχεται.",
+          en: "The guest answers with one tap whether they are coming, adds plus-ones and dietary needs, and the reply goes straight into your guest list. You no longer have to dig through WhatsApp messages to count who is coming.",
+          it: "L'ospite risponde con un tocco se viene, indica accompagnatori ed esigenze alimentari e la risposta entra direttamente nella vostra lista. Non dovete più cercare tra i messaggi WhatsApp per contare chi viene.",
+        }],
+      },
+      {
+        h: { el: "Πότε να το στείλετε", en: "When to send it", it: "Quando inviarla" },
+        p: [{
+          el: "Για γάμο στην Ελλάδα στείλτε το 2–3 μήνες νωρίτερα, και 4–6 μήνες νωρίτερα αν έρχονται καλεσμένοι από το εξωτερικό. Υπενθυμίστε σε όσους δεν έχουν απαντήσει περίπου έναν μήνα πριν.",
+          en: "For a wedding in Greece send it 2–3 months ahead, and 4–6 months ahead if guests travel from abroad. Remind those who have not replied about a month before.",
+          it: "Per un matrimonio in Grecia inviatela 2–3 mesi prima, e 4–6 mesi prima se gli ospiti vengono dall'estero. Ricordate a chi non ha risposto circa un mese prima.",
+        }],
+        link: "rsvp-gamou-odigos",
+      },
+    ],
+  },
+  {
+    slug: "digital-wedding-invitation-greece",
+    date: "2026-11-29",
+    minutes: 5,
+    tag: { el: "Destination Weddings", en: "Destination Weddings", it: "Matrimoni in Grecia" },
+    title: {
+      el: "Ψηφιακό προσκλητήριο για γάμο στην Ελλάδα με καλεσμένους από το εξωτερικό",
+      en: "Digital wedding invitation for a wedding in Greece: what to include for guests flying in",
+      it: "Partecipazione digitale per un matrimonio in Grecia: cosa includere per gli ospiti che arrivano da lontano",
+    },
+    desc: {
+      el: "Τι πρέπει να γράφει το προσκλητήριο όταν οι καλεσμένοι ταξιδεύουν: γλώσσα, πτήσεις, διαμονή, μεταφορές, χάρτης και RSVP.",
+      en: "What the invitation should say when guests travel: language, flights, accommodation, transfers, map and RSVP.",
+      it: "Cosa deve dire la partecipazione quando gli ospiti viaggiano: lingua, voli, alloggio, transfer, mappa e RSVP.",
+    },
+    sections: [
+      {
+        h: { el: "Γράψτε το στη γλώσσα των καλεσμένων", en: "Write it in your guests' language", it: "Scrivetela nella lingua degli ospiti" },
+        p: [{
+          el: "Αν οι μισοί καλεσμένοι δεν διαβάζουν ελληνικά, μία μόνο γλώσσα δημιουργεί σύγχυση. Το Kalesma υποστηρίζει ελληνικά, αγγλικά και ιταλικά στο ίδιο προσκλητήριο και ο καλεσμένος επιλέγει τη γλώσσα του.",
+          en: "If half your guests do not read Greek, a single language causes confusion. Kalesma supports Greek, English and Italian in the same invitation and the guest picks their language.",
+          it: "Se metà degli ospiti non legge il greco, una sola lingua crea confusione. Kalesma supporta greco, inglese e italiano nella stessa partecipazione e l'ospite sceglie la propria lingua.",
+        }],
+      },
+      {
+        h: { el: "Ημερομηνία, τόπος και χάρτης", en: "Date, place and map", it: "Data, luogo e mappa" },
+        p: [{
+          el: "Γράψτε ξεκάθαρα την ημερομηνία, την ώρα της τελετής, το όνομα του χώρου και ένα link στον χάρτη. Στα νησιά, αναφέρετε και το πλησιέστερο αεροδρόμιο ή λιμάνι.",
+          en: "State the date, ceremony time, venue name and a map link clearly. On the islands, add the nearest airport or port.",
+          it: "Indicate chiaramente data, orario della cerimonia, nome della location e un link alla mappa. Sulle isole aggiungete l'aeroporto o il porto più vicino.",
+        }],
+      },
+      {
+        h: { el: "Διαμονή και μεταφορές", en: "Accommodation and transfers", it: "Alloggio e transfer" },
+        p: [{
+          el: "Προτείνετε 2–3 ξενοδοχεία κοντά στον χώρο και πείτε αν υπάρχει οργανωμένη μεταφορά την ημέρα του γάμου. Όσο πιο νωρίς το γράψετε, τόσο πιο εύκολα κλείνουν πτήσεις και δωμάτια.",
+          en: "Suggest two or three hotels near the venue and say whether there is organized transport on the wedding day. The earlier you write this, the easier it is for guests to book flights and rooms.",
+          it: "Suggerite due o tre hotel vicino alla location e dite se c'è un trasporto organizzato il giorno delle nozze. Prima lo scrivete, più è facile per gli ospiti prenotare voli e camere.",
+        }],
+      },
+      {
+        h: { el: "RSVP με συνοδούς και διατροφή", en: "RSVP with plus-ones and dietary needs", it: "RSVP con accompagnatori e alimentazione" },
+        p: [{
+          el: "Ζητήστε από κάθε καλεσμένο να δηλώσει συμμετοχή, συνοδούς και διατροφικές ανάγκες. Με σύνδεσμο ανά καλεσμένο, τα στοιχεία μπαίνουν στη λίστα χωρίς να ψάχνετε μηνύματα.",
+          en: "Ask each guest to confirm attendance, plus-ones and dietary needs. With one link per guest, the answers land in your list without chasing messages.",
+          it: "Chiedete a ogni ospite di confermare presenza, accompagnatori ed esigenze alimentari. Con un link per ospite, le risposte arrivano nella lista senza inseguire i messaggi.",
+        }],
+      },
+      {
+        h: { el: "Πότε να το στείλετε", en: "When to send it", it: "Quando inviarla" },
+        p: [{
+          el: "Στείλτε το 4–6 μήνες νωρίτερα. Μπορείτε να ξεκινήσετε δωρεάν με το Kalesma και να δείτε πώς φαίνεται στο κινητό πριν το στείλετε.",
+          en: "Send it 4–6 months ahead. You can start for free with Kalesma and preview how it looks on a phone before you send it.",
+          it: "Inviatela 4–6 mesi prima. Potete iniziare gratis con Kalesma e vedere l'anteprima sul telefono prima di inviarla.",
+        }],
+        link: "destination-wedding-stin-ellada",
+      },
+    ],
+  },
 ];
 
 export const getPost = (slug: string) => BLOG_POSTS.find((p) => p.slug === slug);

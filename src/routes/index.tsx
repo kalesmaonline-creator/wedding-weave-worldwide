@@ -24,7 +24,7 @@ import { HomeReviews } from "@/components/HomeReviews";
 import { GoogleReviewCard } from "@/components/GoogleReviewCard";
 import { PlanComparison } from "@/components/PlanComparison";
 import { TrustBadges } from "@/components/TrustBadges";
-import { FaqSection } from "@/components/FaqSection";
+import { FaqSection, faqJsonLd } from "@/components/FaqSection";
 import { ContactLinks } from "@/components/ContactLinks";
 import DestinationGrid from "@/components/home/DestinationGrid";
 import { WeddingMoments } from "@/components/home/WeddingMoments";
@@ -43,7 +43,7 @@ export const Route = createFileRoute("/")({
     ]);
     return early;
   },
-  head: ({ match }) => { const base = seoHead("/", { lang: langFromSearch(match.search) }); return { ...base, links: [...(base.links ?? []), { rel: "preload", as: "image", href: HERO_IMAGES.mobile.src, media: "(max-width: 767px)", fetchPriority: "high" }, { rel: "preload", as: "image", href: HERO_IMAGES.desktop.src, media: "(min-width: 768px)", fetchPriority: "high" }] }; },
+  head: ({ match }) => { const lang = langFromSearch(match.search); const base = seoHead("/", { lang }); return { ...base, scripts: [{ type: "application/ld+json", children: faqJsonLd(lang) }], links: [...(base.links ?? []), { rel: "preload", as: "image", href: HERO_IMAGES.mobile.src, media: "(max-width: 767px)", fetchPriority: "high" }, { rel: "preload", as: "image", href: HERO_IMAGES.desktop.src, media: "(min-width: 768px)", fetchPriority: "high" }] }; },
   component: Index,
 });
 
