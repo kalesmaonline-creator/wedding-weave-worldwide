@@ -1,0 +1,24 @@
+# Kalesma
+
+> Kalesma (https://kalesma.online) is a Greek platform for digital wedding, christening and kids' party invitations with online RSVP, plus a directory of wedding professionals in Greece. Invitations can be written in Greek, English and Italian, which suits weddings in Greece with guests from abroad.
+
+## What it does
+- Digital invitation sent as one private link per guest, by WhatsApp or email. No app or account needed for guests.
+- Online RSVP with plus-ones and dietary needs, collected into a guest list.
+- Guest list, seating plan and travel details (map, hotels).
+- Live Photo Stream: guests scan a QR code and upload photos to a shared album.
+- Directory of wedding professionals; quote requests are handled by the Kalesma team.
+- Free package for up to 40 guests, no credit card. Paid packages are a one-time payment per event; current prices are on the home page.
+- 14-day money-back guarantee on paid packages.
+
+## Key pages
+- Home: https://kalesma.online/
+- Digital wedding invitations (Greek): https://kalesma.online/psifiakes-prosklisis-gamou
+- Destination weddings in Greece: https://kalesma.online/destination-weddings-greece
+- Demo invitations: https://kalesma.online/demo
+- Blog and guides: https://kalesma.online/blog
+- Professionals directory: https://kalesma.online/vendors
+- Partner programme: https://kalesma.online/partners
+
+## Contact
+kalesmaonline@gmail.com

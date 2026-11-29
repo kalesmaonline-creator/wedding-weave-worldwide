@@ -40,6 +40,16 @@ const COPY: Record<Lang, { title: string; help: string; items: Item[] }> = {
   },
 };
 
+/** FAQPage structured data built from the same visible questions, so it never drifts from the page. */
+export function faqJsonLd(lang: Lang): string {
+  return JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    inLanguage: lang,
+    mainEntity: COPY[lang].items.map((it) => ({ "@type": "Question", name: it.q, acceptedAnswer: { "@type": "Answer", text: it.a } })),
+  });
+}
+
 export function FaqSection({ lang }: { lang: Lang }) {
   const c = COPY[lang];
   return (

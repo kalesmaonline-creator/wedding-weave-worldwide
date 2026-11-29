@@ -1,4 +1,4 @@
-import { seoHead, langFromSearch } from "@/lib/seo";
+import { seoHead, langFromSearch, SITE, OG_IMAGE } from "@/lib/seo";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { PageShell } from "@/components/site";
 import { useI18n } from "@/lib/i18n";
@@ -20,7 +20,14 @@ export const Route = createFileRoute("/blog/$slug")({
       ...base,
       scripts: [{
         type: "application/ld+json",
-        children: JSON.stringify({ "@context": "https://schema.org", "@type": "Article", headline: post.title.el, description: post.desc.el, datePublished: post.date, inLanguage: ["el", "en", "it"], publisher: { "@type": "Organization", name: "Kalesma" } }),
+        children: JSON.stringify({
+          "@context": "https://schema.org", "@type": "Article",
+          headline: post.title[lang] ?? post.title.el, description: post.desc[lang] ?? post.desc.el,
+          datePublished: post.date, dateModified: post.date, inLanguage: lang,
+          mainEntityOfPage: `${SITE}/blog/${post.slug}`, image: OG_IMAGE,
+          author: { "@type": "Organization", "@id": `${SITE}/#org`, name: "Kalesma" },
+          publisher: { "@type": "Organization", "@id": `${SITE}/#org`, name: "Kalesma" },
+        }),
       }],
     };
   },
