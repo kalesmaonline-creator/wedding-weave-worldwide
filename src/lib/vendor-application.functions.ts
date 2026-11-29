@@ -17,13 +17,18 @@ export const submitPublicVendorApplication = createServerFn({ method: "POST" })
     const key = Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
     const { data: allowed, error: limitError } = await supabaseAdmin.rpc("consume_vendor_application_limit", { _key: key });
     if (limitError || !allowed) return { ok: false, error: "limit" };
-    const { error } = await supabaseAdmin.from("vendor_applications").insert({
+    const { data: inserted, error } = await supabaseAdmin.from("vendor_applications").insert({
       user_id: null, source: "public", status: "pending",
       business_name: data.businessName, category: data.categories[0] ?? "venue", city: data.city,
       description: data.description, email: data.email, phone: data.phone || null,
       website: data.website || null, instagram: data.instagram || null, price_from: data.priceFrom ?? null,
-    });
-    if (error) return { ok: false, error: "save" };
+    }).select("id").single();
+    if (error || !inserted) return { ok: false, error: "save" };
+    // Owner's rule: new professionals appear in the directory immediately; admins can remove them later.
+    try {
+      const onboarding = await import("@/lib/vendor-onboarding.server");
+      if (await onboarding.publishApplicationNow(inserted.id)) await onboarding.sendVendorWelcome(data.email, data.businessName);
+    } catch (e) { console.error("[vendor] auto-publish failed", e); }
     // Optional partner-programme opt-in: one partner record per email, no second registration needed.
     if (data.joinPartner) {
       try {

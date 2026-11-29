@@ -14,6 +14,9 @@ export const Route = createFileRoute("/api/public/jobs/vendor-activation-reminde
 
         const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
         const { sendTemplate } = await import("@/lib/email/send.server");
+        // Publish any application still waiting for its owner to sign in (owner's rule: list immediately).
+        const { publishWaitingApplications } = await import("@/lib/vendor-onboarding.server");
+        const published = await publishWaitingApplications();
         const now = Date.now();
         const from = new Date(now - 48 * 3600_000).toISOString();
         const to = new Date(now - 24 * 3600_000).toISOString();
@@ -45,7 +48,7 @@ export const Route = createFileRoute("/api/public/jobs/vendor-activation-reminde
             console.error("vendor-activation-reminder", a.id, e);
           }
         }
-        return Response.json({ checked: (data ?? []).length, sent });
+        return Response.json({ published, checked: (data ?? []).length, sent });
       },
     },
   },
