@@ -25,9 +25,9 @@ export const Route = createFileRoute("/create")({
 });
 
 const C = {
-  el: { title: "Το προσκλητήριό σας", names: "Ονόματα", date: "Ημερομηνία", time: "Ώρα", ceremony: "Εκκλησία / Τελετή", reception: "Δεξίωση", message: "Μήνυμα", saved: "Αποθηκεύεται αυτόματα σε αυτή τη συσκευή.", send: "Αποθήκευση & Αποστολή", email: "Το email σας", emailHint: "Σας στέλνουμε σύνδεσμο εισόδου. Χωρίς κωδικό.", sendLink: "Στείλτε μου τον σύνδεσμο", sent: "Ελέγξτε το email σας και πατήστε τον σύνδεσμο. Το προσκλητήριο θα σας περιμένει.", err: "Κάτι πήγε στραβά. Δοκιμάστε ξανά.", back: "Πίσω" },
-  en: { title: "Your invitation", names: "Names", date: "Date", time: "Time", ceremony: "Church / Ceremony", reception: "Reception", message: "Message", saved: "Saved automatically on this device.", send: "Save & Send", email: "Your email", emailHint: "We'll email you a sign-in link. No password.", sendLink: "Send me the link", sent: "Check your email and tap the link. Your invitation will be waiting.", err: "Something went wrong. Please try again.", back: "Back" },
-  it: { title: "La tua partecipazione", names: "Nomi", date: "Data", time: "Ora", ceremony: "Chiesa / Cerimonia", reception: "Ricevimento", message: "Messaggio", saved: "Salvata automaticamente su questo dispositivo.", send: "Salva e invia", email: "La tua email", emailHint: "Ti inviamo un link di accesso. Senza password.", sendLink: "Inviami il link", sent: "Controlla la tua email e tocca il link. La partecipazione ti aspetta.", err: "Qualcosa è andato storto. Riprova.", back: "Indietro" },
+  el: { title: "Το προσκλητήριό σας", names: "Ονόματα", date: "Ημερομηνία", time: "Ώρα", ceremony: "Εκκλησία / Τελετή", reception: "Δεξίωση", message: "Μήνυμα", saved: "Αποθηκεύεται αυτόματα σε αυτή τη συσκευή.", send: "Αποθήκευση & Αποστολή", email: "Το email σας", emailHint: "Σας στέλνουμε σύνδεσμο εισόδου. Χωρίς κωδικό. Αν δεν τον δείτε, ελέγξτε και τα ανεπιθύμητα.", sendLink: "Στείλτε μου τον σύνδεσμο", sent: "Ελέγξτε το email σας και πατήστε τον σύνδεσμο. Το προσκλητήριο θα σας περιμένει.", err: "Κάτι πήγε στραβά. Δοκιμάστε ξανά.", back: "Πίσω" },
+  en: { title: "Your invitation", names: "Names", date: "Date", time: "Time", ceremony: "Church / Ceremony", reception: "Reception", message: "Message", saved: "Saved automatically on this device.", send: "Save & Send", email: "Your email", emailHint: "We'll email you a sign-in link. No password. If you don't see it, check your spam folder.", sendLink: "Send me the link", sent: "Check your email and tap the link. Your invitation will be waiting.", err: "Something went wrong. Please try again.", back: "Back" },
+  it: { title: "La tua partecipazione", names: "Nomi", date: "Data", time: "Ora", ceremony: "Chiesa / Cerimonia", reception: "Ricevimento", message: "Messaggio", saved: "Salvata automaticamente su questo dispositivo.", send: "Salva e invia", email: "La tua email", emailHint: "Ti inviamo un link di accesso. Senza password. Se non lo vedi, controlla lo spam.", sendLink: "Inviami il link", sent: "Controlla la tua email e tocca il link. La partecipazione ti aspetta.", err: "Qualcosa è andato storto. Riprova.", back: "Indietro" },
 } satisfies Record<Lang, Record<string, string>>;
 
 type Kind = "wedding" | "christening" | "kids-party" | "celebration";
@@ -61,6 +61,11 @@ const NAMES_LABEL: Record<Kind, Record<Lang, string>> = {
   christening: { el: "Όνομα / Οικογένεια", en: "Name / Family", it: "Nome / Famiglia" },
   "kids-party": { el: "Όνομα παιδιού", en: "Child's name", it: "Nome del bambino" },
   celebration: { el: "Όνομα / Τίτλος εκδήλωσης", en: "Name / Event title", it: "Nome / Titolo dell'evento" },
+};
+const FREE_LINE: Record<Lang, string> = {
+  el: "Δωρεάν έως 40 καλεσμένους · Χωρίς πιστωτική κάρτα",
+  en: "Free for up to 40 guests · No credit card",
+  it: "Gratis fino a 40 invitati · Nessuna carta di credito",
 };
 const THEME_TITLE: Record<Lang, string> = { el: "Εμφάνιση", en: "Look", it: "Stile" };
 const MORE_STYLES: Record<Lang, string> = { el: "Περισσότερα απλά στυλ", en: "More simple styles", it: "Altri stili semplici" };
@@ -150,6 +155,7 @@ function CreatePage() {
       <main className="mx-auto grid max-w-5xl gap-10 px-5 pb-28 pt-4 md:grid-cols-2">
         <section>
           <h1 className="font-display text-3xl">{c.title}</h1>
+          <p className="mt-2 text-sm text-muted-foreground">{FREE_LINE[lang]}</p>
           <ol className="mt-4 flex items-start gap-2 text-xs" aria-label={`${w.stepWord} ${shownStep}/3`}>
             {w.steps.map((s, i) => (
               <li key={s} className="flex flex-1 flex-col gap-1" aria-current={shownStep === i + 1 ? "step" : undefined}>
