@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { PageShell } from "@/components/site";
+import { GuestCta } from "@/components/GuestCta";
 import { supabase } from "@/integrations/supabase/client";
 import { albumExists } from "@/lib/photo-stream.functions";
 import { useI18n } from "@/lib/i18n";
@@ -94,6 +95,7 @@ function AlbumPage() {
             </article>
           ))}
         </div>
+        <GuestCta />
       </div>
     </PageShell>
   );

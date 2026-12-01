@@ -1,3 +1,4 @@
+import { GuestCta } from "@/components/GuestCta";
 import { InviteFooter } from "@/components/InviteFooter";
 import { noindexHead } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -271,6 +272,7 @@ function RsvpPage() {
               {attend && isWedding && <AddToCalendar />}
               {attend && <RegistryCard registry={registry} />}
               <button type="button" onClick={() => setSent(false)} className="btn-outline-navy mt-6 px-6 py-2 text-sm">{t.rsvp.change}</button>
+              {real && <GuestCta />}
             </div>
           ) : (
             <form onSubmit={submit} className="space-y-4">
