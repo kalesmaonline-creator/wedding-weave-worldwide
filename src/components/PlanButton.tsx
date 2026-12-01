@@ -13,9 +13,9 @@ import { TrustBadges } from "@/components/TrustBadges";
 import { ADDON_FALLBACK, LPS_SALES_ENABLED, PHOTO_STREAM_COPY } from "@/lib/addons";
 
 const copy = {
-  el: { title: "Πληρωμή με IRIS ή κατάθεση", amount: "Ποσό", name: "Δικαιούχος", iris: "IRIS (κινητό)", ref: "Αιτιολογία", scan: "Σκανάρετε με την εφαρμογή της τράπεζάς σας ή πληρώστε μέσω IRIS στο κινητό.", paid: "Έκανα την πληρωμή", sent: "Ευχαριστούμε! Το πακέτο θα ενεργοποιηθεί μόλις επιβεβαιωθεί η πληρωμή.", close: "Κλείσιμο", copy: "Αντιγραφή", fail: "Κάτι πήγε στραβά. Δοκιμάστε ξανά.", partner: "Κουπόνι ή κωδικός συνεργάτη (προαιρετικό)", couponLate: "Έχετε ήδη αίτημα πληρωμής με κλειδωμένη τιμή, οπότε ο κωδικός δεν εφαρμόστηκε. Γράψτε μας στο WhatsApp και θα τον εφαρμόσουμε.", vipOk: "Ο κωδικός VIP30 ενεργοποιήθηκε! Το Premium είναι δικό σας δωρεάν (0€), κερδίζετε 20% για κάθε ζευγάρι και 30% της προμήθειάς μας για κάθε επαγγελματία που συστήνετε. Ο κωδικός συνεργάτη σας: ", vipFull: "Οι 30 θέσεις του VIP30 έχουν καλυφθεί.", discount: "Έκπτωση 15% με τον κωδικό! Τελικό ποσό: ", badCode: "Ο κωδικός συνεργάτη δεν είναι έγκυρος. Ελέγξτε τον ή αφήστε το πεδίο κενό.", card: "Πληρωμή με κάρτα", cardNote: "Άμεση ενεργοποίηση με ασφαλή πληρωμή κάρτας.", or: "ή", back: "← Πίσω στις επιλογές πληρωμής", fb: "Η γνώμη σας για την πλατφόρμα (απαιτείται για το δώρο VIP30)", fbShort: "Γράψτε τουλάχιστον 20 χαρακτήρες με τη γνώμη σας." },
-  en: { title: "Pay with IRIS or bank transfer", amount: "Amount", name: "Beneficiary", iris: "IRIS (mobile)", ref: "Reference", scan: "Scan with your banking app or pay via IRIS to the mobile number.", paid: "I have paid", sent: "Thank you! Your plan will be activated once the payment is confirmed.", close: "Close", copy: "Copy", fail: "Something went wrong. Please try again.", partner: "Coupon or partner code (optional)", couponLate: "You already have a payment request with a locked price, so the code was not applied. Message us on WhatsApp and we will apply it.", vipOk: "VIP30 activated! Premium is yours for free (0€), you earn 20% for every couple and 30% of our commission for every professional you refer. Your partner code: ", vipFull: "All 30 VIP30 spots have been taken.", discount: "15% off with your code! Final amount: ", badCode: "This partner code is not valid. Check it or leave the field empty.", card: "Pay by card", cardNote: "Instant activation with secure card payment.", or: "or", back: "← Back to payment options", fb: "Your feedback on the platform (required for the VIP30 giveaway)", fbShort: "Please write at least 20 characters of feedback." },
-  it: { title: "Paga con IRIS o bonifico", amount: "Importo", name: "Beneficiario", iris: "IRIS (cellulare)", ref: "Causale", scan: "Scansiona con l'app della tua banca o paga tramite IRIS al numero di cellulare.", paid: "Ho pagato", sent: "Grazie! Il pacchetto sarà attivato appena confermato il pagamento.", close: "Chiudi", copy: "Copia", fail: "Qualcosa è andato storto. Riprova.", partner: "Coupon o codice partner (facoltativo)", couponLate: "Hai già una richiesta di pagamento con prezzo bloccato, quindi il codice non è stato applicato. Scrivici su WhatsApp e lo applicheremo.", vipOk: "VIP30 attivato! Premium è tuo gratis (0€), guadagni il 20% per ogni coppia e il 30% della nostra commissione per ogni professionista segnalato. Il tuo codice partner: ", vipFull: "I 30 posti VIP30 sono esauriti.", discount: "Sconto 15% con il codice! Importo finale: ", badCode: "Il codice partner non è valido. Controllalo o lascia il campo vuoto.", card: "Paga con carta", cardNote: "Attivazione immediata con pagamento sicuro con carta.", or: "oppure", back: "← Torna alle opzioni di pagamento", fb: "Il tuo parere sulla piattaforma (richiesto per il regalo VIP30)", fbShort: "Scrivi almeno 20 caratteri di feedback." },
+  el: { title: "Πληρωμή με IRIS ή κατάθεση", amount: "Ποσό", name: "Δικαιούχος", iris: "IRIS (κινητό)", ref: "Αιτιολογία", scan: "Σκανάρετε με την εφαρμογή της τράπεζάς σας ή πληρώστε μέσω IRIS στο κινητό.", paid: "Έκανα την πληρωμή", sent: "Ευχαριστούμε! Το πακέτο θα ενεργοποιηθεί μόλις επιβεβαιωθεί η πληρωμή.", close: "Κλείσιμο", copy: "Αντιγραφή", fail: "Κάτι πήγε στραβά. Δοκιμάστε ξανά.", partner: "Κουπόνι ή κωδικός συνεργάτη (προαιρετικό)", couponLate: "Έχετε ήδη αίτημα πληρωμής με κλειδωμένη τιμή, οπότε ο κωδικός δεν εφαρμόστηκε. Γράψτε μας στο WhatsApp και θα τον εφαρμόσουμε.", vipOk: "Ο κωδικός VIP30 ενεργοποιήθηκε! Το Premium είναι δικό σας δωρεάν (0€), κερδίζετε 20% για κάθε ζευγάρι και 30% της προμήθειάς μας για κάθε επαγγελματία που συστήνετε. Ο κωδικός συνεργάτη σας: ", vipFull: "Οι 30 θέσεις του VIP30 έχουν καλυφθεί.", discount: "Έκπτωση 15% με τον κωδικό! Τελικό ποσό: ", badCode: "Ο κωδικός συνεργάτη δεν είναι έγκυρος. Ελέγξτε τον ή αφήστε το πεδίο κενό.", card: "Πληρωμή με κάρτα", cardNote: "Άμεση ενεργοποίηση με ασφαλή πληρωμή κάρτας.", or: "ή", back: "← Πίσω στις επιλογές πληρωμής", fb: "Η γνώμη σας για την πλατφόρμα (απαιτείται για το δώρο VIP30)", fbShort: "Γράψτε τουλάχιστον 20 χαρακτήρες με τη γνώμη σας.", guestEmail: "Το email σας (για να βρούμε την πληρωμή σας)", guestNote: "Αφού πληρώσετε, συνδεθείτε με το ίδιο email για να ενεργοποιηθεί το πακέτο.", guestBtn: "Πλήρωσα · Ενεργοποίηση πακέτου" },
+  en: { title: "Pay with IRIS or bank transfer", amount: "Amount", name: "Beneficiary", iris: "IRIS (mobile)", ref: "Reference", scan: "Scan with your banking app or pay via IRIS to the mobile number.", paid: "I have paid", sent: "Thank you! Your plan will be activated once the payment is confirmed.", close: "Close", copy: "Copy", fail: "Something went wrong. Please try again.", partner: "Coupon or partner code (optional)", couponLate: "You already have a payment request with a locked price, so the code was not applied. Message us on WhatsApp and we will apply it.", vipOk: "VIP30 activated! Premium is yours for free (0€), you earn 20% for every couple and 30% of our commission for every professional you refer. Your partner code: ", vipFull: "All 30 VIP30 spots have been taken.", discount: "15% off with your code! Final amount: ", badCode: "This partner code is not valid. Check it or leave the field empty.", card: "Pay by card", cardNote: "Instant activation with secure card payment.", or: "or", back: "← Back to payment options", fb: "Your feedback on the platform (required for the VIP30 giveaway)", fbShort: "Please write at least 20 characters of feedback.", guestEmail: "Your email (so we can match your payment)", guestNote: "After paying, sign in with the same email to activate your plan.", guestBtn: "I have paid · Activate plan" },
+  it: { title: "Paga con IRIS o bonifico", amount: "Importo", name: "Beneficiario", iris: "IRIS (cellulare)", ref: "Causale", scan: "Scansiona con l'app della tua banca o paga tramite IRIS al numero di cellulare.", paid: "Ho pagato", sent: "Grazie! Il pacchetto sarà attivato appena confermato il pagamento.", close: "Chiudi", copy: "Copia", fail: "Qualcosa è andato storto. Riprova.", partner: "Coupon o codice partner (facoltativo)", couponLate: "Hai già una richiesta di pagamento con prezzo bloccato, quindi il codice non è stato applicato. Scrivici su WhatsApp e lo applicheremo.", vipOk: "VIP30 attivato! Premium è tuo gratis (0€), guadagni il 20% per ogni coppia e il 30% della nostra commissione per ogni professionista segnalato. Il tuo codice partner: ", vipFull: "I 30 posti VIP30 sono esauriti.", discount: "Sconto 15% con il codice! Importo finale: ", badCode: "Il codice partner non è valido. Controllalo o lascia il campo vuoto.", card: "Paga con carta", cardNote: "Attivazione immediata con pagamento sicuro con carta.", or: "oppure", back: "← Torna alle opzioni di pagamento", fb: "Il tuo parere sulla piattaforma (richiesto per il regalo VIP30)", fbShort: "Scrivi almeno 20 caratteri di feedback.", guestEmail: "La tua email (per abbinare il pagamento)", guestNote: "Dopo il pagamento, accedi con la stessa email per attivare il pacchetto.", guestBtn: "Ho pagato · Attiva il pacchetto" },
 } as const;
 
 /** Free plan → sign up. Paid plans → card checkout (when configured) or IRIS / bank transfer confirmed manually by the admin. */
@@ -35,16 +35,17 @@ export function PlanButton({ plan, early, label, className, amount }: { plan: "f
   const [finalAmount, setFinalAmount] = useState<number | null>(null);
   const [couponLate, setCouponLate] = useState(false);
   const [bump, setBump] = useState(false);
+  const [guestEmail, setGuestEmail] = useState("");
 
-  if (plan === "free" || !session) {
+  if (plan === "free") {
     return <Link to="/auth" search={{ plan }} className={className}>{label}</Link>;
   }
   void early;
-  const bumpOffered = LPS_SALES_ENABLED && plan === "standard";
+  const bumpOffered = !!session && LPS_SALES_ENABLED && plan === "standard";
   const lps = PHOTO_STREAM_COPY[lang];
   // Display only: the server locks the real amounts.
   const shownAmount = amount === undefined ? undefined : amount + (bumpOffered && bump ? ADDON_FALLBACK.bump : 0);
-  const ref = `KALESMA ${plan.toUpperCase()} ${session.user.email ?? ""}`.trim();
+  const ref = `KALESMA ${plan.toUpperCase()} ${session?.user.email ?? guestEmail.trim()}`.trim();
   const epc = ["BCD", "002", "1", "SCT", "", PAYEE.name, PAYEE.iban, shownAmount ? `EUR${shownAmount.toFixed(2)}` : "", "", "", ref].join("\n");
   const row = (k: string, v: string) => (
     <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] py-2 text-sm">
@@ -98,7 +99,18 @@ export function PlanButton({ plan, early, label, className, amount }: { plan: "f
                 <span><strong className="text-[var(--navy)]">{lps.bump.replace("{price}", `${ADDON_FALLBACK.bump}€`)}</strong><span className="block text-xs text-[var(--muted-foreground)]">{lps.bumpSub}</span></span>
               </label>
             )}
-            {state !== "sent" && state !== "vip" && (
+            {!session && (
+              <>
+                <label className="mt-4 block text-sm">
+                  <span className="text-[var(--muted-foreground)]">{c.guestEmail}</span>
+                  <input type="email" value={guestEmail} maxLength={120} autoComplete="email" onChange={(e) => setGuestEmail(e.target.value)}
+                    className="mt-1 h-11 w-full rounded-lg border border-input bg-background px-3 text-base outline-none focus:border-gold" />
+                </label>
+                <p className="mt-3 text-center text-xs text-[var(--muted-foreground)]">{c.guestNote}</p>
+                <Link to="/auth" search={{ plan }} className="mt-4 flex min-h-12 w-full items-center justify-center rounded-[var(--radius)] bg-[var(--navy)] px-4 py-3 text-center text-sm uppercase tracking-[0.15em] text-[var(--primary-foreground)]">{c.guestBtn}</Link>
+              </>
+            )}
+            {session && state !== "sent" && state !== "vip" && (
               <label className="mt-4 block text-sm">
                 <span className="text-[var(--muted-foreground)]">{c.partner}</span>
                 <input value={partnerCode} maxLength={20} autoCapitalize="characters" autoComplete="off"
@@ -121,7 +133,7 @@ export function PlanButton({ plan, early, label, className, amount }: { plan: "f
                 {couponLate && <span className="mb-1 block text-xs text-[var(--muted-foreground)]">{c.couponLate}</span>}
                 {c.sent}
               </p>
-            ) : (
+            ) : !session ? null : (
               <button
                 type="button"
                 disabled={state === "busy"}
