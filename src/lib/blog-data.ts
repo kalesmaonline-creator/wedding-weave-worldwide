@@ -204,16 +204,16 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "rsvp-gamou-odigos",
-    date: "2026-10-16",
-    minutes: 4,
+    date: "2026-12-02",
+    minutes: 7,
     tag: { el: "Καλεσμένοι", en: "Guests", it: "Invitati" },
     title: {
-      el: "RSVP γάμου: Πώς να μάθετε εγκαίρως ποιοι θα έρθουν",
+      el: "Τι είναι το RSVP και τι σημαίνει στα ελληνικά; Οδηγός για γάμο και βάπτιση",
       en: "Wedding RSVP: how to know in time who is coming",
       it: "RSVP di nozze: come sapere in tempo chi verrà",
     },
     desc: {
-      el: "Τι είναι το RSVP, πότε να ζητήσετε απάντηση και πώς να συγκεντρώσετε εύκολα τις επιβεβαιώσεις των καλεσμένων σας.",
+      el: "Τι σημαίνει RSVP στα ελληνικά, τι γράφουμε στο προσκλητήριο γάμου ή βάπτισης, έτοιμες φράσεις και πώς μαζεύετε εύκολα τις απαντήσεις.",
       en: "What RSVP means, when to ask for replies and how to collect your guests' confirmations easily.",
       it: "Cos'è l'RSVP, quando chiedere una risposta e come raccogliere facilmente le conferme degli invitati.",
     },
@@ -222,7 +222,7 @@ export const BLOG_POSTS: BlogPost[] = [
         h: { el: "Τι σημαίνει RSVP", en: "What RSVP means", it: "Cosa significa RSVP" },
         p: [
           {
-            el: "Το RSVP προέρχεται από το γαλλικό «Répondez s'il vous plaît», δηλαδή «Απαντήστε παρακαλώ». Ζητάτε από τους καλεσμένους να επιβεβαιώσουν αν θα έρθουν.",
+            el: "Το RSVP προέρχεται από το γαλλικό «Répondez s'il vous plaît», που στα ελληνικά μεταφράζεται «Απαντήστε παρακαλώ». Όταν το βλέπετε σε προσκλητήριο γάμου, βάπτισης ή πάρτι, σημαίνει ότι οι οικοδεσπότες σας ζητούν να επιβεβαιώσετε αν θα έρθετε, συνήθως μέχρι μια συγκεκριμένη ημερομηνία.",
             en: "RSVP comes from the French \"Répondez s'il vous plaît\", meaning \"please reply\". You ask guests to confirm whether they will attend.",
             it: "RSVP deriva dal francese \"Répondez s'il vous plaît\", cioè \"si prega di rispondere\". Chiedete agli invitati di confermare la loro presenza.",
           },
@@ -257,6 +257,52 @@ export const BLOG_POSTS: BlogPost[] = [
             it: "Una settimana prima della scadenza, inviate un messaggio cordiale a chi non ha risposto. Con un link personale per invitato, rispondono in pochi secondi senza account.",
           },
         ],
+      },
+      {
+        h: { el: "Τι γράφουμε για RSVP στο προσκλητήριο: έτοιμες φράσεις", en: "What to write for RSVP on the invitation: ready-to-use wording", it: "Cosa scrivere per l'RSVP nella partecipazione: frasi pronte" },
+        p: [
+          {
+            el: "«Παρακαλούμε επιβεβαιώστε την παρουσία σας έως τις 15 Μαΐου.» · «Θα χαρούμε να μας ενημερώσετε αν θα είστε μαζί μας μέχρι τις 15 Μαΐου.» · «RSVP έως 15/5 στο τηλέφωνο ή μέσω του συνδέσμου του προσκλητηρίου.»",
+            en: "“Kindly reply by 15 May.” · “Please let us know if you can join us by 15 May.” · “RSVP by 15/5 using the link in your invitation.”",
+            it: "«Si prega di confermare entro il 15 maggio.» · «Fateci sapere se sarete con noi entro il 15 maggio.» · «RSVP entro il 15/5 tramite il link della partecipazione.»",
+          },
+          {
+            el: "Βάλτε πάντα ημερομηνία προθεσμίας και έναν απλό τρόπο απάντησης. Η ίδια λογική ισχύει και στα προσκλητήρια βάπτισης.",
+            en: "Always include a deadline and one simple way to reply. The same applies to christening invitations.",
+            it: "Indicate sempre una scadenza e un modo semplice per rispondere. Vale anche per le partecipazioni di battesimo.",
+          },
+        ],
+      },
+      {
+        h: { el: "Γιατί το RSVP γλιτώνει χρήματα", en: "Why RSVP saves money", it: "Perché l'RSVP fa risparmiare" },
+        p: [
+          {
+            el: "Ο χώρος και το catering χρεώνουν συνήθως ανά άτομο με βάση τον αριθμό που δηλώνετε. Χωρίς σαφείς απαντήσεις, πολλά ζευγάρια δηλώνουν «για σιγουριά» περισσότερα άτομα και πληρώνουν μερίδες που μένουν αφάγωτες.",
+            en: "Venues and caterers usually charge per person based on the number you give them. Without clear replies, many couples add extra guests “just in case” and pay for meals nobody eats.",
+            it: "Location e catering di solito fanno pagare a persona in base al numero comunicato. Senza risposte chiare, molte coppie aggiungono ospiti «per sicurezza» e pagano pasti non consumati.",
+          },
+        ],
+      },
+      {
+        h: { el: "Συχνές ερωτήσεις για το RSVP", en: "RSVP FAQ", it: "Domande frequenti sull'RSVP" },
+        p: [
+          {
+            el: "Πρέπει να απαντήσω αν δεν θα πάω; Ναι. Το RSVP ζητά απάντηση και για το «ναι» και για το «όχι», ώστε οι οικοδεσπότες να κανονίσουν σωστά θέσεις και φαγητό.",
+            en: "Should I reply if I'm not going? Yes. RSVP asks for both “yes” and “no” answers so hosts can plan seats and food correctly.",
+            it: "Devo rispondere se non vengo? Sì. L'RSVP chiede sia il «sì» sia il «no», così gli organizzatori pianificano posti e cibo.",
+          },
+          {
+            el: "Πόσο νωρίς στέλνουμε προσκλητήρια; Περίπου 2–3 μήνες πριν τον γάμο, και 4–6 μήνες αν έρχονται καλεσμένοι από το εξωτερικό.",
+            en: "How early should invitations go out? About 2–3 months before the wedding, or 4–6 months if guests travel from abroad.",
+            it: "Quanto prima inviare le partecipazioni? Circa 2–3 mesi prima del matrimonio, o 4–6 mesi se gli ospiti arrivano dall'estero.",
+          },
+          {
+            el: "Τι κάνω με όσους δεν απαντούν; Στείλτε ένα φιλικό μήνυμα μία εβδομάδα πριν την προθεσμία. Αν ακόμα δεν απαντήσουν, ένα σύντομο τηλέφωνο λύνει το θέμα.",
+            en: "What about guests who don't reply? Send a friendly message a week before the deadline. If they still don't answer, a quick call settles it.",
+            it: "E chi non risponde? Inviate un messaggio cordiale una settimana prima della scadenza. Se ancora nulla, una breve telefonata risolve.",
+          },
+        ],
+        link: "psifiaki-prosklisi-gamou-whatsapp",
       },
     ],
   },
