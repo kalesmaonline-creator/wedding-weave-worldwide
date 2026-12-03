@@ -55,8 +55,6 @@ const applySchema = z.object({
   email: z.string().trim().email().max(255),
   phone: z.string().trim().min(6).max(30),
   acceptTerms: z.literal(true),
-  // Optional: code of the partner who invited this person into their team.
-  sponsorCode: z.string().trim().max(20).optional(),
 });
 export const partnerApplicationSchema = applySchema;
 
@@ -67,14 +65,8 @@ export const applyAsPartner = createServerFn({ method: "POST" })
     const s = await srv();
     const existing = await s.getPartnerForUser(context.userId);
     if (existing) return { ok: true as const, already: true as const };
-    const { acceptTerms: _t, sponsorCode, ...input } = data;
-    let sponsorId: string | null = null;
-    if (sponsorCode) {
-      const sponsor = await s.findApprovedPartner(sponsorCode);
-      if (!sponsor || sponsor.user_id === context.userId) return { ok: false as const, reason: "invalid_sponsor" as const };
-      sponsorId = sponsor.id;
-    }
-    const { partner, error } = await s.createPartner(context.userId, input, "partner_form", sponsorId);
+    const { acceptTerms: _t, ...input } = data;
+    const { partner, error } = await s.createPartner(context.userId, input, "partner_form");
     if (error === "exists") return { ok: true as const, already: true as const };
     if (!partner) return { ok: false as const };
     const { notifyAdmins } = await import("@/lib/email/send.server");
@@ -102,24 +94,17 @@ export const getMyPartner = createServerFn({ method: "POST" })
         .select("order_no, plan, amount, status, created_at, paid_out_at, payout_reference, hold_until, tier")
         .eq("partner_id", partner.id).order("created_at", { ascending: false }).limit(500),
     ]);
-    const [attrRows, codeUses, vipRows, teamRows, sponsorRow] = await Promise.all([
+    const [attrRows, codeUses, vipRows] = await Promise.all([
       db.from("referral_attributions").select("user_id").eq("partner_id", partner.id).limit(10000),
       db.from("purchase_referrals").select("purchase_id", { count: "exact", head: true }).eq("partner_id", partner.id).eq("source", "code"),
       db.from("creator_vip_codes").select("code, created_at, redeemed_at").eq("partner_id", partner.id).order("created_at", { ascending: false }),
-      // Team members: only the business name, status and joining date — never their contact details.
-      db.from("partners").select("business_name, status, sponsor_set_at").eq("sponsor_partner_id", partner.id).order("sponsor_set_at", { ascending: false }).limit(500),
-      partner.sponsor_partner_id
-        ? db.from("partners").select("business_name").eq("id", partner.sponsor_partner_id).maybeSingle()
-        : Promise.resolve({ data: null }),
     ]);
-    const teamMembers = ((teamRows.data ?? []) as any[]).map((m) => ({ name: m.business_name as string, status: m.status as string, joinedAt: m.sponsor_set_at as string | null }));
     const referredIds = ((attrRows.data ?? []) as Array<{ user_id: string }>).map((r) => r.user_id);
     const vendorsRes = referredIds.length
       ? await db.from("vendor_profiles").select("id", { count: "exact", head: true }).in("user_id", referredIds)
       : { count: 0 };
     const rows = (commissions.data ?? []) as Array<{ amount: number; status: string; tier: number }>;
     const sum = (st: string) => rows.filter((r) => r.status === st).reduce((a, r) => a + Number(r.amount), 0);
-    const teamEarned = rows.filter((r) => r.tier === 2 && r.status !== "cancelled").reduce((a, r) => a + Number(r.amount), 0);
     return {
       partner: {
         status: partner.status as string,
@@ -129,15 +114,6 @@ export const getMyPartner = createServerFn({ method: "POST" })
         payoutIban: partner.payout_iban ? s.maskIban(partner.payout_iban) : null,
       },
       stats: { clicks: clicks.count ?? 0, signups: signups.count ?? 0, orders: rows.filter((r) => r.status !== "cancelled" && r.tier !== 2).length },
-      team: {
-        members: teamMembers,
-        approvedMembers: teamMembers.filter((m) => m.status === "approved").length,
-        earned: teamEarned,
-        teamOrders: rows.filter((r) => r.tier === 2 && r.status !== "cancelled").length,
-        rate: settings.team_rate,
-        months: settings.team_months,
-        invitedBy: (sponsorRow?.data?.business_name as string | undefined) ?? null,
-      },
       totals: { hold: sum("hold"), approved: sum("approved"), paid: sum("paid"), cancelled: sum("cancelled") },
       minPayout: settings.min_payout,
       holdDays: settings.hold_days,
@@ -228,7 +204,6 @@ export const getReferralAdmin = createServerFn({ method: "POST" })
         id: p.id, code: p.code, status: p.status, contactName: p.contact_name, businessName: p.business_name, serviceType: p.service_type,
         website: p.website, instagram: p.instagram, email: p.email, phone: p.phone, rate: p.commission_rate === null ? null : Number(p.commission_rate),
         payoutIban: p.payout_iban, source: p.source, createdAt: p.created_at, reviewNote: p.review_note,
-        sponsorId: (p.sponsor_partner_id ?? null) as string | null, sponsorSetAt: (p.sponsor_set_at ?? null) as string | null,
         clicks: clickBy[p.id] ?? 0, signups: signupBy[p.id] ?? 0,
       })),
       commissions: ((commissions.data ?? []) as any[]).map((c) => ({
@@ -267,26 +242,6 @@ export const setPartnerRate = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
-/** Admin: put a partner in someone's team (or take them out). Only approved partners can lead a team. */
-export const setPartnerSponsor = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
-  .inputValidator((v: unknown) => z.object({ id: z.string().uuid(), sponsorId: z.string().uuid().nullable() }).parse(v))
-  .handler(async ({ data, context }) => {
-    const s = await srv();
-    await s.assertAdminUser(context.userId);
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const db = supabaseAdmin as any;
-    if (data.sponsorId) {
-      if (data.sponsorId === data.id) throw new Error("invalid_sponsor");
-      const { data: sponsor } = await db.from("partners").select("id, status, sponsor_partner_id").eq("id", data.sponsorId).maybeSingle();
-      if (!sponsor || sponsor.status !== "approved" || sponsor.sponsor_partner_id === data.id) throw new Error("invalid_sponsor");
-    }
-    // Only future paid orders are affected: commissions already recorded never change.
-    const { error } = await db.from("partners").update({ sponsor_partner_id: data.sponsorId }).eq("id", data.id);
-    if (error) throw new Error(String(error.message).includes("sponsor_cycle") ? "invalid_sponsor" : "save_failed");
-    return { ok: true };
-  });
-
 export const updateReferralSettings = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((v: unknown) => z.object({
@@ -296,8 +251,6 @@ export const updateReferralSettings = createServerFn({ method: "POST" })
     minPayout: z.number().min(0).max(100000),
     commissionBase: z.enum(["gross", "net_of_vat"]),
     vatRate: z.number().min(0).max(1),
-    teamRate: z.number().min(0).max(0.2),
-    teamMonths: z.number().int().min(0).max(60),
   }).parse(v))
   .handler(async ({ data, context }) => {
     const s = await srv();
@@ -307,7 +260,7 @@ export const updateReferralSettings = createServerFn({ method: "POST" })
     const { error } = await (supabaseAdmin as any).from("referral_settings").update({
       commission_rate: data.commissionRate, attribution_window_days: data.attributionWindowDays, hold_days: data.holdDays,
       min_payout: data.minPayout, commission_base: data.commissionBase, vat_rate: data.vatRate,
-      team_rate: data.teamRate, team_months: data.teamMonths, updated_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
     }).eq("id", 1);
     if (error) throw new Error("save_failed");
     return { ok: true };
