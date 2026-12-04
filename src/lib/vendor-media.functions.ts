@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
-export const MAX_VENDOR_PHOTOS = 6;
+export const MAX_VENDOR_PHOTOS = 12;
 const pathOk = (userId: string, p: string) =>
   new RegExp(`^${userId}/[0-9a-fA-F-]{36}\\.(jpg|jpeg|png|webp|gif|avif)$`, "i").test(p);
 
