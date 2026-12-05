@@ -1,4 +1,4 @@
-import { loadStripe, type Stripe } from "@stripe/stripe-js";
+import type { Stripe } from "@stripe/stripe-js";
 
 // Duplicated with the server utility so this client module has no server imports.
 type StripeEnv = "sandbox" | "live";
@@ -22,7 +22,11 @@ let stripePromise: Promise<Stripe | null> | null = null;
 export function getStripe(): Promise<Stripe | null> {
   if (!stripePromise) {
     paymentsEnvironment();
-    stripePromise = loadStripe(clientToken as string);
+    // The default entry injects Stripe.js on import, even with checkout closed.
+    // Load the side-effect-free entry only when card checkout is actually opened.
+    stripePromise = import("@stripe/stripe-js/pure").then(({ loadStripe }) =>
+      loadStripe(clientToken as string),
+    );
   }
   return stripePromise;
 }
