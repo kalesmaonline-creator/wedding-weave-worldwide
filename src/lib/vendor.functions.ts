@@ -43,7 +43,9 @@ export const claimVendorAccess = createServerFn({ method: "POST" })
 export const getVendorPortal = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
-    let { data: profile } = await profiles(context.supabase).select("*").eq("user_id", context.userId).maybeSingle();
+    // phone/email are not readable with the browser role (migration 0031); the owner reads their own row server-side.
+    const { supabaseAdmin: ownerDb } = await import("@/integrations/supabase/client.server");
+    let { data: profile } = await profiles(ownerDb as unknown as SupabaseClient).select("*").eq("user_id", context.userId).maybeSingle();
     if (!profile) {
       // Approved applications submitted before creating an account are linked by verified email.
       const claims = context.claims as { email?: string; email_verified?: boolean; user_metadata?: { email_verified?: boolean } } | undefined;
@@ -53,7 +55,7 @@ export const getVendorPortal = createServerFn({ method: "POST" })
       if (verified) {
         const { linkApprovedApplication } = await import("@/lib/vendor-onboarding.server");
         if (await linkApprovedApplication(context.userId, u.user.email ?? claims?.email)) {
-          ({ data: profile } = await profiles(context.supabase).select("*").eq("user_id", context.userId).maybeSingle());
+          ({ data: profile } = await profiles(ownerDb as unknown as SupabaseClient).select("*").eq("user_id", context.userId).maybeSingle());
         }
       }
     }
