@@ -218,6 +218,13 @@
       "when": 1796560100000,
       "tag": "0030_vendor_pro",
       "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1796560200000,
+      "tag": "0031_vendor_contact_lockdown",
+      "breakpoints": true
     }
   ]
 }
