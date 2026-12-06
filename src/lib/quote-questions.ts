@@ -12,7 +12,8 @@ const yes: L = { el: "Ναι", en: "Yes", it: "Sì" };
 const no: L = { el: "Όχι", en: "No", it: "No" };
 export const YESNO = [{ value: "yes", label: yes }, { value: "no", label: no }];
 
-const QUESTIONS: Record<string, QuoteQuestion[]> = {
+type Group = "venue" | "photo" | "music" | "other";
+const QUESTIONS: Record<Group, QuoteQuestion[]> = {
   venue: [
     { id: "service", type: "choice", label: { el: "Τύπος σερβιρίσματος", en: "Service style", it: "Tipo di servizio" }, options: [
       { value: "plated", label: { el: "Σερβιριστό", en: "Plated", it: "Al piatto" } },
@@ -46,15 +47,18 @@ const QUESTIONS: Record<string, QuoteQuestion[]> = {
 };
 
 // Indexes follow dictionaries[lang].vendors.cats (see VendorDirectory CATEGORY_IDS).
-const GROUP_BY_CATEGORY: Record<number, keyof typeof QUESTIONS> = {
+const GROUP_BY_CATEGORY: Record<number, Group | undefined> = {
   0: "photo", 13: "photo", // Photography, Photo Booth
   1: "music", 17: "music", // DJ & Music, Live Music
   2: "venue", 3: "venue", // Venues, Catering
 };
 
 export const questionsFor = (categories: number[]): QuoteQuestion[] => {
-  const first = categories.find((c) => GROUP_BY_CATEGORY[c]);
-  return QUESTIONS[first !== undefined ? GROUP_BY_CATEGORY[first] : "other"];
+  for (const c of categories) {
+    const group = GROUP_BY_CATEGORY[c];
+    if (group) return QUESTIONS[group];
+  }
+  return QUESTIONS.other;
 };
 
 const ALL = Object.values(QUESTIONS).flat();
