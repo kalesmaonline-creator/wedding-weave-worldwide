@@ -3,11 +3,11 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState, type FormEvent } from "react";
 import { PageShell } from "@/components/site";
-import { directoryCopy } from "@/lib/vendors";
-import { getVendorPortal, saveVendorProfile, type VendorInquiryRow } from "@/lib/vendor.functions";
+import { getVendorPortal, saveVendorProfile } from "@/lib/vendor.functions";
 import { useI18n } from "@/lib/i18n";
 import { VendorMediaEditor } from "@/components/VendorMediaEditor";
 import VendorCategoryCheckboxes from "@/components/VendorCategoryCheckboxes";
+import { VendorQuoteInbox } from "@/components/VendorQuoteInbox";
 
 export const Route = createFileRoute("/_authenticated/vendor")({
   head: () => ({
@@ -22,15 +22,9 @@ export const Route = createFileRoute("/_authenticated/vendor")({
 const inputClass =
   "w-full rounded-[var(--radius)] border border-[var(--input)] bg-[var(--background)] px-3 py-2 text-sm text-[var(--foreground)]";
 
-function statusLabel(v: VendorInquiryRow["status"], t: ReturnType<typeof useI18n>["t"]) {
-  const p = t.vendorPortal;
-  return v === "answered" ? p.stAnswered : v === "accepted" ? p.stAccepted : v === "declined" ? p.stDeclined : v === "closed" ? p.stClosed : p.stSent;
-}
-
 function VendorPortalPage() {
-  const { t, lang } = useI18n();
+  const { t } = useI18n();
   const p = t.vendorPortal;
-  const kindLabel = (kind: "quote" | "booking") => (kind === "booking" ? directoryCopy[lang].booking : directoryCopy[lang].quote);
   const qc = useQueryClient();
   const portalFn = useServerFn(getVendorPortal);
   const saveFn = useServerFn(saveVendorProfile);
@@ -184,35 +178,7 @@ function VendorPortalPage() {
               onSaved={() => void qc.invalidateQueries({ queryKey: ["vendor-portal"] })}
             />
 
-            {/* Inquiries — couple contacts stay hidden until a confirmed booking */}
-            <h2 className="mt-12 font-serif text-2xl text-[var(--navy)]">{p.inquiriesTitle}</h2>
-            <p className="mt-2 text-xs text-[var(--muted-foreground)]">{p.noContacts}</p>
-            {(q.data?.inquiries?.length ?? 0) === 0 ? (
-              <p className="mt-3 text-sm text-[var(--muted-foreground)]">{p.inquiriesNone}</p>
-            ) : (
-              <ul className="mt-4 space-y-3">
-                {q.data!.inquiries.map((r: VendorInquiryRow) => (
-                  <li key={r.id} className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--card)] px-4 py-3">
-                    <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <p className="text-sm font-medium text-[var(--navy)]">
-                        {kindLabel(r.kind)}
-                        {" · "}
-                        {r.event_date ?? "—"}
-                        {r.guests ? ` · ${r.guests} ${p.reqGuests.toLowerCase()}` : ""}
-                      </p>
-                      <span className="text-xs uppercase tracking-[0.15em] text-[var(--gold)]">{statusLabel(r.status, t)}</span>
-                    </div>
-                    <p className="mt-2 whitespace-pre-line text-sm text-[var(--foreground)]">{r.message}</p>
-                    {r.reply && (
-                      <p className="mt-2 border-t border-[var(--border)] pt-2 text-sm text-[var(--muted-foreground)]">
-                        {p.reply}: {r.reply}
-                        {r.offer_amount !== null ? ` · ${p.reqOffer}: ${r.offer_amount}€` : ""}
-                      </p>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            )}
+            <VendorQuoteInbox />
           </>
         )}
       </div>

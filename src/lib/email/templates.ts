@@ -109,6 +109,23 @@ export const tplQuoteAnswered = (p: { vendorName: string; offerAmount: number | 
     ctaUrl: "https://kalesma.online/requests",
   });
 
+export const tplQuoteForVendor = (p: { kind: string; eventDate: string; guests: number | null; text: string }) =>
+  renderEmail({
+    title: p.kind === "booking" ? "Νέο αίτημα κράτησης" : "Νέο αίτημα προσφοράς",
+    titleEn: p.kind === "booking" ? "New booking request" : "New quote request",
+    intro: "Ένα ζευγάρι σάς έγραψε στο Kalesma. Απαντήστε μέσα από την πλατφόρμα.",
+    introEn: "A couple wrote to you on Kalesma. Reply inside the platform.",
+    titleIt: p.kind === "booking" ? "Nuova richiesta di prenotazione" : "Nuova richiesta di preventivo",
+    introIt: "Una coppia vi ha scritto su Kalesma. Rispondete dalla piattaforma.",
+    rows: [
+      ...(p.eventDate ? [{ label: "Ημερομηνία / Date", value: p.eventDate }] : []),
+      ...(p.guests ? [{ label: "Καλεσμένοι / Guests", value: String(p.guests) }] : []),
+    ],
+    body: p.text,
+    ctaLabel: "Δείτε το αίτημα",
+    ctaUrl: "https://kalesma.online/vendor",
+  });
+
 export const tplVendorApplication = (p: { businessName: string; category: string; city: string; person: string; email?: string | null; phone?: string | null; description: string }) =>
   renderEmail({
     title: "Νέα αίτηση επαγγελματία",

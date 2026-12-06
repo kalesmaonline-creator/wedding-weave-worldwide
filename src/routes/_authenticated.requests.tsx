@@ -6,6 +6,7 @@ import { PageShell } from "@/components/site";
 import { Button } from "@/components/ui/button";
 import { getMyPlan } from "@/lib/account.functions";
 import { useI18n } from "@/lib/i18n";
+import { ContactCard, MessageBox, QuoteThread, RequestDetails, quoteUi } from "@/components/QuoteThread";
 import { requestsCopy } from "@/lib/quotes-copy";
 import { listQuoteRequests, respondToOffer } from "@/lib/quotes.functions";
 
@@ -18,6 +19,7 @@ export const Route = createFileRoute("/_authenticated/requests")({
 function RequestsPage() {
   const { lang, t } = useI18n();
   const c = requestsCopy[lang];
+  const u = quoteUi[lang];
   const listFn = useServerFn(listQuoteRequests);
   const respondFn = useServerFn(respondToOffer);
   const planFn = useServerFn(getMyPlan);
@@ -54,13 +56,20 @@ function RequestsPage() {
                 </div>
                 <p className="mt-1 text-xs text-muted-foreground">{r.kind === "quote" ? c.quote : c.booking}{r.event_date ? ` · ${r.event_date}` : ""}{r.guests ? ` · ${r.guests}` : ""}</p>
                 <p className="mt-3 whitespace-pre-wrap text-sm text-foreground">{r.message}</p>
-                {r.reply ? (
+                <RequestDetails details={r.details} lang={lang} />
+                {r.status === "clarify" && <p role="status" className="mt-3 rounded-md border border-gold/60 bg-gold/10 px-3 py-2 text-sm font-medium text-foreground">{u.waitingYou}</p>}
+                <QuoteThread messages={r.messages} mine="couple" lang={lang} />
+                {r.messages?.length ? null : r.reply ? (
                   <div className="mt-4 rounded-md bg-muted p-3 text-sm">
                     <p className="text-xs text-muted-foreground">{c.reply}</p>
                     <p className="mt-1 whitespace-pre-wrap text-foreground">{r.reply}</p>
                     {r.offer_amount !== null && <p className="mt-2 font-medium text-foreground">{c.offer}: {Number(r.offer_amount).toLocaleString(lang)} €</p>}
                   </div>
                 ) : <p className="mt-3 text-xs text-muted-foreground">{c.waiting}</p>}
+                {r.status === "sent" && r.messages?.length ? <p className="mt-3 text-xs text-muted-foreground">{u.waitingVendor}</p> : null}
+                {(r.status === "sent" || r.status === "clarify" || r.status === "answered") && <MessageBox id={r.id} role="couple" lang={lang} />}
+                <ContactCard id={r.id} status={r.status} lang={lang} />
+                {r.status === "answered" && r.messages?.length && r.offer_amount !== null && <p className="mt-4 font-medium text-foreground">{c.offer}: {Number(r.offer_amount).toLocaleString(lang)} €</p>}
                 {r.status === "answered" && (
                   <div className="mt-4 flex flex-wrap gap-2">
                     <Button className="bg-gold text-gold-foreground hover:bg-gold/90" onClick={() => respond(r.id, true)}>{c.accept}</Button>
