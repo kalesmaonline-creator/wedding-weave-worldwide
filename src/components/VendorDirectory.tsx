@@ -21,13 +21,13 @@ type Card = {
   id: string; name: string; cats: number[]; location: string; description: string;
   image: string | null; rating: number | string | null; real: boolean; partner?: boolean; images?: string[]; logo?: string | null;
   priceFrom: number | null; packages: string | null; portfolioUrl: string | null; website?: string | null; social?: string | null;
-  sample: SampleVendor | null;
+  sample: SampleVendor | null; pro?: boolean;
 };
 
 type ProfileRow = {
   id: string; business_name: string; category: string | null; categories: string[] | null; city: string | null;
   description: string | null; price_from: number | null; packages: string | null; portfolio_url: string | null; website?: string | null; social_url?: string | null;
-  logo_path: string | null; photo_paths: string[] | null; media_approved: boolean;
+  logo_path: string | null; photo_paths: string[] | null; media_approved: boolean; pro_until?: string | null;
 };
 
 const CATEGORY_IDS: Record<string, number> = { photography: 0, music: 1, venue: 2, catering: 3, flowers: 4, planning: 5, beauty: 6, cakes: 7, favors: 8, hotel: 9, stationery: 10, bridal: 11, jewelry: 12, 'photo-booth': 13, 'wedding-planner': 14, 'mobile-bar': 15, 'wedding-transport': 16, 'live-music': 17, fireworks: 18 };
@@ -49,7 +49,7 @@ function toCard(p: ProfileRow, fallbackName: string, fallbackCat: string, fallba
     cats: cats.length ? cats : [0], location: p.city || '', description: p.description || fallbackDesc,
     image: media[0] ?? null, images: media, logo: logoUrl,
     rating: null, real: true, priceFrom: p.price_from, packages: p.packages,
-    portfolioUrl: p.portfolio_url, website: safeUrl(p.website), social: safeUrl(p.social_url), sample: null,
+    portfolioUrl: p.portfolio_url, website: safeUrl(p.website), social: safeUrl(p.social_url), sample: null, pro: !!p.pro_until && new Date(p.pro_until).getTime() > Date.now(),
   };
 }
 
@@ -81,14 +81,14 @@ export function VendorDirectory({ initialCategory }: { initialCategory?: number 
   const profiles = useQuery({
     queryKey: ['vendor-profiles', 'approved'],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from('vendor_profiles')
-        .select('id,business_name,category,categories,city,description,price_from,packages,portfolio_url,website,social_url,logo_path,photo_paths,media_approved')
-        .eq('approved', true)
-        .order('created_at', { ascending: false })
-        .limit(50);
-      if (error) return [] as ProfileRow[];
-      return (data ?? []) as ProfileRow[];
+      const base = 'id,business_name,category,categories,city,description,price_from,packages,portfolio_url,website,social_url,logo_path,photo_paths,media_approved';
+      const run = (cols: string) => supabase.from('vendor_profiles').select(cols).eq('approved', true).order('created_at', { ascending: false }).limit(50);
+      // pro_until arrives with migration 0030; until then fall back so the directory never goes empty.
+      const withPro = await run(`${base},pro_until`);
+      if (!withPro.error) return (withPro.data ?? []) as unknown as ProfileRow[];
+      const plain = await run(base);
+      if (plain.error) return [] as ProfileRow[];
+      return (plain.data ?? []) as unknown as ProfileRow[];
     },
     retry: false,
   });
@@ -108,7 +108,7 @@ export function VendorDirectory({ initialCategory }: { initialCategory?: number 
   const [mode, setMode] = useState<'gallery' | 'request'>('gallery');
   const [image, setImage] = useState(0);
   const open = (vendor: Card, view: typeof mode) => { setSelected(vendor); setMode(vendor.real && !vendor.image ? 'request' : view); setImage(0); };
-  const visible = cards.filter(v => category === null || v.cats.includes(category));
+  const visible = cards.filter(v => category === null || v.cats.includes(category)).sort((a, b) => Number(!!b.pro) - Number(!!a.pro));
   return <>
     <div className="flex flex-wrap justify-center gap-2" aria-label={t.nav.professionals}>
       {[c.all, ...t.vendors.cats].map((label, i) => <Button key={label} variant={category === (i === 0 ? null : i - 1) ? 'default' : 'outline'} className="h-auto min-h-10 whitespace-normal" aria-pressed={category === (i === 0 ? null : i - 1)} onClick={() => setCategory(i === 0 ? null : i - 1)}>{label}</Button>)}
@@ -120,7 +120,7 @@ export function VendorDirectory({ initialCategory }: { initialCategory?: number 
           {v.image
             ? <img src={v.image} alt={`${v.name} — ${v.real || v.partner ? c.verified : c.sample}`} width={1024} height={768} loading="lazy" className="aspect-[4/3] w-full object-cover" />
             : <div aria-hidden="true" className="flex aspect-[4/3] w-full items-center justify-center bg-muted font-display text-3xl text-gold">{v.name.slice(0, 1)}</div>}
-          <span className="absolute bottom-3 left-3 rounded bg-card px-2 py-1 text-xs text-foreground">{v.real || v.partner ? c.verified : c.sample}</span>
+          <span className="absolute bottom-3 left-3 rounded bg-card px-2 py-1 text-xs text-foreground">{v.pro ? 'PRO ✓ ' : ''}{v.real || v.partner ? c.verified : c.sample}</span>
           <Button type="button" size="icon" variant="outline" className="absolute right-3 top-3 z-10 bg-card" aria-label={favLabel[lang]} title={favLabel[lang]} aria-pressed={!!favs.data?.includes(v.id)} onClick={() => toggleFav(v.id)}><Heart className={favs.data?.includes(v.id) ? 'fill-gold text-gold' : ''} /></Button>
         </div>
         <div className="flex flex-1 flex-col p-5">

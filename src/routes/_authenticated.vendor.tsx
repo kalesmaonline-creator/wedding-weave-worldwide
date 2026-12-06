@@ -8,6 +8,7 @@ import { useI18n } from "@/lib/i18n";
 import { VendorMediaEditor } from "@/components/VendorMediaEditor";
 import VendorCategoryCheckboxes from "@/components/VendorCategoryCheckboxes";
 import { VendorQuoteInbox } from "@/components/VendorQuoteInbox";
+import { VendorProCard } from "@/components/VendorProCard";
 
 export const Route = createFileRoute("/_authenticated/vendor")({
   head: () => ({
@@ -178,6 +179,7 @@ function VendorPortalPage() {
               onSaved={() => void qc.invalidateQueries({ queryKey: ["vendor-portal"] })}
             />
 
+            <VendorProCard />
             <VendorQuoteInbox />
           </>
         )}

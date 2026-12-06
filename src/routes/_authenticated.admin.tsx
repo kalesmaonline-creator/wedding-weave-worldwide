@@ -5,6 +5,7 @@ import { AdminMarketing } from "@/components/AdminMarketing";
 import { AdminPartners } from "@/components/AdminPartners";
 import { AdminReviews } from "@/components/AdminReviews";
 import { AdminUnpaid } from "@/components/AdminUnpaid";
+import { AdminVendorPro } from "@/components/AdminVendorPro";
 import { AdminVendorMedia } from "@/components/AdminVendorMedia";
 import { AdminVendorReminder } from "@/components/AdminVendorReminder";
 import { AdminVendorSuspend } from "@/components/AdminVendorSuspend";
@@ -419,6 +420,7 @@ function AdminPage() {
         </Card>
         <AdminPartners />
         <AdminReviews />
+        <AdminVendorPro />
         <AdminUnpaid />
         <AdminMarketing />
         <AdminVendorMedia />
