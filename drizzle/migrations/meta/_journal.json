@@ -204,6 +204,13 @@
       "when": 1796337512202,
       "tag": "0028_retire_partner_second_level",
       "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1796560000000,
+      "tag": "0029_quote_conversation",
+      "breakpoints": true
     }
   ]
 }
