@@ -92,7 +92,7 @@ const reviewStatsQueryOptions = queryOptions({
   staleTime: 60_000,
 });
 const EXTRA = {
-  el: { names: "Τα ονόματά σας", category: "Ψηφιακό προσκλητήριο γάμου", tools: "Όλα τα εργαλεία οργάνωσης", pricing: "Τέλος στα τηλέφωνα και τα χαρτιά. Εφάπαξ πληρωμή, ανά εκδήλωση.", once: "Εφάπαξ, ανά εκδήλωση", basic: "Έως 150 καλεσμένοι · ψηφιακό προσκλητήριο, αυτόματο RSVP & διατροφικές προτιμήσεις", premium: "Η απόλυτη εμπειρία για Destination Weddings & μεγάλες εκδηλώσεις — Απεριόριστοι καλεσμένοι, διαδραστικοί χάρτες & ταξιδιωτικές πληροφορίες", pro: "Είστε επαγγελματίας γάμου;", apply: "Εγγραφείτε εδώ — δωρεάν", events: "Κάθε ξεχωριστή στιγμή", christening: "Βάπτιση", party: "Παιδικό πάρτι", celebration: "Εκδηλώσεις", blog: "Άρθρα & ιδέες", blogSub: "Μικρές ιδέες για τη μεγάλη σας μέρα.", blogCta: "Διαβάστε τα άρθρα", photoAlt: "Στολισμένο τραπέζι γαμήλιας δεξίωσης", early: "Early bird: πρώτα {limit} ζευγάρια" },
+  el: { names: "Τα ονόματά σας", category: "Ψηφιακά προσκλητήρια", tools: "Όλα τα εργαλεία οργάνωσης", pricing: "Τέλος στα τηλέφωνα και τα χαρτιά. Εφάπαξ πληρωμή, ανά εκδήλωση.", once: "Εφάπαξ, ανά εκδήλωση", basic: "Έως 150 καλεσμένοι · ψηφιακό προσκλητήριο, αυτόματο RSVP & διατροφικές προτιμήσεις", premium: "Η απόλυτη εμπειρία για Destination Weddings & μεγάλες εκδηλώσεις — Απεριόριστοι καλεσμένοι, διαδραστικοί χάρτες & ταξιδιωτικές πληροφορίες", pro: "Είστε επαγγελματίας γάμου;", apply: "Εγγραφείτε εδώ — δωρεάν", events: "Κάθε ξεχωριστή στιγμή", christening: "Βάπτιση", party: "Παιδικό πάρτι", celebration: "Εκδηλώσεις", blog: "Άρθρα & ιδέες", blogSub: "Μικρές ιδέες για τη μεγάλη σας μέρα.", blogCta: "Διαβάστε τα άρθρα", photoAlt: "Στολισμένο τραπέζι γαμήλιας δεξίωσης", early: "Early bird: πρώτα {limit} ζευγάρια" },
   en: { names: "Your names", category: "Digital wedding invitation", tools: "All planning tools", pricing: "No more phone calls and paperwork. One payment, per event.", once: "One payment, per event", basic: "Up to 150 guests · digital invitation, automatic RSVP & dietary preferences", premium: "The ultimate experience for Destination Weddings & large events — Unlimited guests, interactive maps & travel info", pro: "Are you a wedding professional?", apply: "Join here — free", events: "Every special moment", christening: "Christening", party: "Kids’ party", celebration: "Celebrations", blog: "Articles & ideas", blogSub: "Little ideas for your big day.", blogCta: "Read the articles", photoAlt: "Decorated wedding reception table", early: "Early bird: first {limit} couples" },
   it: { names: "I vostri nomi", category: "Invito digitale di matrimonio", tools: "Tutti gli strumenti", pricing: "Basta telefonate e carta. Un solo pagamento, per evento.", once: "Un solo pagamento, per evento", basic: "Fino a 150 invitati · invito digitale, RSVP automatico e preferenze alimentari", premium: "L'esperienza definitiva per Destination Weddings e grandi eventi — Invitati illimitati, mappe interattive e info di viaggio", pro: "Siete professionisti del matrimonio?", apply: "Registratevi qui — gratis", events: "Ogni momento speciale", christening: "Battesimo", party: "Festa per bambini", celebration: "Celebrazioni", blog: "Articoli e idee", blogSub: "Piccole idee per il vostro grande giorno.", blogCta: "Leggete gli articoli", photoAlt: "Tavolo decorato per un ricevimento di matrimonio", early: "Early bird: prime {limit} coppie" },
 } as const;
@@ -101,6 +101,11 @@ function Index() {
   const { lang, setLang, t } = useI18n();
   const c = HOME_COPY[lang];
   const x = EXTRA[lang];
+  const EVENT_CHIPS: { type: string; label: string }[] = [
+    { type: "wedding", label: { el: "Γάμος", en: "Wedding", it: "Matrimonio" }[lang] },
+    { type: "christening", label: x.christening },
+    { type: "kids-party", label: x.party },
+  ];
   const h = HOME_V2[lang];
   const launch = launchCopy[lang];
   const { data: early } = useSuspenseQuery(earlyBirdQueryOptions);
@@ -175,7 +180,12 @@ function Index() {
             <ul className="mt-4 space-y-2 text-sm text-hero-foreground/90 sm:text-base">
               {h.hero.bullets.map((b) => <li key={b} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden />{b}</li>)}
             </ul>
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label={x.events}>
+              {EVENT_CHIPS.map((chip) => (
+                <Link key={chip.type} to="/create" search={{ type: chip.type }} className="rounded-full border border-gold/60 px-4 py-2 text-sm font-medium text-hero-foreground transition hover:bg-gold/20">{chip.label}</Link>
+              ))}
+            </div>
+            <div className="mt-4 flex flex-col gap-3 sm:flex-row">
               <Link to="/create" className="btn-gold px-6 py-3.5 text-center sm:whitespace-nowrap">{h.hero.primary}</Link>
               <Link to="/demo/$slug" params={{ slug: "santorini" }} className="btn-ghost-light px-6 py-3.5 text-center font-semibold sm:whitespace-nowrap">▶ {h.hero.secondary}</Link>
             </div>
