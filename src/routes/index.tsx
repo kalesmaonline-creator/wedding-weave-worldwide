@@ -32,6 +32,7 @@ import { HomePaymentOptions } from "@/components/home/HomePaymentOptions";
 import { BlackFridayBanner } from "@/components/BlackFridayBanner";
 import { PlanButton } from "@/components/PlanButton";
 import { ChecklistLead, VipConcierge } from "@/components/HomeOffers";
+import { WholeWedding } from "@/components/WholeWedding";
 import { useI18n, type Lang } from "@/lib/i18n";
 import { EMPTY_DRAFT, loadDraft, saveDraft, track } from "@/lib/draft";
 
@@ -248,6 +249,7 @@ function Index() {
           <div id="features" className="mt-6 text-center"><Button asChild variant="link" className="min-h-12 whitespace-normal"><Link to="/space">{x.tools}<ArrowRight /></Link></Button></div>
         </section>
 
+        <WholeWedding />
         <section id="tools" className="scroll-mt-4 border-t px-5 py-14">
           <div className="mx-auto max-w-5xl">
             <p className="text-center text-xs font-medium uppercase tracking-widest text-gold">{t.features.eyebrow}</p>

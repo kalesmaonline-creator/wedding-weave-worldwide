@@ -7,6 +7,7 @@ import { submitPublicVendorApplication } from "@/lib/vendor-application.function
 import { vendorApplicationSchema } from "@/lib/vendor-application-schema";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/lib/i18n";
+import { VENDOR_PRICING } from "@/lib/vendor-pricing";
 
 export const Route = createFileRoute("/vendor-apply")({
   head: ({ match }) => seoHead("/vendor-apply", { lang: langFromSearch(match.search) }),
@@ -83,6 +84,16 @@ function VendorApplyPage() {
         <h1 className="mt-3 font-serif text-4xl text-[var(--navy)]">{c.title}</h1>
         <p className="mt-2 text-[var(--muted-foreground)]">{c.sub}</p>
         <p className="mt-4 text-sm text-gold">{c.free}</p>
+        <div className="mt-4 grid gap-4 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--secondary)] p-4 sm:grid-cols-2">
+          {VENDOR_PRICING[lang].tiers.map((tier) => (
+            <div key={tier.name}>
+              <p className="text-xs uppercase tracking-[0.15em] text-[var(--gold)]">{tier.badge}</p>
+              <p className="mt-1 font-serif text-lg text-[var(--navy)]">{tier.name} · {tier.price}</p>
+              <p className="text-xs text-[var(--muted-foreground)]">{tier.period}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-2 text-xs text-[var(--muted-foreground)]">{VENDOR_PRICING[lang].commission}</p>
         <p className="mt-2 text-sm text-muted-foreground">{lang === "el" ? "Θέλετε μόνο να συστήνετε το Kalesma;" : lang === "it" ? "Vuoi solo consigliare Kalesma?" : "Only want to recommend Kalesma?"} <Link to="/partners" className="text-gold underline">{lang === "el" ? "Δείτε το πρόγραμμα συνεργατών" : lang === "it" ? "Scopri il programma partner" : "See the partner programme"}</Link></p>
 
         {message && (
