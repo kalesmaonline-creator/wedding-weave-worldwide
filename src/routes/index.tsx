@@ -102,11 +102,6 @@ function Index() {
   const { lang, setLang, t } = useI18n();
   const c = HOME_COPY[lang];
   const x = EXTRA[lang];
-  const EVENT_CHIPS: { type: string; label: string }[] = [
-    { type: "wedding", label: { el: "Γάμος", en: "Wedding", it: "Matrimonio" }[lang] },
-    { type: "christening", label: x.christening },
-    { type: "kids-party", label: x.party },
-  ];
   const h = HOME_V2[lang];
   const launch = launchCopy[lang];
   const { data: early } = useSuspenseQuery(earlyBirdQueryOptions);
@@ -181,11 +176,6 @@ function Index() {
             <ul className="mt-4 space-y-2 text-sm text-hero-foreground/90 sm:text-base">
               {h.hero.bullets.map((b) => <li key={b} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden />{b}</li>)}
             </ul>
-            <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label={x.events}>
-              {EVENT_CHIPS.map((chip) => (
-                <Link key={chip.type} to="/create" search={{ type: chip.type }} className="rounded-full border border-gold/60 px-4 py-2 text-sm font-medium text-hero-foreground transition hover:bg-gold/20">{chip.label}</Link>
-              ))}
-            </div>
             <div className="mt-4 flex flex-col gap-3 sm:flex-row">
               <Link to="/create" className="btn-gold px-6 py-3.5 text-center sm:whitespace-nowrap">{h.hero.primary}</Link>
               <Link to="/demo/$slug" params={{ slug: "santorini" }} className="btn-ghost-light px-6 py-3.5 text-center font-semibold sm:whitespace-nowrap">▶ {h.hero.secondary}</Link>
