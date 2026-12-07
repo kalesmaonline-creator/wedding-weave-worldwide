@@ -3,6 +3,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/lib/i18n";
+import { PaypalProSubscribe } from "@/components/PaypalProSubscribe";
 import { PAYEE, paypalUrl } from "@/lib/payee";
 import { VENDOR_PRO_MONTH, VENDOR_PRO_YEAR } from "@/lib/vendor-pricing";
 import { getMyPro, requestVendorPro, type ProPeriod } from "@/lib/vendor-pro.functions";
@@ -49,6 +50,7 @@ export function VendorProCard() {
       {row(c.amount, `${order?.amount ?? d.pending?.amount ?? shownAmount}€`)}
       {row(c.name, PAYEE.name)}{row("IBAN", PAYEE.iban)}{row("IRIS", PAYEE.iris)}{row(c.ref, order?.reference ?? `KALESMA PRO ${d.businessName}`)}
       <Button asChild variant="outline" className="mt-3"><a href={paypalUrl(Number(order?.amount ?? d.pending?.amount ?? shownAmount))} target="_blank" rel="noopener noreferrer">{c.paypal}</a></Button>
+      {Number(order?.amount ?? d.pending?.amount ?? shownAmount) === VENDOR_PRO_MONTH && <PaypalProSubscribe />}
     </div>}
     <p className="mt-3 text-xs text-[var(--muted-foreground)]">{c.note}</p>
   </section>;
