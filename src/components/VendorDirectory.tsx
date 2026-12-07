@@ -120,7 +120,7 @@ export function VendorDirectory({ initialCategory }: { initialCategory?: number 
           {v.image
             ? <img src={v.image} alt={`${v.name} — ${v.real || v.partner ? c.verified : c.sample}`} width={1024} height={768} loading="lazy" className="aspect-[4/3] w-full object-cover" />
             : <div aria-hidden="true" className="flex aspect-[4/3] w-full items-center justify-center bg-muted font-display text-3xl text-gold">{v.name.slice(0, 1)}</div>}
-          <span className="absolute bottom-3 left-3 rounded bg-card px-2 py-1 text-xs text-foreground">{v.pro ? 'PRO ✓ ' : ''}{v.real || v.partner ? c.verified : c.sample}</span>
+          <span className="absolute bottom-3 left-3 rounded bg-card px-2 py-1 text-xs text-foreground">{v.pro && <><Star className="mr-1 inline h-4 w-4 fill-gold text-gold align-text-bottom" aria-hidden="true" />PRO ✓ </>}{v.real || v.partner ? c.verified : c.sample}</span>
           <Button type="button" size="icon" variant="outline" className="absolute right-3 top-3 z-10 bg-card" aria-label={favLabel[lang]} title={favLabel[lang]} aria-pressed={!!favs.data?.includes(v.id)} onClick={() => toggleFav(v.id)}><Heart className={favs.data?.includes(v.id) ? 'fill-gold text-gold' : ''} /></Button>
         </div>
         <div className="flex flex-1 flex-col p-5">

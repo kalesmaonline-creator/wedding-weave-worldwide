@@ -21,6 +21,7 @@ import { displayPrice, money, showSpotCounter } from "@/lib/commission";
 import { launchCopy } from "@/lib/launch-copy";
 import { HomeExtras } from "@/components/HomeExtras";
 import { HomeReviews } from "@/components/HomeReviews";
+import { HomeProShowcase } from "@/components/HomeProShowcase";
 import { GoogleReviewCard } from "@/components/GoogleReviewCard";
 import { PlanComparison } from "@/components/PlanComparison";
 import { TrustBadges } from "@/components/TrustBadges";
@@ -199,6 +200,7 @@ function Index() {
           ))}
         </ul>
       </section>
+      <HomeProShowcase lang={lang} />
       <section aria-label={h.split.label} className="px-5 py-10 sm:py-12">
         <div className="mx-auto grid max-w-5xl gap-4 md:grid-cols-2">
           <article className="card-elegant flex flex-col p-6">
