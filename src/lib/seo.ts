@@ -44,6 +44,11 @@ export const SEO: Record<string, SeoEntry> = {
     en: { t: "Wedding & christening professionals | Kalesma", d: "Photographers, DJs, venues, catering, decor and more. Request quotes and compare offers in one place." },
     it: { t: "Professionisti per matrimoni e battesimi | Kalesma", d: "Fotografi, DJ, location, catering, decorazioni e altro. Richiedi preventivi e confronta offerte in un posto." },
   },
+  "/for-professionals": {
+    el: { t: "Για επαγγελματίες γάμου | Kalesma", d: "Δωρεάν καταχώριση στον κατάλογο του Kalesma, προαιρετική συνδρομή PRO και πρόγραμμα συνεργατών." },
+    en: { t: "For wedding professionals | Kalesma", d: "Free listing in the Kalesma directory, an optional PRO subscription and a partner programme." },
+    it: { t: "Per i professionisti del matrimonio | Kalesma", d: "Inserimento gratuito nel catalogo Kalesma, abbonamento PRO facoltativo e programma partner." },
+  },
   "/digital-invitations": {
     el: { t: "Ψηφιακά προσκλητήρια με RSVP και QR | Kalesma", d: "Ψηφιακά προσκλητήρια για γάμο και εκδηλώσεις με RSVP, QR και αποστολή σε WhatsApp ή email." },
     en: { t: "Digital invitations with RSVP and QR | Kalesma", d: "Digital invitations for weddings and events with RSVP, QR codes and sharing via WhatsApp or email." },

@@ -13,7 +13,7 @@ describe("App routing", () => {
     expect(matches.at(-1)?.routeId).toBe("/vendor-apply");
     expect(matches.some((match) => match.routeId.includes("_authenticated"))).toBe(false);
   });
-  it.each(["/vendors", "/terms", "/privacy", "/rsvp/demo-token", "/demo", "/demo/santorini", "/demo/athens"])("matches %s", (path) => {
+  it.each(["/vendors", "/for-professionals", "/terms", "/privacy", "/rsvp/demo-token", "/demo", "/demo/santorini", "/demo/athens"])("matches %s", (path) => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     expect(router.matchRoutes(path).at(-1)?.routeId).not.toBe(rootRouteId);
   });
