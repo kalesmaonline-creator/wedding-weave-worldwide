@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Camera, Landmark } from "lucide-react";
+import { PaymentBadges } from "@/components/PaymentBadges";
 import { Button } from "@/components/ui/button";
 import { ADDON_FALLBACK, LPS_SALES_ENABLED, PHOTO_STREAM_COPY } from "@/lib/addons";
 import { useSession } from "@/lib/auth";
@@ -18,7 +19,8 @@ export function HomePaymentOptions({ lang }: { lang: Lang }) {
       <div className="border-y py-4 text-center" aria-label={c.payments}>
         <Landmark className="mx-auto mb-2 h-5 w-5 text-gold" aria-hidden />
         <p className="text-sm font-semibold">{c.methods}</p>
-        <p className="mt-1 text-xs text-muted-foreground">{c.confirmation}</p>
+        <PaymentBadges label={c.payments} className="mt-3" />
+        <p className="mt-3 text-xs text-muted-foreground">{c.otherMethods} {c.confirmation}</p>
       </div>
       {LPS_SALES_ENABLED && (
         <article className="mt-6 rounded-lg border bg-background p-5 sm:p-6" aria-labelledby="home-photo-stream-title">

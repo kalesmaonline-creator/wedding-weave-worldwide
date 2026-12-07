@@ -7,6 +7,7 @@ import { useI18n } from "@/lib/i18n";
 import { requestIrisPayment, redeemPromoCode } from "@/lib/admin.functions";
 import { isCardPaymentAvailable } from "@/lib/stripe";
 import { StripeEmbeddedCheckout } from "@/components/StripeEmbeddedCheckout";
+import { PaymentBadges } from "@/components/PaymentBadges";
 import { PAYEE, paypalUrl } from "@/lib/payee";
 import { trackMeta } from "@/lib/meta-pixel";
 import { TrustBadges } from "@/components/TrustBadges";
@@ -92,6 +93,14 @@ export function PlanButton({ plan, early, label, className, amount }: { plan: "f
                   {lang === "el" ? "Πληρωμή με PayPal" : lang === "it" ? "Paga con PayPal" : "Pay with PayPal"} · {(finalAmount ?? shownAmount)}€
                 </a>
               </Button>
+            )}
+            {state !== "vip" && (finalAmount ?? shownAmount) !== undefined && (
+              <div className="mt-2">
+                <PaymentBadges label={lang === "el" ? "Τρόποι πληρωμής" : lang === "it" ? "Metodi di pagamento" : "Payment methods"} />
+                <p className="mt-2 text-center text-xs text-[var(--muted-foreground)]">
+                  {lang === "el" ? "Στο PayPal μπορείτε να πληρώσετε με κάρτα χωρίς λογαριασμό PayPal." : lang === "it" ? "Con PayPal potete pagare con carta senza un account PayPal." : "With PayPal you can pay by card without a PayPal account."}
+                </p>
+              </div>
             )}
             {bumpOffered && state !== "sent" && state !== "vip" && (
               <label className="mt-4 flex items-start gap-3 rounded-lg border border-[var(--border)] p-3 text-sm">
