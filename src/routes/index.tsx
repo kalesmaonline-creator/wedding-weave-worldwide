@@ -87,6 +87,7 @@ const TRUST = {
   it: [["Gratis fino a 40 invitati", "Nessuna carta di credito"], ["Garanzia di 14 giorni", "Rimborso sui piani a pagamento"], ["Team greco", "Telefono e WhatsApp"]],
 } as const;
 const ICONS = [PenLine, Send, UserCheck];
+const FOR_PROS_LABEL = { el: "Για επαγγελματίες", en: "For professionals", it: "Per i professionisti" } as const;
 const reviewStatsQueryOptions = queryOptions({
   queryKey: ["approved-site-review-stats"],
   // A failed lookup hides the rating item instead of breaking the homepage.
@@ -157,7 +158,7 @@ function Index() {
             <DropdownMenuItem asChild className="min-h-12"><a href="#tools">{t.features.eyebrow}</a></DropdownMenuItem>
             <DropdownMenuItem asChild className="min-h-12"><Link to="/vendors">{t.nav.professionals}</Link></DropdownMenuItem>
             <DropdownMenuItem asChild className="min-h-12"><Link to="/destination-weddings-greece" search={{ lang }}>{DESTINATION_LABEL[lang]}</Link></DropdownMenuItem>
-            <DropdownMenuItem asChild className="min-h-12"><Link to="/vendor-apply">{launch.join}</Link></DropdownMenuItem>
+            <DropdownMenuItem asChild className="min-h-12"><Link to="/for-professionals">{FOR_PROS_LABEL[lang]}</Link></DropdownMenuItem>
             <DropdownMenuItem asChild className="min-h-12"><Link to="/events/$type" params={{ type: "christening" }}>{x.christening}</Link></DropdownMenuItem>
             <DropdownMenuItem asChild className="min-h-12"><a href="#events">{x.celebration}</a></DropdownMenuItem>
             {LANDING_LINKS.map((l) => <DropdownMenuItem key={l.to} asChild className="min-h-12"><Link to={l.to}>{l.label}</Link></DropdownMenuItem>)}
@@ -311,6 +312,7 @@ function Index() {
             <p className="mb-2 font-display text-base text-foreground">{({ el: "Πλατφόρμα", en: "Platform", it: "Piattaforma" } as Record<string, string>)[lang]}</p>
             <a href="#pricing" className="flex min-h-12 items-center justify-center sm:justify-start">{t.nav.pricing}</a>
             <Link to="/vendors" className="flex min-h-12 items-center justify-center sm:justify-start">{c.pro}</Link>
+            <Link to="/for-professionals" className="flex min-h-12 items-center justify-center sm:justify-start">{FOR_PROS_LABEL[lang]}</Link>
             <Link to="/destination-weddings-greece" search={{ lang }} className="flex min-h-12 items-center justify-center sm:justify-start">{DESTINATION_LABEL[lang]}</Link>
             <Link to="/events/$type" params={{ type: "christening" }} className="flex min-h-12 items-center justify-center sm:justify-start">{c.other}</Link>
           </div>

@@ -34,6 +34,7 @@ import { Route as ReviewsRouteImport } from './routes/reviews'
 import { Route as SaveTheDateRouteImport } from './routes/save-the-date'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as ForProfessionalsRouteImport } from './routes/for-professionals'
 import { Route as UnsubscribeRouteImport } from './routes/unsubscribe'
 import { Route as VendorApplyRouteImport } from './routes/vendor-apply'
 import { Route as VendorsRouteImport } from './routes/vendors'
@@ -212,6 +213,11 @@ const UnsubscribeRoute = UnsubscribeRouteImport.update({
 const VendorApplyRoute = VendorApplyRouteImport.update({
   id: '/vendor-apply',
   path: '/vendor-apply',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForProfessionalsRoute = ForProfessionalsRouteImport.update({
+  id: '/for-professionals',
+  path: '/for-professionals',
   getParentRoute: () => rootRouteImport,
 } as any)
 const VendorsRoute = VendorsRouteImport.update({
@@ -443,6 +449,7 @@ export interface FileRoutesByFullPath {
   '/unsubscribe': typeof UnsubscribeRoute
   '/vendor-apply': typeof VendorApplyRoute
   '/vendors': typeof VendorsRoute
+  '/for-professionals': typeof ForProfessionalsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -509,6 +516,7 @@ export interface FileRoutesByTo {
   '/unsubscribe': typeof UnsubscribeRoute
   '/vendor-apply': typeof VendorApplyRoute
   '/vendors': typeof VendorsRoute
+  '/for-professionals': typeof ForProfessionalsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -577,6 +585,7 @@ export interface FileRoutesById {
   '/unsubscribe': typeof UnsubscribeRoute
   '/vendor-apply': typeof VendorApplyRoute
   '/vendors': typeof VendorsRoute
+  '/for-professionals': typeof ForProfessionalsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
@@ -645,6 +654,7 @@ export interface FileRouteTypes {
     | '/unsubscribe'
     | '/vendor-apply'
     | '/vendors'
+    | '/for-professionals'
     | '/.well-known/oauth-protected-resource'
     | '/account'
     | '/admin'
@@ -711,6 +721,7 @@ export interface FileRouteTypes {
     | '/unsubscribe'
     | '/vendor-apply'
     | '/vendors'
+    | '/for-professionals'
     | '/.well-known/oauth-protected-resource'
     | '/account'
     | '/admin'
@@ -778,6 +789,7 @@ export interface FileRouteTypes {
     | '/unsubscribe'
     | '/vendor-apply'
     | '/vendors'
+    | '/for-professionals'
     | '/.well-known/oauth-protected-resource'
     | '/_authenticated/account'
     | '/_authenticated/admin'
@@ -846,6 +858,7 @@ export interface RootRouteChildren {
   UnsubscribeRoute: typeof UnsubscribeRoute
   VendorApplyRoute: typeof VendorApplyRoute
   VendorsRoute: typeof VendorsRoute
+  ForProfessionalsRoute: typeof ForProfessionalsRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   AlbumLiveSlugRoute: typeof AlbumLiveSlugRoute
   AlbumSlugRoute: typeof AlbumSlugRoute
@@ -1072,6 +1085,13 @@ declare module '@tanstack/react-router' {
       path: '/vendors'
       fullPath: '/vendors'
       preLoaderRoute: typeof VendorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/for-professionals': {
+      id: '/for-professionals'
+      path: '/for-professionals'
+      fullPath: '/for-professionals'
+      preLoaderRoute: typeof ForProfessionalsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/.well-known/oauth-protected-resource': {
@@ -1392,6 +1412,7 @@ const rootRouteChildren: RootRouteChildren = {
   UnsubscribeRoute: UnsubscribeRoute,
   VendorApplyRoute: VendorApplyRoute,
   VendorsRoute: VendorsRoute,
+  ForProfessionalsRoute: ForProfessionalsRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
   AlbumLiveSlugRoute: AlbumLiveSlugRoute,
