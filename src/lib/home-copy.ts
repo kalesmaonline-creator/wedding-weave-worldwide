@@ -62,7 +62,7 @@ export const HOME_V2: Record<Lang, HomeCopy> = {
       },
       pros: {
         title: "For wedding professionals",
-        lead: "Free listing and visibility, no subscription. 5% commission only on confirmed bookings.",
+        lead: "Free basic listing, with an optional PRO subscription. 5% commission only on confirmed bookings.",
         cta: "Join the vendor directory",
         partner: "Recommend Kalesma to your couples and earn 20% on every package they buy.",
         partnerCta: "Partner programme",
@@ -116,7 +116,7 @@ export const HOME_V2: Record<Lang, HomeCopy> = {
       },
       pros: {
         title: "Για επαγγελματίες γάμου",
-        lead: "Δωρεάν καταχώριση και προβολή, χωρίς συνδρομή. Προμήθεια 5% μόνο σε επιβεβαιωμένες κρατήσεις.",
+        lead: "Δωρεάν βασική καταχώριση, με προαιρετική συνδρομή PRO. Προμήθεια 5% μόνο σε επιβεβαιωμένες κρατήσεις.",
         cta: "Μπείτε στον κατάλογο επαγγελματιών",
         partner: "Συστήστε το Kalesma στα ζευγάρια σας και κερδίστε 20% από κάθε πακέτο που αγοράζουν.",
         partnerCta: "Πρόγραμμα συνεργατών",
@@ -170,7 +170,7 @@ export const HOME_V2: Record<Lang, HomeCopy> = {
       },
       pros: {
         title: "Per i professionisti del matrimonio",
-        lead: "Inserimento e visibilità gratuiti, senza abbonamento. Commissione del 5% solo sulle prenotazioni confermate.",
+        lead: "Inserimento base gratuito, con abbonamento PRO facoltativo. Commissione del 5% solo sulle prenotazioni confermate.",
         cta: "Entra nell'elenco dei professionisti",
         partner: "Consigliate Kalesma alle vostre coppie e guadagnate il 20% su ogni pacchetto che acquistano.",
         partnerCta: "Programma partner",

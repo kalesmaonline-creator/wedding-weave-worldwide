@@ -116,7 +116,7 @@ function LocalVendorLanding() {
           </div>
           <div className="card-elegant flex flex-col p-6">
             <h2 className="font-display text-2xl">Είστε επαγγελματίας {city.inLocation};</h2>
-            <p className="mt-3 flex-1 text-sm text-muted-foreground">Δωρεάν καταχώριση και προβολή στον κατάλογο, χωρίς συνδρομή. Προμήθεια 5% μόνο σε επιβεβαιωμένες κρατήσεις.</p>
+            <p className="mt-3 flex-1 text-sm text-muted-foreground">Δωρεάν βασική καταχώριση, με προαιρετική συνδρομή PRO. Προμήθεια 5% μόνο σε επιβεβαιωμένες κρατήσεις.</p>
             <Link to="/vendor-apply" className="mt-5 self-start rounded-md border px-6 py-3 text-foreground hover:bg-muted">Δωρεάν εγγραφή επαγγελματία</Link>
           </div>
         </section>
