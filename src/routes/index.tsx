@@ -3,7 +3,7 @@ import { DESTINATION_LABEL } from "@/lib/destination-weddings";
 import { AdvisorWidget } from "@/components/AdvisorWidget";
 import { seoHead, langFromSearch } from "@/lib/seo";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ArrowRight, Armchair, BookOpen, Briefcase, Camera, Check, ClipboardList, Globe, Heart, Languages, Landmark, MapPin, Menu, PenLine, Send, UserCheck, CalendarHeart, Star, ShieldCheck, Phone } from "lucide-react";
+import { ArrowRight, Armchair, BookOpen, Camera, Check, ClipboardList, Globe, Heart, Languages, Landmark, MapPin, Menu, PenLine, Send, UserCheck, CalendarHeart, Star, ShieldCheck, Phone } from "lucide-react";
 import { FEATURE_ORDER, FOUNDER_IMAGE, HERO_IMAGES, HOME_V2 } from "@/lib/home-copy";
 import { CONTACT } from "@/lib/contact";
 const FEATURE_ICONS = { savedate: CalendarHeart, languages: Languages, rsvp: ClipboardList, travel: MapPin, seating: Armchair, photos: Camera, vendors: Landmark } as const;
@@ -201,8 +201,8 @@ function Index() {
         </ul>
       </section>
       <HomeProShowcase lang={lang} />
-      <section aria-label={h.split.label} className="px-5 py-10 sm:py-12">
-        <div className="mx-auto grid max-w-5xl gap-4 md:grid-cols-2">
+      <section aria-label={h.split.couples.title} className="px-5 py-10 sm:py-12">
+        <div className="mx-auto grid max-w-2xl gap-4">
           <article className="card-elegant flex flex-col p-6">
             <Heart className="mb-3 h-7 w-7 text-gold" strokeWidth={1.5} aria-hidden />
             <h2 className="font-display text-2xl">{h.split.couples.title}</h2>
@@ -211,14 +211,6 @@ function Index() {
               {h.split.couples.points.map((pt) => <li key={pt} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden />{pt}</li>)}
             </ul>
             <Button asChild className="btn-gold mt-6 min-h-12 whitespace-normal"><Link to="/create">{h.split.couples.cta}</Link></Button>
-          </article>
-          <article className="card-elegant flex flex-col p-6">
-            <Briefcase className="mb-3 h-7 w-7 text-gold" strokeWidth={1.5} aria-hidden />
-            <h2 className="font-display text-2xl">{h.split.pros.title}</h2>
-            <p className="mt-2 text-sm text-muted-foreground">{h.split.pros.lead}</p>
-            <Button asChild className="btn-gold mt-6 min-h-12 whitespace-normal"><Link to="/vendor-apply">{h.split.pros.cta}</Link></Button>
-            <p className="mt-5 border-t pt-4 text-sm text-muted-foreground">{h.split.pros.partner}</p>
-            <Button asChild variant="link" className="mt-1 h-auto min-h-12 justify-start whitespace-normal px-0"><Link to="/partners">{h.split.pros.partnerCta}<ArrowRight /></Link></Button>
           </article>
         </div>
       </section>
@@ -267,7 +259,7 @@ function Index() {
                 <Link key={cat} to="/vendors" className="flex min-h-14 items-center justify-center rounded-xl border bg-background px-3 py-3 text-sm font-medium hover:border-gold">{cat}</Link>
               ))}
             </div>
-            <Button asChild variant="outline" className="mt-8 min-h-12"><Link to="/vendor-apply">{t.vendors.cta}</Link></Button>
+            <Button asChild variant="outline" className="mt-8 min-h-12"><Link to="/vendors">{launch.browse}</Link></Button>
           </div>
         </section>
         <DestinationGrid />
@@ -304,7 +296,6 @@ function Index() {
         <GoogleReviews lang={lang} />
         <ChecklistLead lang={lang} />
         <FaqSection lang={lang} />
-        <section id="professionals" className="px-5 py-14"><div className="mx-auto grid max-w-5xl items-start gap-6 md:grid-cols-2"><div><h2 className="font-display text-3xl">{x.pro}</h2><p className="mt-4 text-sm leading-relaxed text-muted-foreground">{launch.professionalOffer}</p><div className="mt-6 flex flex-wrap gap-3"><Button asChild className="btn-gold min-h-12 whitespace-normal px-6"><Link to="/vendor-apply">{x.apply}</Link></Button><Button asChild variant="outline" className="min-h-12 whitespace-normal"><Link to="/vendors">{launch.browse}<ArrowRight /></Link></Button></div></div><div id="partners-program" className="rounded-2xl border border-gold/40 bg-card p-6"><h2 className="font-display text-2xl">{lang === "en" ? "Become a Kalesma Partner" : lang === "it" ? "Diventa Partner di Kalesma" : "Γίνετε Συνεργάτης του Kalesma"}</h2><p className="mt-3 text-sm leading-relaxed text-muted-foreground">{lang === "en" ? "Earn 20% of the package price (net of VAT) when a couple you refer buys a plan, and 30% of Kalesma's 5% commission on each confirmed booking of a professional you refer. Paid monthly." : lang === "it" ? "Guadagna il 20% del prezzo del pacchetto (IVA esclusa) acquistato da una coppia che segnali e il 30% della commissione del 5% di Kalesma su ogni prenotazione confermata di un professionista che segnali. Pagamento mensile." : "Κερδίστε 20% της τιμής του πακέτου (χωρίς ΦΠΑ) που αγοράζει ένα ζευγάρι που συστήσατε και 30% της προμήθειας 5% του Kalesma σε κάθε επιβεβαιωμένη κράτηση επαγγελματία που συστήσατε. Πληρωμή μία φορά τον μήνα."}</p><Button asChild className="btn-gold mt-5 min-h-12 whitespace-normal px-6"><Link to="/partners">{lang === "en" ? "Learn more & join" : lang === "it" ? "Scopri di più e iscriviti" : "Μάθετε περισσότερα & Εγγραφή"}<ArrowRight /></Link></Button></div></div></section>
         <section id="events" className="border-y bg-card px-5 py-12"><div className="mx-auto max-w-4xl text-center"><h2 className="font-display text-3xl">{x.events}</h2><div className="mt-6 flex flex-wrap justify-center gap-3">{([['christening', x.christening], ['kids-party', x.party], ['celebration', x.celebration]] as const).map(([type, label]) => <Button key={type} asChild variant="outline" className="min-h-12"><Link to="/events/$type" params={{ type }}>{label}<ArrowRight /></Link></Button>)}</div></div></section>
         <section className="px-5 py-12 text-center"><BookOpen className="mx-auto mb-3 h-6 w-6 text-gold" /><h2 className="font-display text-3xl">{x.blog}</h2><p className="mt-3 text-sm text-muted-foreground">{x.blogSub}</p><Button asChild variant="link" className="mt-3 min-h-12"><Link to="/blog">{x.blogCta}<ArrowRight /></Link></Button></section>
       </main>
