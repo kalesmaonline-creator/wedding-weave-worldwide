@@ -801,9 +801,52 @@ export type Database = {
           },
         ]
       }
+      quote_messages: {
+        Row: {
+          body: string
+          created_at: string
+          id: string
+          kind: string
+          offer_amount: number | null
+          quote_id: string
+          sender: string
+          sender_user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          body: string
+          created_at?: string
+          id?: string
+          kind?: string
+          offer_amount?: number | null
+          quote_id: string
+          sender: string
+          sender_user_id: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          id?: string
+          kind?: string
+          offer_amount?: number | null
+          quote_id?: string
+          sender?: string
+          sender_user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quote_messages_quote_id_fkey"
+            columns: ["quote_id"]
+            isOneToOne: false
+            referencedRelation: "quote_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       quote_requests: {
         Row: {
           created_at: string
+          details: NonNullable<Json>
           event_date: string | null
           guests: number | null
           id: string
@@ -820,6 +863,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           created_at?: string
+          details?: NonNullable<Json>
           event_date?: string | null
           guests?: number | null
           id?: string
@@ -835,6 +879,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
+          details?: NonNullable<Json>
           event_date?: string | null
           guests?: number | null
           id?: string
@@ -1123,6 +1168,48 @@ export type Database = {
         }
         Relationships: []
       }
+      vendor_pro_orders: {
+        Row: {
+          amount: number
+          created_at: string
+          id: string
+          paid_at: string | null
+          period: string
+          status: string
+          user_id: string
+          vendor_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          created_at?: string
+          id?: string
+          paid_at?: string | null
+          period: string
+          status?: string
+          user_id: string
+          vendor_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          id?: string
+          paid_at?: string | null
+          period?: string
+          status?: string
+          user_id?: string
+          vendor_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "vendor_pro_orders_vendor_id_fkey"
+            columns: ["vendor_id"]
+            isOneToOne: false
+            referencedRelation: "vendor_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       vendor_profiles: {
         Row: {
           approved: boolean
@@ -1144,6 +1231,7 @@ export type Database = {
           photo_paths: string[]
           portfolio_url: string | null
           price_from: number | null
+          pro_until: string | null
           social_url: string | null
           updated_at: string
           user_id: string
@@ -1170,6 +1258,7 @@ export type Database = {
           photo_paths?: string[]
           portfolio_url?: string | null
           price_from?: number | null
+          pro_until?: string | null
           social_url?: string | null
           updated_at?: string
           user_id: string
@@ -1195,6 +1284,7 @@ export type Database = {
           photo_paths?: string[]
           portfolio_url?: string | null
           price_from?: number | null
+          pro_until?: string | null
           social_url?: string | null
           updated_at?: string
           user_id?: string
