@@ -37,7 +37,7 @@ export function monogramOf(names: string): string[] {
 }
 
 // ---------- drawing helpers (viewBox 500 × 710) ----------
-type Ctx = { uid: string; fg: string; accent: string; bg: string; mono: string[] };
+type Ctx = { uid: string; fg: string; accent: string; bg: string; mono: string[]; photo?: boolean };
 const rad = (d: number) => (d * Math.PI) / 180;
 const pt = (cx: number, cy: number, r: number, a: number) => [cx + r * Math.cos(rad(a)), cy + r * Math.sin(rad(a))] as const;
 const f1 = (n: number) => n.toFixed(1);
@@ -229,6 +229,8 @@ type Design = {
   nameFont?: string;
   /** Optional metallic foil gradient for the names. */
   foil?: string;
+  /** Arch-shaped photo window (cqw units, relative to the card); the couple's photo is clipped into it. */
+  photoWindow?: { left: number; top: number; width: number; height: number };
 };
 const PLAYFUL = "'Comfortaa', 'EB Garamond', sans-serif";
 
@@ -653,6 +655,145 @@ const DESIGNS: Record<SignatureId, Design> = {
     back: { top: 27, bottom: 14, side: 14 },
     qrDark: "#4a4038",
   },
+
+  "aegean-arch": {
+    frame: (c) => (
+      <g fill="none" stroke={c.accent}>
+        <rect x="16" y="16" width="468" height="678" rx="4" strokeWidth="1" strokeOpacity=".55" />
+        <rect x="24" y="24" width="452" height="662" rx="2" strokeWidth=".5" strokeOpacity=".3" />
+      </g>
+    ),
+    top: (c) => (
+      <g>
+        <defs>
+          <linearGradient id={`${c.uid}ag`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#bcd8ef" /><stop offset=".7" stopColor="#e6f0f8" /><stop offset="1" stopColor="#f7fafc" />
+          </linearGradient>
+          <clipPath id={`${c.uid}ac`}><path d="M170 238 V130 A80 80 0 0 1 330 130 V238 Z" /></clipPath>
+        </defs>
+        <g clipPath={`url(#${c.uid}ac)`}>
+          <rect x="160" y="40" width="180" height="200" fill={`url(#${c.uid}ag)`} />
+          <circle cx="250" cy="168" r="26" fill="#f2c879" opacity=".92" />
+          <g fill="none" stroke={c.accent} strokeLinecap="round">
+            <path d="M160 196 q15 -9 30 0 t30 0 t30 0 t30 0 t30 0 t30 0" strokeWidth="1.2" strokeOpacity=".75" />
+            <path d="M160 210 q15 -9 30 0 t30 0 t30 0 t30 0 t30 0 t30 0" strokeWidth="1.2" strokeOpacity=".55" />
+            <path d="M160 224 q15 -9 30 0 t30 0 t30 0 t30 0 t30 0 t30 0" strokeWidth="1.2" strokeOpacity=".4" />
+          </g>
+        </g>
+        <g fill="none" stroke={c.accent}>
+          <path d="M170 238 V130 A80 80 0 0 1 330 130 V238" strokeWidth="1.8" />
+          <path d="M160 238 V130 A90 90 0 0 1 340 130 V238" strokeWidth=".6" strokeOpacity=".5" />
+          <path d="M146 238 H354" strokeWidth="1.8" />
+        </g>
+        {sprig({ cx: 250, cy: 176, r: 116, a0: 108, a1: 196, n: 11, leaf: OLIVE, stem: OLIVE_DARK, berries: OLIVE_DARK, scale: 0.85 }, "al")}
+        {sprig({ cx: 250, cy: 176, r: 116, a0: 72, a1: -16, n: 11, leaf: EUCA, stem: OLIVE_DARK, scale: 0.85 }, "ar")}
+      </g>
+    ),
+    bottom: (c) => (
+      <g fill="none" stroke={c.accent} strokeLinecap="round">
+        {[0, 1, 2].map((i) => <path key={i} d={`M40 ${648 + i * 10} q17.5 -10 35 0 t35 0 t35 0 t35 0 t35 0 t35 0 t35 0 t35 0 t35 0 t35 0 t35 0 t35 0`} strokeWidth="1.2" strokeOpacity={0.7 - i * 0.2} />)}
+      </g>
+    ),
+    backTop: { s: 0.72, dy: 0 },
+    front: { top: 36, bottom: 14, side: 12 },
+    back: { top: 27, bottom: 14, side: 13 },
+    qrDark: "#1c3556",
+  },
+
+  "emerald-gold": {
+    frame: (c) => (
+      <g>
+        <defs>
+          <linearGradient id={`${c.uid}eg`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#8a6a25" /><stop offset=".3" stopColor="#ecd28a" />
+            <stop offset=".5" stopColor="#a9822f" /><stop offset=".75" stopColor="#f3dc9a" /><stop offset="1" stopColor="#8a6a25" />
+          </linearGradient>
+          <radialGradient id={`${c.uid}ebg`} cx="50%" cy="38%" r="80%">
+            <stop offset="0" stopColor="#1a5242" /><stop offset="1" stopColor="#0a2a22" />
+          </radialGradient>
+        </defs>
+        <rect x="0" y="0" width={W} height={H} fill={`url(#${c.uid}ebg)`} />
+        <g fill="none" stroke={`url(#${c.uid}eg)`}>
+          <rect x="22" y="22" width="456" height="666" strokeWidth="1.4" />
+          <rect x="30" y="30" width="440" height="650" strokeWidth=".5" />
+          {[[30, 30, 1, 1], [470, 30, -1, 1], [30, 680, 1, -1], [470, 680, -1, -1]].map(([x, y, sx, sy], i) => (
+            <g key={i} transform={`translate(${x} ${y}) scale(${sx} ${sy})`} strokeWidth=".9">
+              <path d="M0 52 A52 52 0 0 0 52 0" /><path d="M0 40 A40 40 0 0 0 40 0" />
+              <circle cx="14" cy="14" r="2.6" fill={`url(#${c.uid}eg)`} stroke="none" />
+            </g>
+          ))}
+        </g>
+      </g>
+    ),
+    top: (c) => {
+      const [a = "", b = ""] = c.mono;
+      const GOLD_LEAF = "#d9b763", GOLD_STEM = "#a9822f";
+      return (
+        <g>
+          <circle cx="250" cy="106" r="40" fill="none" stroke="#c9a45c" strokeWidth="1.2" />
+          <circle cx="250" cy="106" r="35" fill="none" stroke="#c9a45c" strokeWidth=".5" />
+          <text x="250" y="117" textAnchor="middle" fill="#d9b763" style={{ fontFamily: SIG_BODY, fontSize: b ? 28 : 36, letterSpacing: 2 }}>{a}{b ? ` · ${b}` : ""}</text>
+          {sprig({ cx: 250, cy: 106, r: 58, a0: 104, a1: 214, n: 10, leaf: GOLD_LEAF, stem: GOLD_STEM, scale: 0.75 }, "el")}
+          {sprig({ cx: 250, cy: 106, r: 58, a0: 76, a1: -34, n: 10, leaf: GOLD_LEAF, stem: GOLD_STEM, scale: 0.75 }, "er")}
+        </g>
+      );
+    },
+    bottom: (c) => (
+      <g fill="none" stroke={`url(#${c.uid}eg)`} strokeWidth=".8">
+        {[0, 1, 2, 3].map((i) => <path key={i} d={`M${250 - 12 - i * 8} 664 A${12 + i * 8} ${12 + i * 8} 0 0 1 ${250 + 12 + i * 8} 664`} strokeOpacity={1 - i * 0.18} />)}
+        <path d="M180 664 H320" /><circle cx="250" cy="664" r="3" fill={`url(#${c.uid}eg)`} stroke="none" />
+      </g>
+    ),
+    backTop: { s: 0.8, dy: 0 },
+    front: { top: 26, bottom: 15, side: 13 },
+    back: { top: 22, bottom: 14, side: 13 },
+    qrDark: "#0a2a22",
+    foil: "linear-gradient(115deg, #a9822f 0%, #ecd28a 28%, #c9a45c 50%, #f3dc9a 72%, #a9822f 100%)",
+  },
+
+  "arch-photo": {
+    frame: (c) => (
+      <g fill="none" stroke={c.accent}>
+        <rect x="16" y="16" width="468" height="678" strokeWidth="1" strokeOpacity=".55" />
+        <rect x="24" y="24" width="452" height="662" strokeWidth=".5" strokeOpacity=".3" />
+      </g>
+    ),
+    top: (c) => (
+      <g>
+        <defs>
+          <linearGradient id={`${c.uid}pg`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#efe3d2" /><stop offset="1" stopColor="#d3bfa0" />
+          </linearGradient>
+          <clipPath id={`${c.uid}pc`}><path d="M120 270 V170 A130 130 0 0 1 380 170 V270 Z" /></clipPath>
+        </defs>
+        {!c.photo && (
+          <g clipPath={`url(#${c.uid}pc)`}>
+            <rect x="110" y="30" width="280" height="250" fill={`url(#${c.uid}pg)`} />
+            <circle cx="250" cy="150" r="30" fill="#f6e7c4" opacity=".9" />
+            <path d="M110 236 Q180 190 250 232 T390 220 V280 H110Z" fill={c.accent} opacity=".22" />
+            <path d="M110 256 Q190 220 260 252 T390 244 V280 H110Z" fill={c.accent} opacity=".3" />
+          </g>
+        )}
+        <g fill="none" stroke={c.accent}>
+          <path d="M120 270 V170 A130 130 0 0 1 380 170 V270" strokeWidth="1.8" />
+          <path d="M110 278 V170 A140 140 0 0 1 390 170 V278" strokeWidth=".6" strokeOpacity=".55" />
+          <path d="M110 278 H390" strokeWidth=".6" strokeOpacity=".55" /><path d="M120 270 H380" strokeWidth="1.8" />
+        </g>
+      </g>
+    ),
+    bottom: (c) => (
+      <g>
+        {sprig({ cx: 250, cy: 630, r: 40, a0: 100, a1: 180, n: 6, leaf: OLIVE, stem: OLIVE_DARK, scale: 0.6 }, "pl")}
+        {sprig({ cx: 250, cy: 630, r: 40, a0: 80, a1: 0, n: 6, leaf: OLIVE, stem: OLIVE_DARK, scale: 0.6 }, "pr")}
+        <path d="M250 618 L254 622 L250 626 L246 622Z" fill={c.accent} />
+      </g>
+    ),
+    backTop: { s: 0.7, dy: 0 },
+    front: { top: 41, bottom: 12, side: 12 },
+    back: { top: 22, bottom: 14, side: 13 },
+    qrDark: "#2b2622",
+    photoWindow: { left: 24, top: 8, width: 52, height: 46 },
+  },
 };
 
 export function signatureQrDark(id: SignatureId): string {
@@ -660,17 +801,20 @@ export function signatureQrDark(id: SignatureId): string {
 }
 
 // ---------- card shell ----------
-function Card({ id, side, mono, className, children }: { id: SignatureId; side: "front" | "back"; mono: string[]; className?: string | undefined; children: ReactNode }) {
+function Card({ id, side, mono, photo, className, children }: { id: SignatureId; side: "front" | "back"; mono: string[]; photo?: string | null | undefined; className?: string | undefined; children: ReactNode }) {
   const raw = useId();
   const uid = `sg${raw.replace(/[^a-zA-Z0-9]/g, "")}`;
   const th = THEMES[id];
   const d = DESIGNS[id];
-  const ctx: Ctx = { uid, fg: th.fg, accent: th.accent, bg: th.bg, mono };
+  const win = d.photoWindow;
+  const showPhoto = !!(photo && win && side === "front");
+  const ctx: Ctx = { uid, fg: th.fg, accent: th.accent, bg: th.bg, mono, photo: showPhoto };
   const box = side === "front" ? d.front : d.back;
   const { s, dy } = d.backTop;
   const style: CSSProperties = { aspectRatio: "148 / 210", containerType: "inline-size", background: th.bg, color: th.fg, fontFamily: SIG_BODY };
   return (
     <div className={`relative overflow-hidden ${className ?? ""}`} style={style}>
+      {showPhoto && win && <img src={photo ?? ""} alt="" className="absolute object-cover" style={{ left: `${win.left}cqw`, top: `${win.top}cqw`, width: `${win.width}cqw`, height: `${win.height}cqw`, borderRadius: "999px 999px 0 0" }} />}
       <svg aria-hidden="true" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full">
         {d.frame(ctx)}
         {side === "back" && id === "wax-seal" ? null : side === "front" || s === 1 ? <g transform={`translate(0 ${dy})`}>{d.top(ctx)}</g> : <g transform={`translate(250 ${dy}) scale(${s}) translate(-250 0)`}>{d.top(ctx)}</g>}
@@ -733,8 +877,8 @@ export function SignatureFront({ id, names, eyebrow, message, dateText, timeText
   const th = THEMES[id];
   const eyebrowStyle: CSSProperties = { fontSize: "2.8cqw", letterSpacing: "0.3em", textTransform: "uppercase", color: th.accent, fontWeight: 500, margin: 0 };
   return (
-    <Card id={id} side="front" mono={monogramOf(names)} className={className}>
-      {photo && !mini && (
+    <Card id={id} side="front" mono={monogramOf(names)} photo={mini ? null : photo} className={className}>
+      {photo && !mini && !DESIGNS[id].photoWindow && (
         <img src={photo} alt={names} className="rounded-full object-cover" style={{ width: "22cqw", height: "22cqw", border: `0.5cqw solid ${th.accent}`, marginBottom: "3cqw" }} />
       )}
       <p style={eyebrowStyle}>{caps(eyebrow)}</p>

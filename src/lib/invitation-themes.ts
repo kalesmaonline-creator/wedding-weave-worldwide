@@ -8,6 +8,7 @@ export const SIGNATURE_IDS = [
   "wax-seal",
   "champagne-gold",
   "black-tie", "deckled-silk",
+  "aegean-arch", "emerald-gold", "arch-photo",
 ] as const;
 export type SignatureId = (typeof SIGNATURE_IDS)[number];
 
@@ -101,6 +102,9 @@ export const THEMES: Record<ThemeId, Palette> = {
   "champagne-gold": p("#f0e8db", "#4a3b22", "#a9822f", "signature", SCRIPT),
   "black-tie": p("#121726", "#f3ead8", "#c9a45c", "signature", SCRIPT),
   "deckled-silk": p("#f4efe6", "#4a4038", "#9a8670", "signature", SCRIPT),
+  "aegean-arch": p("#f7f9fb", "#1c3556", "#1f5f9e", "signature", SCRIPT),
+  "emerald-gold": p("#0f3a2f", "#f3ead8", "#c9a45c", "signature", SCRIPT),
+  "arch-photo": p("#fbf8f3", "#2b2622", "#a98a5a", "signature", SCRIPT),
 };
 
 type L = Record<Lang, string>;
@@ -161,11 +165,14 @@ export const THEME_LABELS: Record<ThemeId, L> = {
   "champagne-gold": l("Σαμπανιζέ & Χρυσό Βουλοκέρι", "Champagne & Gold Seal", "Champagne e ceralacca oro"),
   "black-tie": l("Black Tie · Μεσάνυχτα & Χρυσό", "Black Tie · Midnight & Gold", "Black Tie · Notte e oro"),
   "deckled-silk": l("Χειροποίητο Χαρτί & Μεταξωτή Κορδέλα", "Handmade Paper & Silk Ribbon", "Carta a mano e nastro di seta"),
+  "aegean-arch": l("Αιγαίο · Αψίδα & Ελιά", "Aegean · Arch & Olive", "Egeo · Arco e ulivo"),
+  "emerald-gold": l("Σμαράγδι & Χρυσό", "Emerald & Gold", "Smeraldo e oro"),
+  "arch-photo": l("Αψίδα με Φωτογραφία", "Photo Arch", "Arco con foto"),
 };
 
 /** Signature designs per event type (the first is the default). Celebrations keep the older looks. */
 export const SIGNATURE_BY_KIND: Record<EventKind, ThemeId[]> = {
-  wedding: ["champagne-gold", "wax-seal", "black-tie", "deckled-silk", "olive-eucalyptus", "arch-monogram", "classic-gold"],
+  wedding: ["champagne-gold", "aegean-arch", "arch-photo", "emerald-gold", "wax-seal", "black-tie", "deckled-silk", "olive-eucalyptus", "arch-monogram", "classic-gold"],
   christening: ["christening-blossom", "christening-sky"],
   "kids-party": ["party-balloons", "party-rainbow"],
   celebration: [],
@@ -179,7 +186,7 @@ export function signatureKind(id: ThemeId): EventKind {
 
 /** The looks offered for each event type, first one is the default. */
 export const THEMES_BY_KIND: Record<EventKind, ThemeId[]> = {
-  wedding: ["champagne-gold", "wax-seal", "black-tie", "deckled-silk", "olive-eucalyptus", "arch-monogram", "classic-gold"],
+  wedding: ["champagne-gold", "aegean-arch", "arch-photo", "emerald-gold", "wax-seal", "black-tie", "deckled-silk", "olive-eucalyptus", "arch-monogram", "classic-gold"],
   christening: ["christening-blossom", "christening-sky"],
   "kids-party": ["party-balloons", "party-rainbow"],
   celebration: ["gala", "art-deco", "golden-anniversary", "starry-night", "garden-party", "confetti", "navy", "minimal", "champagne"],
