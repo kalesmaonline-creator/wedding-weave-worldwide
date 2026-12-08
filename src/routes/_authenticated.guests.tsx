@@ -12,6 +12,7 @@ import {
   addGuest, deleteAllGuests, deleteGuest, getLogistics, getRegistry, listGuests, saveLogistics, saveRegistry, setThanked,
 } from "@/lib/guests.functions";
 import { useI18n } from "@/lib/i18n";
+import { trackFunnel } from "@/lib/posthog";
 import DietarySummaryCard from "@/components/dashboard/DietarySummaryCard";
 import GuestListExport from "@/components/dashboard/GuestListExport";
 
@@ -152,6 +153,10 @@ function GuestsPage() {
   // Nudge at 75% of a finite limit (30 of 40 on the free plan), before the list is blocked.
   const nearCap = !atCap && Number.isFinite(cap) && guestRows.length >= Math.ceil(cap * 0.75);
 
+  // Once per state per visit: the 75% nudge and the hard cap are the two paywall moments.
+  const paywallState = atCap ? "cap" : nearCap ? "near" : null;
+  useEffect(() => { if (paywallState) trackFunnel("funnel_paywall_shown", { state: paywallState, cap: Number.isFinite(cap) ? cap : null, plan }); }, [paywallState, cap, plan]);
+
   const exportCsv = () => {
     const esc = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
     const head = ["name", "people", "attending", "companions", "diet", "meal", "table", "thanked"].join(",");
@@ -188,6 +193,7 @@ function GuestsPage() {
             <div className="mt-3 rounded-md border border-gold/40 bg-gold/5 p-4 text-sm">
               <p className="flex items-center gap-2 font-medium text-foreground"><Lock className="h-4 w-4 text-gold" />{t.upgrade.guestCap.replace("{cap}", String(cap))}</p>
               <p className="mt-1 text-muted-foreground">{t.upgrade.guestCapSub} <Link to="/" hash="pricing" className="text-gold underline">{t.upgrade.cta}</Link></p>
+              <p className="mt-2 text-xs font-medium text-foreground">{lang === "el" ? "Κωδικός LIMIT40: −20% σε Basic και Premium (γράψτε τον στο παράθυρο πληρωμής)." : lang === "it" ? "Codice LIMIT40: −20% su Basic e Premium (inseriscilo nel pagamento)." : "Code LIMIT40: 20% off Basic and Premium (enter it at checkout)."}</p>
             </div>
           )}
           <div className="mt-4 grid gap-3 sm:grid-cols-[1fr_120px]">

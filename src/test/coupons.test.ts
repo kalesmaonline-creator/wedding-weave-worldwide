@@ -24,4 +24,13 @@ describe("coupons", () => {
     const c = findCoupon("BF2027", "premium", new Date("2026-11-28T12:00:00Z"));
     expect(c && applyCoupon(119, c)).toBe(95.2);
   });
+
+  it("LIMIT40 gives 20% on Basic and Premium only", () => {
+    expect(findCoupon("limit40", "standard")?.rate).toBe(0.2);
+    expect(findCoupon("LIMIT40", "premium")?.rate).toBe(0.2);
+    const b = findCoupon("LIMIT40", "standard");
+    const p = findCoupon("LIMIT40", "premium");
+    expect(b && applyCoupon(59, b)).toBe(47.2);
+    expect(p && applyCoupon(119, p)).toBe(95.2);
+  });
 });

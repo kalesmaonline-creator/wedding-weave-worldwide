@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { trackFunnel } from "@/lib/posthog";
 import { useSession } from "@/lib/auth";
 import { useI18n } from "@/lib/i18n";
 
@@ -52,8 +53,8 @@ export function PaypalProSubscribe() {
       if (cancelled || !box.current) return;
       buttons = sdk.Buttons({
         style: { shape: "rect", color: "gold", layout: "vertical", label: "subscribe" },
-        createSubscription: (_d, a) => a.subscription.create({ plan_id: PLAN_ID, ...(uid ? { custom_id: uid } : {}) }),
-        onApprove: (d) => setDone(d.subscriptionID ?? "—"),
+        createSubscription: (_d, a) => { trackFunnel("funnel_checkout_started", { plan: "pro", price: 19, method: "paypal_subscription" }); return a.subscription.create({ plan_id: PLAN_ID, ...(uid ? { custom_id: uid } : {}) }); },
+        onApprove: (d) => { setDone(d.subscriptionID ?? "—"); trackFunnel("funnel_payment_confirmed", { plan: "pro", price: 19, method: "paypal_subscription", status: "approved_by_payer_pending_activation" }); },
         onError: () => setState("error"),
       });
       void buttons.render(box.current);

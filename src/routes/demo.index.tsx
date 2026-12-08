@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+import { trackFunnel } from "@/lib/posthog";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { MapPin } from "lucide-react";
 import { InviteFooter } from "@/components/InviteFooter";
@@ -23,6 +25,7 @@ export const Route = createFileRoute("/demo/")({
 });
 
 function DemoIndex() {
+  useEffect(() => { trackFunnel("funnel_view_demo", { demo: "index" }); }, []);
   const { lang } = useI18n();
   const c = DEMO_INDEX_COPY[lang];
   const u = DEMO_UI[lang];

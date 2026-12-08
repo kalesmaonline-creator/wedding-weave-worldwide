@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { useI18n } from "@/lib/i18n";
 import { PaypalProSubscribe } from "@/components/PaypalProSubscribe";
 import { PAYEE, paypalUrl } from "@/lib/payee";
+import { trackFunnel } from "@/lib/posthog";
 import { VENDOR_PRO_MONTH, VENDOR_PRO_YEAR } from "@/lib/vendor-pricing";
 import { getMyPro, requestVendorPro, type ProPeriod } from "@/lib/vendor-pro.functions";
 
@@ -29,7 +30,7 @@ export function VendorProCard() {
   if (!d || !d.eligible) return null;
   const start = async () => {
     setBusy(true); setError(false);
-    try { setOrder(await reqFn({ data: { period } })); qc.invalidateQueries({ queryKey: ["vendor-pro"] }); } catch { setError(true); }
+    try { setOrder(await reqFn({ data: { period } })); trackFunnel("funnel_plan_clicked", { plan: "pro", price: period === "year" ? VENDOR_PRO_YEAR : VENDOR_PRO_MONTH, period }); qc.invalidateQueries({ queryKey: ["vendor-pro"] }); } catch { setError(true); }
     setBusy(false);
   };
   const row = (k: string, v: string) => <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] py-2 text-sm"><span className="text-[var(--muted-foreground)]">{k}</span><button type="button" onClick={() => navigator.clipboard?.writeText(v)} className="break-all text-right font-medium text-[var(--navy)]">{v}</button></div>;
