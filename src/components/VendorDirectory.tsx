@@ -1,3 +1,4 @@
+import { STATIC_VENDOR_PHOTOS } from "@/lib/vendor-static-photos";
 import { useState, type FormEvent } from 'react';
 import { ChevronLeft, ChevronRight, Heart, Images, MapPin, Star } from 'lucide-react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -42,7 +43,7 @@ function toCard(p: ProfileRow, fallbackName: string, fallbackCat: string, fallba
   const cats = rawCats.map(c => catIndex(c)).filter((n): n is number => n !== undefined);
   // Uploaded media shows only after admin approval (also enforced by the media endpoint).
   const mediaUrl = (path: string) => `/api/public/vendor-media?id=${p.id}&path=${encodeURIComponent(path)}`;
-  const media = p.media_approved ? (p.photo_paths ?? []).map(mediaUrl) : [];
+  const media = [...(STATIC_VENDOR_PHOTOS[p.id] ?? []), ...(p.media_approved ? (p.photo_paths ?? []).map(mediaUrl) : [])];
   const logoUrl = p.media_approved && p.logo_path ? mediaUrl(p.logo_path) : null;
   return {
     id: `v:${p.id}`, name: p.business_name || fallbackName,
