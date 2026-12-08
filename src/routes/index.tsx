@@ -3,7 +3,7 @@ import { DESTINATION_LABEL } from "@/lib/destination-weddings";
 import { AdvisorWidget } from "@/components/AdvisorWidget";
 import { seoHead, langFromSearch } from "@/lib/seo";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ArrowRight, Armchair, BookOpen, Camera, Check, ClipboardList, Globe, Heart, Languages, Landmark, MapPin, Menu, PenLine, Send, UserCheck, CalendarHeart, Star, ShieldCheck, Phone } from "lucide-react";
+import { ArrowRight, Armchair, Camera, Check, ClipboardList, Globe, Heart, Languages, Landmark, MapPin, Menu, PenLine, Send, UserCheck, CalendarHeart, Star, ShieldCheck, Phone } from "lucide-react";
 import { FEATURE_ORDER, FOUNDER_IMAGE, HERO_IMAGES, HOME_V2 } from "@/lib/home-copy";
 import { CONTACT } from "@/lib/contact";
 const FEATURE_ICONS = { savedate: CalendarHeart, languages: Languages, rsvp: ClipboardList, travel: MapPin, seating: Armchair, photos: Camera, vendors: Landmark } as const;
@@ -158,7 +158,7 @@ function Index() {
             <DropdownMenuItem asChild className="min-h-12"><Link to="/destination-weddings-greece" search={{ lang }}>{DESTINATION_LABEL[lang]}</Link></DropdownMenuItem>
             <DropdownMenuItem asChild className="min-h-12"><Link to="/vendor-apply">{launch.join}</Link></DropdownMenuItem>
             <DropdownMenuItem asChild className="min-h-12"><Link to="/events/$type" params={{ type: "christening" }}>{x.christening}</Link></DropdownMenuItem>
-            <DropdownMenuItem asChild className="min-h-12"><a href="#events">{x.celebration}</a></DropdownMenuItem>
+            <DropdownMenuItem asChild className="min-h-12"><Link to="/events/$type" params={{ type: "celebration" }}>{x.celebration}</Link></DropdownMenuItem>
             {LANDING_LINKS.map((l) => <DropdownMenuItem key={l.to} asChild className="min-h-12"><Link to={l.to}>{l.label}</Link></DropdownMenuItem>)}
             <DropdownMenuItem asChild className="min-h-12"><Link to="/blog">{x.blog}</Link></DropdownMenuItem>
             <DropdownMenuItem asChild className="min-h-12"><Link to="/space">{x.tools}</Link></DropdownMenuItem>
@@ -292,8 +292,6 @@ function Index() {
         <GoogleReviews lang={lang} />
         <ChecklistLead lang={lang} />
         <FaqSection lang={lang} />
-        <section id="events" className="border-y bg-card px-5 py-12"><div className="mx-auto max-w-4xl text-center"><h2 className="font-display text-3xl">{x.events}</h2><div className="mt-6 flex flex-wrap justify-center gap-3">{([['christening', x.christening], ['kids-party', x.party], ['celebration', x.celebration]] as const).map(([type, label]) => <Button key={type} asChild variant="outline" className="min-h-12"><Link to="/events/$type" params={{ type }}>{label}<ArrowRight /></Link></Button>)}</div></div></section>
-        <section className="px-5 py-12 text-center"><BookOpen className="mx-auto mb-3 h-6 w-6 text-gold" /><h2 className="font-display text-3xl">{x.blog}</h2><p className="mt-3 text-sm text-muted-foreground">{x.blogSub}</p><Button asChild variant="link" className="mt-3 min-h-12"><Link to="/blog">{x.blogCta}<ArrowRight /></Link></Button></section>
       </main>
 
       <section className="bg-secondary px-5 py-16 text-center">
