@@ -78,7 +78,7 @@ const COPY = {
   el: {
     title: "Invitation Studio", sub: "Συμπληρώστε τα δικά σας στοιχεία, διαλέξτε στυλ και δείτε ζωντανά το προσκλητήριο διπλής όψης.",
     names: "Ονόματα (π.χ. Ελένη & Γιώργος)", date: "Ημερομηνία", time: "Ώρα", ceremony: "Εκκλησία / Τελετή", reception: "Δεξίωση",
-    message: "Κείμενο πρόσκλησης", deadline: "Προθεσμία RSVP", photo: "Φωτογραφία (προαιρετική)", removePhoto: "Αφαίρεση φωτογραφίας",
+    message: "Κείμενο πρόσκλησης", deadline: "Προθεσμία RSVP", photo: "Φωτογραφία (προαιρετική)", photoHint: "Καλύτερα μια καθαρή φωτογραφία με τα πρόσωπά σας στο κέντρο και καλό φως. Η εικόνα κόβεται αυτόματα στο σχήμα της κάρτας. Δείτε το αποτέλεσμα στην προεπισκόπηση.", removePhoto: "Αφαίρεση φωτογραφίας",
     style: "Στυλ", save: "Αποθήκευση", saved: "Αποθηκεύτηκε!", saveErr: "Η αποθήκευση απέτυχε. Δοκιμάστε ξανά.", print: "Εκτύπωση / PDF διπλής όψης",
     qrFor: "QR για καλεσμένο", qrHint: "Κάθε καλεσμένος έχει δικό του ασφαλές link RSVP. Διαλέξτε καλεσμένο για να μπει το QR του στην πίσω όψη.",
     noGuests: "Δεν έχετε ακόμη καλεσμένους — προσθέστε τους στη Λίστα Καλεσμένων για προσωπικό QR. Μέχρι τότε το QR δείχνει το δείγμα RSVP (δεν αποθηκεύει απαντήσεις).",
@@ -90,7 +90,7 @@ const COPY = {
   en: {
     title: "Invitation Studio", sub: "Enter your own details, pick a style and see your double-sided invitation live.",
     names: "Names (e.g. Helen & George)", date: "Date", time: "Time", ceremony: "Church / Ceremony", reception: "Reception",
-    message: "Invitation text", deadline: "RSVP deadline", photo: "Photo (optional)", removePhoto: "Remove photo",
+    message: "Invitation text", deadline: "RSVP deadline", photo: "Photo (optional)", photoHint: "Use a sharp, well-lit photo with your faces near the centre. It is cropped automatically to fit the card. Check the result in the preview.", removePhoto: "Remove photo",
     style: "Style", save: "Save", saved: "Saved!", saveErr: "Saving failed. Please try again.", print: "Print / double-sided PDF",
     qrFor: "QR for guest", qrHint: "Every guest has a private RSVP link. Pick a guest to place their QR on the back side.",
     noGuests: "No guests yet — add them in your Guest List for personal QR codes. Until then the QR opens the sample RSVP (answers are not saved).",
@@ -102,7 +102,7 @@ const COPY = {
   it: {
     title: "Invitation Studio", sub: "Inserisci i tuoi dati, scegli uno stile e guarda dal vivo il tuo invito fronte-retro.",
     names: "Nomi (es. Elena & Giorgio)", date: "Data", time: "Ora", ceremony: "Chiesa / Cerimonia", reception: "Ricevimento",
-    message: "Testo dell’invito", deadline: "Scadenza RSVP", photo: "Foto (facoltativa)", removePhoto: "Rimuovi foto",
+    message: "Testo dell’invito", deadline: "Scadenza RSVP", photo: "Foto (facoltativa)", photoHint: "Meglio una foto nitida e ben illuminata con i volti al centro. Viene ritagliata automaticamente sulla carta. Controllate il risultato nell’anteprima.", removePhoto: "Rimuovi foto",
     style: "Stile", save: "Salva", saved: "Salvato!", saveErr: "Salvataggio non riuscito. Riprova.", print: "Stampa / PDF fronte-retro",
     qrFor: "QR per l’ospite", qrHint: "Ogni ospite ha un link RSVP privato. Scegli un ospite per inserire il suo QR sul retro.",
     noGuests: "Nessun ospite ancora — aggiungili nella Lista ospiti per QR personali. Fino ad allora il QR apre l’RSVP di esempio (le risposte non vengono salvate).",
@@ -344,6 +344,7 @@ function InvitationPage() {
                 </label>
                 {form.photo && <button type="button" onClick={() => set("photo", null)} className="inline-flex items-center gap-1 text-sm text-destructive"><Trash2 className="h-4 w-4" /> {c.removePhoto}</button>}
               </div>
+              <p className="mt-2 text-xs text-muted-foreground">{c.photoHint}</p>
             </div>
             <div>
               <span className={label}>{c.qrFor}</span>
