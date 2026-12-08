@@ -1,3 +1,4 @@
+import santoriniPhoto from "@/assets/demo-santorini.jpg";
 import { useId, type CSSProperties, type ReactNode } from "react";
 import type { Lang } from "@/lib/i18n";
 import { THEMES, type SignatureId } from "@/lib/invitation-themes";
@@ -230,6 +231,8 @@ type Design = {
   /** Optional metallic foil gradient for the names. */
   foil?: string;
   /** The couple's photo fills this window (cqw units, relative to the card). */
+  /** Built-in photo used when the couple has not uploaded their own. */
+  defaultPhoto?: string;
   photoWindow?: { left: number; top: number; width: number; height: number; arch?: boolean; radius?: number };
 };
 const PLAYFUL = "'Comfortaa', 'EB Garamond', sans-serif";
@@ -681,6 +684,32 @@ const DESIGNS: Record<SignatureId, Design> = {
     photoWindow: { left: 0, top: 0, width: 100, height: 142 },
   },
 
+  "photo-santorini": {
+    frame: (c) => (
+      <g>
+        <defs>
+          <linearGradient id={`${c.uid}pf`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#0b1020" stopOpacity="0" /><stop offset=".52" stopColor="#0b1020" stopOpacity=".5" /><stop offset=".78" stopColor="#0b1020" stopOpacity=".88" /><stop offset="1" stopColor="#0b1020" stopOpacity=".94" />
+          </linearGradient>
+          <linearGradient id={`${c.uid}pb`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#2a3a5c" /><stop offset=".55" stopColor="#7a5a6e" /><stop offset="1" stopColor="#e0a77c" />
+          </linearGradient>
+        </defs>
+        {!c.photo && <rect x="0" y="0" width={W} height={H} fill={`url(#${c.uid}pb)`} />}
+        <rect x="0" y="0" width={W} height={H} fill={`url(#${c.uid}pf)`} />
+        <rect x="18" y="18" width="464" height="674" fill="none" stroke="#ffffff" strokeOpacity=".55" strokeWidth=".8" />
+      </g>
+    ),
+    top: () => <g />,
+    bottom: (c) => <path d="M200 690 H300" stroke={c.accent} strokeWidth="1" strokeOpacity=".8" />,
+    backTop: { s: 1, dy: 0 },
+    front: { top: 47, bottom: 9, side: 11 },
+    back: { top: 22, bottom: 14, side: 13 },
+    qrDark: "#0b1020",
+    defaultPhoto: santoriniPhoto,
+    photoWindow: { left: 0, top: 0, width: 100, height: 142 },
+  },
+
   "photo-split": {
     frame: (c) => (
       <g>
@@ -786,14 +815,15 @@ function Card({ id, side, mono, photo, className, children }: { id: SignatureId;
   const th = THEMES[id];
   const d = DESIGNS[id];
   const win = d.photoWindow;
-  const showPhoto = !!(photo && win && side === "front");
+  const shownPhoto = photo ?? d.defaultPhoto;
+  const showPhoto = !!(shownPhoto && win && side === "front");
   const ctx: Ctx = { uid, fg: th.fg, accent: th.accent, bg: th.bg, mono, photo: showPhoto };
   const box = side === "front" ? d.front : d.back;
   const { s, dy } = d.backTop;
   const style: CSSProperties = { aspectRatio: "148 / 210", containerType: "inline-size", background: th.bg, color: th.fg, fontFamily: SIG_BODY };
   return (
     <div className={`relative overflow-hidden ${className ?? ""}`} style={style}>
-      {showPhoto && win && <img src={photo ?? ""} alt="" className="absolute object-cover" style={{ left: `${win.left}cqw`, top: `${win.top}cqw`, width: `${win.width}cqw`, height: `${win.height}cqw`, borderRadius: win.arch ? "999px 999px 0 0" : win.radius ? `${win.radius}cqw` : 0 }} />}
+      {showPhoto && win && <img src={shownPhoto ?? ""} alt="" className="absolute object-cover" style={{ left: `${win.left}cqw`, top: `${win.top}cqw`, width: `${win.width}cqw`, height: `${win.height}cqw`, borderRadius: win.arch ? "999px 999px 0 0" : win.radius ? `${win.radius}cqw` : 0 }} />}
       <svg aria-hidden="true" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full">
         {d.frame(ctx)}
         {side === "back" && id === "wax-seal" ? null : side === "front" || s === 1 ? <g transform={`translate(0 ${dy})`}>{d.top(ctx)}</g> : <g transform={`translate(250 ${dy}) scale(${s}) translate(-250 0)`}>{d.top(ctx)}</g>}
