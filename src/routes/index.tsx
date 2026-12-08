@@ -23,7 +23,6 @@ import { HomeExtras } from "@/components/HomeExtras";
 import { HomeReviews } from "@/components/HomeReviews";
 import { HomeProShowcase } from "@/components/HomeProShowcase";
 import { GoogleReviewCard } from "@/components/GoogleReviewCard";
-import { PlanComparison } from "@/components/PlanComparison";
 import { TrustBadges } from "@/components/TrustBadges";
 import { FaqSection, faqJsonLd } from "@/components/FaqSection";
 import { ContactLinks } from "@/components/ContactLinks";
@@ -276,7 +275,6 @@ function Index() {
             <p className="mt-5 text-center text-xs text-muted-foreground">{x.once} · {launch.celebrations}</p>
             <p className="mt-2 text-center text-xs text-muted-foreground">{launch.trust[0]}</p>
             <HomePaymentOptions lang={lang} />
-            <PlanComparison lang={lang} />
             <TrustBadges className="mt-6" />
           </div>
         </section>
