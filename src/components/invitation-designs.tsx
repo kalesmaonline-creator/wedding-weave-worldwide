@@ -37,7 +37,7 @@ export function monogramOf(names: string): string[] {
 }
 
 // ---------- drawing helpers (viewBox 500 × 710) ----------
-type Ctx = { uid: string; fg: string; accent: string; bg: string; mono: string[] };
+type Ctx = { uid: string; fg: string; accent: string; bg: string; mono: string[]; photo?: boolean };
 const rad = (d: number) => (d * Math.PI) / 180;
 const pt = (cx: number, cy: number, r: number, a: number) => [cx + r * Math.cos(rad(a)), cy + r * Math.sin(rad(a))] as const;
 const f1 = (n: number) => n.toFixed(1);
@@ -229,6 +229,8 @@ type Design = {
   nameFont?: string;
   /** Optional metallic foil gradient for the names. */
   foil?: string;
+  /** The couple's photo fills this window (cqw units, relative to the card). */
+  photoWindow?: { left: number; top: number; width: number; height: number; arch?: boolean; radius?: number };
 };
 const PLAYFUL = "'Comfortaa', 'EB Garamond', sans-serif";
 
@@ -653,6 +655,124 @@ const DESIGNS: Record<SignatureId, Design> = {
     back: { top: 27, bottom: 14, side: 14 },
     qrDark: "#4a4038",
   },
+
+  "photo-full": {
+    frame: (c) => (
+      <g>
+        <defs>
+          <linearGradient id={`${c.uid}pf`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#0b1020" stopOpacity="0" /><stop offset=".52" stopColor="#0b1020" stopOpacity=".5" /><stop offset=".78" stopColor="#0b1020" stopOpacity=".88" /><stop offset="1" stopColor="#0b1020" stopOpacity=".94" />
+          </linearGradient>
+          <linearGradient id={`${c.uid}pb`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#2a3a5c" /><stop offset=".55" stopColor="#7a5a6e" /><stop offset="1" stopColor="#e0a77c" />
+          </linearGradient>
+        </defs>
+        {!c.photo && <rect x="0" y="0" width={W} height={H} fill={`url(#${c.uid}pb)`} />}
+        <rect x="0" y="0" width={W} height={H} fill={`url(#${c.uid}pf)`} />
+        <rect x="18" y="18" width="464" height="674" fill="none" stroke="#ffffff" strokeOpacity=".55" strokeWidth=".8" />
+      </g>
+    ),
+    top: () => <g />,
+    bottom: (c) => <path d="M200 690 H300" stroke={c.accent} strokeWidth="1" strokeOpacity=".8" />,
+    backTop: { s: 1, dy: 0 },
+    front: { top: 47, bottom: 9, side: 11 },
+    back: { top: 22, bottom: 14, side: 13 },
+    qrDark: "#0b1020",
+    photoWindow: { left: 0, top: 0, width: 100, height: 142 },
+  },
+
+  "photo-split": {
+    frame: (c) => (
+      <g>
+        <defs>
+          <linearGradient id={`${c.uid}sg`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#f3e6d3" /><stop offset="1" stopColor="#d9c1a0" />
+          </linearGradient>
+        </defs>
+        {!c.photo && (
+          <g>
+            <rect x="0" y="0" width={W} height="370" fill={`url(#${c.uid}sg)`} />
+            <circle cx="250" cy="170" r="42" fill="#fbf1da" opacity=".9" />
+            <path d="M0 300 Q120 240 250 296 T500 280 V370 H0Z" fill={c.accent} opacity=".25" />
+            <path d="M0 330 Q130 286 260 326 T500 316 V370 H0Z" fill={c.accent} opacity=".35" />
+          </g>
+        )}
+        <path d="M0 370 H500" stroke={c.accent} strokeWidth="2" />
+        <path d="M250 358 L262 370 L250 382 L238 370Z" fill={c.accent} stroke={c.bg} strokeWidth="3" />
+        <rect x="18" y="388" width="464" height="304" fill="none" stroke={c.accent} strokeOpacity=".4" strokeWidth=".7" />
+      </g>
+    ),
+    top: () => <g />,
+    bottom: () => <g />,
+    backTop: { s: 0.001, dy: 0 },
+    front: { top: 56, bottom: 8, side: 12 },
+    back: { top: 20, bottom: 14, side: 13 },
+    qrDark: "#2b2622",
+    photoWindow: { left: 0, top: 0, width: 100, height: 74 },
+  },
+
+  "photo-arch": {
+    frame: (c) => (
+      <g fill="none" stroke={c.accent}>
+        <rect x="16" y="16" width="468" height="678" strokeWidth="1" strokeOpacity=".5" />
+      </g>
+    ),
+    top: (c) => (
+      <g>
+        <defs>
+          <linearGradient id={`${c.uid}ag2`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#f3e6d3" /><stop offset="1" stopColor="#d9c1a0" />
+          </linearGradient>
+          <clipPath id={`${c.uid}ac2`}><path d="M90 360 V200 A160 160 0 0 1 410 200 V360 Z" /></clipPath>
+        </defs>
+        {!c.photo && (
+          <g clipPath={`url(#${c.uid}ac2)`}>
+            <rect x="80" y="30" width="340" height="340" fill={`url(#${c.uid}ag2)`} />
+            <circle cx="250" cy="190" r="36" fill="#fbf1da" opacity=".9" />
+            <path d="M80 300 Q170 250 250 296 T420 284 V370 H80Z" fill={c.accent} opacity=".3" />
+          </g>
+        )}
+        <g fill="none" stroke={c.accent}>
+          <path d="M90 360 V200 A160 160 0 0 1 410 200 V360 Z" strokeWidth="1.6" />
+          <path d="M80 370 V200 A170 170 0 0 1 420 200 V370 Z" strokeWidth=".6" strokeOpacity=".55" />
+        </g>
+      </g>
+    ),
+    bottom: (c) => <path d="M232 676 H268 M250 668 L254 672 L250 676 L246 672Z" stroke={c.accent} strokeWidth="1" fill={c.accent} />,
+    backTop: { s: 0.001, dy: 0 },
+    front: { top: 54, bottom: 8, side: 12 },
+    back: { top: 20, bottom: 14, side: 13 },
+    qrDark: "#2b2622",
+    photoWindow: { left: 18, top: 8, width: 64, height: 64, arch: true },
+  },
+
+  "photo-frame": {
+    frame: (c) => (
+      <g>
+        <defs>
+          <linearGradient id={`${c.uid}fg`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#3a4a6e" /><stop offset="1" stopColor="#c99a78" />
+          </linearGradient>
+        </defs>
+        <rect x="16" y="16" width="468" height="678" fill="none" stroke={c.accent} strokeOpacity=".7" strokeWidth="1" />
+        <rect x="24" y="24" width="452" height="662" fill="none" stroke={c.accent} strokeOpacity=".3" strokeWidth=".5" />
+        {!c.photo && (
+          <g>
+            <rect x="60" y="50" width="380" height="320" rx="6" fill={`url(#${c.uid}fg)`} />
+            <circle cx="250" cy="190" r="38" fill="#fbe9c8" opacity=".9" />
+          </g>
+        )}
+        <rect x="54" y="44" width="392" height="332" rx="8" fill="none" stroke={c.accent} strokeWidth="1.2" />
+      </g>
+    ),
+    top: () => <g />,
+    bottom: (c) => <path d="M210 672 H290 M250 664 L254 668 L250 672 L246 668Z" stroke={c.accent} strokeWidth="1" fill={c.accent} />,
+    backTop: { s: 1, dy: 0 },
+    front: { top: 56, bottom: 8, side: 12 },
+    back: { top: 20, bottom: 14, side: 13 },
+    qrDark: "#14213d",
+    photoWindow: { left: 12, top: 10, width: 76, height: 64, radius: 1.4 },
+  },
 };
 
 export function signatureQrDark(id: SignatureId): string {
@@ -660,17 +780,20 @@ export function signatureQrDark(id: SignatureId): string {
 }
 
 // ---------- card shell ----------
-function Card({ id, side, mono, className, children }: { id: SignatureId; side: "front" | "back"; mono: string[]; className?: string | undefined; children: ReactNode }) {
+function Card({ id, side, mono, photo, className, children }: { id: SignatureId; side: "front" | "back"; mono: string[]; photo?: string | null | undefined; className?: string | undefined; children: ReactNode }) {
   const raw = useId();
   const uid = `sg${raw.replace(/[^a-zA-Z0-9]/g, "")}`;
   const th = THEMES[id];
   const d = DESIGNS[id];
-  const ctx: Ctx = { uid, fg: th.fg, accent: th.accent, bg: th.bg, mono };
+  const win = d.photoWindow;
+  const showPhoto = !!(photo && win && side === "front");
+  const ctx: Ctx = { uid, fg: th.fg, accent: th.accent, bg: th.bg, mono, photo: showPhoto };
   const box = side === "front" ? d.front : d.back;
   const { s, dy } = d.backTop;
   const style: CSSProperties = { aspectRatio: "148 / 210", containerType: "inline-size", background: th.bg, color: th.fg, fontFamily: SIG_BODY };
   return (
     <div className={`relative overflow-hidden ${className ?? ""}`} style={style}>
+      {showPhoto && win && <img src={photo ?? ""} alt="" className="absolute object-cover" style={{ left: `${win.left}cqw`, top: `${win.top}cqw`, width: `${win.width}cqw`, height: `${win.height}cqw`, borderRadius: win.arch ? "999px 999px 0 0" : win.radius ? `${win.radius}cqw` : 0 }} />}
       <svg aria-hidden="true" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full">
         {d.frame(ctx)}
         {side === "back" && id === "wax-seal" ? null : side === "front" || s === 1 ? <g transform={`translate(0 ${dy})`}>{d.top(ctx)}</g> : <g transform={`translate(250 ${dy}) scale(${s}) translate(-250 0)`}>{d.top(ctx)}</g>}
@@ -733,8 +856,8 @@ export function SignatureFront({ id, names, eyebrow, message, dateText, timeText
   const th = THEMES[id];
   const eyebrowStyle: CSSProperties = { fontSize: "2.8cqw", letterSpacing: "0.3em", textTransform: "uppercase", color: th.accent, fontWeight: 500, margin: 0 };
   return (
-    <Card id={id} side="front" mono={monogramOf(names)} className={className}>
-      {photo && !mini && (
+    <Card id={id} side="front" mono={monogramOf(names)} photo={mini ? null : photo} className={className}>
+      {photo && !mini && !DESIGNS[id].photoWindow && (
         <img src={photo} alt={names} className="rounded-full object-cover" style={{ width: "22cqw", height: "22cqw", border: `0.5cqw solid ${th.accent}`, marginBottom: "3cqw" }} />
       )}
       <p style={eyebrowStyle}>{caps(eyebrow)}</p>

@@ -22,6 +22,7 @@ import { launchCopy } from "@/lib/launch-copy";
 import { HomeExtras } from "@/components/HomeExtras";
 import { HomeReviews } from "@/components/HomeReviews";
 import { HomeProShowcase } from "@/components/HomeProShowcase";
+import { HomePhotoInvite } from "@/components/home/HomePhotoInvite";
 import { GoogleReviewCard } from "@/components/GoogleReviewCard";
 import { TrustBadges } from "@/components/TrustBadges";
 import { FaqSection, faqJsonLd } from "@/components/FaqSection";
@@ -200,6 +201,7 @@ function Index() {
           ))}
         </ul>
       </section>
+      <HomePhotoInvite lang={lang} />
       <HomeProShowcase lang={lang} />
       <section aria-label={h.split.label} className="px-5 py-10 sm:py-12">
         <div className="mx-auto max-w-2xl">
