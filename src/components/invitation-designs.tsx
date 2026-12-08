@@ -37,7 +37,7 @@ export function monogramOf(names: string): string[] {
 }
 
 // ---------- drawing helpers (viewBox 500 × 710) ----------
-type Ctx = { uid: string; fg: string; accent: string; bg: string; mono: string[] };
+type Ctx = { uid: string; fg: string; accent: string; bg: string; mono: string[]; photo?: boolean };
 const rad = (d: number) => (d * Math.PI) / 180;
 const pt = (cx: number, cy: number, r: number, a: number) => [cx + r * Math.cos(rad(a)), cy + r * Math.sin(rad(a))] as const;
 const f1 = (n: number) => n.toFixed(1);
@@ -229,6 +229,8 @@ type Design = {
   nameFont?: string;
   /** Optional metallic foil gradient for the names. */
   foil?: string;
+  /** The couple's photo fills this window (cqw units, relative to the card). */
+  photoWindow?: { left: number; top: number; width: number; height: number };
 };
 const PLAYFUL = "'Comfortaa', 'EB Garamond', sans-serif";
 
@@ -653,6 +655,31 @@ const DESIGNS: Record<SignatureId, Design> = {
     back: { top: 27, bottom: 14, side: 14 },
     qrDark: "#4a4038",
   },
+
+  "photo-full": {
+    frame: (c) => (
+      <g>
+        <defs>
+          <linearGradient id={`${c.uid}pf`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#0b1020" stopOpacity="0" /><stop offset=".52" stopColor="#0b1020" stopOpacity=".5" /><stop offset=".78" stopColor="#0b1020" stopOpacity=".88" /><stop offset="1" stopColor="#0b1020" stopOpacity=".94" />
+          </linearGradient>
+          <linearGradient id={`${c.uid}pb`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#2a3a5c" /><stop offset=".55" stopColor="#7a5a6e" /><stop offset="1" stopColor="#e0a77c" />
+          </linearGradient>
+        </defs>
+        {!c.photo && <rect x="0" y="0" width={W} height={H} fill={`url(#${c.uid}pb)`} />}
+        <rect x="0" y="0" width={W} height={H} fill={`url(#${c.uid}pf)`} />
+        <rect x="18" y="18" width="464" height="674" fill="none" stroke="#ffffff" strokeOpacity=".55" strokeWidth=".8" />
+      </g>
+    ),
+    top: () => <g />,
+    bottom: (c) => <path d="M200 690 H300" stroke={c.accent} strokeWidth="1" strokeOpacity=".8" />,
+    backTop: { s: 1, dy: 0 },
+    front: { top: 47, bottom: 9, side: 11 },
+    back: { top: 22, bottom: 14, side: 13 },
+    qrDark: "#0b1020",
+    photoWindow: { left: 0, top: 0, width: 100, height: 142 },
+  },
 };
 
 export function signatureQrDark(id: SignatureId): string {
@@ -660,17 +687,20 @@ export function signatureQrDark(id: SignatureId): string {
 }
 
 // ---------- card shell ----------
-function Card({ id, side, mono, className, children }: { id: SignatureId; side: "front" | "back"; mono: string[]; className?: string | undefined; children: ReactNode }) {
+function Card({ id, side, mono, photo, className, children }: { id: SignatureId; side: "front" | "back"; mono: string[]; photo?: string | null | undefined; className?: string | undefined; children: ReactNode }) {
   const raw = useId();
   const uid = `sg${raw.replace(/[^a-zA-Z0-9]/g, "")}`;
   const th = THEMES[id];
   const d = DESIGNS[id];
-  const ctx: Ctx = { uid, fg: th.fg, accent: th.accent, bg: th.bg, mono };
+  const win = d.photoWindow;
+  const showPhoto = !!(photo && win && side === "front");
+  const ctx: Ctx = { uid, fg: th.fg, accent: th.accent, bg: th.bg, mono, photo: showPhoto };
   const box = side === "front" ? d.front : d.back;
   const { s, dy } = d.backTop;
   const style: CSSProperties = { aspectRatio: "148 / 210", containerType: "inline-size", background: th.bg, color: th.fg, fontFamily: SIG_BODY };
   return (
     <div className={`relative overflow-hidden ${className ?? ""}`} style={style}>
+      {showPhoto && win && <img src={photo ?? ""} alt="" className="absolute object-cover" style={{ left: `${win.left}cqw`, top: `${win.top}cqw`, width: `${win.width}cqw`, height: `${win.height}cqw` }} />}
       <svg aria-hidden="true" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full">
         {d.frame(ctx)}
         {side === "back" && id === "wax-seal" ? null : side === "front" || s === 1 ? <g transform={`translate(0 ${dy})`}>{d.top(ctx)}</g> : <g transform={`translate(250 ${dy}) scale(${s}) translate(-250 0)`}>{d.top(ctx)}</g>}
@@ -733,8 +763,8 @@ export function SignatureFront({ id, names, eyebrow, message, dateText, timeText
   const th = THEMES[id];
   const eyebrowStyle: CSSProperties = { fontSize: "2.8cqw", letterSpacing: "0.3em", textTransform: "uppercase", color: th.accent, fontWeight: 500, margin: 0 };
   return (
-    <Card id={id} side="front" mono={monogramOf(names)} className={className}>
-      {photo && !mini && (
+    <Card id={id} side="front" mono={monogramOf(names)} photo={mini ? null : photo} className={className}>
+      {photo && !mini && !DESIGNS[id].photoWindow && (
         <img src={photo} alt={names} className="rounded-full object-cover" style={{ width: "22cqw", height: "22cqw", border: `0.5cqw solid ${th.accent}`, marginBottom: "3cqw" }} />
       )}
       <p style={eyebrowStyle}>{caps(eyebrow)}</p>
