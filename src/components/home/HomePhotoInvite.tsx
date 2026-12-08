@@ -38,7 +38,7 @@ export function HomePhotoInvite({ lang }: { lang: Lang }) {
     <section aria-labelledby="photo-invite" className="border-b bg-card px-5 py-12 sm:py-16">
       <div className="mx-auto grid max-w-5xl items-center gap-8 md:grid-cols-2">
         <div className="mx-auto w-full max-w-[300px] md:order-2">
-          <SignatureFront id="photo-full" className="rounded-2xl shadow-elegant" names={c.names} eyebrow={c.eyebrowCard} message={c.msg} dateText={c.date} places={[{ value: c.place }]} photo={photo.url} />
+          <SignatureFront id="photo-frame" className="rounded-2xl shadow-elegant" names={c.names} eyebrow={c.eyebrowCard} message={c.msg} dateText={c.date} places={[{ value: c.place }]} photo={photo.url} />
         </div>
         <div className="md:order-1">
           <p className="text-xs font-medium uppercase tracking-widest text-gold">{c.eyebrow}</p>
