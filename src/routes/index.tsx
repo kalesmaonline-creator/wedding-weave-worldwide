@@ -250,14 +250,12 @@ function Index() {
         </section>
         <section id="categories" className="scroll-mt-4 border-t bg-card px-5 py-14">
           <div className="mx-auto max-w-5xl text-center">
-            <p className="text-xs font-medium uppercase tracking-widest text-gold">{t.vendors.eyebrow}</p>
-            <h2 className="mt-2 font-display text-3xl">{h.vendorsTitle}</h2>
+            <h2 className="font-display text-3xl">{h.vendorsTitle}</h2>
             <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
               {t.vendors.cats.map((cat) => (
                 <Link key={cat} to="/vendors" className="flex min-h-14 items-center justify-center rounded-xl border bg-background px-3 py-3 text-sm font-medium hover:border-gold">{cat}</Link>
               ))}
             </div>
-            <Button asChild variant="outline" className="mt-8 min-h-12"><Link to="/vendor-apply">{t.vendors.cta}</Link></Button>
           </div>
         </section>
         <DestinationGrid />
