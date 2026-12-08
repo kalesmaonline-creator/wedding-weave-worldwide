@@ -1,15 +1,15 @@
 // Browser-safe homepage copy (hero, audience split, features) and hero image sources.
 // Replace HERO_IMAGES entries to swap the desktop (landscape) and mobile (portrait, <768px) photos.
 import type { Lang } from "@/lib/i18n";
-import heroDesktop from "@/assets/hero-couple.webp";
-import heroMobile from "@/assets/hero-couple-768.webp";
+import heroDesktop from "@/assets/home-optimized/hero-couple-1440.webp.asset.json";
+import heroMobile from "@/assets/home-optimized/hero-couple-768-768.webp.asset.json";
 
 const founderImages = import.meta.glob<string>("/src/assets/founder.webp", { eager: true, query: "?url", import: "default" });
 export const FOUNDER_IMAGE = Object.values(founderImages)[0];
 
 export const HERO_IMAGES = {
-  desktop: { src: heroDesktop, width: 1440, height: 883, position: "center" },
-  mobile: { src: heroMobile, width: 768, height: 1024, position: "center 75%" },
+  desktop: { src: heroDesktop.url, width: 1440, height: 883, position: "center" },
+  mobile: { src: heroMobile.url, width: 768, height: 1024, position: "center 75%" },
 } as const;
 
 type FeatureKey = "savedate" | "languages" | "rsvp" | "travel" | "seating" | "photos" | "vendors";

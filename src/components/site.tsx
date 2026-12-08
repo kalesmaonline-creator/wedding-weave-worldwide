@@ -12,6 +12,7 @@ import { DESTINATION_LABEL } from "@/lib/destination-weddings";
 import { BlackFridayBanner } from "@/components/BlackFridayBanner";
 
 const PARTNERS_LABEL = { el: "Πρόγραμμα συνεργατών", en: "Partner programme", it: "Programma partner" } as const;
+const FOR_PROS_LABEL = { el: "Για επαγγελματίες", en: "For professionals", it: "Per i professionisti" } as const;
 const SERVICES_LABEL = { el: "Υπηρεσίες ανά περιοχή", en: "Services by area", it: "Servizi per zona" } as const;
 const ABOUT_LABEL = { el: "Ποιοι είμαστε", en: "About us", it: "Chi siamo" } as const;
 const REVIEW_LABEL = { el: "Αφήστε την κριτική σας", en: "Leave a review", it: "Lascia una recensione" } as const;
@@ -317,6 +318,7 @@ export function Footer() {
             <li><Link to="/destination-weddings-greece" search={{ lang }} className={link}>{DESTINATION_LABEL[lang]}</Link></li>
             <li><Link to="/blog" className={link}>{BLOG_LABEL[lang]}</Link></li>
             <li><Link to="/ypiresies" className={link}>{SERVICES_LABEL[lang]}</Link></li>
+            <li><Link to="/for-professionals" className={link}>{FOR_PROS_LABEL[lang]}</Link></li>
             <li><Link to="/partners" className={link}>{PARTNERS_LABEL[lang]}</Link></li>
             <li><Link to="/reviews" className={link}>{REVIEW_LABEL[lang]}</Link></li>
             {LANDING_LINKS.map((l) => <li key={l.to}><Link to={l.to} className={link}>{l.label}</Link></li>)}
