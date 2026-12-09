@@ -22,6 +22,48 @@ export interface InvitationTemplate {
 }
 
 export const INVITATION_TEMPLATES: InvitationTemplate[] = [
+  {
+    id: "wedding-yes-said",
+    category: "wedding",
+    tone: "romantic",
+    label: "Το «ναι» ειπώθηκε",
+    body: `Τώρα η [Όνομα Α] και ο [Όνομα Β] το γιορτάζουν και σας περιμένουν.`,
+  },
+  {
+    id: "wedding-two-paths",
+    category: "wedding",
+    tone: "romantic",
+    label: "Δύο διαδρομές, ένα κάλεσμα",
+    body: `Δύο διαδρομές που συναντήθηκαν και έγιναν ένα κάλεσμα αγάπης — η [Όνομα Α] και ο [Όνομα Β] σας θέλουν κοντά τους.`,
+  },
+  {
+    id: "wedding-joy",
+    category: "wedding",
+    tone: "classic",
+    label: "Με μεγάλη χαρά",
+    body: `Με μεγάλη χαρά η [Όνομα Α] και ο [Όνομα Β] σας προσκαλούν να μοιραστείτε τη χαρά του γάμου τους.`,
+  },
+  {
+    id: "wedding-short",
+    category: "wedding",
+    tone: "modern",
+    label: "Σύντομο & απλό",
+    body: `[Όνομα Α] & [Όνομα Β]. Παντρευόμαστε και θέλουμε να είστε εκεί.`,
+  },
+  {
+    id: "wedding-memories",
+    category: "wedding",
+    tone: "elegant",
+    label: "Στιγμές που γίνονται αναμνήσεις",
+    body: `Εκεί που οι στιγμές γίνονται αναμνήσεις, η [Όνομα Α] και ο [Όνομα Β] ενώνουν τη ζωή τους και σας θέλουν κοντά τους.`,
+  },
+  {
+    id: "wedding-new-life",
+    category: "wedding",
+    tone: "classic",
+    label: "Η αρχή μιας νέας ζωής",
+    body: `Η [Όνομα Α] και ο [Όνομα Β] σας καλούν να γιορτάσετε μαζί τους την αρχή μιας νέας ζωής.`,
+  },
   // ═══════════════════════════════════════════════════════════════
   //  WEDDING — 10 templates
   // ═══════════════════════════════════════════════════════════════
