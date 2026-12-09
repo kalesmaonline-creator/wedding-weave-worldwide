@@ -217,6 +217,9 @@ function Index() {
       </section>
       <HomePhotoInvite lang={lang} />
       <HomeProShowcase lang={lang} />
+      <section aria-label="Vendors" className="px-5 pb-10 text-center">
+        <Button asChild variant="outline" className="min-h-12 whitespace-normal px-6"><Link to="/vendors">{lang === "el" ? "Βρείτε επαγγελματίες γάμου →" : lang === "it" ? "Trova professionisti per il matrimonio →" : "Find wedding professionals →"}</Link></Button>
+      </section>
       <WeddingMoments lang={lang} />
       <main>
         <section id="how" className="scroll-mt-4 bg-card px-5 py-12">
