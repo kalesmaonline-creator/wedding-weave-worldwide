@@ -127,9 +127,15 @@ function Index() {
     let cancelled = false;
     const align = () => { if (!cancelled) document.getElementById("pricing")?.scrollIntoView({ block: "start" }); };
     const frame = window.requestAnimationFrame(align);
-    // Re-align after late fonts/images have settled; the first native hash scroll can otherwise land above the prices.
-    const settled = window.setTimeout(align, 900);
-    return () => { cancelled = true; window.cancelAnimationFrame(frame); window.clearTimeout(settled); };
+    // Lazy images and fonts above the prices keep changing the page height after load, so re-align on every
+    // height change for a few seconds, and stop as soon as the visitor scrolls or touches the page themselves.
+    const stop = () => { cancelled = true; ro?.disconnect(); };
+    const ro = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(() => align());
+    ro?.observe(document.body);
+    const settled = window.setTimeout(stop, 4000);
+    const user = ["wheel", "touchstart", "keydown", "pointerdown"] as const;
+    user.forEach((e) => window.addEventListener(e, stop, { passive: true, once: true }));
+    return () => { stop(); window.cancelAnimationFrame(frame); window.clearTimeout(settled); user.forEach((e) => window.removeEventListener(e, stop)); };
   }, [hash]);
 
   const onType = (v: string) => {
