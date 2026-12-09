@@ -7,8 +7,8 @@
  */
 import { readConsent } from "@/lib/meta-pixel";
 
-const KEY = (import.meta.env?.VITE_POSTHOG_KEY as string | undefined)?.trim() ?? "";
-const HOST = ((import.meta.env?.VITE_POSTHOG_HOST as string | undefined)?.trim() || "https://eu.i.posthog.com").replace(/\/$/, "");
+const KEY = (import.meta.env?.["VITE_POSTHOG_KEY"] as string | undefined)?.trim() ?? "";
+const HOST = ((import.meta.env?.["VITE_POSTHOG_HOST"] as string | undefined)?.trim() || "https://eu.i.posthog.com").replace(/\/$/, "");
 
 export const FUNNEL_EVENTS = [
   "funnel_view_demo", "funnel_start_create", "funnel_save_draft", "funnel_magic_link_sent", "funnel_paywall_shown",

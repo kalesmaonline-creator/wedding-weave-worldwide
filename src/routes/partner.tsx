@@ -3,11 +3,18 @@ import { useServerFn } from "@tanstack/react-start";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { PageShell } from "@/components/site";
 import { useSession } from "@/lib/auth";
+import { useI18n } from "@/lib/i18n";
 import { applyAsPartner, getMyPartner, partnerApplicationSchema, setMyPayoutIban } from "@/lib/referral.functions";
 export const Route = createFileRoute("/partner")({
   head: () => ({ meta: [{ title: "Ο πίνακας συνεργάτη — Kalesma" }, { name: "description", content: "Ο προσωπικός σύνδεσμος, οι άμεσες συστάσεις και οι προμήθειές σας στο Kalesma." }, { property: "og:title", content: "Ο πίνακας συνεργάτη — Kalesma" }, { property: "og:description", content: "Δείτε τις άμεσες συστάσεις και τις προμήθειές σας στο Kalesma." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex, nofollow" }] }),
   component: PartnerPage,
 });
+
+const PUBLIC_COPY = {
+  el: { title: "Πρόγραμμα συνεργατών", body: "Συνδεθείτε ή δημιουργήστε λογαριασμό για να κάνετε αίτηση συνεργάτη ή να δείτε τον πίνακά σας.", auth: "Σύνδεση / Εγγραφή", about: "Τι είναι το πρόγραμμα συνεργατών" },
+  en: { title: "Partner programme", body: "Sign in or create an account to apply as a partner or view your dashboard.", auth: "Sign in / Sign up", about: "What is the partner programme?" },
+  it: { title: "Programma partner", body: "Accedi o crea un account per candidarti come partner o vedere la tua dashboard.", auth: "Accedi / Registrati", about: "Cos’è il programma partner?" },
+} as const;
 
 const SERVICE_TYPES = ["Φωτογράφος / βιντεογράφος", "Wedding planner", "Χώρος εκδηλώσεων / κτήμα", "Ανθοπωλείο / στολισμός", "Δημιουργός περιεχομένου", "Άλλο"];
 const STATUS_LABEL: Record<string, string> = { hold: "Σε αναμονή", approved: "Εγκεκριμένη", paid: "Πληρωμένη", cancelled: "Ακυρωμένη" };
@@ -27,6 +34,8 @@ type Dash = {
 
 function PartnerPage() {
   const { session, ready } = useSession();
+  const { lang } = useI18n();
+  const publicCopy = PUBLIC_COPY[lang];
   const load = useServerFn(getMyPartner);
   const [dash, setDash] = useState<Dash | null>(null);
   const [error, setError] = useState(false);
@@ -41,13 +50,13 @@ function PartnerPage() {
   return (
     <PageShell>
       <div className="mx-auto max-w-4xl px-6 py-16">
-        <h1 className="font-display text-4xl text-foreground">Πρόγραμμα συνεργατών</h1>
+        <h1 className="font-display text-4xl text-foreground">{publicCopy.title}</h1>
         {!ready ? <p className="mt-6 text-muted-foreground">Φόρτωση…</p>
           : !session ? (
             <div className="card-elegant mt-8 p-6 text-center">
-              <p className="text-foreground">Συνδεθείτε ή δημιουργήστε λογαριασμό για να κάνετε αίτηση συνεργάτη ή να δείτε τον πίνακά σας.</p>
-              <Link to="/auth" search={{ next: "/partner" }} className="btn-gold mt-5 inline-block px-6 py-3">Σύνδεση / Εγγραφή</Link>
-              <p className="mt-4 text-sm"><Link to="/partners" className="text-gold underline">Τι είναι το πρόγραμμα συνεργατών</Link></p>
+              <p className="text-foreground">{publicCopy.body}</p>
+              <Link to="/auth" search={{ next: "/partner" }} className="btn-gold mt-5 inline-block px-6 py-3">{publicCopy.auth}</Link>
+              <p className="mt-4 text-sm"><Link to="/partners" className="text-gold underline">{publicCopy.about}</Link></p>
             </div>
           ) : error ? <p role="alert" className="mt-6 text-destructive">Κάτι πήγε στραβά. Δοκιμάστε ξανά αργότερα.</p>
             : !dash ? <p className="mt-6 text-muted-foreground">Φόρτωση…</p>

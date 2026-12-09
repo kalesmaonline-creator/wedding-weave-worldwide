@@ -1,4 +1,4 @@
-import { LANDING_LINKS } from "@/lib/landing-pages";
+import { LANDING_LINKS, landingLinkLabel } from "@/lib/landing-pages";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Check, ChevronDown, Globe, Heart, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
@@ -321,7 +321,7 @@ export function Footer() {
             <li><Link to="/for-professionals" className={link}>{FOR_PROS_LABEL[lang]}</Link></li>
             <li><Link to="/partners" className={link}>{PARTNERS_LABEL[lang]}</Link></li>
             <li><Link to="/reviews" className={link}>{REVIEW_LABEL[lang]}</Link></li>
-            {LANDING_LINKS.map((l) => <li key={l.to}><Link to={l.to} className={link}>{l.label}</Link></li>)}
+            {LANDING_LINKS.map((l) => <li key={l.to}><Link to={l.to} className={link}>{landingLinkLabel(l, lang)}</Link></li>)}
             <li><Link to="/auth" className={link}>{t.nav.getStarted}</Link></li>
             {isAdmin && <li><Link to="/admin" className="font-medium text-gold hover:underline">{t.nav.admin}</Link></li>}
           </ul>

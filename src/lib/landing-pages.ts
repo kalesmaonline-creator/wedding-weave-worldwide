@@ -98,10 +98,12 @@ export const LANDINGS: Landing[] = [
 ];
 
 export const LANDING_LINKS = [
-  { to: "/psifiakes-prosklisis-gamou", label: "Προσκλήσεις γάμου" },
-  { to: "/psifiakes-prosklisis-vaptisis", label: "Προσκλήσεις βάπτισης" },
-  { to: "/psifiakes-prosklisis-paidiko-party", label: "Προσκλήσεις παιδικού πάρτι" },
+  { to: "/psifiakes-prosklisis-gamou", labels: { el: "Προσκλήσεις γάμου", en: "Wedding invitations", it: "Inviti di matrimonio" } },
+  { to: "/psifiakes-prosklisis-vaptisis", labels: { el: "Προσκλήσεις βάπτισης", en: "Christening invitations", it: "Inviti di battesimo" } },
+  { to: "/psifiakes-prosklisis-paidiko-party", labels: { el: "Προσκλήσεις παιδικού πάρτι", en: "Kids’ party invitations", it: "Inviti per feste dei bambini" } },
 ] as const;
+
+export const landingLinkLabel = (link: (typeof LANDING_LINKS)[number], lang: "el" | "en" | "it") => link.labels[lang];
 
 export const landingWordCount = (l: Landing) =>
   [l.h1, l.intro, ...l.sections.flatMap((s) => [s.h, ...s.p]), ...l.faq.flatMap((f) => [f.q, f.a])].join(" ").split(/\s+/).filter(Boolean).length;

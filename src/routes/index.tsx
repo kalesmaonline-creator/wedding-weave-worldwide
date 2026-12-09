@@ -1,8 +1,8 @@
-import { LANDING_LINKS } from "@/lib/landing-pages";
+import { LANDING_LINKS, landingLinkLabel } from "@/lib/landing-pages";
 import { DESTINATION_LABEL } from "@/lib/destination-weddings";
 import { AdvisorWidget } from "@/components/AdvisorWidget";
 import { seoHead, langFromSearch } from "@/lib/seo";
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { ArrowRight, Armchair, Camera, Check, ClipboardList, Globe, Heart, Languages, Landmark, MapPin, Menu, PenLine, Send, UserCheck, CalendarHeart, Star, ShieldCheck, Phone } from "lucide-react";
 import { FEATURE_ORDER, FOUNDER_IMAGE, HERO_IMAGES, HOME_V2 } from "@/lib/home-copy";
 import { CONTACT } from "@/lib/contact";
@@ -118,9 +118,19 @@ function Index() {
     premium: displayPrice(early.prices, "premium", early.active),
   };
   const navigate = useNavigate();
+  const hash = useRouterState({ select: (s) => s.location.hash });
   const [names, setNames] = useState("");
   const typed = useRef(false);
   useEffect(() => { const d = loadDraft(); if (d?.names) setNames(d.names); }, []);
+  useEffect(() => {
+    if (hash.replace(/^#/, "") !== "pricing") return;
+    let cancelled = false;
+    const align = () => { if (!cancelled) document.getElementById("pricing")?.scrollIntoView({ block: "start" }); };
+    const frame = window.requestAnimationFrame(align);
+    // Re-align after late fonts/images have settled; the first native hash scroll can otherwise land above the prices.
+    const settled = window.setTimeout(align, 900);
+    return () => { cancelled = true; window.cancelAnimationFrame(frame); window.clearTimeout(settled); };
+  }, [hash]);
 
   const onType = (v: string) => {
     setNames(v);
@@ -161,7 +171,7 @@ function Index() {
             <DropdownMenuItem asChild className="min-h-12"><Link to="/for-professionals">{FOR_PROS_LABEL[lang]}</Link></DropdownMenuItem>
             <DropdownMenuItem asChild className="min-h-12"><Link to="/events/$type" params={{ type: "christening" }}>{x.christening}</Link></DropdownMenuItem>
             <DropdownMenuItem asChild className="min-h-12"><Link to="/events/$type" params={{ type: "celebration" }}>{x.celebration}</Link></DropdownMenuItem>
-            {LANDING_LINKS.map((l) => <DropdownMenuItem key={l.to} asChild className="min-h-12"><Link to={l.to}>{l.label}</Link></DropdownMenuItem>)}
+            {LANDING_LINKS.map((l) => <DropdownMenuItem key={l.to} asChild className="min-h-12"><Link to={l.to}>{landingLinkLabel(l, lang)}</Link></DropdownMenuItem>)}
             <DropdownMenuItem asChild className="min-h-12"><Link to="/blog">{x.blog}</Link></DropdownMenuItem>
             <DropdownMenuItem asChild className="min-h-12"><Link to="/space">{x.tools}</Link></DropdownMenuItem>
             <DropdownMenuItem asChild className="min-h-12 sm:hidden"><Link to="/auth">{c.login}</Link></DropdownMenuItem>
@@ -328,7 +338,7 @@ function Index() {
           </div>
         </div>
         <div className="mx-auto mt-6 flex max-w-5xl flex-wrap justify-center gap-x-6 gap-y-1 text-xs">
-          {LANDING_LINKS.map((l) => <Link key={l.to} to={l.to} className="flex min-h-12 items-center">{l.label}</Link>)}
+          {LANDING_LINKS.map((l) => <Link key={l.to} to={l.to} className="flex min-h-12 items-center">{landingLinkLabel(l, lang)}</Link>)}
         </div>
         <TrustBadges compact className="mt-4" />
         <LegalLine className="mt-4 text-center text-xs" />
