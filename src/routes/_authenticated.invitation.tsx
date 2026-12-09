@@ -114,7 +114,7 @@ const COPY = {
 } satisfies Record<Lang, unknown>;
 
 type Form = { names: string; event_date: string; event_time: string; ceremony: string; reception: string; message: string; rsvp_deadline: string; theme: ThemeId; photo: string | null };
-const EMPTY: Form = { names: "", event_date: "", event_time: "", ceremony: "", reception: "", message: "", rsvp_deadline: "", theme: "photo-split", photo: null };
+const EMPTY: Form = { names: "", event_date: "", event_time: "", ceremony: "", reception: "", message: "", rsvp_deadline: "", theme: "photo-santorini", photo: null };
 const LOCALE: Record<Lang, string> = { el: "el-GR", en: "en-GB", it: "it-IT" };
 
 function fmtDate(d: string, lang: Lang) {
