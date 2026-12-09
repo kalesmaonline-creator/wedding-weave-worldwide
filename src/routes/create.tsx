@@ -12,6 +12,7 @@ import { MARKETING_LABEL, signupMeta } from "@/lib/marketing-consent";
 import { DEFAULT_THEME, SIGNATURE_BY_KIND, THEMES, THEMES_BY_KIND, THEME_LABELS, isSignatureTheme, isThemeId, type ThemeId } from "@/lib/invitation-themes";
 import { SAMPLE_NAMES, SignatureFront } from "@/components/invitation-designs";
 import { loadDraftTheme, saveDraftTheme } from "@/lib/draft";
+import { trackFunnel } from "@/lib/posthog";
 import { TemplatePickerModal } from "@/components/TemplatePickerModal";
 import type { InvitationTemplate } from "@/lib/invitation-templates";
 import { lovable } from "@/integrations/lovable/index";
@@ -103,6 +104,7 @@ function CreatePage() {
     setD(ld ?? EMPTY_DRAFT);
     if (ld && (ld.event_time || ld.reception || ld.message)) setMoreOpen(true);
     track("saw_preview");
+    trackFunnel("funnel_start_create", { kind });
   }, []);
   useEffect(() => {
     const saved = loadDraftTheme();
@@ -128,6 +130,7 @@ function CreatePage() {
       email: email.trim(),
       options: { shouldCreateUser: true, emailRedirectTo: `${window.location.origin}/space`, data: signupMeta(marketing, "create", kind) },
     });
+    if (!error) trackFunnel("funnel_magic_link_sent", { kind });
     setState(error ? "err" : "sent");
   }
 
@@ -257,7 +260,7 @@ function CreatePage() {
           {step === 1 ? (
             <button type="button" className="btn-gold min-h-14 w-full text-base" onClick={() => { saveDraftTheme(theme); setStep(2); window.scrollTo({ top: 0, behavior: "smooth" }); }}>{w.next}</button>
           ) : !ask ? (
-            <button type="button" className="btn-gold min-h-14 w-full text-base" onClick={() => { setAsk(true); track("clicked_send"); }}>{w.saveShare}</button>
+            <button type="button" className="btn-gold min-h-14 w-full text-base" onClick={() => { setAsk(true); track("clicked_send"); trackFunnel("funnel_save_draft", { kind }); }}>{w.saveShare}</button>
           ) : state === "sent" ? (
             <p className="text-center text-sm" role="status">{c.sent}</p>
           ) : (

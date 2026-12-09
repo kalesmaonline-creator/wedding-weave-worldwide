@@ -10,6 +10,7 @@ import { StripeEmbeddedCheckout } from "@/components/StripeEmbeddedCheckout";
 import { PaymentBadges } from "@/components/PaymentBadges";
 import { PAYEE, paypalUrl } from "@/lib/payee";
 import { trackMeta } from "@/lib/meta-pixel";
+import { trackFunnel } from "@/lib/posthog";
 import { TrustBadges } from "@/components/TrustBadges";
 import { ADDON_FALLBACK, LPS_SALES_ENABLED, PHOTO_STREAM_COPY } from "@/lib/addons";
 
@@ -57,7 +58,7 @@ export function PlanButton({ plan, early, label, className, amount }: { plan: "f
 
   return (
     <>
-      <button type="button" className={className} onClick={() => { setOpen(true); setCardOpen(false); setState("idle"); }}>{label}</button>
+      <button type="button" className={className} onClick={() => { setOpen(true); setCardOpen(false); setState("idle"); trackFunnel("funnel_plan_clicked", { plan: plan === "standard" ? "basic" : plan, price: amount, signed_in: !!session }); }}>{label}</button>
       {open && (
         <div role="dialog" aria-modal="true" className="fixed inset-0 z-[100] flex items-center justify-center bg-[var(--navy)]/60 p-4" onClick={() => setOpen(false)}>
           <div className="w-full max-h-[92vh] max-w-md overflow-y-auto rounded-[var(--radius)] bg-[var(--background)] p-6 shadow-xl" onClick={(e) => e.stopPropagation()}>
@@ -74,7 +75,7 @@ export function PlanButton({ plan, early, label, className, amount }: { plan: "f
                 <button
                   type="button"
                   className="mt-4 w-full rounded-[var(--radius)] bg-gold px-4 py-3 text-sm uppercase tracking-[0.15em] text-[var(--navy)]"
-                  onClick={() => setCardOpen(true)}
+                  onClick={() => { setCardOpen(true); trackFunnel("funnel_checkout_started", { plan: plan === "standard" ? "basic" : plan, price: shownAmount, method: "card" }); }}
                 >{c.card}</button>
                 <p className="mt-1 text-center text-xs text-[var(--muted-foreground)]">{c.cardNote}</p>
                 <p className="my-3 text-center text-xs uppercase tracking-[0.2em] text-[var(--muted-foreground)]">{c.or}</p>
@@ -89,7 +90,7 @@ export function PlanButton({ plan, early, label, className, amount }: { plan: "f
             {row(c.ref, ref)}
             {state !== "vip" && (finalAmount ?? shownAmount) !== undefined && (
               <Button asChild variant="outline" className="mt-3 min-h-12 w-full whitespace-normal text-center">
-                <a href={paypalUrl((finalAmount ?? shownAmount) as number)} target="_blank" rel="noreferrer">
+                <a href={paypalUrl((finalAmount ?? shownAmount) as number)} target="_blank" rel="noreferrer" onClick={() => trackFunnel("funnel_checkout_started", { plan: plan === "standard" ? "basic" : plan, price: finalAmount ?? shownAmount, method: "paypal" })}>
                   {lang === "el" ? "Πληρωμή με PayPal" : lang === "it" ? "Paga con PayPal" : "Pay with PayPal"} · {(finalAmount ?? shownAmount)}€
                 </a>
               </Button>
@@ -155,7 +156,12 @@ export function PlanButton({ plan, early, label, className, amount }: { plan: "f
                     catch (e) { setState(e instanceof Error && e.message.includes("vip30_exhausted") ? "vipfull" : e instanceof Error && /code_used|invalid_promo_code|own_code|already_vip/.test(e.message) ? "badcode" : "error"); }
                     return;
                   }
-                  try { const r = await requestIrisPayment({ data: { plan, partnerCode: partnerCode.trim(), bump: bumpOffered && bump } }); setFinalAmount(r.amount); trackMeta("InitiateCheckout", { value: r.amount, currency: "EUR" }); setCouponLate("couponIgnored" in r && r.couponIgnored === true); setState("sent"); } catch (e) { console.error(e); setState(e instanceof Error && e.message.includes("invalid_partner_code") ? "badcode" : "error"); }
+                  try { const r = await requestIrisPayment({ data: { plan, partnerCode: partnerCode.trim(), bump: bumpOffered && bump } }); setFinalAmount(r.amount); trackMeta("InitiateCheckout", { value: r.amount, currency: "EUR" });
+                    { const pn = plan === "standard" ? "basic" : plan; const disc = shownAmount !== undefined && r.amount < shownAmount;
+                      if (disc && !("couponIgnored" in r && r.couponIgnored === true)) trackFunnel("funnel_coupon_applied", { plan: pn, discount: Math.round((shownAmount - r.amount) * 100) / 100, price: r.amount });
+                      trackFunnel("funnel_checkout_started", { plan: pn, price: r.amount, discount: disc ? Math.round((shownAmount - r.amount) * 100) / 100 : 0, method: "iris_bank" });
+                      // The customer says they paid; the order stays pending until the admin (or a verified webhook) approves it.
+                      trackFunnel("funnel_payment_confirmed", { plan: pn, price: r.amount, method: "iris_bank", status: "customer_declared_pending" }); } setCouponLate("couponIgnored" in r && r.couponIgnored === true); setState("sent"); } catch (e) { console.error(e); setState(e instanceof Error && e.message.includes("invalid_partner_code") ? "badcode" : "error"); }
                 }}
               >{isVip ? "VIP30 ✓" : c.paid}</button>
             )}

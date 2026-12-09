@@ -26,6 +26,8 @@ export const COUPONS: readonly Coupon[] = [
   { code: "KALESMA20", rate: 0.2, plans: ["premium"] },
   // Black Friday 27-30 November 2026 (Athens time). 20% of 119 EUR is exactly 95.20 EUR.
   { code: "BF2027", rate: 0.2, plans: ["premium"], from: "2026-11-27T00:00:00+02:00", until: "2026-12-01T00:00:00+02:00" },
+  // Shown at the 40-guest free limit: 20% off Basic (standard, 59 EUR) and Premium (119 EUR).
+  { code: "LIMIT40", rate: 0.2, plans: ["standard", "premium"] },
 ];
 
 export const BLACK_FRIDAY = { code: "BF2027", from: "2026-11-27T00:00:00+02:00", until: "2026-12-01T00:00:00+02:00" } as const;

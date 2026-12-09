@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { QRCodeSVG } from "qrcode.react";
 import { CalendarPlus, Check, Clock, Heart, MapPin, Sparkles, Users } from "lucide-react";
+import { trackFunnel } from "@/lib/posthog";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { InviteFooter } from "@/components/InviteFooter";
 import { LanguageSwitcher } from "@/components/site";
@@ -42,6 +43,7 @@ function DemoPage() {
   const { lang } = useI18n();
   const d = DEMO_INVITATIONS[slug as DemoSlug];
   const u = DEMO_UI[lang];
+  useEffect(() => { trackFunnel("funnel_view_demo", { demo: slug }); }, [slug]);
   const other: DemoSlug = d.slug === "santorini" ? "athens" : "santorini";
   const [answer, setAnswer] = useState<{ attend: boolean; name: string; party: number; diets: Diet[] } | null>(null);
 
