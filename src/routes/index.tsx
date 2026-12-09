@@ -27,7 +27,6 @@ import { GoogleReviewCard } from "@/components/GoogleReviewCard";
 import { TrustBadges } from "@/components/TrustBadges";
 import { FaqSection, faqJsonLd } from "@/components/FaqSection";
 import { ContactLinks } from "@/components/ContactLinks";
-import DestinationGrid from "@/components/home/DestinationGrid";
 import { WeddingMoments } from "@/components/home/WeddingMoments";
 import { HomePaymentOptions } from "@/components/home/HomePaymentOptions";
 import { BlackFridayBanner } from "@/components/BlackFridayBanner";
@@ -160,7 +159,7 @@ function Index() {
       <header className="relative z-20 mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 text-hero-foreground">
         <Link to="/" aria-label="Kalesma" className="font-serif text-3xl italic tracking-tight text-gold sm:text-4xl">kalesma</Link>
         <nav className="flex items-center gap-1 text-sm font-medium [&_button]:text-hero-foreground">
-          <a href="#tools" className="hidden min-h-12 items-center px-3 lg:flex">{NAV[lang].inv}</a>
+          <a href="#how" className="hidden min-h-12 items-center px-3 lg:flex">{NAV[lang].inv}</a>
           <a href="#pricing" className="hidden min-h-12 items-center px-3 lg:flex">{t.nav.pricing}</a>
           <Link to="/destination-weddings-greece" search={{ lang }} className="hidden min-h-12 items-center px-3 lg:flex">{DESTINATION_LABEL[lang]}</Link>
           <Link to="/vendors" className="hidden min-h-12 items-center px-3 lg:flex">{t.nav.professionals}</Link>
@@ -171,7 +170,6 @@ function Index() {
             <DropdownMenuItem asChild className="min-h-12"><a href="#how">{c.how}</a></DropdownMenuItem>
             <DropdownMenuItem asChild className="min-h-12"><a href="#pricing">{t.nav.pricing}</a></DropdownMenuItem>
             <DropdownMenuItem asChild className="min-h-12"><Link to="/budget">{lang === "en" ? "Budget calculator" : lang === "it" ? "Calcolatore budget" : "Υπολογιστής Budget"}</Link></DropdownMenuItem>
-            <DropdownMenuItem asChild className="min-h-12"><a href="#tools">{t.features.eyebrow}</a></DropdownMenuItem>
             <DropdownMenuItem asChild className="min-h-12"><Link to="/vendors">{t.nav.professionals}</Link></DropdownMenuItem>
             <DropdownMenuItem asChild className="min-h-12"><Link to="/destination-weddings-greece" search={{ lang }}>{DESTINATION_LABEL[lang]}</Link></DropdownMenuItem>
             <DropdownMenuItem asChild className="min-h-12"><Link to="/for-professionals">{FOR_PROS_LABEL[lang]}</Link></DropdownMenuItem>
@@ -219,6 +217,9 @@ function Index() {
       </section>
       <HomePhotoInvite lang={lang} />
       <HomeProShowcase lang={lang} />
+      <section aria-label="Vendors" className="px-5 pb-10 text-center">
+        <Button asChild variant="outline" className="min-h-12 whitespace-normal px-6"><Link to="/vendors">{lang === "el" ? "Βρείτε επαγγελματίες γάμου →" : lang === "it" ? "Trova professionisti per il matrimonio →" : "Find wedding professionals →"}</Link></Button>
+      </section>
       <WeddingMoments lang={lang} />
       <main>
         <section id="how" className="scroll-mt-4 bg-card px-5 py-12">
@@ -239,34 +240,6 @@ function Index() {
         </section>
 
         <WholeWedding />
-        <section id="tools" className="scroll-mt-4 border-t px-5 py-14">
-          <div className="mx-auto max-w-5xl">
-            <p className="text-center text-xs font-medium uppercase tracking-widest text-gold">{t.features.eyebrow}</p>
-            <h2 className="mt-2 text-center font-display text-3xl">{h.features.title}</h2>
-            <p className="mx-auto mt-3 max-w-2xl text-center text-sm text-muted-foreground">{h.features.subtitle}</p>
-            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {FEATURE_ORDER.map((key) => { const f = h.features.items[key]; const Icon = FEATURE_ICONS[key]; return (
-                <div key={key} className="card-elegant flex h-full flex-col p-6">
-                  <Icon className="mb-4 h-7 w-7 text-navy" strokeWidth={1.5} aria-hidden />
-                  <h3 className="font-display text-lg">{f.t}</h3>
-                  <p className="mt-2 text-sm text-muted-foreground">{f.d}</p>
-                </div>
-              ); })}
-            </div>
-          </div>
-        </section>
-        <section id="categories" className="scroll-mt-4 border-t bg-card px-5 py-14">
-          <div className="mx-auto max-w-5xl text-center">
-            <h2 className="font-display text-3xl">{h.vendorsTitle}</h2>
-            <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-              {t.vendors.cats.map((cat) => (
-                <Link key={cat} to="/vendors" className="flex min-h-14 items-center justify-center rounded-xl border bg-background px-3 py-3 text-sm font-medium hover:border-gold">{cat}</Link>
-              ))}
-            </div>
-            <Button asChild variant="outline" className="mt-8 min-h-12"><Link to="/vendors">{launch.browse}</Link></Button>
-          </div>
-        </section>
-        <DestinationGrid />
         <HomeExtras lang={lang} />
         <section id="pricing" className="scroll-mt-4 border-y bg-card px-5 py-12">
           <div className="mx-auto max-w-5xl">
