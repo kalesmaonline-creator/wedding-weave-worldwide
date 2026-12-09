@@ -8,7 +8,7 @@ export const SIGNATURE_IDS = [
   "wax-seal",
   "champagne-gold",
   "black-tie", "deckled-silk",
-  "photo-full", "photo-split", "photo-arch", "photo-frame", "photo-santorini",
+  "photo-full", "photo-split", "photo-arch", "photo-frame", "photo-santorini", "scene-couple", "scene-sunset", "scene-arch",
 ] as const;
 export type SignatureId = (typeof SIGNATURE_IDS)[number];
 
@@ -105,6 +105,9 @@ export const THEMES: Record<ThemeId, Palette> = {
   "photo-full": p("#0b1020", "#fffaf0", "#e9d3a0", "signature", SCRIPT),
   "photo-santorini": p("#0b1020", "#fffaf0", "#e9d3a0", "signature", SCRIPT),
   "photo-split": p("#fbf8f3", "#2b2622", "#b08d57", "signature", SCRIPT),
+  "scene-couple": p("#fbf8f3", "#2b2622", "#b08d57", "signature", SCRIPT),
+  "scene-sunset": p("#fbf8f3", "#2b2622", "#b08d57", "signature", SCRIPT),
+  "scene-arch": p("#fbf8f3", "#2b2622", "#b08d57", "signature", SCRIPT),
   "photo-arch": p("#fbf8f3", "#2b2622", "#b08d57", "signature", SCRIPT),
   "photo-frame": p("#14213d", "#f6eedc", "#d9b763", "signature", SCRIPT),
 };
@@ -170,13 +173,16 @@ export const THEME_LABELS: Record<ThemeId, L> = {
   "photo-full": l("Η φωτογραφία σας · Πλήρης", "Your Photo · Full bleed", "La vostra foto · A tutta pagina"),
   "photo-santorini": l("Σαντορίνη · Έτοιμο προσκλητήριο", "Santorini · Ready-made", "Santorini · Pronto"),
   "photo-split": l("Φωτογραφία & Κείμενο", "Photo & Text", "Foto e testo"),
+  "scene-couple": l("Ζευγάρι στην αψίδα · Έτοιμο", "Couple under the arch · Ready-made", "Coppia sotto l'arco · Pronto"),
+  "scene-sunset": l("Σαντορίνη ηλιοβασίλεμα · Έτοιμο", "Santorini sunset · Ready-made", "Tramonto a Santorini · Pronto"),
+  "scene-arch": l("Αψίδα με πάμπα στο Αιγαίο · Έτοιμο", "Pampas arch over the Aegean · Ready-made", "Arco di pampa sull'Egeo · Pronto"),
   "photo-arch": l("Φωτογραφία σε Αψίδα", "Photo Arch", "Foto ad arco"),
   "photo-frame": l("Φωτογραφία σε Κορνίζα · Navy & Χρυσό", "Framed Photo · Navy & Gold", "Foto incorniciata · Navy e oro"),
 };
 
 /** Signature designs per event type (the first is the default). Celebrations keep the older looks. */
 export const SIGNATURE_BY_KIND: Record<EventKind, ThemeId[]> = {
-  wedding: ["photo-santorini", "photo-split", "photo-arch", "photo-frame", "photo-full"],
+  wedding: ["photo-santorini", "scene-couple", "scene-sunset", "scene-arch", "photo-split", "photo-arch", "photo-frame", "photo-full"],
   christening: ["christening-blossom", "christening-sky"],
   "kids-party": ["party-balloons", "party-rainbow"],
   celebration: [],
@@ -190,7 +196,7 @@ export function signatureKind(id: ThemeId): EventKind {
 
 /** The looks offered for each event type, first one is the default. */
 export const THEMES_BY_KIND: Record<EventKind, ThemeId[]> = {
-  wedding: ["photo-santorini", "photo-split", "photo-arch", "photo-frame", "photo-full"],
+  wedding: ["photo-santorini", "scene-couple", "scene-sunset", "scene-arch", "photo-split", "photo-arch", "photo-frame", "photo-full"],
   christening: ["christening-blossom", "christening-sky"],
   "kids-party": ["party-balloons", "party-rainbow"],
   celebration: ["gala", "art-deco", "golden-anniversary", "starry-night", "garden-party", "confetti", "navy", "minimal", "champagne"],

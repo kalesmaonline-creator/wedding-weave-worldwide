@@ -1,4 +1,7 @@
 import santoriniPhoto from "@/assets/demo-santorini.jpg";
+import sceneCouple from "@/assets/invite-scene-couple-arch.jpg";
+import sceneSunset from "@/assets/invite-scene-santorini-sunset.jpg";
+import sceneArch from "@/assets/invite-scene-arch-aegean.jpg";
 import { useId, type CSSProperties, type ReactNode } from "react";
 import type { Lang } from "@/lib/i18n";
 import { THEMES, type SignatureId } from "@/lib/invitation-themes";
@@ -242,6 +245,29 @@ const ROSE = ["#e9a9b5", "#f4cdd3", "#d98896"], LEAFY = "#a3b593";
 const SKY = "#8fb1cf", GOLD = "#b8964d";
 const PARTY = ["#e8604f", "#f3b941", "#46ad9f", "#9d86d2", "#f191ad"];
 const RAINBOW = ["#f4a3a3", "#f7c589", "#f5df8a", "#a7d7b5", "#9ec8ea", "#b9a7e0"];
+
+/** Ready-made "scene" invitation: a built-in photo on top (replaced by the couple's own), cream panel with gold text below. */
+function scene(defaultPhoto: string, h: number): Design {
+  return {
+    frame: (c) => (
+      <g>
+        {!c.photo && <rect x="0" y="0" width={W} height={h * 5} fill={c.accent} opacity=".25" />}
+        <path d={`M0 ${h * 5} H500`} stroke={c.accent} strokeWidth="2" />
+        <path d={`M250 ${h * 5 - 12} L262 ${h * 5} L250 ${h * 5 + 12} L238 ${h * 5}Z`} fill={c.accent} stroke={c.bg} strokeWidth="3" />
+        <rect x="18" y="18" width="464" height="674" fill="none" stroke={c.accent} strokeOpacity=".55" strokeWidth=".8" />
+        <rect x="26" y="26" width="448" height="658" fill="none" stroke={c.accent} strokeOpacity=".3" strokeWidth=".6" />
+      </g>
+    ),
+    top: () => <g />,
+    bottom: () => <g />,
+    backTop: { s: 0.001, dy: 0 },
+    front: { top: Math.round(h / 1.42) + 3, bottom: 8, side: 12 },
+    back: { top: 20, bottom: 14, side: 13 },
+    qrDark: "#2b2622",
+    defaultPhoto,
+    photoWindow: { left: 0, top: 0, width: 100, height: h },
+  };
+}
 
 const DESIGNS: Record<SignatureId, Design> = {
   "olive-eucalyptus": {
@@ -709,6 +735,10 @@ const DESIGNS: Record<SignatureId, Design> = {
     defaultPhoto: santoriniPhoto,
     photoWindow: { left: 0, top: 0, width: 100, height: 142 },
   },
+
+  "scene-couple": scene(sceneCouple, 78),
+  "scene-sunset": scene(sceneSunset, 75),
+  "scene-arch": scene(sceneArch, 65),
 
   "photo-split": {
     frame: (c) => (
