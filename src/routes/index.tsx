@@ -219,19 +219,6 @@ function Index() {
       </section>
       <HomePhotoInvite lang={lang} />
       <HomeProShowcase lang={lang} />
-      <section aria-label={h.split.label} className="px-5 py-10 sm:py-12">
-        <div className="mx-auto max-w-2xl">
-          <article className="card-elegant flex flex-col p-6">
-            <Heart className="mb-3 h-7 w-7 text-gold" strokeWidth={1.5} aria-hidden />
-            <h2 className="font-display text-2xl">{h.split.couples.title}</h2>
-            <p className="mt-2 text-sm text-muted-foreground">{h.split.couples.lead}</p>
-            <ul className="mt-4 space-y-1.5 text-sm">
-              {h.split.couples.points.map((pt) => <li key={pt} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden />{pt}</li>)}
-            </ul>
-            <Button asChild className="btn-gold mt-6 min-h-12 whitespace-normal"><Link to="/create">{h.split.couples.cta}</Link></Button>
-          </article>
-        </div>
-      </section>
       <WeddingMoments lang={lang} />
       <main>
         <section id="how" className="scroll-mt-4 bg-card px-5 py-12">
