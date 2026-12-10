@@ -38,3 +38,6 @@
 - Professional pricing tiers (free listing, featured tier) and the couple's end-to-end journey copy live in the browser-safe src/lib/vendor-pricing.ts with the money values as numeric constants; the featured tier is arranged by the owner over WhatsApp and is not self-activated in the app. Why: visible prices must match the tested numbers and no tier may promise placement the code does not enforce.
 - The professional visit guide (questions and pricing summary for in-person meetings) is a printable file outside the app, never a route or form. Why: the owner uses it offline when visiting local businesses.
 - Homepage photos use optimized CDN pointers; gallery images select a width through srcSet/sizes while hero preloads match the picture sources. Why: reduce mobile transfers without changing original photos used elsewhere.
+
+- Invitation photos use the shared browser-invoked processor and photo field; photo position is persisted with the invitation and transferred by draftToInvitation. Why: create, editor, print and guest views must retain the same photo without silent upload failures.
+- Real RSVP pages load an explicit public invitation allowlist resolved from the guest token; demo content is rendered only for sample tokens. Why: preserve privacy while showing the couple’s actual event.

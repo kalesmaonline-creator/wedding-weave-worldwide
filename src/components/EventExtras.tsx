@@ -3,7 +3,7 @@ import { CalendarPlus, ChevronDown } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import { buildIcs, countdownParts, eventCopy, googleCalendarUrl } from '@/lib/event-info';
 
-export function Countdown() {
+export function Countdown({ start }: { start?: Date | undefined } = {}) {
   const { lang } = useI18n();
   const c = eventCopy[lang];
   const [now, setNow] = useState<Date | null>(null);
@@ -12,7 +12,7 @@ export function Countdown() {
     const id = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(id);
   }, []);
-  const p = countdownParts(now ?? new Date(0));
+  const p = countdownParts(now ?? new Date(0), start);
   const done = now && p.days + p.hours + p.minutes + p.seconds === 0;
   return (
     <section aria-label={c.countdown} className="mt-8">
@@ -31,16 +31,18 @@ export function Countdown() {
   );
 }
 
-export function AddToCalendar() {
+export function AddToCalendar({ event }: { event?: { title: string; location: string; details: string; start: Date } | undefined } = {}) {
   const { lang, t } = useI18n();
   const c = eventCopy[lang];
-  const loc = `${t.rsvp.ceremonyPlace} / ${t.rsvp.receptionPlace}`;
-  const details = `${t.rsvp.date}\n${t.rsvp.ceremony}: ${t.rsvp.ceremonyPlace}\n${t.rsvp.reception}: ${t.rsvp.receptionPlace}`;
+  const title = event?.title ?? t.rsvp.title;
+  const end = event ? new Date(event.start.getTime() + 6 * 3600000) : undefined;
+  const loc = event?.location ?? `${t.rsvp.ceremonyPlace} / ${t.rsvp.receptionPlace}`;
+  const details = event?.details ?? `${t.rsvp.date}\n${t.rsvp.ceremony}: ${t.rsvp.ceremonyPlace}\n${t.rsvp.reception}: ${t.rsvp.receptionPlace}`;
   const downloadIcs = () => {
-    const blob = new Blob([buildIcs(t.rsvp.title, loc, details)], { type: 'text/calendar;charset=utf-8' });
+    const blob = new Blob([buildIcs(title, loc, details, event?.start, end)], { type: 'text/calendar;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
-    a.href = url; a.download = 'maria-nikos-wedding.ics';
+    a.href = url; a.download = 'invitation.ics';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
@@ -48,7 +50,7 @@ export function AddToCalendar() {
     <div className="mt-6">
       <p className="flex items-center justify-center gap-2 text-sm text-foreground"><CalendarPlus className="h-4 w-4 text-gold" /> {c.calendar}</p>
       <div className="mt-3 grid gap-2 sm:grid-cols-2">
-        <a href={googleCalendarUrl(t.rsvp.title, loc, details)} target="_blank" rel="noopener noreferrer" className="btn-outline-navy py-2 text-sm">{c.google}</a>
+        <a href={googleCalendarUrl(title, loc, details, event?.start, end)} target="_blank" rel="noopener noreferrer" className="btn-outline-navy py-2 text-sm">{c.google}</a>
         <button type="button" onClick={downloadIcs} className="btn-outline-navy py-2 text-sm">{c.ics}</button>
       </div>
       <p className="mt-2 text-xs text-muted-foreground">{c.calNote}</p>

@@ -1,3 +1,6 @@
+import { publicInvitation, type PublicInvitation } from "@/lib/public-invitation";
+import { PhonePreview } from "@/components/PhonePreview";
+import { formatInviteDate } from "@/components/invitation-designs";
 import { GuestCta } from "@/components/GuestCta";
 import { InviteFooter } from "@/components/InviteFooter";
 import { noindexHead } from "@/lib/seo";
@@ -156,13 +159,19 @@ function RsvpPage() {
   const [sent, setSent] = useState(false);
   const [registry, setRegistry] = useState<Registry>(null);
   const [logistics, setLogistics] = useState<Logistics>(null);
+  const [invitation, setInvitation] = useState<PublicInvitation | null>(null);
+  const [loaded, setLoaded] = useState(false);
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     if (!real) return;
-    fetch(`/api/public/rsvp?token=${token}`)
+    const controller = new AbortController();
+    setLoaded(false); setInvitation(null); setSent(false); setRegistry(null); setLogistics(null);
+    fetch(`/api/public/rsvp?token=${token}`, { signal: controller.signal })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
+        if (controller.signal.aborted) return;
+        setLoaded(true); setInvitation(publicInvitation(d?.invitation));
         if (!d?.guest) return;
         setName(d.guest.name ?? "");
         setGuests(d.guest.party_size ?? 1);
@@ -179,8 +188,9 @@ function RsvpPage() {
           setSent(true);
         }
       })
-      .catch(() => {});
-  }, [real, token]);
+      .catch(() => { if (!controller.signal.aborted) setLoaded(true); });
+    return () => controller.abort();
+  }, [real, token, lang]);
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
@@ -210,12 +220,17 @@ function RsvpPage() {
   const kind = real ? "wedding" : demoKindFromToken(token);
   const demo = DEMO_EVENTS[kind];
   const isWedding = kind === "wedding";
-  const places = demo.places
+  const places = real ? [
+    { label: t.rsvp.ceremony, place: invitation?.ceremony ?? "", q: invitation?.ceremony ?? "" },
+    { label: t.rsvp.reception, place: invitation?.reception ?? "", q: invitation?.reception ?? "" },
+  ].filter(p => p.place) : demo.places
     ? demo.places.map((p) => ({ label: p.label[lang], place: p.place[lang], q: p.q }))
     : [
         { label: t.rsvp.ceremony, place: t.rsvp.ceremonyPlace, q: "Ιερός Ναός Αγίου Νικολάου Αναβύσσος" },
         { label: t.rsvp.reception, place: t.rsvp.receptionPlace, q: "Κτήμα Ορίζοντες Κορωπί" },
       ];
+
+  if (real && !invitation) return <PageShell><div className="mx-auto max-w-xl px-6 py-16 text-center"><p role="status">{!loaded ? (lang === "el" ? "Φόρτωση πρόσκλησης…" : lang === "it" ? "Caricamento invito…" : "Loading invitation…") : (lang === "el" ? "Η πρόσκληση δεν είναι διαθέσιμη. Επικοινωνήστε με το ζευγάρι για τον σωστό σύνδεσμο." : lang === "it" ? "Invito non disponibile. Chiedi alla coppia il link corretto." : "Invitation unavailable. Ask the couple for the correct link.")}</p></div></PageShell>;
 
   return (
     <PageShell>
@@ -229,7 +244,12 @@ function RsvpPage() {
       )}
       <div className="mx-auto max-w-xl px-6 py-16 text-center">
         {!real && <span className="rounded-full bg-gold/15 px-3 py-1 text-xs text-gold">{t.rsvp.demo}</span>}
-        <p className="mt-6 text-muted-foreground">{demo.invited?.[lang] ?? t.rsvp.invited}</p>
+        {real && invitation ? <>
+          <h1 className="mb-6 font-display text-3xl">{invitation.names}</h1>
+          <PhonePreview d={{ ...invitation, event_date: invitation.event_date ?? "", event_time: invitation.event_time ?? "", ceremony: invitation.ceremony ?? "", reception: invitation.reception ?? "", message: invitation.message ?? "" }} placeholder={invitation.names} headline={t.rsvp.invited} rsvp={t.rsvp.question} theme={invitation.theme} onRsvp={() => document.getElementById("rsvp")?.scrollIntoView({ behavior: "smooth" })} />
+          {invitation.rsvp_deadline && <p className="mt-4 text-sm">{lang === "el" ? "Απαντήστε έως" : lang === "it" ? "Rispondi entro" : "Reply by"} {formatInviteDate(invitation.rsvp_deadline, lang)}</p>}
+          {invitation.event_date && <Countdown start={new Date(`${invitation.event_date}T${invitation.event_time || "12:00"}`)} />}
+        </> : <>        <p className="mt-6 text-muted-foreground">{demo.invited?.[lang] ?? t.rsvp.invited}</p>
         <h1 className="mt-2 font-display text-5xl text-foreground">{demo.title?.[lang] ?? t.rsvp.title}</h1>
         <p className="eyebrow mt-4">{demo.date?.[lang] ?? t.rsvp.date}</p>
         <p className="mt-4 text-sm text-muted-foreground">{demo.deadline?.[lang] ?? t.rsvp.deadline}</p>
@@ -237,6 +257,7 @@ function RsvpPage() {
         <div id="guestbook" className="scroll-mt-24">
           <Link to="/guestbook/$event" params={{ event: demo.guestbook }} className="btn-outline-navy mt-6 inline-block px-6 py-2 text-sm">{t.guestbook.open}</Link>
         </div>
+</>}
 
         <div id="maps" className={`mt-10 grid scroll-mt-24 gap-4 ${places.length > 1 ? "sm:grid-cols-2" : ""}`}>
           {places.map((p) => (
@@ -269,7 +290,7 @@ function RsvpPage() {
               {attend && companions.trim() && (
                 <p className="mt-3 whitespace-pre-line text-sm text-muted-foreground">{t.guests.companions}: {companions}</p>
               )}
-              {attend && isWedding && <AddToCalendar />}
+              {attend && isWedding && (!real || invitation?.event_date) && <AddToCalendar event={real && invitation ? { title: invitation.names, location: [invitation.ceremony, invitation.reception].filter(Boolean).join(" / "), details: invitation.message ?? "", start: new Date(`${invitation.event_date}T${invitation.event_time || "12:00"}`) } : undefined} />}
               {attend && <RegistryCard registry={registry} />}
               <button type="button" onClick={() => setSent(false)} className="btn-outline-navy mt-6 px-6 py-2 text-sm">{t.rsvp.change}</button>
               {real && <GuestCta />}
@@ -337,7 +358,8 @@ function RsvpPage() {
             </form>
           )}
         </div>
-        {isWedding && <GuestInfo logistics={logistics} />}
+        {isWedding && !real && <GuestInfo logistics={logistics} />}
+        {real && logistics && <div className="mt-8 text-left">{[logistics.hotels, logistics.shuttle, logistics.discount_code].filter(Boolean).map((text, i) => <p key={i} className="mt-3 whitespace-pre-line text-sm">{text}</p>)}</div>}
         {!real && <DemoHostTools kind={kind} />}
       </div>
       <InviteFooter />

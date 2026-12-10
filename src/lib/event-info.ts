@@ -8,19 +8,19 @@ const pad = (n: number) => String(n).padStart(2, '0');
 const icsDate = (d: Date) =>
   `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}00Z`;
 
-export function googleCalendarUrl(title: string, location: string, details: string) {
-  const p = new URLSearchParams({ action: 'TEMPLATE', text: title, dates: `${icsDate(EVENT_START)}/${icsDate(EVENT_END)}`, location, details });
+export function googleCalendarUrl(title: string, location: string, details: string, start: Date = EVENT_START, end: Date = EVENT_END) {
+  const p = new URLSearchParams({ action: 'TEMPLATE', text: title, dates: `${icsDate(start)}/${icsDate(end)}`, location, details });
   return `https://calendar.google.com/calendar/render?${p.toString()}`;
 }
 
 const esc = (s: string) => s.replace(/[\\,;]/g, (m) => `\\${m}`).replace(/\n/g, '\\n');
 
 /** iCalendar file with reminders 1 day and 2 hours before. */
-export function buildIcs(title: string, location: string, details: string) {
+export function buildIcs(title: string, location: string, details: string, start: Date = EVENT_START, end: Date = EVENT_END) {
   return [
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Kalesma//EN', 'BEGIN:VEVENT',
-    'UID:maria-nikos-2026@kalesma', `DTSTAMP:${icsDate(EVENT_START)}`,
-    `DTSTART:${icsDate(EVENT_START)}`, `DTEND:${icsDate(EVENT_END)}`,
+    `UID:${icsDate(start)}-${encodeURIComponent(title)}@kalesma`, `DTSTAMP:${icsDate(start)}`,
+    `DTSTART:${icsDate(start)}`, `DTEND:${icsDate(end)}`,
     `SUMMARY:${esc(title)}`, `LOCATION:${esc(location)}`, `DESCRIPTION:${esc(details)}`,
     'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', `DESCRIPTION:${esc(title)}`, 'END:VALARM',
     'BEGIN:VALARM', 'TRIGGER:-PT2H', 'ACTION:DISPLAY', `DESCRIPTION:${esc(title)}`, 'END:VALARM',
@@ -28,8 +28,8 @@ export function buildIcs(title: string, location: string, details: string) {
   ].join('\r\n');
 }
 
-export function countdownParts(now: Date) {
-  const ms = Math.max(0, EVENT_START.getTime() - now.getTime());
+export function countdownParts(now: Date, start: Date = EVENT_START) {
+  const ms = Math.max(0, start.getTime() - now.getTime());
   const s = Math.floor(ms / 1000);
   return { days: Math.floor(s / 86400), hours: Math.floor((s % 86400) / 3600), minutes: Math.floor((s % 3600) / 60), seconds: s % 60 };
 }

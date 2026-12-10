@@ -1,3 +1,4 @@
+import { PUBLIC_INVITATION_FIELDS, publicInvitation } from "@/lib/public-invitation";
 import { createFileRoute } from "@tanstack/react-router";
 
 /**
@@ -36,7 +37,9 @@ export const Route = createFileRoute("/api/public/rsvp")({
         if (error || !data) return new Response("Not found", { status: 404 });
         const logistics = await loadLogistics(db, data.user_id);
         const { user_id: _omit, ...guest } = data;
-        return Response.json({ guest, logistics });
+        const { data: saved, error: invitationError } = await db.from("wedding_invitations").select(PUBLIC_INVITATION_FIELDS).eq("user_id", data.user_id).maybeSingle();
+        if (invitationError) return new Response("Unavailable", { status: 503 });
+        return Response.json({ guest, logistics, invitation: publicInvitation(saved) }, { headers: { "Cache-Control": "private, no-store" } });
       },
       POST: async ({ request }) => {
         let body: any;

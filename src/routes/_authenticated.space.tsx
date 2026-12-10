@@ -4,7 +4,7 @@ import { PageShell } from "@/components/site";
 import { supabase } from "@/integrations/supabase/client";
 import { useSession } from "@/lib/auth";
 import { useI18n, type Lang } from "@/lib/i18n";
-import { clearDraft, loadDraft, loadDraftTheme, track } from "@/lib/draft";
+import { draftToInvitation, clearDraft, loadDraft, loadDraftTheme, track } from "@/lib/draft";
 import { isThemeId } from "@/lib/invitation-themes";
 
 export const Route = createFileRoute("/_authenticated/space")({
@@ -52,6 +52,7 @@ function SpacePage() {
   const c = P[lang];
   const { session } = useSession();
   const userId = session?.user.id;
+  const [importError, setImportError] = useState(false);
   const [current, setCurrent] = useState(0);
   const [view, setView] = useState(0);
 
@@ -61,14 +62,13 @@ function SpacePage() {
     (async () => {
       // Link the device draft to the account, without overwriting an existing invitation.
       const draft = loadDraft();
-      const { data: inv } = await supabase.from("wedding_invitations").select("names,event_date").eq("user_id", userId).maybeSingle();
-      if (draft?.names && !inv?.names) {
+      const { data: inv, error: readError } = await supabase.from("wedding_invitations").select("names,event_date").eq("user_id", userId).maybeSingle();
+      if (readError) { setImportError(true); return; }
+      if (draft?.names && !inv) {
         const { error } = await supabase.from("wedding_invitations").upsert({
-          user_id: userId, names: draft.names.slice(0, 120), event_date: draft.event_date || null, event_time: draft.event_time || null,
-          ceremony: draft.ceremony || null, reception: draft.reception || null, message: draft.message || null, updated_at: new Date().toISOString(),
-          ...(isThemeId(loadDraftTheme()) ? { theme: loadDraftTheme() as string } : {}),
+          ...draftToInvitation(draft, loadDraftTheme()), user_id: userId, updated_at: new Date().toISOString(),
         });
-        if (!error) clearDraft();
+        if (!error) clearDraft(); else setImportError(true);
       } else if (draft && inv?.names) clearDraft();
       const hasInv = !!(inv?.names || draft?.names);
       const { count } = await supabase.from("wedding_guests").select("id", { count: "exact", head: true }).eq("user_id", userId);
@@ -82,6 +82,7 @@ function SpacePage() {
   return (
     <PageShell>
       <div className="mx-auto max-w-xl px-5 py-8">
+        {importError && <p role="alert" className="mb-4 text-destructive">{lang === "el" ? "Το προσχέδιο δεν μεταφέρθηκε. Παραμένει στη συσκευή σας· δοκιμάστε ανανέωση." : lang === "it" ? "La bozza non è stata trasferita. È ancora sul dispositivo; ricarica la pagina." : "The draft was not transferred. It remains on your device; reload to try again."}</p>}
         <div className="flex items-center justify-between gap-3">
           <p className="text-sm text-muted-foreground">{c.step} {view + 1} {c.of}</p>
           <button type="button" disabled={view >= 3} onClick={() => setView((v) => Math.min(3, v + 1))} className="btn-gold min-h-12 px-5 disabled:opacity-40">{c.next} →</button>

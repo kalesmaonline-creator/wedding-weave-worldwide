@@ -1356,6 +1356,7 @@ export type Database = {
           names: string
           palette_id: string | null
           photo: string | null
+          photo_position: string
           reception: string | null
           region: string | null
           reminder_48h_sent_at: string | null
@@ -1379,6 +1380,7 @@ export type Database = {
           names?: string
           palette_id?: string | null
           photo?: string | null
+          photo_position?: string
           reception?: string | null
           region?: string | null
           reminder_48h_sent_at?: string | null
@@ -1401,6 +1403,7 @@ export type Database = {
           names?: string
           palette_id?: string | null
           photo?: string | null
+          photo_position?: string
           reception?: string | null
           region?: string | null
           reminder_48h_sent_at?: string | null

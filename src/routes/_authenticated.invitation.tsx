@@ -1,3 +1,5 @@
+import { InvitationPhotoField } from "@/components/InvitationPhotoField";
+import { normalizePhotoPosition, type PhotoPosition } from "@/lib/invitation-photo";
 import { InvitationArt } from "@/components/InvitationArt";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
@@ -113,31 +115,14 @@ const COPY = {
   },
 } satisfies Record<Lang, unknown>;
 
-type Form = { names: string; event_date: string; event_time: string; ceremony: string; reception: string; message: string; rsvp_deadline: string; theme: ThemeId; photo: string | null };
-const EMPTY: Form = { names: "", event_date: "", event_time: "", ceremony: "", reception: "", message: "", rsvp_deadline: "", theme: "photo-santorini", photo: null };
+type Form = { names: string; event_date: string; event_time: string; ceremony: string; reception: string; message: string; rsvp_deadline: string; theme: ThemeId; photo: string | null; photo_position: PhotoPosition };
+const EMPTY: Form = { names: "", event_date: "", event_time: "", ceremony: "", reception: "", message: "", rsvp_deadline: "", theme: "photo-santorini", photo: null, photo_position: "center" };
 const LOCALE: Record<Lang, string> = { el: "el-GR", en: "en-GB", it: "it-IT" };
 
 function fmtDate(d: string, lang: Lang) {
   if (!d) return "";
   const dt = new Date(`${d}T12:00:00`);
   return Number.isNaN(dt.getTime()) ? d : dt.toLocaleDateString(LOCALE[lang], { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-}
-
-/** Downscale an uploaded photo to a compact JPEG so it fits in the invitation record. */
-function resizePhoto(file: File): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.onload = () => {
-      const scale = Math.min(1, 900 / Math.max(img.width, img.height));
-      const c = document.createElement("canvas");
-      c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
-      c.getContext("2d")?.drawImage(img, 0, 0, c.width, c.height);
-      URL.revokeObjectURL(img.src);
-      resolve(c.toDataURL("image/jpeg", 0.8));
-    };
-    img.onerror = reject;
-    img.src = URL.createObjectURL(file);
-  });
 }
 
 const STORY = {
@@ -148,7 +133,7 @@ const STORY = {
 
 type Theme = { bg: string; fg: string; accent: string; border: string };
 /** Draws a 1080×1920 story card on a canvas and downloads it as PNG. */
-async function downloadStory(_k: string, names: string, date: string, photo: string | null, th: Theme, headline: string) {
+async function downloadStory(_k: string, names: string, date: string, photo: string | null, th: Theme, headline: string, position: PhotoPosition) {
   const W = 1080, H = 1920;
   const cv = document.createElement("canvas");
   cv.width = W; cv.height = H;
@@ -162,7 +147,7 @@ async function downloadStory(_k: string, names: string, date: string, photo: str
       const s = Math.max(W / img.width, 1100 / img.height);
       const w = img.width * s, h = img.height * s;
       ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, 1100); ctx.clip();
-      ctx.drawImage(img, (W - w) / 2, (1100 - h) / 2, w, h); ctx.restore();
+      ctx.drawImage(img, (W - w) / 2, (1100 - h) * (position === "top" ? 0 : position === "bottom" ? 1 : 0.5), w, h); ctx.restore();
       const g = ctx.createLinearGradient(0, 800, 0, 1100); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, th.bg);
       ctx.fillStyle = g; ctx.fillRect(0, 800, W, 300);
     }
@@ -205,7 +190,7 @@ function InvitationPage() {
       if (data) setForm({
         names: data.names ?? "", event_date: data.event_date ?? "", event_time: data.event_time ?? "", ceremony: data.ceremony ?? "",
         reception: data.reception ?? "", message: data.message ?? "", rsvp_deadline: data.rsvp_deadline ?? "",
-        theme: (data.theme as ThemeId) in THEMES ? (data.theme as ThemeId) : "navy", photo: data.photo ?? null,
+        theme: (data.theme as ThemeId) in THEMES ? (data.theme as ThemeId) : "navy", photo: data.photo ?? null, photo_position: normalizePhotoPosition(data.photo_position),
       });
     });
     supabase.from("wedding_guests").select("token,name").eq("user_id", userId).order("name").then(({ data }) => {
@@ -242,14 +227,9 @@ function InvitationPage() {
     const { error } = await supabase.from("wedding_invitations").upsert({
       user_id: userId, names: form.names.slice(0, 120), event_date: form.event_date || null, event_time: form.event_time || null,
       ceremony: form.ceremony || null, reception: form.reception || null, message: form.message || null,
-      rsvp_deadline: form.rsvp_deadline || null, theme: form.theme, photo: form.photo, updated_at: new Date().toISOString(),
+      rsvp_deadline: form.rsvp_deadline || null, theme: form.theme, photo: form.photo, photo_position: form.photo_position, updated_at: new Date().toISOString(),
     });
     setStatus(error ? "err" : "saved");
-  }
-
-  async function onPhoto(file: File | undefined) {
-    if (!file) return;
-    try { set("photo", await resizePhoto(file)); } catch { /* unreadable image: ignore */ }
   }
 
   const input = "w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gold/50";
@@ -335,17 +315,7 @@ function InvitationPage() {
               <textarea rows={5} className={input} maxLength={800} placeholder={c.defaultMsg} value={form.message} onChange={(e) => set("message", e.target.value)} />
             </div>
             <label className="block"><span className={label}>{c.deadline}</span><input type="date" className={input} value={form.rsvp_deadline} onChange={(e) => set("rsvp_deadline", e.target.value)} /></label>
-            <div>
-              <span className={label}>{c.photo}</span>
-              <div className="flex flex-wrap items-center gap-3">
-                <label className="btn-outline-navy inline-flex cursor-pointer items-center gap-2 px-4 py-2 text-sm">
-                  <ImagePlus className="h-4 w-4" /> {c.photo}
-                  <input type="file" accept="image/*" className="sr-only" onChange={(e) => onPhoto(e.target.files?.[0])} />
-                </label>
-                {form.photo && <button type="button" onClick={() => set("photo", null)} className="inline-flex items-center gap-1 text-sm text-destructive"><Trash2 className="h-4 w-4" /> {c.removePhoto}</button>}
-              </div>
-              <p className="mt-2 text-xs text-muted-foreground">{c.photoHint}</p>
-            </div>
+            <InvitationPhotoField photo={form.photo} position={form.photo_position} onPhoto={p => set("photo", p)} onPosition={p => set("photo_position", p)} />
             <div>
               <span className={label}>{c.qrFor}</span>
               {guests.length > 0 ? (
@@ -380,7 +350,7 @@ function InvitationPage() {
               <p className="mt-1 text-xs text-muted-foreground">{STORY[lang].sub}</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {(["save", "married"] as const).map((k) => (
-                  <button key={k} type="button" onClick={() => downloadStory(k, names, fmtDate(form.event_date, lang), form.photo, th, STORY[lang][k])}
+                  <button key={k} type="button" onClick={() => downloadStory(k, names, fmtDate(form.event_date, lang), form.photo, th, STORY[lang][k], form.photo_position)}
                     className="btn-outline-navy px-4 py-2 text-xs">{STORY[lang].dl} · {STORY[lang][k]}</button>
                 ))}
               </div>
@@ -410,7 +380,7 @@ function InvitationPage() {
                 )}
                 <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground print:hidden">{c.front}</p>
                 <SignatureFront id={sigId} className="inv-side inv-signature rounded-xl shadow-elegant" names={names} eyebrow={sc.eyebrow[kind]}
-                  message={form.message || sc.msg[kind] || c.defaultMsg} photo={form.photo}
+                  message={form.message || sc.msg[kind] || c.defaultMsg} photo={form.photo} photoPosition={form.photo_position}
                   dateText={fmtDate(form.event_date, lang)} timeText={form.event_time}
                   places={[{ label: l1, value: form.ceremony }, { label: l2, value: form.reception }]} />
                 <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground print:hidden">{c.back}</p>
@@ -425,7 +395,7 @@ function InvitationPage() {
               <div className="relative isolate mx-auto max-w-md rounded-lg px-6 py-10" style={{ border: `1px solid ${th.border}` }}>
                 <InvitationArt th={th} />
                 {form.photo
-                  ? <img src={form.photo} alt={names} className="mx-auto h-40 w-40 rounded-full object-cover" style={{ border: `3px solid ${th.accent}` }} />
+                  ? <img src={form.photo} alt={names} className="mx-auto h-40 w-40 rounded-full object-cover" style={{ objectPosition: form.photo_position, border: `3px solid ${th.accent}` }} />
                   : <Heart className="mx-auto h-8 w-8" style={{ color: th.accent, fill: th.accent }} />}
                 <p className="mt-6 text-sm leading-relaxed opacity-90">{form.message || c.defaultMsg}</p>
                 <h2 className="mt-4 text-4xl" style={{ fontFamily: th.font, color: th.fg }}>{names}</h2>

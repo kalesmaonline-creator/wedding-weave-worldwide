@@ -1,3 +1,5 @@
+import { InvitationPhotoField } from "@/components/InvitationPhotoField";
+import { PHOTO_COPY } from "@/lib/invitation-photo";
 import { InvitationArt } from "@/components/InvitationArt";
 import { seoHead, langFromSearch } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -86,6 +88,7 @@ function CreatePage() {
   const k = KIND_COPY[kind][lang];
   const c = { ...C[lang], title: k.title, ceremony: k.ceremony, reception: k.reception, names: NAMES_LABEL[kind][lang] };
   const h = { ...HOME_COPY[lang], ph: k.ph, head: k.head, rsvp: k.rsvp };
+  const [storageError, setStorageError] = useState(false);
   const [d, setD] = useState<Draft>(EMPTY_DRAFT);
   const [ask, setAsk] = useState(false);
   const [email, setEmail] = useState("");
@@ -112,7 +115,7 @@ function CreatePage() {
     setTplOpen(false);
   }, [kind]);
   const pickTheme = (id: ThemeId) => { setTheme(id); saveDraftTheme(id); };
-  const set = (k: keyof Draft, v: string) => setD((p) => { const n = { ...p, [k]: v }; saveDraft(n); return n; });
+  const set = <K extends keyof Draft>(k: K, v: Draft[K]) => { const n = { ...d, [k]: v }; setD(n); setStorageError(!saveDraft(n)); };
   const applyFullTemplate = (tpl: InvitationTemplate) => {
     set("message", tpl.body.slice(0, 600));
     setFullTplOpen(false);
@@ -123,7 +126,7 @@ function CreatePage() {
   async function sendLink(e: React.FormEvent) {
     e.preventDefault();
     setState("sending");
-    saveDraft(d);
+    if (!saveDraft(d)) { setStorageError(true); setState("err"); return; }
     saveDraftTheme(theme);
     track("gave_email");
     const { error } = await supabase.auth.signInWithOtp({
@@ -137,7 +140,7 @@ function CreatePage() {
   async function goGoogle() {
     setGBusy(true);
     setGErr(false);
-    saveDraft(d);
+    if (!saveDraft(d)) { setStorageError(true); setGBusy(false); return; }
     saveDraftTheme(theme);
     track("gave_email"); // the Lead event fires for both sign-in paths
     // /auth sends the visitor on to /space after Google, where the saved draft is linked to the new account.
@@ -226,6 +229,7 @@ function CreatePage() {
                   </label>
                 </div>
               </div>
+              <InvitationPhotoField photo={d.photo} position={d.photo_position} onPhoto={p => set("photo", p)} onPosition={p => set("photo_position", p)} />
               <details className="mt-5 rounded-xl border border-input px-4" open={moreOpen} onToggle={(e) => setMoreOpen(e.currentTarget.open)}>
                 <summary className="flex min-h-12 cursor-pointer items-center text-sm font-medium text-gold">{w.more}</summary>
                 <div className="space-y-4 pb-4">
@@ -250,7 +254,7 @@ function CreatePage() {
               <button type="button" onClick={() => { setStep(1); setAsk(false); }} className="mt-4 min-h-11 text-sm text-muted-foreground underline">{w.back}</button>
             </>
           )}
-          <p className="mt-3 text-xs text-muted-foreground">{c.saved}</p>
+          {storageError ? <p role="alert" className="mt-3 text-sm text-destructive">{PHOTO_COPY[lang].storage}</p> : <p className="mt-3 text-xs text-muted-foreground">{c.saved}</p>}
         </section>
         <PhonePreview d={d} placeholder={h.ph} headline={h.head} rsvp={h.rsvp} theme={theme} />
       </main>

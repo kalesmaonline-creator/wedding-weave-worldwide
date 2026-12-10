@@ -1,3 +1,4 @@
+import type { PhotoPosition } from "@/lib/invitation-photo";
 import santoriniPhoto from "@/assets/demo-santorini.jpg";
 import sceneCouple from "@/assets/invite-scene-couple-arch.jpg";
 import sceneSunset from "@/assets/invite-scene-santorini-sunset.jpg";
@@ -41,7 +42,7 @@ export function monogramOf(names: string): string[] {
 }
 
 // ---------- drawing helpers (viewBox 500 × 710) ----------
-type Ctx = { uid: string; fg: string; accent: string; bg: string; mono: string[]; photo?: boolean };
+type Ctx = { uid: string; fg: string; accent: string; bg: string; mono: string[]; photoPosition?: PhotoPosition | undefined; photo?: boolean };
 const rad = (d: number) => (d * Math.PI) / 180;
 const pt = (cx: number, cy: number, r: number, a: number) => [cx + r * Math.cos(rad(a)), cy + r * Math.sin(rad(a))] as const;
 const f1 = (n: number) => n.toFixed(1);
@@ -839,7 +840,7 @@ export function signatureQrDark(id: SignatureId): string {
 }
 
 // ---------- card shell ----------
-function Card({ id, side, mono, photo, className, children }: { id: SignatureId; side: "front" | "back"; mono: string[]; photo?: string | null | undefined; className?: string | undefined; children: ReactNode }) {
+function Card({ id, side, mono, photo, photoPosition, className, children }: { id: SignatureId; side: "front" | "back"; mono: string[]; photoPosition?: PhotoPosition | undefined; photo?: string | null | undefined; className?: string | undefined; children: ReactNode }) {
   const raw = useId();
   const uid = `sg${raw.replace(/[^a-zA-Z0-9]/g, "")}`;
   const th = THEMES[id];
@@ -853,7 +854,7 @@ function Card({ id, side, mono, photo, className, children }: { id: SignatureId;
   const style: CSSProperties = { aspectRatio: "148 / 210", containerType: "inline-size", background: th.bg, color: th.fg, fontFamily: SIG_BODY };
   return (
     <div className={`relative overflow-hidden ${className ?? ""}`} style={style}>
-      {showPhoto && win && <img src={shownPhoto ?? ""} alt="" className="absolute object-cover" style={{ left: `${win.left}cqw`, top: `${win.top}cqw`, width: `${win.width}cqw`, height: `${win.height}cqw`, borderRadius: win.arch ? "999px 999px 0 0" : win.radius ? `${win.radius}cqw` : 0 }} />}
+      {showPhoto && win && <img src={shownPhoto ?? ""} alt="" className="absolute object-cover" style={{ objectPosition: photoPosition ?? "center", left: `${win.left}cqw`, top: `${win.top}cqw`, width: `${win.width}cqw`, height: `${win.height}cqw`, borderRadius: win.arch ? "999px 999px 0 0" : win.radius ? `${win.radius}cqw` : 0 }} />}
       <svg aria-hidden="true" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full">
         {d.frame(ctx)}
         {side === "back" && id === "wax-seal" ? null : side === "front" || s === 1 ? <g transform={`translate(0 ${dy})`}>{d.top(ctx)}</g> : <g transform={`translate(250 ${dy}) scale(${s}) translate(-250 0)`}>{d.top(ctx)}</g>}
@@ -907,18 +908,19 @@ export type SignatureFrontProps = {
   timeText?: string | undefined;
   places?: { label?: string | undefined; value: string }[] | undefined;
   photo?: string | null | undefined;
+  photoPosition?: PhotoPosition | undefined;
   /** Thumbnail: only the eyebrow, names and ornament. */
   mini?: boolean | undefined;
   className?: string | undefined;
 };
 
-export function SignatureFront({ id, names, eyebrow, message, dateText, timeText, places = [], photo, mini, className }: SignatureFrontProps) {
+export function SignatureFront({ id, names, eyebrow, message, dateText, timeText, places = [], photo, photoPosition, mini, className }: SignatureFrontProps) {
   const th = THEMES[id];
   const eyebrowStyle: CSSProperties = { fontSize: "2.8cqw", letterSpacing: "0.3em", textTransform: "uppercase", color: th.accent, fontWeight: 500, margin: 0 };
   return (
-    <Card id={id} side="front" mono={monogramOf(names)} photo={mini ? null : photo} className={className}>
+    <Card id={id} side="front" mono={monogramOf(names)} photo={mini ? null : photo} photoPosition={photoPosition} className={className}>
       {photo && !mini && !DESIGNS[id].photoWindow && (
-        <img src={photo} alt={names} className="rounded-full object-cover" style={{ width: "22cqw", height: "22cqw", border: `0.5cqw solid ${th.accent}`, marginBottom: "3cqw" }} />
+        <img src={photo} alt={names} className="rounded-full object-cover" style={{ objectPosition: photoPosition ?? "center", width: "22cqw", height: "22cqw", border: `0.5cqw solid ${th.accent}`, marginBottom: "3cqw" }} />
       )}
       <p style={eyebrowStyle}>{caps(eyebrow)}</p>
       {message && !mini && (
