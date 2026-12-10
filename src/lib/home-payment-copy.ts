@@ -3,7 +3,7 @@ import type { Lang } from "@/lib/i18n";
 export const HOME_PAYMENT_COPY = {
   el: {
     payments: "Τρόποι πληρωμής",
-    methods: "Πληρωμή με πιστωτική/χρεωστική κάρτα (μέσω PayPal — δεν χρειάζεστε λογαριασμό PayPal) ή IRIS",
+    methods: "Πληρωμή με PayPal ή IRIS. Η επιλογή πιστωτικής/χρεωστικής κάρτας χωρίς λογαριασμό προσφέρεται από την PayPal όπου είναι διαθέσιμη.",
     otherMethods: "Δεκτή και η τραπεζική κατάθεση.",
     confirmation: "Ενεργοποίηση μετά την επιβεβαίωση της πληρωμής.",
     photos: "Οι φωτογραφίες των καλεσμένων σας, όλες μαζί",
@@ -13,7 +13,7 @@ export const HOME_PAYMENT_COPY = {
   },
   en: {
     payments: "Payment methods",
-    methods: "Pay by credit/debit card (via PayPal — no PayPal account needed) or IRIS",
+    methods: "Pay with PayPal or IRIS. PayPal offers credit/debit card payment without an account where available.",
     otherMethods: "Bank transfer is also accepted.",
     confirmation: "Activated after payment is confirmed.",
     photos: "All your guests’ photos, together",
@@ -23,7 +23,7 @@ export const HOME_PAYMENT_COPY = {
   },
   it: {
     payments: "Metodi di pagamento",
-    methods: "Paga con carta di credito/debito (tramite PayPal — non serve un account PayPal) o IRIS",
+    methods: "Paga con PayPal o IRIS. PayPal offre il pagamento con carta di credito/debito senza un account dove disponibile.",
     otherMethods: "Accettiamo anche il bonifico bancario.",
     confirmation: "Attivazione dopo la conferma del pagamento.",
     photos: "Tutte le foto dei vostri ospiti, insieme",

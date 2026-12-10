@@ -41,3 +41,5 @@
 
 - Invitation photos use the shared browser-invoked processor and photo field; photo position is persisted with the invitation and transferred by draftToInvitation. Why: create, editor, print and guest views must retain the same photo without silent upload failures.
 - Real RSVP pages load an explicit public invitation allowlist resolved from the guest token; demo content is rendered only for sample tokens. Why: preserve privacy while showing the couple’s actual event.
+
+- New package payments expose only PayPal and IRIS/bank transfer; keep legacy Stripe settlement handlers intact for existing orders. Why: the owner cannot use Stripe, and removing historical verification would risk pending settlements.

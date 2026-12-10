@@ -30,7 +30,7 @@ function renderPlan() {
   );
 }
 
-describe("card checkout authentication", () => {
+describe("package payment methods", () => {
   beforeEach(() => {
     localStorage.setItem("kalesma-lang", "en");
     useSession.mockReset();
@@ -38,23 +38,14 @@ describe("card checkout authentication", () => {
 
   afterEach(cleanup);
 
-  it("sends a signed-out visitor to sign in and back to pricing instead of opening card checkout", () => {
-    useSession.mockReturnValue({ session: null, ready: true });
+  it.each([false, true])("offers PayPal and not Stripe when signed in = %s, even with Stripe configured", (signedIn) => {
+    useSession.mockReturnValue({ session: signedIn ? { user: { id: "customer-1", email: "customer@example.com" } } : null, ready: true });
     renderPlan();
     fireEvent.click(screen.getByRole("button", { name: "Choose Basic" }));
 
-    const signIn = screen.getByRole("link", { name: "Sign in to pay by card" });
-    expect(signIn).toHaveAttribute("href", "/auth?plan=standard&next=%2F%23pricing");
+    expect(screen.getByRole("link", { name: "Pay with PayPal · 59€" })).toHaveAttribute("href", "https://www.paypal.com/ncp/payment/Z58R4KBFYLUB4");
     expect(screen.queryByRole("button", { name: "Pay by card" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Sign in to pay by card" })).not.toBeInTheDocument();
     expect(screen.queryByText("Secure card checkout")).not.toBeInTheDocument();
-  });
-
-  it("still opens card checkout for a signed-in customer", () => {
-    useSession.mockReturnValue({ session: { user: { id: "customer-1", email: "customer@example.com" } }, ready: true });
-    renderPlan();
-    fireEvent.click(screen.getByRole("button", { name: "Choose Basic" }));
-    fireEvent.click(screen.getByRole("button", { name: "Pay by card" }));
-
-    expect(screen.getByText("Secure card checkout")).toBeInTheDocument();
   });
 });
