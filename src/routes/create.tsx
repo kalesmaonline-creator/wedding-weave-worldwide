@@ -73,6 +73,8 @@ const FREE_LINE: Record<Lang, string> = {
 const THEME_TITLE: Record<Lang, string> = { el: "Εμφάνιση", en: "Look", it: "Stile" };
 const MORE_STYLES: Record<Lang, string> = { el: "Περισσότερα απλά στυλ", en: "More simple styles", it: "Altri stili semplici" };
 
+const SEE_PREVIEW: Record<Lang, string> = { el: "👀 Δείτε το προσκλητήριό σας", en: "👀 See your invitation", it: "👀 Guarda il tuo invito" };
+
 const WIZ: Record<Lang, { stepWord: string; steps: [string, string, string]; langTitle: string; next: string; back: string; location: string; locationPh: string; more: string; saveShare: string; google: string; orEmail: string; googleErr: string; edit: string }> = {
   el: { stepWord: "Βήμα", steps: ["Στιλ & γλώσσα", "Βασικά στοιχεία", "Αποθήκευση"], langTitle: "Γλώσσα", next: "Συνέχεια →", back: "← Πίσω", location: "Τοποθεσία", locationPh: "π.χ. Σαντορίνη", more: "+ Προσθήκη ώρας, δεξίωσης & λεπτομερειών (προαιρετικά τώρα)", saveShare: "Αποθήκευση & Κοινοποίηση →", google: "Συνέχεια με Google", orEmail: "ή με email", googleErr: "Η σύνδεση με Google δεν ολοκληρώθηκε. Δοκιμάστε ξανά.", edit: "← Επεξεργασία" },
   en: { stepWord: "Step", steps: ["Style & language", "Basics", "Save"], langTitle: "Language", next: "Continue →", back: "← Back", location: "Location", locationPh: "e.g. Santorini", more: "+ Add time, reception & details (optional for now)", saveShare: "Save & Share →", google: "Continue with Google", orEmail: "or with email", googleErr: "Google sign-in didn't complete. Please try again.", edit: "← Keep editing" },
@@ -162,6 +164,10 @@ function CreatePage() {
         <section>
           <h1 className="font-display text-3xl">{c.title}</h1>
           <p className="mt-2 text-sm text-muted-foreground">{FREE_LINE[lang]}</p>
+          <button type="button" onClick={() => document.getElementById("invitation-preview")?.scrollIntoView({ behavior: "smooth" })}
+            className="mt-4 flex min-h-12 w-full items-center justify-center rounded-lg border border-gold bg-gold/10 px-4 text-sm font-medium md:hidden">
+            {SEE_PREVIEW[lang]}
+          </button>
           <ol className="mt-4 flex items-start gap-2 text-xs" aria-label={`${w.stepWord} ${shownStep}/3`}>
             {w.steps.map((s, i) => (
               <li key={s} className="flex flex-1 flex-col gap-1" aria-current={shownStep === i + 1 ? "step" : undefined}>
@@ -256,7 +262,9 @@ function CreatePage() {
           )}
           {storageError ? <p role="alert" className="mt-3 text-sm text-destructive">{PHOTO_COPY[lang].storage}</p> : <p className="mt-3 text-xs text-muted-foreground">{c.saved}</p>}
         </section>
-        <PhonePreview d={d} placeholder={h.ph} headline={h.head} rsvp={h.rsvp} theme={theme} />
+        <div id="invitation-preview" className="scroll-mt-4">
+          <PhonePreview d={d} placeholder={h.ph} headline={h.head} rsvp={h.rsvp} theme={theme} />
+        </div>
       </main>
 
       <div className="fixed inset-x-0 bottom-0 max-h-[85svh] overflow-y-auto border-t bg-background p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
