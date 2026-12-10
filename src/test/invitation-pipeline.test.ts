@@ -1,16 +1,17 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
-import { THEME_IDS } from "@/lib/invitation-themes";
-import { EMPTY_DRAFT, normalizeDraft, draftToInvitation, saveDraft, loadDraft } from "@/lib/draft";
+import { THEME_IDS, SIGNATURE_IDS, THEMES } from "@/lib/invitation-themes";
+import { EMPTY_DRAFT, normalizeDraft, draftToInvitation, saveDraft, loadDraft, clearDraft, saveDraftTheme, loadDraftTheme } from "@/lib/draft";
 import { normalizePhotoPosition, validatePhotoFile, PHOTO_LIMIT } from "@/lib/invitation-photo";
 import { publicInvitation, PUBLIC_INVITATION_FIELDS } from "@/lib/public-invitation";
 import { countdownParts, googleCalendarUrl, buildIcs } from "@/lib/event-info";
-afterEach(() => { vi.restoreAllMocks(); localStorage.clear(); });
+afterEach(() => { vi.restoreAllMocks(); clearDraft(); localStorage.clear(); sessionStorage.clear(); });
 describe("invitation pipeline", () => {
   it("accepts every current theme without removing legacy themes", () => {
     const sql = readFileSync("drizzle/migrations/0032_invitation_photo_and_all_themes.sql", "utf8");
     const themes = sql.split("CHECK (theme IN (")[1]?.split("));")[0]?.match(/'([^']+)'/g)?.map(s => s.slice(1, -1));
     expect(themes?.sort()).toEqual([...THEME_IDS].sort());
+    for (const id of new Set([...SIGNATURE_IDS, ...Object.keys(THEMES)])) expect(themes).toContain(id);
   });
   it("loads old drafts with safe photo defaults", () => {
     expect(normalizeDraft({ names: "Anna" })).toEqual({ ...EMPTY_DRAFT, names: "Anna" });
@@ -23,10 +24,35 @@ describe("invitation pipeline", () => {
     expect(draftToInvitation(d, "unknown").theme).toBe("photo-santorini");
     expect(saveDraft(d)).toBe(true); expect(loadDraft()).toEqual(d);
   });
-  it("reports quota failure without destroying an existing draft", () => {
+  it("keeps the latest draft and theme in page memory when both stores are full", () => {
     saveDraft({ ...EMPTY_DRAFT, names: "Previous" });
     vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => { throw new Error("quota"); });
-    expect(saveDraft(EMPTY_DRAFT)).toBe(false); expect(loadDraft()?.names).toBe("Previous");
+    const latest = { ...EMPTY_DRAFT, names: "Latest", photo: "data:image/jpeg;base64,YQ==" };
+    expect(saveDraft(latest)).toBe(false);
+    saveDraftTheme("scene-arch");
+    expect(loadDraft()).toEqual(latest); expect(loadDraftTheme()).toBe("scene-arch");
+    expect(JSON.parse(localStorage.getItem("kalesma-draft") ?? "{}").names).toBe("Previous");
+    expect(draftToInvitation(loadDraft()!, loadDraftTheme())).toMatchObject({ photo: latest.photo, theme: "scene-arch" });
+  });
+  it("uses tab storage when device storage is full", () => {
+    const original = Storage.prototype.setItem;
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(function (this: Storage, key, value) {
+      if (this === localStorage) throw new Error("quota");
+      original.call(this, key, value);
+    });
+    const latest = { ...EMPTY_DRAFT, names: "Tab draft", photo: "data:image/jpeg;base64,YQ==" };
+    expect(saveDraft(latest)).toBe(true); saveDraftTheme("scene-sunset");
+    expect(JSON.parse(sessionStorage.getItem("kalesma-draft") ?? "{}")).toEqual(latest);
+    expect(sessionStorage.getItem("kalesma-draft-theme")).toBe("scene-sunset");
+    expect(loadDraft()).toEqual(latest);
+  });
+  it("clears every draft fallback after successful account linking", () => {
+    saveDraft({ ...EMPTY_DRAFT, names: "Linked" }); saveDraftTheme("scene-couple");
+    sessionStorage.setItem("kalesma-draft", JSON.stringify(EMPTY_DRAFT));
+    sessionStorage.setItem("kalesma-draft-theme", "scene-arch");
+    clearDraft();
+    expect(loadDraft()).toBeNull(); expect(loadDraftTheme()).toBeNull();
+    expect(sessionStorage.getItem("kalesma-draft")).toBeNull();
   });
   it("supports JPG PNG and HEIC and rejects excessive files", () => {
     for (const name of ["a.jpg", "a.png", "a.HEIC", "a.heif"]) expect(() => validatePhotoFile({ name, type: "", size: 1 })).not.toThrow();

@@ -6,17 +6,51 @@ import { trackMeta } from "@/lib/meta-pixel";
 export type Draft = { names: string; event_date: string; event_time: string; ceremony: string; reception: string; message: string; photo: string | null; photo_position: PhotoPosition };
 export const EMPTY_DRAFT: Draft = { names: "", event_date: "", event_time: "", ceremony: "", reception: "", message: "", photo: null, photo_position: "center" };
 const KEY = "kalesma-draft";
+// Accessed only from browser effects/handlers; never populated by server rendering.
+let pageDraft: Draft | null = null;
+let pageTheme: string | null = null;
 
 export function loadDraft(): Draft | null {
-  try { const v = localStorage.getItem(KEY); return v ? normalizeDraft(JSON.parse(v)) : null; } catch { return null; }
+  if (pageDraft) return { ...pageDraft };
+  // A tab fallback is newer than a previously saved device draft.
+  for (const read of [() => sessionStorage.getItem(KEY), () => localStorage.getItem(KEY)]) {
+    try { const v = read(); if (v) return normalizeDraft(JSON.parse(v)); } catch { /* try the other store */ }
+  }
+  return null;
 }
-export function saveDraft(d: Draft): boolean { try { localStorage.setItem(KEY, JSON.stringify(d)); return true; } catch { return false; } }
-export function clearDraft() { try { localStorage.removeItem(KEY); localStorage.removeItem(THEME_KEY); } catch { /* ignore */ } }
+export function saveDraft(d: Draft): boolean {
+  pageDraft = { ...d };
+  const serialized = JSON.stringify(d);
+  try {
+    localStorage.setItem(KEY, serialized);
+    try { sessionStorage.removeItem(KEY); } catch { /* device save succeeded */ }
+    return true;
+  } catch { /* retain the preview and try storage for this tab */ }
+  try { sessionStorage.setItem(KEY, serialized); return true; } catch { return false; }
+}
+export function clearDraft() {
+  pageDraft = null; pageTheme = null;
+  for (const remove of [() => { localStorage.removeItem(KEY); localStorage.removeItem(THEME_KEY); }, () => { sessionStorage.removeItem(KEY); sessionStorage.removeItem(THEME_KEY); }]) {
+    try { remove(); } catch { /* storage may be disabled */ }
+  }
+}
 
 /** The invitation look chosen on /create, kept next to the draft until the couple signs in. */
 const THEME_KEY = "kalesma-draft-theme";
-export function loadDraftTheme(): string | null { try { return localStorage.getItem(THEME_KEY); } catch { return null; } }
-export function saveDraftTheme(id: string) { try { localStorage.setItem(THEME_KEY, id); } catch { /* storage blocked */ } }
+export function loadDraftTheme(): string | null {
+  if (pageTheme) return pageTheme;
+  for (const read of [() => sessionStorage.getItem(THEME_KEY), () => localStorage.getItem(THEME_KEY)]) {
+    try { const v = read(); if (v) return v; } catch { /* try the other store */ }
+  }
+  return null;
+}
+export function saveDraftTheme(id: string) {
+  pageTheme = id;
+  try {
+    localStorage.setItem(THEME_KEY, id);
+    try { sessionStorage.removeItem(THEME_KEY); } catch { /* device save succeeded */ }
+  } catch { try { sessionStorage.setItem(THEME_KEY, id); } catch { /* keep the in-page selection */ } }
+}
 
 /** Funnel events: typed_names → saw_preview → clicked_send → gave_email → opened_space. */
 // Funnel step -> Meta standard event (no-op until the Pixel is active and consented). No personal data is sent.

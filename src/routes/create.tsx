@@ -260,7 +260,7 @@ function CreatePage() {
               <button type="button" onClick={() => { setStep(1); setAsk(false); }} className="mt-4 min-h-11 text-sm text-muted-foreground underline">{w.back}</button>
             </>
           )}
-          {storageError ? <p role="alert" className="mt-3 text-sm text-destructive">{PHOTO_COPY[lang].storage}</p> : <p className="mt-3 text-xs text-muted-foreground">{c.saved}</p>}
+          {storageError ? <p role="status" className="mt-3 text-sm text-muted-foreground">{PHOTO_COPY[lang].storage}</p> : <p className="mt-3 text-xs text-muted-foreground">{c.saved}</p>}
         </section>
         <div id="invitation-preview" className="scroll-mt-4">
           <PhonePreview d={d} placeholder={h.ph} headline={h.head} rsvp={h.rsvp} theme={theme} />

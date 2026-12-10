@@ -39,7 +39,7 @@
 - The professional visit guide (questions and pricing summary for in-person meetings) is a printable file outside the app, never a route or form. Why: the owner uses it offline when visiting local businesses.
 - Homepage photos use optimized CDN pointers; gallery images select a width through srcSet/sizes while hero preloads match the picture sources. Why: reduce mobile transfers without changing original photos used elsewhere.
 
-- Invitation photos use the shared browser-invoked processor and photo field; photo position is persisted with the invitation and transferred by draftToInvitation. Why: create, editor, print and guest views must retain the same photo without silent upload failures.
+- Invitation photos use the shared browser-invoked processor and photo field; photo position is persisted with the invitation and transferred by draftToInvitation. Draft storage falls back to tab storage, then page memory. Why: create, editor, print and guest views must retain the same photo without silent upload failures.
 - Real RSVP pages load an explicit public invitation allowlist resolved from the guest token; demo content is rendered only for sample tokens. Why: preserve privacy while showing the couple’s actual event.
 
 - New package payments expose only PayPal and IRIS/bank transfer; keep legacy Stripe settlement handlers intact for existing orders. Why: the owner cannot use Stripe, and removing historical verification would risk pending settlements.
