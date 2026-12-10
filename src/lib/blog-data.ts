@@ -37,6 +37,56 @@ export const BLOG_PAGE = {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "theasis-ktima-axiou-thessaloniki",
+    date: "2026-12-10",
+    minutes: 4,
+    tag: { el: "Αφιέρωμα", en: "Feature", it: "Speciale" },
+    title: {
+      el: "Αφιέρωμα: Θέασις Κτήμα Αξιού — δεξίωση στη φύση κοντά στη Θεσσαλονίκη",
+      en: "Feature: Theasis Ktima Axiou — a reception in nature near Thessaloniki",
+      it: "Speciale: Theasis Ktima Axiou — un ricevimento nella natura vicino a Salonicco",
+    },
+    desc: {
+      el: "Ένα κτήμα 60 στρεμμάτων στην κοιλάδα του Αξιού, 35 χλμ. από τη Θεσσαλονίκη, για γάμους, βαπτίσεις και εκδηλώσεις έως 500 άτομα.",
+      en: "A 60-stremma (about 6-hectare) estate in the Axios valley, 35 km from Thessaloniki, for weddings, christenings and events of up to 500 guests.",
+      it: "Una tenuta di 60 stremmata (circa 6 ettari) nella valle dell'Axios, a 35 km da Salonicco, per matrimoni, battesimi ed eventi fino a 500 ospiti.",
+    },
+    sections: [
+      {
+        h: { el: "Ένα κτήμα μέσα στο πράσινο", en: "An estate surrounded by green", it: "Una tenuta immersa nel verde" },
+        p: [{
+          el: "Το Θέασις Κτήμα Αξιού βρίσκεται στο Πρόχωμα, στην καταπράσινη κοιλάδα του Αξιού, περίπου 35 χλμ. από τη Θεσσαλονίκη. Απλώνεται σε 60 στρέμματα, με ανοιχτή θέα και χώρο για υπαίθρια δεξίωση.",
+          en: "Theasis Ktima Axiou is in Prochoma, in the green Axios valley, about 35 km from Thessaloniki. It spreads over 60 stremmata (about 6 hectares) with open views and room for an outdoor reception.",
+          it: "Theasis Ktima Axiou si trova a Prochoma, nella verde valle dell'Axios, a circa 35 km da Salonicco. Si estende su 60 stremmata (circa 6 ettari), con vista aperta e spazio per un ricevimento all'aperto.",
+        }],
+      },
+      {
+        h: { el: "Για γάμους, βαπτίσεις και κάθε γιορτή", en: "For weddings, christenings and every celebration", it: "Per matrimoni, battesimi e ogni festa" },
+        p: [{
+          el: "Το κτήμα φιλοξενεί δεξιώσεις γάμου, βαπτίσεις, παιδικά πάρτι και εταιρικές εκδηλώσεις έως 500 ατόμων, σε εσωτερικούς και εξωτερικούς χώρους.",
+          en: "The estate hosts wedding receptions, christenings, children's parties and corporate events of up to 500 guests, indoors and outdoors.",
+          it: "La tenuta ospita ricevimenti di nozze, battesimi, feste per bambini ed eventi aziendali fino a 500 ospiti, in spazi interni ed esterni.",
+        }],
+      },
+      {
+        h: { el: "Φαγητό από την κουζίνα του κτήματος", en: "Food from the estate's own kitchen", it: "Cucina della tenuta" },
+        p: [{
+          el: "Το κτήμα έχει δική του κουζίνα και catering, οπότε χώρος και φαγητό οργανώνονται μαζί. Συζητήστε μαζί τους αν προτιμάτε μπουφέ ή σερβιριστό μενού.",
+          en: "The estate has its own kitchen and catering, so venue and food are planned together. Ask them whether a buffet or a served menu suits you best.",
+          it: "La tenuta ha cucina e catering propri, così location e menù si organizzano insieme. Chiedete se preferire un buffet o un menù servito.",
+        }],
+      },
+      {
+        h: { el: "Πώς να ζητήσετε προσφορά", en: "How to request a quote", it: "Come richiedere un preventivo" },
+        p: [{
+          el: "Βρείτε το Θέασις Κτήμα Αξιού στον κατάλογο επαγγελματιών του Kalesma (kalesma.online/vendors) και στείλτε αίτημα προσφοράς για την ημερομηνία σας. Στο Kalesma οργανώνετε μαζί προσκλητήριο, RSVP, λίστα καλεσμένων και πλάνο τραπεζιών.",
+          en: "Find Theasis Ktima Axiou in the Kalesma vendor directory (kalesma.online/vendors) and send a quote request for your date. On Kalesma you also manage your invitation, RSVP, guest list and seating plan in one place.",
+          it: "Trovate Theasis Ktima Axiou nell'elenco dei professionisti di Kalesma (kalesma.online/vendors) e inviate una richiesta di preventivo per la vostra data. Su Kalesma gestite anche partecipazione, RSVP, lista ospiti e tavoli in un unico posto.",
+        }],
+      },
+    ],
+  },
+  {
     slug: "odigos-organosis-gamou",
     date: "2026-11-18",
     minutes: 9,
