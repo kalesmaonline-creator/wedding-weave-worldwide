@@ -16,38 +16,47 @@ export type Database = {
     Tables: {
       ai_leads: {
         Row: {
+          ai_email_content: string | null
           city: string | null
           consent: boolean
           contact: string
           created_at: string
+          email_sent_at: string | null
           event_date: string | null
           event_type: string | null
           id: string
           name: string
           notes: string | null
+          outreach_status: string | null
         }
         ComputedFields: never
         Insert: {
+          ai_email_content?: string | null
           city?: string | null
           consent?: boolean
           contact: string
           created_at?: string
+          email_sent_at?: string | null
           event_date?: string | null
           event_type?: string | null
           id?: string
           name: string
           notes?: string | null
+          outreach_status?: string | null
         }
         Update: {
+          ai_email_content?: string | null
           city?: string | null
           consent?: boolean
           contact?: string
           created_at?: string
+          email_sent_at?: string | null
           event_date?: string | null
           event_type?: string | null
           id?: string
           name?: string
           notes?: string | null
+          outreach_status?: string | null
         }
         Relationships: []
       }
@@ -474,6 +483,101 @@ export type Database = {
           updated_at?: string
           user_id?: string
           withdrawn_at?: string | null
+        }
+        Relationships: []
+      }
+      outreach_contacts: {
+        Row: {
+          ai_email_content: string | null
+          ai_email_subject: string | null
+          ai_invitation_draft: string | null
+          business_name: string | null
+          category: string | null
+          city: string | null
+          consent: boolean | null
+          created_at: string | null
+          email: string
+          email_sent_at: string | null
+          error: string | null
+          event_type: string | null
+          id: string
+          name: string | null
+          phone: string | null
+          source: string | null
+          status: string | null
+          type: string
+          unsubscribe_token: string
+          website: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ai_email_content?: string | null
+          ai_email_subject?: string | null
+          ai_invitation_draft?: string | null
+          business_name?: string | null
+          category?: string | null
+          city?: string | null
+          consent?: boolean | null
+          created_at?: string | null
+          email: string
+          email_sent_at?: string | null
+          error?: string | null
+          event_type?: string | null
+          id?: string
+          name?: string | null
+          phone?: string | null
+          source?: string | null
+          status?: string | null
+          type: string
+          unsubscribe_token?: string
+          website?: string | null
+        }
+        Update: {
+          ai_email_content?: string | null
+          ai_email_subject?: string | null
+          ai_invitation_draft?: string | null
+          business_name?: string | null
+          category?: string | null
+          city?: string | null
+          consent?: boolean | null
+          created_at?: string | null
+          email?: string
+          email_sent_at?: string | null
+          error?: string | null
+          event_type?: string | null
+          id?: string
+          name?: string | null
+          phone?: string | null
+          source?: string | null
+          status?: string | null
+          type?: string
+          unsubscribe_token?: string
+          website?: string | null
+        }
+        Relationships: []
+      }
+      outreach_runtime_state: {
+        Row: {
+          id: boolean
+          lease_id: string | null
+          lease_until: string | null
+          paused_at: string | null
+          paused_reason: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          id?: boolean
+          lease_id?: string | null
+          lease_until?: string | null
+          paused_at?: string | null
+          paused_reason?: string | null
+        }
+        Update: {
+          id?: boolean
+          lease_id?: string | null
+          lease_until?: string | null
+          paused_at?: string | null
+          paused_reason?: string | null
         }
         Relationships: []
       }
@@ -1109,14 +1213,17 @@ export type Database = {
       }
       vendor_applications: {
         Row: {
+          ai_email_content: string | null
           business_name: string
           category: string
           city: string
           created_at: string
           description: string
           email: string | null
+          email_sent_at: string | null
           id: string
           instagram: string | null
+          outreach_status: string | null
           phone: string | null
           price_from: number | null
           review_note: string | null
@@ -1129,14 +1236,17 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          ai_email_content?: string | null
           business_name: string
           category: string
           city: string
           created_at?: string
           description: string
           email?: string | null
+          email_sent_at?: string | null
           id?: string
           instagram?: string | null
+          outreach_status?: string | null
           phone?: string | null
           price_from?: number | null
           review_note?: string | null
@@ -1148,14 +1258,17 @@ export type Database = {
           website?: string | null
         }
         Update: {
+          ai_email_content?: string | null
           business_name?: string
           category?: string
           city?: string
           created_at?: string
           description?: string
           email?: string | null
+          email_sent_at?: string | null
           id?: string
           instagram?: string | null
+          outreach_status?: string | null
           phone?: string | null
           price_from?: number | null
           review_note?: string | null
@@ -1636,6 +1749,7 @@ export type Database = {
         Args: { _purchase_id: string; _reason: string }
         Returns: undefined
       }
+      claim_outreach_execution: { Args: { _lease: string }; Returns: boolean }
       consume_vendor_application_limit: {
         Args: { _key: string }
         Returns: boolean
@@ -1741,6 +1855,10 @@ export type Database = {
         Returns: Json
       }
       redeem_vip30: { Args: { _user_id: string }; Returns: Json }
+      release_outreach_execution: {
+        Args: { _lease: string; _pause?: string }
+        Returns: undefined
+      }
       submit_site_review: {
         Args: {
           _author_name: string

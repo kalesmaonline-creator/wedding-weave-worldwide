@@ -1,4 +1,6 @@
 import { AdminLeads } from "@/components/AdminLeads";
+import { AdminOutreach } from "@/components/AdminOutreach";
+import { OutreachEmailControl } from "@/components/OutreachEmailControl";
 import { productLabel } from "@/lib/addons";
 import { AdminQuotes } from "@/components/AdminQuotes";
 import { AdminMarketing } from "@/components/AdminMarketing";
@@ -229,6 +231,7 @@ function AdminPage() {
                 </p>
                 <p className="mt-2 break-all text-sm text-muted-foreground">{[a.email, a.phone, a.instagram].filter(Boolean).join(" · ")}</p>
                 {!a.user_id && <p className="mt-1 text-xs text-muted-foreground">{t.vendorApply.unlinked}</p>}
+                <div className="mt-2"><OutreachEmailControl type="b2b" sourceId={a.id} /></div>
                 <div className="mt-3 flex flex-wrap gap-2">
                   <input
                     value={notes[a.id] ?? ""}
@@ -262,6 +265,7 @@ function AdminPage() {
                   {a.status === "approved" ? c.approved : c.rejected}
                   {a.review_note ? ` — ${a.review_note}` : ""}
                 </span>
+                <OutreachEmailControl type="b2b" sourceId={a.id} />
               </li>
             ))}
           </ul>
@@ -427,6 +431,7 @@ function AdminPage() {
         <AdminVendorReminder />
         <AdminVendorSuspend />
         <AdminQuotes />
+        <AdminOutreach />
         <AdminLeads />
       </div>
     </PageShell>

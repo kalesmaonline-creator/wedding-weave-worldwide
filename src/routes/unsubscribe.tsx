@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
+import { useMutation } from "@tanstack/react-query";
+import { z } from "zod";
 import { PageShell } from "@/components/site";
 import { useI18n, type Lang } from "@/lib/i18n";
 import { unsubscribeMarketing } from "@/lib/referral.functions";
@@ -17,9 +19,26 @@ export const Route = createFileRoute("/unsubscribe")({
     meta: [
       { title: "Διαγραφή από ενημερώσεις — Kalesma" },
       { name: "description", content: "Ανάκληση συγκατάθεσης για προσφορές και ενημερώσεις του Kalesma." },
+      { property: "og:title", content: "Διαγραφή από ενημερώσεις — Kalesma" },
+      { property: "og:description", content: "Διαχείριση ενημερώσεων του Kalesma." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),
+  server: { handlers: {
+    POST: async ({ request }) => {
+      const token = new URL(request.url).searchParams.get("t") ?? "";
+      const parsed = z.string().uuid().safeParse(token);
+      if (!parsed.success) return new Response(null, { status: 400, headers: { "Cache-Control": "no-store" } });
+      const text = await request.text();
+      if (text !== "List-Unsubscribe=One-Click") return new Response(null, { status: 400 });
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      const { unsubscribeOutreach } = await import("@/lib/outreach.server");
+      await unsubscribeOutreach(supabaseAdmin, parsed.data);
+      return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
+    },
+  } },
   component: UnsubscribePage,
 });
 
@@ -28,7 +47,8 @@ function UnsubscribePage() {
   const c = C[lang];
   const token = Route.useSearch().t ?? "";
   const run = useServerFn(unsubscribeMarketing);
-  const [state, setState] = useState<"" | "busy" | "done" | "bad">(/^[0-9a-f]{32}$/.test(token) ? "" : "bad");
+  const [state, setState] = useState<"" | "busy" | "done" | "bad">(/^[0-9a-f]{32}$/.test(token) || z.string().uuid().safeParse(token).success ? "" : "bad");
+  const unsubscribe = useMutation({ mutationFn: () => run({ data: { token } }), onMutate: () => setState("busy"), onSuccess: (r) => setState(r.ok ? "done" : "bad"), onError: () => setState("bad") });
   // A button, not an automatic request, so link scanners in mail clients cannot unsubscribe people by accident.
   return (
     <PageShell>
@@ -39,7 +59,7 @@ function UnsubscribePage() {
             : (<>
               <p className="mt-6 text-muted-foreground">{c.body}</p>
               <button type="button" disabled={state === "busy"} className="btn-gold mt-8 px-8 py-3 disabled:opacity-60"
-                onClick={async () => { setState("busy"); try { const r = await run({ data: { token } }); setState(r.ok ? "done" : "bad"); } catch { setState("bad"); } }}>{c.btn}</button>
+                onClick={() => unsubscribe.mutate()}>{c.btn}</button>
             </>)}
         <p className="mt-10 text-sm"><Link to="/privacy" className="text-gold underline">Απόρρητο / Privacy</Link></p>
       </section>

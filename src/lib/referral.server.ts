@@ -209,7 +209,15 @@ export async function unsubscribeByToken(token: string): Promise<boolean> {
   const { data } = await db.from("marketing_consents").select("user_id, consent").eq("unsubscribe_token", token).maybeSingle();
   if (!data) return false;
   if (data.consent) {
-    await db.from("marketing_consents").update({ consent: false, withdrawn_at: new Date().toISOString(), updated_at: new Date().toISOString() }).eq("user_id", data.user_id);
+    const result = await db.from("marketing_consents").update({ consent: false, withdrawn_at: new Date().toISOString(), updated_at: new Date().toISOString() }).eq("user_id", data.user_id);
+    if (result.error) throw new Error("unsubscribe_failed");
+  }
+  const profile = await db.from("profiles").select("email").eq("id", data.user_id).maybeSingle();
+  if (profile.error) throw new Error("unsubscribe_failed");
+  if (profile.data?.email) {
+    const exact = profile.data.email.replace(/[\\%_]/g, "\\$&");
+    const result = await db.from("outreach_contacts").update({ status: "unsubscribed", consent: false }).ilike("email", exact);
+    if (result.error) throw new Error("unsubscribe_failed");
   }
   return true;
 }

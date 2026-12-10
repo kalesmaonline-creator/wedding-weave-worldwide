@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { OutreachEmailControl } from "@/components/OutreachEmailControl";
 
 type Lead = { id: string; name: string; contact: string; event_type: string | null; event_date: string | null; city: string | null; notes: string | null; created_at: string };
 
@@ -18,6 +19,7 @@ export function AdminLeads() {
               <p className="font-semibold text-foreground">{l.name} · {l.contact}</p>
               <p className="text-muted-foreground">{[l.event_type, l.event_date, l.city].filter(Boolean).join(" · ")} · {new Date(l.created_at).toLocaleString("el-GR")}</p>
               {l.notes && <p className="mt-1 text-foreground">{l.notes}</p>}
+              <div className="mt-3"><OutreachEmailControl type="b2c" sourceId={l.id} /></div>
             </div>
           ))}
         </div>

@@ -232,6 +232,20 @@
       "when": 1796879024296,
       "tag": "0032_invitation_photo_and_all_themes",
       "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1796910568641,
+      "tag": "0033_add_ai_outreach_contacts",
+      "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1796910848311,
+      "tag": "0034_enqueue_new_outreach_sources",
+      "breakpoints": true
     }
   ]
 }

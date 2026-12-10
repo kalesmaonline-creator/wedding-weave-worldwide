@@ -60,6 +60,7 @@ import { Route as RsvpTokenRouteImport } from './routes/rsvp.$token'
 import { Route as YpiresiesIndexRouteImport } from './routes/ypiresies.index'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 import { Route as ApiPublicAdvisorRouteImport } from './routes/api/public/advisor'
+import { Route as ApiPublicAiAutoOutreachRouteImport } from './routes/api/public/ai-auto-outreach'
 import { Route as ApiPublicContactRouteImport } from './routes/api/public/contact'
 import { Route as ApiPublicGuestbookPhotoRouteImport } from './routes/api/public/guestbook-photo'
 import { Route as ApiPublicRsvpRouteImport } from './routes/api/public/rsvp'
@@ -336,6 +337,11 @@ const ApiPublicAdvisorRoute = ApiPublicAdvisorRouteImport.update({
   path: '/api/public/advisor',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAiAutoOutreachRoute = ApiPublicAiAutoOutreachRouteImport.update({
+  id: '/api/public/ai-auto-outreach',
+  path: '/api/public/ai-auto-outreach',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicContactRoute = ApiPublicContactRouteImport.update({
   id: '/api/public/contact',
   path: '/api/public/contact',
@@ -472,6 +478,7 @@ export interface FileRoutesByFullPath {
   '/ypiresies/': typeof YpiresiesIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/public/advisor': typeof ApiPublicAdvisorRoute
+  '/api/public/ai-auto-outreach': typeof ApiPublicAiAutoOutreachRoute
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/guestbook-photo': typeof ApiPublicGuestbookPhotoRoute
   '/api/public/rsvp': typeof ApiPublicRsvpRoute
@@ -539,6 +546,7 @@ export interface FileRoutesByTo {
   '/ypiresies': typeof YpiresiesIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/public/advisor': typeof ApiPublicAdvisorRoute
+  '/api/public/ai-auto-outreach': typeof ApiPublicAiAutoOutreachRoute
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/guestbook-photo': typeof ApiPublicGuestbookPhotoRoute
   '/api/public/rsvp': typeof ApiPublicRsvpRoute
@@ -608,6 +616,7 @@ export interface FileRoutesById {
   '/ypiresies/': typeof YpiresiesIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/public/advisor': typeof ApiPublicAdvisorRoute
+  '/api/public/ai-auto-outreach': typeof ApiPublicAiAutoOutreachRoute
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/guestbook-photo': typeof ApiPublicGuestbookPhotoRoute
   '/api/public/rsvp': typeof ApiPublicRsvpRoute
@@ -677,6 +686,7 @@ export interface FileRouteTypes {
     | '/ypiresies/'
     | '/.lovable/oauth/consent'
     | '/api/public/advisor'
+    | '/api/public/ai-auto-outreach'
     | '/api/public/contact'
     | '/api/public/guestbook-photo'
     | '/api/public/rsvp'
@@ -744,6 +754,7 @@ export interface FileRouteTypes {
     | '/ypiresies'
     | '/.lovable/oauth/consent'
     | '/api/public/advisor'
+    | '/api/public/ai-auto-outreach'
     | '/api/public/contact'
     | '/api/public/guestbook-photo'
     | '/api/public/rsvp'
@@ -812,6 +823,7 @@ export interface FileRouteTypes {
     | '/ypiresies/'
     | '/.lovable/oauth/consent'
     | '/api/public/advisor'
+    | '/api/public/ai-auto-outreach'
     | '/api/public/contact'
     | '/api/public/guestbook-photo'
     | '/api/public/rsvp'
@@ -872,6 +884,7 @@ export interface RootRouteChildren {
   YpiresiesIndexRoute: typeof YpiresiesIndexRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   ApiPublicAdvisorRoute: typeof ApiPublicAdvisorRoute
+  ApiPublicAiAutoOutreachRoute: typeof ApiPublicAiAutoOutreachRoute
   ApiPublicContactRoute: typeof ApiPublicContactRoute
   ApiPublicGuestbookPhotoRoute: typeof ApiPublicGuestbookPhotoRoute
   ApiPublicRsvpRoute: typeof ApiPublicRsvpRoute
@@ -1248,6 +1261,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicAdvisorRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/ai-auto-outreach': {
+      id: '/api/public/ai-auto-outreach'
+      path: '/api/public/ai-auto-outreach'
+      fullPath: '/api/public/ai-auto-outreach'
+      preLoaderRoute: typeof ApiPublicAiAutoOutreachRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/contact': {
       id: '/api/public/contact'
       path: '/api/public/contact'
@@ -1427,6 +1447,7 @@ const rootRouteChildren: RootRouteChildren = {
   YpiresiesIndexRoute: YpiresiesIndexRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   ApiPublicAdvisorRoute: ApiPublicAdvisorRoute,
+  ApiPublicAiAutoOutreachRoute: ApiPublicAiAutoOutreachRoute,
   ApiPublicContactRoute: ApiPublicContactRoute,
   ApiPublicGuestbookPhotoRoute: ApiPublicGuestbookPhotoRoute,
   ApiPublicRsvpRoute: ApiPublicRsvpRoute,

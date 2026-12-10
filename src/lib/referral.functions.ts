@@ -29,7 +29,11 @@ export const unsubscribeMarketing = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     sameOriginOrThrow();
     const s = await srv();
-    return { ok: await s.unsubscribeByToken(data.token) };
+    if (/^[0-9a-f]{32}$/.test(data.token)) return { ok: await s.unsubscribeByToken(data.token) };
+    if (!z.string().uuid().safeParse(data.token).success) return { ok: false };
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { unsubscribeOutreach } = await import("@/lib/outreach.server");
+    return { ok: await unsubscribeOutreach(supabaseAdmin, data.token) };
   });
 
 // ---------------------------------------------------------------------------
