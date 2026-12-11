@@ -1,9 +1,10 @@
 // Browser-safe blog content shared by /blog, /blog/$slug and the sitemap.
 import type { Lang } from "@/lib/i18n";
+import { VENDOR_BLOG_FEATURE } from "./vendor-blog-feature";
 
 type L = Record<Lang, string>;
 export type BlogSection = { h: L; p: L[]; link?: string };
-export type BlogPost = { slug: string; date: string; minutes: number; title: L; desc: L; tag: L; sections: BlogSection[] };
+export type BlogPost = { slug: string; date: string; minutes: number; title: L; desc: L; tag: L; sections: BlogSection[]; directoryFeature?: boolean };
 
 export const BLOG_LABEL: L = { el: "Blog", en: "Blog", it: "Blog" };
 
@@ -36,6 +37,7 @@ export const BLOG_PAGE = {
 };
 
 export const BLOG_POSTS: BlogPost[] = [
+  VENDOR_BLOG_FEATURE,
   {
     slug: "theasis-ktima-axiou-thessaloniki",
     date: "2026-12-10",
