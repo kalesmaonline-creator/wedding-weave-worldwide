@@ -117,7 +117,13 @@ function CreatePage() {
     setTplOpen(false);
   }, [kind]);
   const pickTheme = (id: ThemeId) => { setTheme(id); saveDraftTheme(id); };
-  const set = <K extends keyof Draft>(k: K, v: Draft[K]) => { const n = { ...d, [k]: v }; setD(n); setStorageError(!saveDraft(n)); };
+  const set = <K extends keyof Draft>(k: K, v: Draft[K]) => {
+    setD((current) => {
+      const next = { ...current, [k]: v };
+      setStorageError(!saveDraft(next));
+      return next;
+    });
+  };
   const applyFullTemplate = (tpl: InvitationTemplate) => {
     set("message", tpl.body.slice(0, 600));
     setFullTplOpen(false);

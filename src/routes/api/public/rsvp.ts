@@ -37,8 +37,8 @@ export const Route = createFileRoute("/api/public/rsvp")({
         if (error || !data) return new Response("Not found", { status: 404 });
         const logistics = await loadLogistics(db, data.user_id);
         const { user_id: _omit, ...guest } = data;
-        const { data: saved, error: invitationError } = await db.from("wedding_invitations").select(PUBLIC_INVITATION_FIELDS).eq("user_id", data.user_id).maybeSingle();
-        if (invitationError) return new Response("Unavailable", { status: 503 });
+        const { data: saved } = await db.from("wedding_invitations").select(PUBLIC_INVITATION_FIELDS).eq("user_id", data.user_id).maybeSingle();
+        // The guest token still authorizes RSVP when no invitation exists or its optional read fails.
         return Response.json({ guest, logistics, invitation: publicInvitation(saved) }, { headers: { "Cache-Control": "private, no-store" } });
       },
       POST: async ({ request }) => {

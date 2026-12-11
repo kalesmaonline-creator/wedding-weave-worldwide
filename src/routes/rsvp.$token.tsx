@@ -66,6 +66,8 @@ function RegistryCard({ registry }: { registry: Registry }) {
   );
 }
 
+const REAL_TITLE = { el: "Πρόσκληση γάμου", en: "Wedding invitation", it: "Invito di nozze" } as const;
+
 const FIELD_HELP = {
   el: {
     name: "Ονοματεπώνυμο", namePh: "π.χ. Μαρία Παπαδοπούλου",
@@ -160,18 +162,17 @@ function RsvpPage() {
   const [registry, setRegistry] = useState<Registry>(null);
   const [logistics, setLogistics] = useState<Logistics>(null);
   const [invitation, setInvitation] = useState<PublicInvitation | null>(null);
-  const [loaded, setLoaded] = useState(false);
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     if (!real) return;
     const controller = new AbortController();
-    setLoaded(false); setInvitation(null); setSent(false); setRegistry(null); setLogistics(null);
+    setInvitation(null); setSent(false); setRegistry(null); setLogistics(null);
     fetch(`/api/public/rsvp?token=${token}`, { signal: controller.signal })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (controller.signal.aborted) return;
-        setLoaded(true); setInvitation(publicInvitation(d?.invitation));
+        setInvitation(publicInvitation(d?.invitation));
         if (!d?.guest) return;
         setName(d.guest.name ?? "");
         setGuests(d.guest.party_size ?? 1);
@@ -188,7 +189,7 @@ function RsvpPage() {
           setSent(true);
         }
       })
-      .catch(() => { if (!controller.signal.aborted) setLoaded(true); });
+      .catch(() => { /* A valid token can still submit even if the optional preview could not load. */ });
     return () => controller.abort();
   }, [real, token, lang]);
 
@@ -230,8 +231,6 @@ function RsvpPage() {
         { label: t.rsvp.reception, place: t.rsvp.receptionPlace, q: "Κτήμα Ορίζοντες Κορωπί" },
       ];
 
-  if (real && !invitation) return <PageShell><div className="mx-auto max-w-xl px-6 py-16 text-center"><p role="status">{!loaded ? (lang === "el" ? "Φόρτωση πρόσκλησης…" : lang === "it" ? "Caricamento invito…" : "Loading invitation…") : (lang === "el" ? "Η πρόσκληση δεν είναι διαθέσιμη. Επικοινωνήστε με το ζευγάρι για τον σωστό σύνδεσμο." : lang === "it" ? "Invito non disponibile. Chiedi alla coppia il link corretto." : "Invitation unavailable. Ask the couple for the correct link.")}</p></div></PageShell>;
-
   return (
     <PageShell>
       {!real && (
@@ -244,12 +243,12 @@ function RsvpPage() {
       )}
       <div className="mx-auto max-w-xl px-6 py-16 text-center">
         {!real && <span className="rounded-full bg-gold/15 px-3 py-1 text-xs text-gold">{t.rsvp.demo}</span>}
-        {real && invitation ? <>
+        {real ? (invitation ? <>
           <h1 className="mb-6 font-display text-3xl">{invitation.names}</h1>
           <PhonePreview d={{ ...invitation, event_date: invitation.event_date ?? "", event_time: invitation.event_time ?? "", ceremony: invitation.ceremony ?? "", reception: invitation.reception ?? "", message: invitation.message ?? "" }} placeholder={invitation.names} headline={t.rsvp.invited} rsvp={t.rsvp.question} theme={invitation.theme} onRsvp={() => document.getElementById("rsvp")?.scrollIntoView({ behavior: "smooth" })} />
           {invitation.rsvp_deadline && <p className="mt-4 text-sm">{lang === "el" ? "Απαντήστε έως" : lang === "it" ? "Rispondi entro" : "Reply by"} {formatInviteDate(invitation.rsvp_deadline, lang)}</p>}
           {invitation.event_date && <Countdown start={new Date(`${invitation.event_date}T${invitation.event_time || "12:00"}`)} />}
-        </> : <>        <p className="mt-6 text-muted-foreground">{demo.invited?.[lang] ?? t.rsvp.invited}</p>
+        </> : <h1 className="mb-6 font-display text-3xl">{REAL_TITLE[lang]}</h1>) : <>        <p className="mt-6 text-muted-foreground">{demo.invited?.[lang] ?? t.rsvp.invited}</p>
         <h1 className="mt-2 font-display text-5xl text-foreground">{demo.title?.[lang] ?? t.rsvp.title}</h1>
         <p className="eyebrow mt-4">{demo.date?.[lang] ?? t.rsvp.date}</p>
         <p className="mt-4 text-sm text-muted-foreground">{demo.deadline?.[lang] ?? t.rsvp.deadline}</p>
