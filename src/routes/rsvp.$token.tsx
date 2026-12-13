@@ -67,6 +67,11 @@ function RegistryCard({ registry }: { registry: Registry }) {
 }
 
 const REAL_TITLE = { el: "Πρόσκληση γάμου", en: "Wedding invitation", it: "Invito di nozze" } as const;
+const LINK_STATUS = {
+  el: { loading: "Φόρτωση πρόσκλησης…", unavailable: "Η πρόσκληση δεν είναι διαθέσιμη. Επικοινωνήστε με το ζευγάρι για τον σωστό σύνδεσμο.", retry: "Δεν μπορέσαμε να φορτώσουμε τα στοιχεία της πρόσκλησης. Μπορείτε να δοκιμάσετε να στείλετε την απάντησή σας ή να ανοίξετε ξανά τον σύνδεσμο." },
+  en: { loading: "Loading invitation…", unavailable: "Invitation unavailable. Ask the couple for the correct link.", retry: "We could not load the invitation details. You can try sending your reply or reopen the link." },
+  it: { loading: "Caricamento dell’invito…", unavailable: "Invito non disponibile. Chiedi alla coppia il link corretto.", retry: "Non è stato possibile caricare i dettagli dell’invito. Puoi provare a inviare la risposta o riaprire il link." },
+} as const;
 
 const FIELD_HELP = {
   el: {
@@ -163,17 +168,26 @@ function RsvpPage() {
   const [logistics, setLogistics] = useState<Logistics>(null);
   const [invitation, setInvitation] = useState<PublicInvitation | null>(null);
   const [busy, setBusy] = useState(false);
+  const [linkState, setLinkState] = useState<"loading" | "ready" | "unavailable" | "error">(real ? "loading" : "ready");
 
   useEffect(() => {
     if (!real) return;
     const controller = new AbortController();
+    setLinkState("loading");
     setInvitation(null); setSent(false); setRegistry(null); setLogistics(null);
     fetch(`/api/public/rsvp?token=${token}`, { signal: controller.signal })
-      .then((r) => (r.ok ? r.json() : null))
+      .then(async (r) => {
+        if (controller.signal.aborted) return null;
+        if (r.status === 404) { setLinkState("unavailable"); return null; }
+        if (!r.ok) throw new Error("load failed");
+        return r.json();
+      })
       .then((d) => {
         if (controller.signal.aborted) return;
+        if (!d) return;
+        if (!d.guest) throw new Error("missing guest");
+        setLinkState("ready");
         setInvitation(publicInvitation(d?.invitation));
-        if (!d?.guest) return;
         setName(d.guest.name ?? "");
         setGuests(d.guest.party_size ?? 1);
         const savedDiet = d.guest.diet ?? "";
@@ -189,12 +203,15 @@ function RsvpPage() {
           setSent(true);
         }
       })
-      .catch(() => { /* A valid token can still submit even if the optional preview could not load. */ });
+      .catch(() => {
+        if (!controller.signal.aborted) setLinkState("error");
+      });
     return () => controller.abort();
   }, [real, token, lang]);
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
+    if (real && (linkState === "loading" || linkState === "unavailable")) return;
     if (!name.trim()) return setErr(t.rsvp.nameReq);
     setErr("");
     if (!real) { setSent(true); return; } // demo mode: no persistence
@@ -206,6 +223,7 @@ function RsvpPage() {
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ token, name, partySize: guests, attending: attend, diet: finalDiet, companions }),
       });
+      if (res.status === 404) { setLinkState("unavailable"); return; }
       if (!res.ok) throw new Error("failed");
       const d = await res.json();
       setRegistry(d.registry ?? null);
@@ -217,6 +235,10 @@ function RsvpPage() {
       setBusy(false);
     }
   };
+
+  if (real && (linkState === "loading" || linkState === "unavailable")) {
+    return <PageShell><div className="mx-auto max-w-xl px-6 py-16 text-center"><p role="status">{linkState === "loading" ? LINK_STATUS[lang].loading : LINK_STATUS[lang].unavailable}</p></div><InviteFooter /></PageShell>;
+  }
 
   const kind = real ? "wedding" : demoKindFromToken(token);
   const demo = DEMO_EVENTS[kind];
@@ -242,6 +264,7 @@ function RsvpPage() {
         </aside>
       )}
       <div className="mx-auto max-w-xl px-6 py-16 text-center">
+        {real && linkState === "error" && <p role="status" className="mb-6 text-sm text-muted-foreground">{LINK_STATUS[lang].retry}</p>}
         {!real && <span className="rounded-full bg-gold/15 px-3 py-1 text-xs text-gold">{t.rsvp.demo}</span>}
         {real ? (invitation ? <>
           <h1 className="mb-6 font-display text-3xl">{invitation.names}</h1>

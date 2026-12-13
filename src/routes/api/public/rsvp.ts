@@ -34,7 +34,8 @@ export const Route = createFileRoute("/api/public/rsvp")({
           .select("name, party_size, attending, meal, diet, companions, user_id")
           .eq("token", token)
           .maybeSingle();
-        if (error || !data) return new Response("Not found", { status: 404 });
+        if (error) return new Response("Service unavailable", { status: 503 });
+        if (!data) return new Response("Not found", { status: 404 });
         const logistics = await loadLogistics(db, data.user_id);
         const { user_id: _omit, ...guest } = data;
         const { data: saved } = await db.from("wedding_invitations").select(PUBLIC_INVITATION_FIELDS).eq("user_id", data.user_id).maybeSingle();
@@ -63,7 +64,8 @@ export const Route = createFileRoute("/api/public/rsvp")({
           .eq("token", token)
           .select("name, party_size, attending, companions, user_id")
           .maybeSingle();
-        if (error || !row) return new Response("Not found", { status: 404 });
+        if (error) return new Response("Service unavailable", { status: 503 });
+        if (!row) return new Response("Not found", { status: 404 });
 
         // Best-effort email to the couple about the new answer; never blocks the RSVP.
         try {
