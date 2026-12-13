@@ -1850,6 +1850,7 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: string
       }
+      photo_stream_is_active: { Args: { _slug: string }; Returns: boolean }
       redeem_creator_vip: {
         Args: { _code: string; _feedback: string; _user_id: string }
         Returns: Json

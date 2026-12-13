@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { escapeHtml } from "@/lib/security-input";
 import { assertAdmin } from "@/lib/admin.functions";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
@@ -47,7 +48,7 @@ export const sendVendorPhotoReminders = createServerFn({ method: "POST" })
       if (data.dryRun) { sent++; continue; }
       const html = `
 <p>Γεια σας,</p>
-<p>Το προφίλ σας <strong>${v.business_name}</strong> στο Kalesma.online είναι ενεργό, αλλά δεν έχει ακόμα λογότυπο ή φωτογραφίες.</p>
+<p>Το προφίλ σας <strong>${escapeHtml(v.business_name)}</strong> στο Kalesma.online είναι ενεργό, αλλά δεν έχει ακόμα λογότυπο ή φωτογραφίες.</p>
 <p>Τα προφίλ με φωτογραφίες εμφανίζονται πολύ πιο συχνά στις αναζητήσεις ζευγαριών. Αφιερώστε 2 λεπτά για να προσθέσετε τουλάχιστον μία φωτογραφία:</p>
 <p><a href="https://kalesma.online/vendor" style="display:inline-block;background:#c9a45c;color:#fff;padding:10px 22px;border-radius:6px;text-decoration:none;font-weight:600;">Ανεβάστε φωτογραφία τώρα</a></p>
 <p style="color:#888;font-size:12px;">Αν δεν θέλετε να λαμβάνετε αυτόν τον τύπο ειδοποίησης, μπορείτε να μας το πείτε απαντώντας σε αυτό το email.</p>`;

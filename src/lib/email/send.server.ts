@@ -39,12 +39,12 @@ async function postEmail(to: string, subject: string, text: string, html?: strin
       // A suppressed recipient (bounce/complaint/unsubscribe) is expected
       // behavior, not a failure to retry.
       if (err.code === "recipient_suppressed") {
-        console.error(`[email] recipient suppressed: ${to}`);
+        console.error("[email] recipient suppressed");
         return { ok: false as const, status: 403, body: "recipient_suppressed" };
       }
-      return { ok: false as const, status: err.status ?? 0, body: `${err.code}: ${err.message}` };
+      return { ok: false as const, status: err.status ?? 0, body: "provider_error" };
     }
-    return { ok: false as const, status: 0, body: String(err) };
+    return { ok: false as const, status: 0, body: "provider_error" };
   }
 }
 
@@ -60,7 +60,7 @@ export async function sendEmail(to: string, subject: string, text: string, html?
     }
     return { sent: true };
   } catch (err) {
-    console.error("[email] send error:", err);
+    console.error("[email] send error");
     return { sent: false, reason: "exception" };
   }
 }

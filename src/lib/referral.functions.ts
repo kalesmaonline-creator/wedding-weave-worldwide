@@ -88,7 +88,7 @@ export const getMyPartner = createServerFn({ method: "POST" })
     if (!partner) return { partner: null };
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const db = supabaseAdmin as any;
-    await s.approveDueCommissions();
+    await s.approveDueCommissions(partner.id);
     const settings = await s.getReferralSettings();
     const [clicks, signups, commissions] = await Promise.all([
       db.from("referral_clicks").select("id", { count: "exact", head: true }).eq("partner_id", partner.id),

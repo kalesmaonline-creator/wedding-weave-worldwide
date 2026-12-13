@@ -3,6 +3,7 @@
 // commission in commission.ts / bookings. Uses the service role: callers MUST authorise first.
 // The generated Database type does not know these tables yet, so the client is deliberately untyped.
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
+import { exactEmailPattern } from "@/lib/security-input";
 
 const db = supabaseAdmin as any;
 
@@ -133,8 +134,10 @@ export async function cancelCommissionForPurchase(purchaseId: string, reason: st
   const { error } = await db.rpc("cancel_partner_commission", { _purchase_id: purchaseId, _reason: reason });
   if (error) console.error("[referral] cancel commission failed", error.message);
 }
-export async function approveDueCommissions(): Promise<void> {
-  const { error } = await db.rpc("approve_due_partner_commissions");
+export async function approveDueCommissions(partnerId?: string): Promise<void> {
+  const { error } = partnerId
+    ? await db.from("partner_commissions").update({ status: "approved", approved_at: new Date().toISOString() }).eq("partner_id", partnerId).eq("status", "hold").lte("hold_until", new Date().toISOString()).eq("needs_review", false)
+    : await db.rpc("approve_due_partner_commissions");
   if (error) console.error("[referral] approve due failed", error.message);
 }
 
@@ -158,7 +161,7 @@ export async function getPartnerForUser(userId: string): Promise<any | null> {
   const { data: auth } = await db.auth.admin.getUserById(userId);
   const email = String(auth?.user?.email ?? "").trim().toLowerCase();
   if (!email || !auth?.user?.email_confirmed_at) return null;
-  const { data: unlinked } = await db.from("partners").select("id").is("user_id", null).ilike("email", email).limit(1).maybeSingle();
+  const { data: unlinked } = await db.from("partners").select("id").is("user_id", null).ilike("email", exactEmailPattern(email)).limit(1).maybeSingle();
   if (!unlinked) return null;
   const { data: linked } = await db.from("partners").update({ user_id: userId }).eq("id", unlinked.id).is("user_id", null).select(PARTNER_COLUMNS).maybeSingle();
   return linked ?? null;
@@ -192,7 +195,7 @@ export async function createPartner(userId: string | null, input: PartnerInput, 
 }
 
 export async function partnerExistsByEmail(email: string): Promise<boolean> {
-  const { data } = await db.from("partners").select("id").ilike("email", email.trim().toLowerCase()).limit(1).maybeSingle();
+  const { data } = await db.from("partners").select("id").ilike("email", exactEmailPattern(email)).limit(1).maybeSingle();
   return Boolean(data);
 }
 

@@ -29,7 +29,7 @@ export const Route = createFileRoute("/api/public/vendor-media")({
           if (error || !data) return new Response("Not found", { status: 404 });
           const ext = path.split(".").pop()!.toLowerCase();
           return new Response(await data.arrayBuffer(), {
-            headers: { "content-type": MIME[ext] ?? "application/octet-stream", "cache-control": "public, max-age=3600" },
+            headers: { "content-type": MIME[ext] ?? "application/octet-stream", "cache-control": "private, no-store" },
           });
         } catch (e) {
           console.error("Vendor media error:", e);

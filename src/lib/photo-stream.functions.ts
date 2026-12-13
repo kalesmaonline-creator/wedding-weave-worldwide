@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { photoBelongsToEvent } from "@/lib/security-input";
 import { hasLivePhotoStream } from "@/lib/entitlements";
 
 const SLUG_RE = /^lps-[0-9a-f]{32}$/;
@@ -27,8 +28,8 @@ export const albumExists = createServerFn({ method: "POST" })
   .handler(async ({ data }): Promise<{ exists: boolean }> => {
     if (!SLUG_RE.test(data.slug)) return { exists: false };
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: row } = await supabaseAdmin.from("photo_streams").select("slug").eq("slug", data.slug).maybeSingle();
-    return { exists: Boolean(row) };
+    const { data: active, error } = await supabaseAdmin.rpc("photo_stream_is_active", { _slug: data.slug });
+    return { exists: !error && active === true };
   });
 
 /** The owner removes an unwanted photo or wish from their own album only. */
@@ -46,7 +47,10 @@ export const deleteAlbumEntry = createServerFn({ method: "POST" })
       .from("guestbook_entries").select("id, photo_path").eq("id", data.id).eq("event_slug", mine.slug).maybeSingle();
     if (!entry) throw new Error("not_found");
     const photo = (entry as { photo_path: string | null }).photo_path;
-    if (photo) await supabaseAdmin.storage.from("guestbook-photos").remove([photo]);
+    if (photo && photoBelongsToEvent(mine.slug, photo)) {
+      const { error: removeError } = await supabaseAdmin.storage.from("guestbook-photos").remove([photo]);
+      if (removeError) throw new Error("photo_delete_failed");
+    }
     const { error } = await supabaseAdmin.from("guestbook_entries").delete().eq("id", data.id).eq("event_slug", mine.slug);
     if (error) throw new Error(error.message);
     return { ok: true };

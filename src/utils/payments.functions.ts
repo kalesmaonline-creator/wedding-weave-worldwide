@@ -1,3 +1,5 @@
+import { getRequest } from "@tanstack/react-start/server";
+import { safeCheckoutReturnUrl } from "@/lib/security-input";
 import { createServerFn } from "@tanstack/react-start";
 import type Stripe from "stripe";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
@@ -57,6 +59,7 @@ export const createCardCheckout = createServerFn({ method: "POST" })
     };
   })
   .handler(async ({ data, context }): Promise<CheckoutSessionResult> => {
+    const returnUrl = safeCheckoutReturnUrl(data.returnUrl, new URL(getRequest().url).origin);
     const db = asAdminDb(context.supabase);
     // Reuse an existing, unexpired pending request for the same plan.
     const { data: existing } = await db
@@ -98,7 +101,7 @@ export const createCardCheckout = createServerFn({ method: "POST" })
         line_items: [lineItem],
         mode: "payment",
         ui_mode: "embedded_page",
-        return_url: data.returnUrl,
+        return_url: returnUrl,
         customer: customerId,
         payment_intent_data: { description: product.name },
         managed_payments: { enabled: true },
@@ -113,7 +116,7 @@ export const createCardCheckout = createServerFn({ method: "POST" })
 
 /**
  * Return-page check: after the embedded checkout, the signed-in couple's page
- * asks the provider for the session status and activates the plan if paid.
+ * asks the provider for the session status and reads webhook-confirmed payment.
  * Only sessions created for this same user are honoured.
  */
 export const confirmCardPayment = createServerFn({ method: "POST" })
@@ -129,9 +132,13 @@ export const confirmCardPayment = createServerFn({ method: "POST" })
       const session = await stripe.checkout.sessions.retrieve(data.sessionId);
       if (session.metadata?.["userId"] !== context.userId) return { error: "not_your_session" };
       if (session.status !== "complete" || session.payment_status === "unpaid") return { status: "pending" };
-      const { markPurchasePaid } = await import("@/lib/card-payments.server");
-      await markPurchasePaid(session, data.environment);
-      return { status: "paid" };
+      // The signed return page is read-only: only the verified webhook settles the purchase.
+      const purchaseId = session.metadata?.["purchaseId"];
+      if (!purchaseId) return { error: "invalid_session" };
+      const { data: order, error } = await asAdminDb(context.supabase).from("event_purchases")
+        .select("status").eq("id", purchaseId).eq("user_id", context.userId).maybeSingle();
+      if (error || !order) return { error: "purchase_not_found" };
+      return { status: order.status === "paid" ? "paid" : "pending" };
     } catch (error) {
       return { error: getStripeErrorMessage(error) };
     }

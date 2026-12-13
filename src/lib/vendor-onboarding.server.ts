@@ -2,6 +2,8 @@
 // account that signs in with the same verified email, and the approval welcome email.
 
 /** Extra categories agreed with specific approved applicants (keyed by application id). */
+import { exactEmailPattern } from "@/lib/security-input";
+
 export const APPLICATION_EXTRA_CATEGORIES: Record<string, string[]> = {
   // ΘΕΑΣΙΣ ΚΤΗΜΑ ΑΞΙΟΥ — Κτήματα / Venue + Catering
   "c45879e1-2322-45a3-a633-f957cb679b27": ["Catering"],
@@ -48,13 +50,14 @@ export async function linkApprovedApplication(userId: string, email: string | un
     .select("id, business_name, category, city, description, phone, email, website, price_from")
     .is("user_id", null)
     .eq("status", "approved")
-    .ilike("email", email.trim())
+    .ilike("email", exactEmailPattern(email))
     .order("created_at", { ascending: false })
     .limit(1)
     .maybeSingle();
   if (!app) return false;
-  const { error: linkErr } = await db.from("vendor_applications").update({ user_id: userId }).eq("id", app.id).is("user_id", null);
+  const { data: linked, error: linkErr } = await db.from("vendor_applications").update({ user_id: userId }).eq("id", app.id).is("user_id", null).select("id").maybeSingle();
   if (linkErr) { console.error("link application", linkErr.message); return false; }
+  if (!linked) return false;
   await db.from("user_roles").upsert({ user_id: userId, role: "vendor" }, { onConflict: "user_id,role", ignoreDuplicates: true });
   const { error } = await db.from("vendor_profiles").upsert(
     {
@@ -86,7 +89,7 @@ export function isTestApplicationEmail(email: string | null | undefined): boolea
 /** Find the account for an email, or create an (unconfirmed) one so the profile can exist. */
 async function accountIdForEmail(db: any, email: string): Promise<string | null> {
   const clean = email.trim().toLowerCase();
-  const { data: prof } = await db.from("profiles").select("id").ilike("email", clean).limit(1).maybeSingle();
+  const { data: prof } = await db.from("profiles").select("id").ilike("email", exactEmailPattern(clean)).limit(1).maybeSingle();
   if (prof?.id) return prof.id as string;
   const { data, error } = await db.auth.admin.createUser({ email: clean, email_confirm: false });
   if (data?.user?.id) return data.user.id as string;

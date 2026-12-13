@@ -38,6 +38,18 @@ describe("package payment methods", () => {
 
   afterEach(cleanup);
 
+  it("accepts a new full-length giveaway code without truncation", () => {
+    useSession.mockReturnValue({ session: { user: { id: "customer-1", email: "customer@example.com" } }, ready: true });
+    renderPlan();
+    fireEvent.click(screen.getByRole("button", { name: "Choose Basic" }));
+    const input = screen.getByLabelText("Coupon or partner code (optional)");
+    const code = `VIP30-${"A".repeat(32)}`;
+    expect(input).toHaveAttribute("maxlength", "64");
+    fireEvent.change(input, { target: { value: code } });
+    expect(input).toHaveValue(code);
+    expect(screen.getByLabelText("Your feedback on the platform (required for the VIP30 giveaway)")).toBeInTheDocument();
+  });
+
   it.each([false, true])("offers PayPal and not Stripe when signed in = %s, even with Stripe configured", (signedIn) => {
     useSession.mockReturnValue({ session: signedIn ? { user: { id: "customer-1", email: "customer@example.com" } } : null, ready: true });
     renderPlan();

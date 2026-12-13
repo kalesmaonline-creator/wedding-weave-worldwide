@@ -29,7 +29,7 @@ export function PlanButton({ plan, early, label, className, amount }: { plan: "f
   const [partnerCode, setPartnerCode] = useState("");
   const [vipCode, setVipCode] = useState("");
   const [feedback, setFeedback] = useState("");
-  const isGiveaway = /^VIP30-[A-Z0-9]{6}$/.test(partnerCode.trim());
+  const isGiveaway = /^VIP30-(?:[A-Z0-9]{6}|[A-F0-9]{32})$/.test(partnerCode.trim());
   const isVip = partnerCode.trim() === "VIP30" || isGiveaway;
   const [appliedPercent, setAppliedPercent] = useState<number | null>(null);
   const [finalAmount, setFinalAmount] = useState<number | null>(null);
@@ -103,7 +103,7 @@ export function PlanButton({ plan, early, label, className, amount }: { plan: "f
             {session && state !== "sent" && state !== "vip" && (
               <label className="mt-4 block text-sm">
                 <span className="text-[var(--muted-foreground)]">{c.partner}</span>
-                <input value={partnerCode} maxLength={20} autoCapitalize="characters" autoComplete="off"
+                <input value={partnerCode} maxLength={64} autoCapitalize="characters" autoComplete="off"
                   onChange={(e) => { setPartnerCode(e.target.value.toUpperCase()); if (state === "badcode") setState("idle"); }}
                   className="mt-1 h-11 w-full rounded-lg border border-input bg-background px-3 text-base uppercase outline-none focus:border-gold" />
               </label>

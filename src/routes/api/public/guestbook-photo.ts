@@ -36,6 +36,10 @@ export const Route = createFileRoute("/api/public/guestbook-photo")({
 
         try {
           const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+          if (event.startsWith("lps-")) {
+            const { data: active, error: activeError } = await supabaseAdmin.rpc("photo_stream_is_active", { _slug: event });
+            if (activeError || active !== true) return new Response("Not found", { status: 404 });
+          }
           const { data, error } = await supabaseAdmin.storage
             .from("guestbook-photos")
             .download(path);
@@ -48,7 +52,7 @@ export const Route = createFileRoute("/api/public/guestbook-photo")({
           return new Response(bytes, {
             headers: {
               "content-type": MIME_BY_EXT[ext] ?? "application/octet-stream",
-              "cache-control": "public, max-age=86400, immutable",
+              "cache-control": "private, no-store",
             },
           });
         } catch (e) {

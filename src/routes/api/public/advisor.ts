@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-type Msg = { role: "user" | "assistant"; content: string };
+import { advisorMessages } from "@/lib/advisor-input";
 
 type P = { early: number; regular: number };
 function buildSystem(active: boolean, std: P, prem: P) {
@@ -42,15 +42,9 @@ export const Route = createFileRoute("/api/public/advisor")({
   server: {
     handlers: {
       POST: async ({ request }) => {
-        let body: { messages?: Msg[] };
-        try { body = await request.json(); } catch { return Response.json({ error: "bad_request" }, { status: 400 }); }
-        const messages = (body.messages ?? [])
-          .filter((m) => (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
-          .slice(-10)
-          .map((m) => ({ role: m.role, content: m.content.slice(0, 1500) }));
-        if (!messages.length || messages[messages.length - 1]!.role !== "user") return Response.json({ error: "bad_request" }, { status: 400 });
-        const key = process.env["LOVABLE_API_KEY"];
-        if (!key) return Response.json({ error: "not_configured" }, { status: 500 });
+        let messages: ReturnType<typeof advisorMessages>;
+        try { messages = advisorMessages(await request.json()); }
+        catch { return Response.json({ error: "bad_request" }, { status: 400 }); }
         // Fetch early-bird status and prices from DB to keep the prompt accurate
         let SYSTEM: string;
         try {
@@ -65,16 +59,21 @@ export const Route = createFileRoute("/api/public/advisor")({
         } catch {
           SYSTEM = buildSystem(true, { early: 79, regular: 99 }, { early: 149, regular: 199 });
         }
-        const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
-          method: "POST",
-          headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-          body: JSON.stringify({ model: "google/gemini-3-flash-preview", messages: [{ role: "system", content: SYSTEM }, ...messages] }),
-        });
-        if (res.status === 429) return Response.json({ error: "rate_limit" }, { status: 429 });
-        if (res.status === 402) return Response.json({ error: "no_credits" }, { status: 402 });
-        if (!res.ok) { console.error("advisor", res.status, await res.text()); return Response.json({ error: "ai_error" }, { status: 502 }); }
-        const json = (await res.json()) as { choices?: { message?: { content?: string } }[] };
-        return Response.json({ reply: json.choices?.[0]?.message?.content ?? "" });
+        try {
+          const { streamChatCompletion, GatewayError } = await import("@lovable.dev/ai-gateway");
+          try {
+            const stream = await streamChatCompletion({ model: "google/gemini-3-flash-preview", messages: [{ role: "system", content: SYSTEM }, ...messages] });
+            let reply = "";
+            for await (const event of stream) {
+              if ("choices" in event) reply += event.choices[0]?.delta.content ?? "";
+            }
+            return Response.json({ reply });
+          } catch (error) {
+            if (error instanceof GatewayError && error.httpStatus === 429) return Response.json({ error: "rate_limit" }, { status: 429 });
+            if (error instanceof GatewayError && error.httpStatus === 402) return Response.json({ error: "no_credits" }, { status: 402 });
+            return Response.json({ error: "ai_error" }, { status: 502 });
+          }
+        } catch { return Response.json({ error: "ai_error" }, { status: 502 }); }
       },
     },
   },

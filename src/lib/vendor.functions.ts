@@ -71,17 +71,9 @@ export const getVendorPortal = createServerFn({ method: "POST" })
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
       const admin = supabaseAdmin as unknown as SupabaseClient;
       const select = "id, vendor_id, vendor_name, kind, event_date, guests, message, status, reply, offer_amount, created_at";
-      const [byId, byName] = await Promise.all([
-        (admin as any).from("quote_requests").select(select).eq("vendor_id", profile.id).order("created_at", { ascending: false }).limit(50),
-        (admin as any).from("quote_requests").select(select).eq("vendor_name", profile.business_name).order("created_at", { ascending: false }).limit(50),
-      ]);
-      if (byId.error || byName.error) throw new Error(byId.error?.message ?? byName.error?.message ?? "Could not load requests.");
-      const seen = new Set<string>();
-      inquiries = [...(byId.data ?? []), ...(byName.data ?? [])].filter((r: VendorInquiryRow) => {
-        if (seen.has(r.id)) return false;
-        seen.add(r.id);
-        return true;
-      });
+      const byId = await (admin as any).from("quote_requests").select(select).eq("vendor_id", profile.id).order("created_at", { ascending: false }).limit(50);
+      if (byId.error) throw new Error("Could not load requests.");
+      inquiries = byId.data ?? [];
     }
     return {
       profile: (profile as VendorProfileRow | null) ?? null,

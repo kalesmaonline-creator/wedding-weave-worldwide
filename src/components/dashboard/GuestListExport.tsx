@@ -1,3 +1,4 @@
+import { csvCell } from "@/lib/security-input";
 import { FileSpreadsheet, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -48,7 +49,6 @@ const buildRows = (g: ExportGuest[]) =>
 
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const csvCell = (s: string) => `"${s.replace(/"/g, '""')}"`;
 
 export default function GuestListExport({
   guests,

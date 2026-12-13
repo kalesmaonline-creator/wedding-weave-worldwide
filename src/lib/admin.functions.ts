@@ -486,10 +486,10 @@ export const setVendorSuspended = createServerFn({ method: "POST" })
 /** VIP30 coupon: free Premium, founding partner (3 months 0%) and 20% referral partner — first 30 accounts only. */
 export const redeemPromoCode = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((v: { code: string; feedback?: string }) => ({ code: String(v.code ?? "").trim().toUpperCase().slice(0, 20), feedback: String(v.feedback ?? "").slice(0, 2000) }))
+  .inputValidator((v: { code: string; feedback?: string }) => ({ code: String(v.code ?? "").trim().toUpperCase().slice(0, 64), feedback: String(v.feedback ?? "").slice(0, 2000) }))
   .handler(async ({ data, context }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    if (/^VIP30-[A-Z0-9]{6}$/.test(data.code)) {
+    if (/^VIP30-(?:[A-Z0-9]{6}|[A-F0-9]{32})$/.test(data.code)) {
       const { data: res, error } = await (supabaseAdmin as any).rpc("redeem_creator_vip", { _user_id: context.userId, _code: data.code, _feedback: data.feedback });
       if (error) {
         const known = ["vip30_exhausted", "feedback_required", "code_used", "own_code", "already_vip", "invalid_promo_code"].find((k) => error.message.includes(k));

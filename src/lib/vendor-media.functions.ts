@@ -42,7 +42,15 @@ export const listPendingVendorMedia = createServerFn({ method: "POST" })
       .limit(20);
     if (error) throw new Error(error.message);
     const rows = (data ?? []).filter((r) => r.logo_path || (r.photo_paths ?? []).length);
-    const sign = async (p: string) => (await supabaseAdmin.storage.from("vendor-media").createSignedUrl(p, 3600)).data?.signedUrl ?? "";
+    // Deliver review bytes through the authenticated action, never a reusable storage bearer URL.
+    const sign = async (p: string) => {
+      const { data: image, error: downloadError } = await supabaseAdmin.storage.from("vendor-media").download(p);
+      if (downloadError || !image || !/^image\/(jpeg|png|webp|gif|avif)$/.test(image.type)) return "";
+      const bytes = new Uint8Array(await image.arrayBuffer());
+      let binary = "";
+      for (let i = 0; i < bytes.length; i += 8192) binary += String.fromCharCode(...bytes.subarray(i, i + 8192));
+      return `data:${image.type};base64,${btoa(binary)}`;
+    };
     const out: PendingMedia[] = [];
     for (const r of rows) {
       out.push({

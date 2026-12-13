@@ -1,3 +1,4 @@
+import { csvCell } from "@/lib/security-input";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { PhotoStreamOffer } from "@/components/PhotoStreamOffer";
 import { PhotoStreamAlbum } from "@/components/PhotoStreamAlbum";
@@ -158,12 +159,11 @@ function GuestsPage() {
   useEffect(() => { if (paywallState) trackFunnel("funnel_paywall_shown", { state: paywallState, cap: Number.isFinite(cap) ? cap : null, plan }); }, [paywallState, cap, plan]);
 
   const exportCsv = () => {
-    const esc = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
     const head = ["name", "people", "attending", "companions", "diet", "meal", "table", "thanked"].join(",");
     const lines = guestRows.map((r) => [
       r.name, r.party_size, r.attending === true ? "yes" : r.attending === false ? "no" : "awaiting",
       (r.companions ?? "").replace(/\r?\n/g, " | "), r.diet ?? "", r.meal ?? "", r.table_no ?? "", r.thanked ? "yes" : "no",
-    ].map(esc).join(","));
+    ].map(csvCell).join(","));
     const csv = "\uFEFF" + head + "\n" + lines.join("\n");
     const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
     const a = document.createElement("a");

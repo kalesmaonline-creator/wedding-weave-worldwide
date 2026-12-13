@@ -246,6 +246,20 @@
       "when": 1796910848311,
       "tag": "0034_enqueue_new_outreach_sources",
       "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1797139566627,
+      "tag": "0035_secure_selected_order_role_and_album_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1797139679063,
+      "tag": "0036_strengthen_new_creator_giveaway_codes",
+      "breakpoints": true
     }
   ]
 }
