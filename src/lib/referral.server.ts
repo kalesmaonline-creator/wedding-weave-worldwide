@@ -221,6 +221,8 @@ export async function unsubscribeByToken(token: string): Promise<boolean> {
     const exact = profile.data.email.replace(/[\\%_]/g, "\\$&");
     const result = await db.from("outreach_contacts").update({ status: "unsubscribed", consent: false }).ilike("email", exact);
     if (result.error) throw new Error("unsubscribe_failed");
+    const newsletter = await db.from("customer_email_subscriptions").update({ consent: false }).ilike("email", exact);
+    if (newsletter.error) throw new Error("unsubscribe_failed");
   }
   return true;
 }

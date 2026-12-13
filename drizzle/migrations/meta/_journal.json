@@ -274,6 +274,20 @@
       "when": 1797140423426,
       "tag": "0038_preserve_legacy_vendor_listings_without_unverified_access",
       "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1797142378873,
+      "tag": "0039_customer_marketing_delivery_queue",
+      "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1797142664017,
+      "tag": "0040_customer_email_fair_scan",
+      "breakpoints": true
     }
   ]
 }

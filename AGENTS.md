@@ -43,7 +43,7 @@
 - Real RSVP pages load an explicit public invitation allowlist resolved from the guest token; demo content is rendered only for sample tokens. Why: preserve privacy while showing the couple’s actual event.
 
 - New package payments expose only PayPal and IRIS/bank transfer; keep legacy Stripe settlement handlers intact for existing orders. Why: the owner cannot use Stripe, and removing historical verification would risk pending settlements.
-- Outreach uses a TanStack endpoint, database enqueue, a durable lease, consent and idempotent Resend sends. Why: avoid blocked forms, unsolicited mail and duplicates; secrets remain server-only.
+- Outreach and customer email use Resend, confirmed consent, shared suppression, unique sends and fair cursors; ambiguous sends stay unresolved. Why: prevents unsolicited mail, duplicates and starvation.
 
 - Reply emails use fixed localized notices; details stay behind sign-in. Why: blocks guest-text injection.
 - Gifts require long random codes; rotation preserves creators and benefits. Why: prevents guessing.

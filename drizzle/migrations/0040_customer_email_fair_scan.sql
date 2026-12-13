@@ -1,0 +1,1 @@
+ALTER TABLE public.customer_email_runtime ADD COLUMN consent_cursor uuid, ADD COLUMN subscription_cursor uuid;

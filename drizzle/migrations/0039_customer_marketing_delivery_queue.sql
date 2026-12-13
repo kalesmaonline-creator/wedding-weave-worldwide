@@ -1,0 +1,16 @@
+CREATE TABLE public.customer_email_subscriptions (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), email text NOT NULL UNIQUE CHECK (email=lower(email)), user_id uuid REFERENCES public.profiles(id) ON DELETE CASCADE, lang text NOT NULL DEFAULT 'el' CHECK(lang IN ('el','en','it')), source text NOT NULL, consent boolean NOT NULL DEFAULT false, consent_at timestamptz, confirmed_at timestamptz, token text NOT NULL UNIQUE DEFAULT replace(gen_random_uuid()::text,'-',''), created_at timestamptz NOT NULL DEFAULT now());
+GRANT ALL ON public.customer_email_subscriptions TO service_role;
+ALTER TABLE public.customer_email_subscriptions ENABLE ROW LEVEL SECURITY;
+CREATE INDEX customer_email_subscription_user_idx ON public.customer_email_subscriptions(user_id);
+CREATE TABLE public.customer_email_deliveries (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), subscription_id uuid NOT NULL REFERENCES public.customer_email_subscriptions(id) ON DELETE CASCADE, campaign text NOT NULL, status text NOT NULL DEFAULT 'sending' CHECK(status IN ('sending','sent','failed','unknown','skipped')), provider_id text, created_at timestamptz NOT NULL DEFAULT now(), sent_at timestamptz, UNIQUE(subscription_id,campaign));
+GRANT ALL ON public.customer_email_deliveries TO service_role;
+ALTER TABLE public.customer_email_deliveries ENABLE ROW LEVEL SECURITY;
+CREATE INDEX customer_email_delivery_subscription_idx ON public.customer_email_deliveries(subscription_id);
+CREATE INDEX customer_email_delivery_status_idx ON public.customer_email_deliveries(status);
+CREATE TABLE public.customer_email_runtime (id boolean PRIMARY KEY DEFAULT true CHECK(id), lease_until timestamptz NOT NULL DEFAULT now(), lease_id uuid);
+GRANT ALL ON public.customer_email_runtime TO service_role;
+ALTER TABLE public.customer_email_runtime ENABLE ROW LEVEL SECURITY;
+INSERT INTO public.customer_email_runtime(id) VALUES(true);
+CREATE FUNCTION public.claim_customer_email_run(_lease uuid) RETURNS boolean LANGUAGE sql SECURITY DEFINER SET search_path=public AS $$ WITH claimed AS (UPDATE customer_email_runtime SET lease_until=now()+interval '2 minutes',lease_id=_lease WHERE id AND lease_until<now() RETURNING id) SELECT EXISTS(SELECT 1 FROM claimed) $$;
+REVOKE ALL ON FUNCTION public.claim_customer_email_run(uuid) FROM PUBLIC,anon,authenticated;
+GRANT EXECUTE ON FUNCTION public.claim_customer_email_run(uuid) TO service_role;

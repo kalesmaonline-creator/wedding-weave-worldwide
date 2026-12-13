@@ -278,6 +278,118 @@ export type Database = {
           },
         ]
       }
+      customer_email_deliveries: {
+        Row: {
+          campaign: string
+          created_at: string
+          id: string
+          provider_id: string | null
+          sent_at: string | null
+          status: string
+          subscription_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          campaign: string
+          created_at?: string
+          id?: string
+          provider_id?: string | null
+          sent_at?: string | null
+          status?: string
+          subscription_id: string
+        }
+        Update: {
+          campaign?: string
+          created_at?: string
+          id?: string
+          provider_id?: string | null
+          sent_at?: string | null
+          status?: string
+          subscription_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_email_deliveries_subscription_id_fkey"
+            columns: ["subscription_id"]
+            isOneToOne: false
+            referencedRelation: "customer_email_subscriptions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      customer_email_runtime: {
+        Row: {
+          consent_cursor: string | null
+          id: boolean
+          lease_id: string | null
+          lease_until: string
+          subscription_cursor: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          consent_cursor?: string | null
+          id?: boolean
+          lease_id?: string | null
+          lease_until?: string
+          subscription_cursor?: string | null
+        }
+        Update: {
+          consent_cursor?: string | null
+          id?: boolean
+          lease_id?: string | null
+          lease_until?: string
+          subscription_cursor?: string | null
+        }
+        Relationships: []
+      }
+      customer_email_subscriptions: {
+        Row: {
+          confirmed_at: string | null
+          consent: boolean
+          consent_at: string | null
+          created_at: string
+          email: string
+          id: string
+          lang: string
+          source: string
+          token: string
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          confirmed_at?: string | null
+          consent?: boolean
+          consent_at?: string | null
+          created_at?: string
+          email: string
+          id?: string
+          lang?: string
+          source: string
+          token?: string
+          user_id?: string | null
+        }
+        Update: {
+          confirmed_at?: string | null
+          consent?: boolean
+          consent_at?: string | null
+          created_at?: string
+          email?: string
+          id?: string
+          lang?: string
+          source?: string
+          token?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_email_subscriptions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       event_purchases: {
         Row: {
           addon_photo_stream: boolean
@@ -1763,6 +1875,7 @@ export type Database = {
         Args: { _purchase_id: string; _reason: string }
         Returns: undefined
       }
+      claim_customer_email_run: { Args: { _lease: string }; Returns: boolean }
       claim_outreach_execution: { Args: { _lease: string }; Returns: boolean }
       claim_published_vendor: { Args: { _user_id: string }; Returns: boolean }
       consume_vendor_application_limit: {

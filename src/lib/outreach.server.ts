@@ -189,6 +189,7 @@ export async function unsubscribeOutreach(db: Db, token: string): Promise<boolea
       checked(await db.from(type === "b2c" ? "ai_leads" : "vendor_applications").update({ outreach_status: "unsubscribed" }).eq("id", sourceId));
     }
   }
+  checked(await db.from("customer_email_subscriptions").update({ consent: false }).ilike("email", exact));
   const profiles = checked(await db.from("profiles").select("id").ilike("email", exact).limit(200)) ?? [];
   if (profiles.length) checked(await db.from("marketing_consents").update({ consent: false, withdrawn_at: new Date().toISOString() }).in("user_id", profiles.map((p) => p.id)));
   return true;

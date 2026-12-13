@@ -62,10 +62,12 @@ import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.
 import { Route as ApiPublicAdvisorRouteImport } from './routes/api/public/advisor'
 import { Route as ApiPublicAiAutoOutreachRouteImport } from './routes/api/public/ai-auto-outreach'
 import { Route as ApiPublicContactRouteImport } from './routes/api/public/contact'
+import { Route as ApiPublicCustomerEmailRouteImport } from './routes/api/public/customer-email'
 import { Route as ApiPublicGuestbookPhotoRouteImport } from './routes/api/public/guestbook-photo'
 import { Route as ApiPublicRsvpRouteImport } from './routes/api/public/rsvp'
 import { Route as ApiPublicVendorMediaRouteImport } from './routes/api/public/vendor-media'
 import { Route as YpiresiesCategorySlugCitySlugRouteImport } from './routes/ypiresies.$categorySlug.$citySlug'
+import { Route as ApiPublicJobsCustomerEmailsRouteImport } from './routes/api/public/jobs/customer-emails'
 import { Route as ApiPublicJobsDraftReminderRouteImport } from './routes/api/public/jobs/draft-reminder'
 import { Route as ApiPublicJobsPendingPaymentReminderRouteImport } from './routes/api/public/jobs/pending-payment-reminder'
 import { Route as ApiPublicJobsPostEventReviewRouteImport } from './routes/api/public/jobs/post-event-review'
@@ -347,6 +349,11 @@ const ApiPublicContactRoute = ApiPublicContactRouteImport.update({
   path: '/api/public/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicCustomerEmailRoute = ApiPublicCustomerEmailRouteImport.update({
+  id: '/api/public/customer-email',
+  path: '/api/public/customer-email',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicGuestbookPhotoRoute = ApiPublicGuestbookPhotoRouteImport.update({
   id: '/api/public/guestbook-photo',
   path: '/api/public/guestbook-photo',
@@ -366,6 +373,12 @@ const YpiresiesCategorySlugCitySlugRoute =
   YpiresiesCategorySlugCitySlugRouteImport.update({
     id: '/ypiresies/$categorySlug/$citySlug',
     path: '/ypiresies/$categorySlug/$citySlug',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicJobsCustomerEmailsRoute =
+  ApiPublicJobsCustomerEmailsRouteImport.update({
+    id: '/api/public/jobs/customer-emails',
+    path: '/api/public/jobs/customer-emails',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ApiPublicJobsDraftReminderRoute =
@@ -480,10 +493,12 @@ export interface FileRoutesByFullPath {
   '/api/public/advisor': typeof ApiPublicAdvisorRoute
   '/api/public/ai-auto-outreach': typeof ApiPublicAiAutoOutreachRoute
   '/api/public/contact': typeof ApiPublicContactRoute
+  '/api/public/customer-email': typeof ApiPublicCustomerEmailRoute
   '/api/public/guestbook-photo': typeof ApiPublicGuestbookPhotoRoute
   '/api/public/rsvp': typeof ApiPublicRsvpRoute
   '/api/public/vendor-media': typeof ApiPublicVendorMediaRoute
   '/ypiresies/$categorySlug/$citySlug': typeof YpiresiesCategorySlugCitySlugRoute
+  '/api/public/jobs/customer-emails': typeof ApiPublicJobsCustomerEmailsRoute
   '/api/public/jobs/draft-reminder': typeof ApiPublicJobsDraftReminderRoute
   '/api/public/jobs/pending-payment-reminder': typeof ApiPublicJobsPendingPaymentReminderRoute
   '/api/public/jobs/post-event-review': typeof ApiPublicJobsPostEventReviewRoute
@@ -548,10 +563,12 @@ export interface FileRoutesByTo {
   '/api/public/advisor': typeof ApiPublicAdvisorRoute
   '/api/public/ai-auto-outreach': typeof ApiPublicAiAutoOutreachRoute
   '/api/public/contact': typeof ApiPublicContactRoute
+  '/api/public/customer-email': typeof ApiPublicCustomerEmailRoute
   '/api/public/guestbook-photo': typeof ApiPublicGuestbookPhotoRoute
   '/api/public/rsvp': typeof ApiPublicRsvpRoute
   '/api/public/vendor-media': typeof ApiPublicVendorMediaRoute
   '/ypiresies/$categorySlug/$citySlug': typeof YpiresiesCategorySlugCitySlugRoute
+  '/api/public/jobs/customer-emails': typeof ApiPublicJobsCustomerEmailsRoute
   '/api/public/jobs/draft-reminder': typeof ApiPublicJobsDraftReminderRoute
   '/api/public/jobs/pending-payment-reminder': typeof ApiPublicJobsPendingPaymentReminderRoute
   '/api/public/jobs/post-event-review': typeof ApiPublicJobsPostEventReviewRoute
@@ -618,10 +635,12 @@ export interface FileRoutesById {
   '/api/public/advisor': typeof ApiPublicAdvisorRoute
   '/api/public/ai-auto-outreach': typeof ApiPublicAiAutoOutreachRoute
   '/api/public/contact': typeof ApiPublicContactRoute
+  '/api/public/customer-email': typeof ApiPublicCustomerEmailRoute
   '/api/public/guestbook-photo': typeof ApiPublicGuestbookPhotoRoute
   '/api/public/rsvp': typeof ApiPublicRsvpRoute
   '/api/public/vendor-media': typeof ApiPublicVendorMediaRoute
   '/ypiresies/$categorySlug/$citySlug': typeof YpiresiesCategorySlugCitySlugRoute
+  '/api/public/jobs/customer-emails': typeof ApiPublicJobsCustomerEmailsRoute
   '/api/public/jobs/draft-reminder': typeof ApiPublicJobsDraftReminderRoute
   '/api/public/jobs/pending-payment-reminder': typeof ApiPublicJobsPendingPaymentReminderRoute
   '/api/public/jobs/post-event-review': typeof ApiPublicJobsPostEventReviewRoute
@@ -688,10 +707,12 @@ export interface FileRouteTypes {
     | '/api/public/advisor'
     | '/api/public/ai-auto-outreach'
     | '/api/public/contact'
+    | '/api/public/customer-email'
     | '/api/public/guestbook-photo'
     | '/api/public/rsvp'
     | '/api/public/vendor-media'
     | '/ypiresies/$categorySlug/$citySlug'
+    | '/api/public/jobs/customer-emails'
     | '/api/public/jobs/draft-reminder'
     | '/api/public/jobs/pending-payment-reminder'
     | '/api/public/jobs/post-event-review'
@@ -756,10 +777,12 @@ export interface FileRouteTypes {
     | '/api/public/advisor'
     | '/api/public/ai-auto-outreach'
     | '/api/public/contact'
+    | '/api/public/customer-email'
     | '/api/public/guestbook-photo'
     | '/api/public/rsvp'
     | '/api/public/vendor-media'
     | '/ypiresies/$categorySlug/$citySlug'
+    | '/api/public/jobs/customer-emails'
     | '/api/public/jobs/draft-reminder'
     | '/api/public/jobs/pending-payment-reminder'
     | '/api/public/jobs/post-event-review'
@@ -825,10 +848,12 @@ export interface FileRouteTypes {
     | '/api/public/advisor'
     | '/api/public/ai-auto-outreach'
     | '/api/public/contact'
+    | '/api/public/customer-email'
     | '/api/public/guestbook-photo'
     | '/api/public/rsvp'
     | '/api/public/vendor-media'
     | '/ypiresies/$categorySlug/$citySlug'
+    | '/api/public/jobs/customer-emails'
     | '/api/public/jobs/draft-reminder'
     | '/api/public/jobs/pending-payment-reminder'
     | '/api/public/jobs/post-event-review'
@@ -886,10 +911,12 @@ export interface RootRouteChildren {
   ApiPublicAdvisorRoute: typeof ApiPublicAdvisorRoute
   ApiPublicAiAutoOutreachRoute: typeof ApiPublicAiAutoOutreachRoute
   ApiPublicContactRoute: typeof ApiPublicContactRoute
+  ApiPublicCustomerEmailRoute: typeof ApiPublicCustomerEmailRoute
   ApiPublicGuestbookPhotoRoute: typeof ApiPublicGuestbookPhotoRoute
   ApiPublicRsvpRoute: typeof ApiPublicRsvpRoute
   ApiPublicVendorMediaRoute: typeof ApiPublicVendorMediaRoute
   YpiresiesCategorySlugCitySlugRoute: typeof YpiresiesCategorySlugCitySlugRoute
+  ApiPublicJobsCustomerEmailsRoute: typeof ApiPublicJobsCustomerEmailsRoute
   ApiPublicJobsDraftReminderRoute: typeof ApiPublicJobsDraftReminderRoute
   ApiPublicJobsPendingPaymentReminderRoute: typeof ApiPublicJobsPendingPaymentReminderRoute
   ApiPublicJobsPostEventReviewRoute: typeof ApiPublicJobsPostEventReviewRoute
@@ -1275,6 +1302,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/customer-email': {
+      id: '/api/public/customer-email'
+      path: '/api/public/customer-email'
+      fullPath: '/api/public/customer-email'
+      preLoaderRoute: typeof ApiPublicCustomerEmailRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/guestbook-photo': {
       id: '/api/public/guestbook-photo'
       path: '/api/public/guestbook-photo'
@@ -1301,6 +1335,13 @@ declare module '@tanstack/react-router' {
       path: '/ypiresies/$categorySlug/$citySlug'
       fullPath: '/ypiresies/$categorySlug/$citySlug'
       preLoaderRoute: typeof YpiresiesCategorySlugCitySlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/jobs/customer-emails': {
+      id: '/api/public/jobs/customer-emails'
+      path: '/api/public/jobs/customer-emails'
+      fullPath: '/api/public/jobs/customer-emails'
+      preLoaderRoute: typeof ApiPublicJobsCustomerEmailsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/jobs/draft-reminder': {
@@ -1449,10 +1490,12 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicAdvisorRoute: ApiPublicAdvisorRoute,
   ApiPublicAiAutoOutreachRoute: ApiPublicAiAutoOutreachRoute,
   ApiPublicContactRoute: ApiPublicContactRoute,
+  ApiPublicCustomerEmailRoute: ApiPublicCustomerEmailRoute,
   ApiPublicGuestbookPhotoRoute: ApiPublicGuestbookPhotoRoute,
   ApiPublicRsvpRoute: ApiPublicRsvpRoute,
   ApiPublicVendorMediaRoute: ApiPublicVendorMediaRoute,
   YpiresiesCategorySlugCitySlugRoute: YpiresiesCategorySlugCitySlugRoute,
+  ApiPublicJobsCustomerEmailsRoute: ApiPublicJobsCustomerEmailsRoute,
   ApiPublicJobsDraftReminderRoute: ApiPublicJobsDraftReminderRoute,
   ApiPublicJobsPendingPaymentReminderRoute:
     ApiPublicJobsPendingPaymentReminderRoute,
