@@ -11,9 +11,9 @@ export function summarizeRatings(ratings: number[]): ReviewStats {
   return { count: valid.length, average: Math.min(5, Math.round(avg * 10) / 10) };
 }
 
-/** Trust-bar title/subtitle, or null when there are no approved reviews. */
+/** Trust-bar title/subtitle, or null until there are at least 15 approved reviews. */
 export function reviewTrustItem(stats: ReviewStats | undefined, lang: Lang): [string, string] | null {
-  if (!stats || stats.count <= 0) return null;
+  if (!stats || stats.count < 15) return null;
   const avg = Math.min(5, stats.average);
   const full = Math.max(0, Math.min(5, Math.round(avg)));
   const stars = "★".repeat(full) + "☆".repeat(5 - full);

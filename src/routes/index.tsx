@@ -3,7 +3,7 @@ import { DESTINATION_LABEL } from "@/lib/destination-weddings";
 import { AdvisorWidget } from "@/components/AdvisorWidget";
 import { seoHead, langFromSearch } from "@/lib/seo";
 import { createFileRoute, Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import { ArrowRight, Armchair, Camera, Check, ClipboardList, Globe, Heart, Languages, Landmark, MapPin, Menu, PenLine, Send, UserCheck, CalendarHeart, Star, ShieldCheck, Phone } from "lucide-react";
+import { ArrowRight, Armchair, Camera, Check, ClipboardList, Globe, Heart, Languages, Landmark, MapPin, Menu, CalendarHeart, Star, ShieldCheck, Phone } from "lucide-react";
 import { FEATURE_ORDER, FOUNDER_IMAGE, HERO_IMAGES, HOME_V2 } from "@/lib/home-copy";
 import { CONTACT } from "@/lib/contact";
 const FEATURE_ICONS = { savedate: CalendarHeart, languages: Languages, rsvp: ClipboardList, travel: MapPin, seating: Armchair, photos: Camera, vendors: Landmark } as const;
@@ -85,7 +85,6 @@ const TRUST = {
   en: [["Free up to 40 guests", "No credit card"], ["14-day guarantee", "Refund on paid plans"], ["Greek team", "Phone and WhatsApp"]],
   it: [["Gratis fino a 40 invitati", "Nessuna carta di credito"], ["Garanzia di 14 giorni", "Rimborso sui piani a pagamento"], ["Team greco", "Telefono e WhatsApp"]],
 } as const;
-const ICONS = [PenLine, Send, UserCheck];
 const FOR_PROS_LABEL = { el: "Για επαγγελματίες", en: "For professionals", it: "Per i professionisti" } as const;
 const reviewStatsQueryOptions = queryOptions({
   queryKey: ["approved-site-review-stats"],
@@ -222,24 +221,10 @@ function Index() {
       </section>
       <WeddingMoments lang={lang} />
       <main>
-        <section id="how" className="scroll-mt-4 bg-card px-5 py-12">
-          <h2 className="text-center font-display text-3xl">{c.stepsTitle}</h2>
-          <ol className="mx-auto mt-10 grid max-w-4xl gap-8 sm:grid-cols-3">
-            {c.steps.map(([t, d], i) => {
-              const Icon = ICONS[i] ?? PenLine;
-              return (
-                <li key={t} className="text-center">
-                  <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-background text-gold"><Icon className="h-6 w-6" /></span>
-                  <p className="mt-3 font-display text-xl">{i + 1}. {t}</p>
-                  <p className="mt-1 text-sm text-muted-foreground">{d}</p>
-                </li>
-              );
-            })}
-          </ol>
-          <div id="features" className="mt-6 text-center"><Button asChild variant="link" className="min-h-12 whitespace-normal"><Link to="/space">{x.tools}<ArrowRight /></Link></Button></div>
-        </section>
-
-        <WholeWedding />
+        <div id="how" className="scroll-mt-4">
+          <WholeWedding />
+          <div id="features" className="pb-8 text-center"><Button asChild variant="link" className="min-h-12 whitespace-normal"><Link to="/space">{x.tools}<ArrowRight /></Link></Button></div>
+        </div>
         <HomeExtras lang={lang} />
         <section id="pricing" className="scroll-mt-4 border-y bg-card px-5 py-12">
           <div className="mx-auto max-w-5xl">

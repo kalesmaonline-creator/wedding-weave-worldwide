@@ -94,7 +94,7 @@ function VendorApplyPage() {
           ))}
         </div>
         <p className="mt-2 text-xs text-[var(--muted-foreground)]">{VENDOR_PRICING[lang].commission}</p>
-        <p className="mt-2 text-sm text-muted-foreground">{lang === "el" ? "Θέλετε μόνο να συστήνετε το Kalesma;" : lang === "it" ? "Vuoi solo consigliare Kalesma?" : "Only want to recommend Kalesma?"} <Link to="/partners" className="text-gold underline">{lang === "el" ? "Δείτε το πρόγραμμα συνεργατών" : lang === "it" ? "Scopri il programma partner" : "See the partner programme"}</Link></p>
+        <p className="mt-2 text-sm text-muted-foreground">{lang === "el" ? "Θέλετε μόνο να συστήσετε το Kalesma;" : lang === "it" ? "Vuoi solo consigliare Kalesma?" : "Only want to recommend Kalesma?"} <Link to="/partners" className="text-gold underline">{lang === "el" ? "Δείτε το πρόγραμμα συνεργατών" : lang === "it" ? "Scopri il programma partner" : "See the partner programme"}</Link></p>
 
         {message && (
           <p className="mt-6 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--secondary)] px-4 py-3 text-sm text-[var(--secondary-foreground)]">
