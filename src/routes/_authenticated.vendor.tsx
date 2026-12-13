@@ -31,7 +31,7 @@ function VendorPortalPage() {
   const saveFn = useServerFn(saveVendorProfile);
   const q = useQuery({ queryKey: ["vendor-portal"], queryFn: () => portalFn(), retry: false });
   const profile = q.data?.profile ?? null;
-  const approved = profile?.approved === true;
+  const approved = !!profile && (profile.approved === true || !!profile.published_at);
 
   const [form, setForm] = useState({
     businessName: "", category: "", city: "", description: "",

@@ -20,10 +20,10 @@ export const Route = createFileRoute("/api/public/vendor-media")({
           const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
           const { data: p } = await supabaseAdmin
             .from("vendor_profiles")
-            .select("approved, media_approved, logo_path, photo_paths")
+            .select("approved, published_at, media_approved, logo_path, photo_paths")
             .eq("id", id)
             .maybeSingle();
-          const allowed = p && p.approved && p.media_approved && (p.logo_path === path || (p.photo_paths ?? []).includes(path));
+          const allowed = p && (p.approved || p.published_at) && p.media_approved && (p.logo_path === path || (p.photo_paths ?? []).includes(path));
           if (!allowed) return new Response("Not found", { status: 404 });
           const { data, error } = await supabaseAdmin.storage.from("vendor-media").download(path);
           if (error || !data) return new Response("Not found", { status: 404 });

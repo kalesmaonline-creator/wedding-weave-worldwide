@@ -23,61 +23,35 @@ export async function sendVendorWelcome(to: string | null | undefined, businessN
   const { sendTemplate } = await import("@/lib/email/send.server");
   const link = "https://kalesma.online/auth?next=/vendor";
   const html = `<p>Γεια σας,</p>
-<p>Η αίτηση της επιχείρησης <strong>${esc(businessName)}</strong> στο Kalesma εγκρίθηκε. Καλώς ήρθατε!</p>
+<p>Η καταχώριση της επιχείρησης <strong>${esc(businessName)}</strong> εμφανίζεται στο Kalesma. Καλώς ήρθατε!</p>
 <p>Συνδεθείτε με <strong>αυτό το email</strong> (με Google ή με κωδικό) για να ολοκληρώσετε το προφίλ σας, να ανεβάσετε λογότυπο και φωτογραφίες:</p>
 <p><a href="${link}" style="display:inline-block;background:#c9a45c;color:#fff;padding:10px 22px;border-radius:6px;text-decoration:none;font-weight:600;">Είσοδος στο προφίλ μου</a></p>
 <p>Η εγγραφή και η προβολή είναι δωρεάν· προμήθεια 5% μόνο στις επιβεβαιωμένες κρατήσεις.</p>
 <p>Η ομάδα Kalesma</p>`;
-  const text = `Γεια σας,\n\nΗ αίτηση της επιχείρησης ${businessName} στο Kalesma εγκρίθηκε.\nΣυνδεθείτε με αυτό το email (Google ή κωδικός): ${link}\n\nΗ εγγραφή και η προβολή είναι δωρεάν· προμήθεια 5% μόνο στις επιβεβαιωμένες κρατήσεις.\n\nΗ ομάδα Kalesma`;
+  const text = `Γεια σας,\n\nΗ καταχώριση της επιχείρησης ${businessName} εμφανίζεται στο Kalesma.\nΣυνδεθείτε με αυτό το email (Google ή κωδικός): ${link}\n\nΗ εγγραφή και η προβολή είναι δωρεάν· προμήθεια 5% μόνο στις επιβεβαιωμένες κρατήσεις.\n\nΗ ομάδα Kalesma`;
   try {
-    await sendTemplate(to, `Η αίτησή σας στο Kalesma εγκρίθηκε — ${businessName}`, { html, text });
+    await sendTemplate(to, `Η καταχώρισή σας στο Kalesma είναι διαθέσιμη — ${businessName}`, { html, text });
   } catch (e) {
     console.error("vendor welcome", e);
   }
 }
 
-/**
- * If the signed-in user has no vendor profile, find an approved application that was submitted
- * without an account using the same (verified) email, link it, grant the vendor role and create
- * the profile. Returns true when a profile was created.
- */
+/** Claim only after the hosted account confirms the exact mailbox; the transaction rechecks it. */
 export async function linkApprovedApplication(userId: string, email: string | undefined | null): Promise<boolean> {
   if (!email) return false;
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const db = supabaseAdmin as any;
-  const { data: app } = await db
-    .from("vendor_applications")
-    .select("id, business_name, category, city, description, phone, email, website, price_from")
-    .is("user_id", null)
-    .eq("status", "approved")
-    .ilike("email", exactEmailPattern(email))
-    .order("created_at", { ascending: false })
-    .limit(1)
-    .maybeSingle();
+  const { data: account, error: accountError } = await db.auth.admin.getUserById(userId);
+  const user = account?.user;
+  if (accountError || !user?.email_confirmed_at || user.email?.trim().toLowerCase() !== email.trim().toLowerCase()) return false;
+  const { data: app } = await db.from("vendor_applications").select("id")
+    .is("user_id", null).neq("status", "rejected").ilike("email", exactEmailPattern(user.email))
+    .order("created_at", { ascending: false }).limit(1).maybeSingle();
   if (!app) return false;
-  const { data: linked, error: linkErr } = await db.from("vendor_applications").update({ user_id: userId }).eq("id", app.id).is("user_id", null).select("id").maybeSingle();
-  if (linkErr) { console.error("link application", linkErr.message); return false; }
-  if (!linked) return false;
-  await db.from("user_roles").upsert({ user_id: userId, role: "vendor" }, { onConflict: "user_id,role", ignoreDuplicates: true });
-  const { error } = await db.from("vendor_profiles").upsert(
-    {
-      user_id: userId,
-      business_name: app.business_name,
-      category: app.category,
-      categories: categoriesFor(app.id, app.category),
-      city: app.city,
-      description: app.description,
-      phone: app.phone,
-      email: app.email,
-      website: app.website,
-      price_from: app.price_from,
-      approved: true,
-      updated_at: new Date().toISOString(),
-    },
-    { onConflict: "user_id" },
-  );
-  if (error) { console.error("create vendor profile", error.message); return false; }
-  return true;
+  await publishApplicationNow(app.id);
+  const { data: claimed, error } = await db.rpc("claim_published_vendor", { _user_id: userId });
+  if (error) { console.error("claim vendor application failed"); return false; }
+  return claimed === true;
 }
 
 /** Test submissions that must never appear in the public directory. */
@@ -86,49 +60,27 @@ export function isTestApplicationEmail(email: string | null | undefined): boolea
   return !e.includes("@") || /@(example\.(com|org|net)|test\.com)$/.test(e) || e.startsWith("kalesma-test");
 }
 
-/** Find the account for an email, or create an (unconfirmed) one so the profile can exist. */
-async function accountIdForEmail(db: any, email: string): Promise<string | null> {
-  const clean = email.trim().toLowerCase();
-  const { data: prof } = await db.from("profiles").select("id").ilike("email", exactEmailPattern(clean)).limit(1).maybeSingle();
-  if (prof?.id) return prof.id as string;
-  const { data, error } = await db.auth.admin.createUser({ email: clean, email_confirm: false });
-  if (data?.user?.id) return data.user.id as string;
-  console.error("vendor account create", error?.message);
-  return null;
-}
-
-/**
- * Owner's rule: every new vendor application is published immediately (admins can remove later).
- * Approves the application, attaches it to the account for that email (created if missing),
- * grants the vendor role and creates the approved public profile. Returns true when published.
- */
+/** Publish a listing without creating accounts, matching mailboxes or granting privileges. */
 export async function publishApplicationNow(appId: string): Promise<boolean> {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const db = supabaseAdmin as any;
-  const { data: app } = await db.from("vendor_applications").select("id, email, status, user_id").eq("id", appId).maybeSingle();
-  if (!app || app.status === "rejected" || isTestApplicationEmail(app.email)) return false;
-  const userId = app.user_id ?? (await accountIdForEmail(db, app.email));
-  if (!userId) return false;
-  const { data: existing } = await db.from("vendor_profiles").select("id").eq("user_id", userId).maybeSingle();
-  await db.from("vendor_applications").update({ status: "approved", reviewed_at: new Date().toISOString() }).eq("id", app.id);
-  if (existing) {
-    // Duplicate submission for an already-listed business: just attach it.
-    await db.from("vendor_applications").update({ user_id: userId }).eq("id", app.id).is("user_id", null);
-    return false;
-  }
-  if (app.user_id) {
-    await db.from("user_roles").upsert({ user_id: userId, role: "vendor" }, { onConflict: "user_id,role", ignoreDuplicates: true });
-    const { data: full } = await db.from("vendor_applications").select("id, business_name, category, city, description, phone, email, website, price_from").eq("id", app.id).maybeSingle();
-    if (!full) return false;
-    const { error } = await db.from("vendor_profiles").upsert({
-      user_id: userId, business_name: full.business_name, category: full.category,
-      categories: categoriesFor(full.id, full.category), city: full.city, description: full.description,
-      phone: full.phone, email: full.email, website: full.website, price_from: full.price_from,
-      approved: true, updated_at: new Date().toISOString(),
-    }, { onConflict: "user_id" });
-    return !error;
-  }
-  return linkApprovedApplication(userId, app.email);
+  const { data: app, error: appError } = await db.from("vendor_applications")
+    .select("id, email, status, user_id, business_name, category, city, description, phone, website, price_from")
+    .eq("id", appId).maybeSingle();
+  if (appError || !app || app.status === "rejected" || isTestApplicationEmail(app.email)) return false;
+  const { data: existing, error: existingError } = await db.from("vendor_profiles").select("id")
+    .eq("application_id", app.id).maybeSingle();
+  if (existingError || existing) return false; // Includes suspended listings: never restore them automatically.
+  // Legacy account applications are handled by the administrator, not public intake.
+  if (app.user_id) return false;
+  const { error } = await db.from("vendor_profiles").insert({
+    application_id: app.id, user_id: null, business_name: app.business_name,
+    category: app.category, categories: categoriesFor(app.id, app.category), city: app.city,
+    description: app.description, phone: app.phone, email: app.email, website: app.website,
+    price_from: app.price_from, approved: false, published_at: new Date().toISOString(),
+  });
+  if (error) { console.error("publish vendor listing failed"); return false; }
+  return true;
 }
 
 /** Publish every approved-or-pending application that still has no public profile. */

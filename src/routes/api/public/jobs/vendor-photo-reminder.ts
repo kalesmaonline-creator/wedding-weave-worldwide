@@ -20,6 +20,7 @@ export const Route = createFileRoute("/api/public/jobs/vendor-photo-reminder")({
         const { data, error } = await supabaseAdmin
           .from("vendor_profiles")
           .select("id, business_name, email, logo_path, photo_paths")
+          .or("approved.eq.true,published_at.not.is.null")
           .gte("created_at", from)
           .lt("created_at", to)
           .not("email", "is", null);

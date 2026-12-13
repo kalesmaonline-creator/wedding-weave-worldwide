@@ -84,36 +84,36 @@ export const reviewVendorApplication = createServerFn({ method: "POST" })
       })
       .eq("id", data.id);
     if (error) throw new Error(error.message);
-    // Approval unlocks the vendor portal: create the public profile from the application data.
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const db = supabaseAdmin as any;
+    const { publishApplicationNow, categoriesFor, sendVendorWelcome } = await import("@/lib/vendor-onboarding.server");
+    const { data: app } = await asAdminDb(context.supabase).from("vendor_applications")
+      .select("id, user_id, business_name, category, city, description, phone, email, website, price_from")
+      .eq("id", data.id).maybeSingle();
+    if (!app) throw new Error("Application not found");
     if (data.status === "approved") {
-      const { data: app } = await asAdminDb(context.supabase)
-        .from("vendor_applications")
-        .select("id, user_id, business_name, category, city, description, phone, email, website, price_from")
-        .eq("id", data.id)
-        .maybeSingle();
-      const { categoriesFor, sendVendorWelcome } = await import("@/lib/vendor-onboarding.server");
-      if (app?.user_id) {
-        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-        const { error: profErr } = await (supabaseAdmin as any).from("vendor_profiles").upsert(
-          {
-            user_id: app.user_id,
-            business_name: app.business_name,
-            category: app.category,
-            categories: categoriesFor(app.id, app.category),
-            city: app.city,
-            description: app.description,
-            phone: app.phone,
-            email: app.email,
-            website: app.website,
-            price_from: app.price_from,
-            approved: true,
-            updated_at: new Date().toISOString(),
-          },
-          { onConflict: "user_id" },
-        );
-        if (profErr) throw new Error(profErr.message);
+      await publishApplicationNow(app.id);
+      if (app.user_id) {
+        const { data: existing } = await db.from("vendor_profiles").select("id").eq("user_id", app.user_id).maybeSingle();
+        if (!existing) {
+          const { data: account } = await db.auth.admin.getUserById(app.user_id);
+          if (account?.user?.email_confirmed_at) {
+            const { error: profileError } = await db.from("vendor_profiles").insert({
+              application_id: app.id, user_id: app.user_id, business_name: app.business_name,
+              category: app.category, categories: categoriesFor(app.id, app.category), city: app.city,
+              description: app.description, phone: app.phone, email: app.email, website: app.website,
+              price_from: app.price_from, approved: true, published_at: new Date().toISOString(),
+            });
+            if (profileError) throw new Error(profileError.message);
+          }
+        }
       }
-      if (app) await sendVendorWelcome(app.email, app.business_name);
+      const { error: reviewError } = await db.from("vendor_profiles").update({ approved: true, published_at: new Date().toISOString() }).eq("application_id", app.id);
+      if (reviewError) throw new Error(reviewError.message);
+      await sendVendorWelcome(app.email, app.business_name);
+    } else {
+      const { error: hideError } = await db.from("vendor_profiles").update({ approved: false, published_at: null }).eq("application_id", app.id);
+      if (hideError) throw new Error(hideError.message);
     }
     return { ok: true };
   });
@@ -444,10 +444,10 @@ export const listVendorProfilesAdmin = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data, error } = await (supabaseAdmin as any)
       .from("vendor_profiles")
-      .select("id, business_name, category, city, approved, founding_partner_until, founding_partner_awarded_at")
+      .select("id, business_name, category, city, approved, published_at, founding_partner_until, founding_partner_awarded_at")
       .order("business_name", { ascending: true })
     if (error) throw new Error(error.message);
-    return (data ?? []) as Array<{ id: string; business_name: string; category: string; city: string; approved: boolean; founding_partner_until: string | null; founding_partner_awarded_at: string | null }>;
+    return (data ?? []).map((row: any) => ({ ...row, approved: row.approved || !!row.published_at })) as Array<{ id: string; business_name: string; category: string; city: string; approved: boolean; founding_partner_until: string | null; founding_partner_awarded_at: string | null }>;
   });
 
 export const setFoundingPartnerExpiry = createServerFn({ method: "POST" })
@@ -475,9 +475,18 @@ export const setVendorSuspended = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     await assertAdmin(context.supabase, context.userId);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    if (!data.suspended) {
+      const { data: listing, error: listingError } = await supabaseAdmin.from("vendor_profiles").select("application_id").eq("id", data.id).maybeSingle();
+      if (listingError) throw new Error(listingError.message);
+      if (listing?.application_id) {
+        // Reopen first: failure leaves the listing hidden, never visible but unclaimable.
+        const { error: reopenError } = await supabaseAdmin.from("vendor_applications").update({ status: "pending" }).eq("id", listing.application_id).eq("status", "rejected");
+        if (reopenError) throw new Error(reopenError.message);
+      }
+    }
     const { error } = await (supabaseAdmin as any)
       .from("vendor_profiles")
-      .update({ approved: !data.suspended, updated_at: new Date().toISOString() })
+      .update({ approved: !data.suspended, published_at: data.suspended ? null : new Date().toISOString(), updated_at: new Date().toISOString() })
       .eq("id", data.id);
     if (error) throw new Error(error.message);
     return { ok: true };

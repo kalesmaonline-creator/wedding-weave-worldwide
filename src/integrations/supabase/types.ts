@@ -1325,6 +1325,7 @@ export type Database = {
       }
       vendor_profiles: {
         Row: {
+          application_id: string | null
           approved: boolean
           business_name: string
           categories: string[]
@@ -1345,13 +1346,15 @@ export type Database = {
           portfolio_url: string | null
           price_from: number | null
           pro_until: string | null
+          published_at: string | null
           social_url: string | null
           updated_at: string
-          user_id: string
+          user_id: string | null
           website: string | null
         }
         ComputedFields: never
         Insert: {
+          application_id?: string | null
           approved?: boolean
           business_name: string
           categories?: string[]
@@ -1372,12 +1375,14 @@ export type Database = {
           portfolio_url?: string | null
           price_from?: number | null
           pro_until?: string | null
+          published_at?: string | null
           social_url?: string | null
           updated_at?: string
-          user_id: string
+          user_id?: string | null
           website?: string | null
         }
         Update: {
+          application_id?: string | null
           approved?: boolean
           business_name?: string
           categories?: string[]
@@ -1398,12 +1403,21 @@ export type Database = {
           portfolio_url?: string | null
           price_from?: number | null
           pro_until?: string | null
+          published_at?: string | null
           social_url?: string | null
           updated_at?: string
-          user_id?: string
+          user_id?: string | null
           website?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "vendor_profiles_application_id_fkey"
+            columns: ["application_id"]
+            isOneToOne: false
+            referencedRelation: "vendor_applications"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       wedding_guests: {
         Row: {
@@ -1750,6 +1764,7 @@ export type Database = {
         Returns: undefined
       }
       claim_outreach_execution: { Args: { _lease: string }; Returns: boolean }
+      claim_published_vendor: { Args: { _user_id: string }; Returns: boolean }
       consume_vendor_application_limit: {
         Args: { _key: string }
         Returns: boolean

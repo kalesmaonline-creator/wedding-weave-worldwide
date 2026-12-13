@@ -29,7 +29,7 @@ export const Route = createFileRoute("/sitemap.xml")({
         try {
           const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
           const { vendorCategorySlugs, vendorCitySlug } = await import("@/lib/local-vendor-match");
-          const { data } = await supabaseAdmin.from("vendor_profiles").select("category, categories, city").eq("approved", true);
+          const { data } = await supabaseAdmin.from("vendor_profiles").select("category, categories, city").or("approved.eq.true,published_at.not.is.null");
           const seen = new Set(LOCAL.map((e) => e.path));
           for (const v of data ?? []) {
             const city = vendorCitySlug(v.city);

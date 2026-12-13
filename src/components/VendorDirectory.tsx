@@ -83,7 +83,7 @@ export function VendorDirectory({ initialCategory }: { initialCategory?: number 
     queryKey: ['vendor-profiles', 'approved'],
     queryFn: async () => {
       const base = 'id,business_name,category,categories,city,description,price_from,packages,portfolio_url,website,social_url,logo_path,photo_paths,media_approved';
-      const run = (cols: string) => supabase.from('vendor_profiles').select(cols).eq('approved', true).order('created_at', { ascending: false }).limit(50);
+      const run = (cols: string) => supabase.from('vendor_profiles').select(cols).or('approved.eq.true,published_at.not.is.null').order('created_at', { ascending: false }).limit(50);
       // pro_until arrives with migration 0030; until then fall back so the directory never goes empty.
       const withPro = await run(`${base},pro_until`);
       if (!withPro.error) return (withPro.data ?? []) as unknown as ProfileRow[];

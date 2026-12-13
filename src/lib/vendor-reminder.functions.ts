@@ -11,7 +11,7 @@ export const previewVendorReminder = createServerFn({ method: "GET" }).middlewar
   const { data, error } = await (supabaseAdmin as any)
     .from("vendor_profiles")
     .select("id")
-    .eq("approved", true)
+    .or("approved.eq.true,published_at.not.is.null")
     .or("logo_path.is.null,logo_path.eq.")
     .or("photo_paths.is.null,photo_paths.eq.{}");
   if (error) throw new Error(error.message);
@@ -35,7 +35,7 @@ export const sendVendorPhotoReminders = createServerFn({ method: "POST" })
     const { data: vendors, error } = await (supabaseAdmin as any)
       .from("vendor_profiles")
       .select("id, business_name, email")
-      .eq("approved", true)
+      .or("approved.eq.true,published_at.not.is.null")
       .or("logo_path.is.null,logo_path.eq.")
       .or("photo_paths.is.null,photo_paths.eq.{}")
       .not("email", "is", null);

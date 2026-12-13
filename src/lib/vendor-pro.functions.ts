@@ -24,12 +24,12 @@ async function requireAdmin(s: SupabaseClient, userId: string) {
 export const getMyPro = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
-    const { data: vp } = await profiles(context.supabase).select("id,business_name,approved,pro_until").eq("user_id", context.userId).maybeSingle();
-    const profile = vp as { id: string; business_name: string; approved: boolean; pro_until: string | null } | null;
+    const { data: vp } = await profiles(context.supabase).select("id,business_name,approved,published_at,pro_until").eq("user_id", context.userId).maybeSingle();
+    const profile = vp as { id: string; business_name: string; approved: boolean; published_at: string | null; pro_until: string | null } | null;
     if (!profile) return { eligible: false as const };
     const { data: pending } = await orders(context.supabase).select("id,period,amount,status,created_at,vendor_id").eq("vendor_id", profile.id).eq("status", "pending").order("created_at", { ascending: false }).limit(1);
     const active = !!profile.pro_until && new Date(profile.pro_until).getTime() > Date.now();
-    return { eligible: profile.approved, businessName: profile.business_name, proUntil: profile.pro_until, active, pending: ((pending ?? [])[0] as ProOrder | undefined) ?? null };
+    return { eligible: profile.approved || !!profile.published_at, businessName: profile.business_name, proUntil: profile.pro_until, active, pending: ((pending ?? [])[0] as ProOrder | undefined) ?? null };
   });
 
 /** Creates a pending PRO order. The price is fixed here, never taken from the browser. */
@@ -41,9 +41,9 @@ export const requestVendorPro = createServerFn({ method: "POST" })
   })
   .handler(async ({ data, context }) => {
     const admin = await adminClient();
-    const { data: vp } = await profiles(admin).select("id,business_name,approved").eq("user_id", context.userId).maybeSingle();
-    const profile = vp as { id: string; business_name: string; approved: boolean } | null;
-    if (!profile?.approved) throw new Error("Profile not approved");
+    const { data: vp } = await profiles(admin).select("id,business_name,approved,published_at").eq("user_id", context.userId).maybeSingle();
+    const profile = vp as { id: string; business_name: string; approved: boolean; published_at: string | null } | null;
+    if (!profile || !(profile.approved || profile.published_at)) throw new Error("Profile not approved");
     const { data: existing } = await orders(admin).select("id").eq("vendor_id", profile.id).eq("status", "pending");
     const amount = priceFor(data.period);
     let orderId = ((existing ?? [])[0] as { id: string } | undefined)?.id;

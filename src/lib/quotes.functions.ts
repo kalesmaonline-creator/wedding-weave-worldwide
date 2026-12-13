@@ -56,7 +56,7 @@ export const createQuoteRequest = createServerFn({ method: "POST" })
     // Contacting professionals requires Standard or Premium (admins bypass).
     const { plan, isAdmin } = await resolveAccess(context.supabase, context.userId);
     if (!isAdmin && !planAllows(plan, "standard")) throw new Error("PLAN_REQUIRED:standard");
-    const { data: vendor, error: vendorError } = await context.supabase.from("vendor_profiles").select("id,business_name,user_id").eq("id", data.vendorId).eq("approved", true).maybeSingle();
+    const { data: vendor, error: vendorError } = await context.supabase.from("vendor_profiles").select("id,business_name,user_id").eq("id", data.vendorId).or("approved.eq.true,published_at.not.is.null").maybeSingle();
     if (vendorError || !vendor) throw new Error("Invalid professional");
     const { error } = await qr(context.supabase).insert({
       user_id: context.userId, vendor_id: vendor.id, vendor_name: vendor.business_name, kind: data.kind,

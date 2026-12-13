@@ -18,7 +18,7 @@ export const getLocalVendors = createServerFn({ method: "POST" })
     const { data: rows, error } = await supabaseAdmin
       .from("vendor_profiles")
       .select("business_name, description, price_from, category, categories, city")
-      .eq("approved", true);
+      .or("approved.eq.true,published_at.not.is.null");
     if (error) return { vendors: [] };
     const vendors = (rows ?? [])
       .filter((r) => vendorCitySlug(r.city) === data.city && vendorCategorySlugs(r).includes(data.category))

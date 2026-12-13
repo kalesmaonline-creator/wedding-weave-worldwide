@@ -23,7 +23,7 @@ export function HomeProShowcase({ lang }: { lang: Lang }) {
       const { data, error } = await supabase
         .from('vendor_profiles')
         .select('id,business_name,category,city,logo_path,photo_paths,media_approved')
-        .eq('approved', true)
+        .or('approved.eq.true,published_at.not.is.null')
         .gt('pro_until' as never, new Date().toISOString() as never)
         .limit(6);
       if (error) return [] as Row[];

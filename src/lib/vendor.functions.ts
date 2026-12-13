@@ -3,7 +3,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 export type VendorProfileRow = {
-  id: string; user_id: string; business_name: string; category: string; city: string;
+  id: string; user_id: string; published_at: string | null; business_name: string; category: string; city: string;
   description: string; phone: string | null; email: string | null; website: string | null; social_url?: string | null;
   price_from: number | null; packages: string | null; portfolio_url: string | null;
   approved: boolean; created_at: string; updated_at: string;
@@ -31,11 +31,11 @@ const applications = (s: SupabaseClient) => (s as unknown as { from: (t: "vendor
 export const claimVendorAccess = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
-    const { data: profile } = await profiles(context.supabase).select("id").eq("user_id", context.userId).maybeSingle();
-    if (profile) return { isVendor: true };
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: u } = await (supabaseAdmin as any).auth.admin.getUserById(context.userId);
     if (!u?.user?.email_confirmed_at) return { isVendor: false };
+    const { data: profile } = await profiles(context.supabase).select("id").eq("user_id", context.userId).maybeSingle();
+    if (profile) return { isVendor: true };
     const { linkApprovedApplication } = await import("@/lib/vendor-onboarding.server");
     return { isVendor: await linkApprovedApplication(context.userId, u.user.email) };
   });
@@ -45,18 +45,13 @@ export const getVendorPortal = createServerFn({ method: "POST" })
   .handler(async ({ context }) => {
     // phone/email are not readable with the browser role (migration 0031); the owner reads their own row server-side.
     const { supabaseAdmin: ownerDb } = await import("@/integrations/supabase/client.server");
+    const { data: account } = await (ownerDb as any).auth.admin.getUserById(context.userId);
+    if (!account?.user?.email_confirmed_at) return { profile: null, applications: [], inquiries: [] };
     let { data: profile } = await profiles(ownerDb as unknown as SupabaseClient).select("*").eq("user_id", context.userId).maybeSingle();
     if (!profile) {
-      // Approved applications submitted before creating an account are linked by verified email.
-      const claims = context.claims as { email?: string; email_verified?: boolean; user_metadata?: { email_verified?: boolean } } | undefined;
-      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-      const { data: u } = await (supabaseAdmin as any).auth.admin.getUserById(context.userId);
-      const verified = !!u?.user?.email_confirmed_at;
-      if (verified) {
-        const { linkApprovedApplication } = await import("@/lib/vendor-onboarding.server");
-        if (await linkApprovedApplication(context.userId, u.user.email ?? claims?.email)) {
-          ({ data: profile } = await profiles(ownerDb as unknown as SupabaseClient).select("*").eq("user_id", context.userId).maybeSingle());
-        }
+      const { linkApprovedApplication } = await import("@/lib/vendor-onboarding.server");
+      if (await linkApprovedApplication(context.userId, account.user.email)) {
+        ({ data: profile } = await profiles(ownerDb as unknown as SupabaseClient).select("*").eq("user_id", context.userId).maybeSingle());
       }
     }
     const { data: apps, error: appsErr } = await applications(context.supabase)
@@ -66,7 +61,7 @@ export const getVendorPortal = createServerFn({ method: "POST" })
     if (appsErr) throw new Error(appsErr.message);
 
     let inquiries: VendorInquiryRow[] = [];
-    if (profile?.approved) {
+    if (profile && (profile.approved || profile.published_at)) {
       // Contacts of couples stay hidden: only inquiry content is shown to the vendor.
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
       const admin = supabaseAdmin as unknown as SupabaseClient;
@@ -128,7 +123,7 @@ export const saveVendorProfile = createServerFn({ method: "POST" })
         updated_at: new Date().toISOString(),
       })
       .eq("user_id", context.userId)
-      .eq("approved", true);
+      .or("approved.eq.true,published_at.not.is.null");
     if (error) throw new Error(error.message);
     return { ok: true };
   });

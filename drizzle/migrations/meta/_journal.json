@@ -260,6 +260,20 @@
       "when": 1797139679063,
       "tag": "0036_strengthen_new_creator_giveaway_codes",
       "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1797140253464,
+      "tag": "0037_separate_vendor_publication_from_verified_ownership",
+      "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1797140423426,
+      "tag": "0038_preserve_legacy_vendor_listings_without_unverified_access",
+      "breakpoints": true
     }
   ]
 }

@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const state = vi.hoisted(() => ({
   queries: [] as Array<{ table: string; filters: Array<[string, unknown]>; operation: string; patch?: any }>,
-  active: false, mediaApproved: true, orderStatus: "pending", partnerEmail: "a_b@example.com", photo: "other/00000000-0000-4000-8000-000000000001.jpg",
+  active: false, vendorApproved: true, vendorPublished: null as string | null, mediaApproved: true, orderStatus: "pending", partnerEmail: "a_b@example.com", photo: "other/00000000-0000-4000-8000-000000000001.jpg",
   remove: vi.fn(), signed: vi.fn(), stream: vi.fn(), template: vi.fn(), retrieve: vi.fn(),
 }));
 
@@ -23,7 +23,7 @@ function fakeDb() {
           else if (query.filters.some(([key]) => key === "email")) data = has("email", "a\\_b@example.com") && state.partnerEmail === "a_b@example.com" ? { id: "partner" } : null;
           else data = { id: "partner", user_id: "user", status: "approved", business_name: "Own", code: "ABCDEF" };
         }
-        if (table === "vendor_profiles") data = query.filters.some(([k]) => k === "user_id") ? { id: "vendor-own", approved: true, business_name: "Victim name" } : query.filters.some(([k]) => k === "id") ? { approved: true, media_approved: state.mediaApproved, logo_path: "user/image.png", photo_paths: [] } : [{ id: "vendor-own", business_name: "<img src=x>", logo_path: "user/image.png", photo_paths: [] }];
+        if (table === "vendor_profiles") data = query.filters.some(([k]) => k === "user_id") ? { id: "vendor-own", approved: state.vendorApproved, published_at: state.vendorPublished, business_name: "Victim name" } : query.filters.some(([k]) => k === "id") ? { application_id: "application", approved: state.vendorApproved, published_at: state.vendorPublished, media_approved: state.mediaApproved, logo_path: "user/image.png", photo_paths: [] } : [{ id: "vendor-own", business_name: "<img src=x>", logo_path: "user/image.png", photo_paths: [] }];
         if (table === "vendor_applications" && query.filters.some(([k]) => k === "email")) data = null;
         if (table === "quote_requests") data = has("vendor_id", "vendor-own") ? [{ id: "own-inquiry", vendor_id: "vendor-own" }] : [{ id: "victim-inquiry" }];
         if (table === "photo_streams") data = { slug: "mine" };
@@ -32,7 +32,7 @@ function fakeDb() {
         return { data, error: null, count: 0 };
       };
       const chain: any = {
-        select: () => chain, eq: (k: string, v: unknown) => { query.filters.push([k, v]); return chain; },
+        select: () => chain, neq: (k: string, v: unknown) => { query.filters.push([k, v]); return chain; }, eq: (k: string, v: unknown) => { query.filters.push([k, v]); return chain; },
         is: (k: string, v: unknown) => { query.filters.push([k, v]); return chain; },
         ilike: (k: string, v: unknown) => { query.filters.push([k, v]); return chain; },
         lte: (k: string, v: unknown) => { query.filters.push([k, v]); return chain; },
@@ -67,13 +67,15 @@ import { confirmCardPayment, createCardCheckout } from "@/utils/payments.functio
 import { Route as AdvisorRoute } from "@/routes/api/public/advisor";
 import { Route as VendorMediaRoute } from "@/routes/api/public/vendor-media";
 import { Route as GuestPhotoRoute } from "@/routes/api/public/guestbook-photo";
+import { setVendorSuspended } from "@/lib/admin.functions";
+import { getMyPro } from "@/lib/vendor-pro.functions";
 import { linkApprovedApplication } from "@/lib/vendor-onboarding.server";
 
 type Handler = (args: { data?: any; context: { userId: string; supabase: any } }) => Promise<any>;
 const call = (fn: unknown, data?: any) => (fn as Handler)({ data, context: { userId: "user", supabase: fakeDb() } });
 
 beforeEach(() => {
-  state.queries = []; state.active = false; state.mediaApproved = true; state.orderStatus = "pending"; state.partnerEmail = "a_b@example.com";
+  state.queries = []; state.active = false; state.vendorApproved = true; state.vendorPublished = null; state.mediaApproved = true; state.orderStatus = "pending"; state.partnerEmail = "a_b@example.com";
   state.photo = "other/00000000-0000-4000-8000-000000000001.jpg";
   state.remove.mockReset().mockResolvedValue({ error: null }); state.signed.mockReset();
   state.template.mockReset().mockResolvedValue({ sent: true });
@@ -82,6 +84,23 @@ beforeEach(() => {
 });
 
 describe("selected security paths", () => {
+  it("keeps PRO eligibility for a published verified vendor awaiting review", async () => {
+    state.vendorApproved = false; state.vendorPublished = "2026-12-13";
+    expect(await call(getMyPro)).toMatchObject({ eligible: true });
+  });
+  it("reopens a rejected application before restoring its listing", async () => {
+    await call(setVendorSuspended, { id: "00000000-0000-4000-8000-000000000001", suspended: false });
+    const updates = state.queries.filter((q) => q.operation === "update");
+    expect(updates[0]).toMatchObject({ table: "vendor_applications", patch: { status: "pending" } });
+    expect(updates[0]?.filters).toContainEqual(["status", "rejected"]);
+    expect(updates[1]).toMatchObject({ table: "vendor_profiles", patch: { published_at: expect.any(String) } });
+  });
+  it("serves exact listed media for published profiles without review approval", async () => {
+    state.vendorApproved = false; state.vendorPublished = "2026-12-13";
+    const handler = (VendorMediaRoute as any).options.server.handlers.GET;
+    expect((await handler({ request: new Request("https://kalesma.online/api/public/vendor-media?id=00000000-0000-4000-8000-000000000001&path=user/image.png") })).status).toBe(200);
+  });
+
   it("never claims a different partner through an underscore wildcard", async () => {
     state.partnerEmail = "axb@example.com";
     expect(await getPartnerForUser("user")).toBeNull();

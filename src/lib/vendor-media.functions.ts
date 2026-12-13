@@ -17,7 +17,7 @@ export const saveVendorMedia = createServerFn({ method: "POST" })
       .from("vendor_profiles")
       .update({ logo_path: logo, photo_paths: photos, updated_at: new Date().toISOString() })
       .eq("user_id", context.userId)
-      .eq("approved", true);
+      .or("approved.eq.true,published_at.not.is.null");
     if (error) throw new Error(error.message);
     return { ok: true };
   });
@@ -37,7 +37,7 @@ export const listPendingVendorMedia = createServerFn({ method: "POST" })
     const { data, error } = await supabaseAdmin
       .from("vendor_profiles")
       .select("id, business_name, logo_path, photo_paths, media_approved")
-      .eq("approved", true)
+      .or("approved.eq.true,published_at.not.is.null")
       .order("updated_at", { ascending: false })
       .limit(20);
     if (error) throw new Error(error.message);
