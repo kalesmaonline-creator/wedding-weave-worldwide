@@ -67,7 +67,7 @@ import { confirmCardPayment, createCardCheckout } from "@/utils/payments.functio
 import { Route as AdvisorRoute } from "@/routes/api/public/advisor";
 import { Route as VendorMediaRoute } from "@/routes/api/public/vendor-media";
 import { Route as GuestPhotoRoute } from "@/routes/api/public/guestbook-photo";
-import { setVendorSuspended } from "@/lib/admin.functions";
+import { redeemPromoCode, setVendorSuspended } from "@/lib/admin.functions";
 import { getMyPro } from "@/lib/vendor-pro.functions";
 import { linkApprovedApplication } from "@/lib/vendor-onboarding.server";
 
@@ -84,6 +84,10 @@ beforeEach(() => {
 });
 
 describe("selected security paths", () => {
+  it("rejects retired short giveaway codes before claiming a gift", async () => {
+    await expect(call(redeemPromoCode, { code: "VIP30-ABCDEF", feedback: "Feedback with more than twenty characters" })).rejects.toThrow("invalid_promo_code");
+    expect(state.queries).toHaveLength(0);
+  });
   it("keeps PRO eligibility for a published verified vendor awaiting review", async () => {
     state.vendorApproved = false; state.vendorPublished = "2026-12-13";
     expect(await call(getMyPro)).toMatchObject({ eligible: true });

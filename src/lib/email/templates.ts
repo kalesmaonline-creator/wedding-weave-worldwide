@@ -157,20 +157,15 @@ export const tplIrisPaymentRequest = (p: { person: string; plan: string; amount:
     ctaUrl: "https://kalesma.online/admin",
   });
 
-export const tplRsvpAnswer = (p: { name: string; partySize: number; attending: boolean; meal?: string | null; diet?: string | null }) =>
+/** Guest-written content stays in the signed-in guest list, never in external notifications. */
+export const tplRsvpAnswer = () =>
   renderEmail({
     title: "Νέα απάντηση RSVP",
     titleEn: "New RSVP response",
-    intro: `Ο/Η ${p.name} απάντησε στην πρόσκλησή σας.`,
-    introEn: `${p.name} has responded to your invitation.`,
+    intro: "Καταγράφηκε νέα απάντηση στην πρόσκλησή σας. Συνδεθείτε για να δείτε τα στοιχεία στη λίστα καλεσμένων.",
+    introEn: "A new invitation response was recorded. Sign in to view the details in your guest list.",
     titleIt: "Nuova risposta RSVP",
-    introIt: `${p.name} ha risposto al vostro invito.`,
-    rows: [
-      { label: "Άτομα / Party size", value: String(p.partySize) },
-      { label: "Παρουσία / Attending", value: p.attending ? "Ναι / Yes" : "Όχι / No" },
-      ...(p.attending && p.meal ? [{ label: "Γεύμα / Meal", value: p.meal }] : []),
-      ...(p.attending && p.diet ? [{ label: "Διατροφή / Diet", value: p.diet }] : []),
-    ],
+    introIt: "È stata registrata una nuova risposta all'invito. Accedete per vedere i dettagli nella lista degli ospiti.",
     ctaLabel: "Δείτε τη λίστα καλεσμένων",
     ctaUrl: "https://kalesma.online/guests",
   });

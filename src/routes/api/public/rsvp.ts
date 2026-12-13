@@ -67,11 +67,11 @@ export const Route = createFileRoute("/api/public/rsvp")({
         if (error) return new Response("Service unavailable", { status: 503 });
         if (!row) return new Response("Not found", { status: 404 });
 
-        // Best-effort email to the couple about the new answer; never blocks the RSVP.
+        // Fixed notification only: guest text stays behind the couple's sign-in.
         try {
           const { notifyUser } = await import("@/lib/email/send.server");
           const { tplRsvpAnswer } = await import("@/lib/email/templates");
-          const rendered = tplRsvpAnswer({ name, partySize, attending, meal, diet });
+          const rendered = tplRsvpAnswer();
           await notifyUser(row.user_id, "Νέα απάντηση RSVP — Kalesma", rendered.text, rendered);
         } catch { /* email is best-effort */ }
 

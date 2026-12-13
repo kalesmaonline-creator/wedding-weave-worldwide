@@ -29,7 +29,7 @@ export function PlanButton({ plan, early, label, className, amount }: { plan: "f
   const [partnerCode, setPartnerCode] = useState("");
   const [vipCode, setVipCode] = useState("");
   const [feedback, setFeedback] = useState("");
-  const isGiveaway = /^VIP30-(?:[A-Z0-9]{6}|[A-F0-9]{32})$/.test(partnerCode.trim());
+  const isGiveaway = /^VIP30-[A-F0-9]{32}$/.test(partnerCode.trim());
   const isVip = partnerCode.trim() === "VIP30" || isGiveaway;
   const [appliedPercent, setAppliedPercent] = useState<number | null>(null);
   const [finalAmount, setFinalAmount] = useState<number | null>(null);

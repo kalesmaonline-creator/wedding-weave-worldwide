@@ -50,6 +50,15 @@ describe("package payment methods", () => {
     expect(screen.getByLabelText("Your feedback on the platform (required for the VIP30 giveaway)")).toBeInTheDocument();
   });
 
+  it("does not offer gift redemption for a retired short code", () => {
+    useSession.mockReturnValue({ session: { user: { id: "customer-1", email: "customer@example.com" } }, ready: true });
+    renderPlan();
+    fireEvent.click(screen.getByRole("button", { name: "Choose Basic" }));
+    fireEvent.change(screen.getByLabelText("Coupon or partner code (optional)"), { target: { value: "VIP30-ABCDEF" } });
+    expect(screen.queryByLabelText("Your feedback on the platform (required for the VIP30 giveaway)")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "VIP30 ✓" })).not.toBeInTheDocument();
+  });
+
   it.each([false, true])("offers PayPal and not Stripe when signed in = %s, even with Stripe configured", (signedIn) => {
     useSession.mockReturnValue({ session: signedIn ? { user: { id: "customer-1", email: "customer@example.com" } } : null, ready: true });
     renderPlan();

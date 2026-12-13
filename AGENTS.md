@@ -44,3 +44,6 @@
 
 - New package payments expose only PayPal and IRIS/bank transfer; keep legacy Stripe settlement handlers intact for existing orders. Why: the owner cannot use Stripe, and removing historical verification would risk pending settlements.
 - Outreach uses a TanStack endpoint, database enqueue, a durable lease, consent and idempotent Resend sends. Why: avoid blocked forms, unsolicited mail and duplicates; secrets remain server-only.
+
+- Guest reply notifications use fixed localized copy with no guest-written fields; full details remain in the authenticated guest list. Why: private-link holders must not inject external email content.
+- Creator giveaway redemption accepts only full-length random codes; retired unused codes are replaced without changing their creator or reserved entitlement. Why: small code spaces are guessable.
