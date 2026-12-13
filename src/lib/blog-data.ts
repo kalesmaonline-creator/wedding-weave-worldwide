@@ -60,6 +60,10 @@ export const BLOG_POSTS: BlogPost[] = [
           el: "Το Θέασις Κτήμα Αξιού βρίσκεται στο Πρόχωμα, στην καταπράσινη κοιλάδα του Αξιού, περίπου 35 χλμ. από τη Θεσσαλονίκη. Απλώνεται σε 60 στρέμματα, με ανοιχτή θέα και χώρο για υπαίθρια δεξίωση.",
           en: "Theasis Ktima Axiou is in Prochoma, in the green Axios valley, about 35 km from Thessaloniki. It spreads over 60 stremmata (about 6 hectares) with open views and room for an outdoor reception.",
           it: "Theasis Ktima Axiou si trova a Prochoma, nella verde valle dell'Axios, a circa 35 km da Salonicco. Si estende su 60 stremmata (circa 6 ettari), con vista aperta e spazio per un ricevimento all'aperto.",
+        }, {
+          el: "Από τον Μάιο του 2027 θα λειτουργεί εκκλησάκι μέσα στο κτήμα, ώστε το μυστήριο και η δεξίωση να γίνονται στο ίδιο σημείο.",
+          en: "From May 2027 a small chapel will operate on the estate, so the ceremony and the reception can take place in the same setting.",
+          it: "Da maggio 2027 sarà attiva una piccola cappella all'interno della tenuta, così cerimonia e ricevimento potranno svolgersi nello stesso luogo.",
         }],
       },
       {
