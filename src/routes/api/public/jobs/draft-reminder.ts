@@ -14,7 +14,10 @@ export const Route = createFileRoute("/api/public/jobs/draft-reminder")({
         if (authFailure) return authFailure;
 
         const { runCustomerEmails } = await import("@/lib/customer-email.server");
-        return Response.json(await runCustomerEmails(true));
+        const customers = await runCustomerEmails(false);
+        const { runProfessionalEmails } = await import('@/lib/professional-email.server');
+        const professionals = await runProfessionalEmails();
+        return Response.json({ customers, professionals });
       },
     },
   },

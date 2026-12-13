@@ -129,6 +129,12 @@ export async function attachPurchaseReferral(userId: string, purchaseId: string,
 export async function createCommissionForPurchase(purchaseId: string): Promise<void> {
   const { error } = await db.rpc("create_partner_commission", { _purchase_id: purchaseId });
   if (error) console.error("[referral] create commission failed", error.message);
+  if (!error) {
+    try {
+      const { sendPurchaseCommissionEmails } = await import('./professional-email.server');
+      await sendPurchaseCommissionEmails(purchaseId);
+    } catch { console.error('[referral] commission notification deferred'); }
+  }
 }
 export async function cancelCommissionForPurchase(purchaseId: string, reason: string): Promise<void> {
   const { error } = await db.rpc("cancel_partner_commission", { _purchase_id: purchaseId, _reason: reason });

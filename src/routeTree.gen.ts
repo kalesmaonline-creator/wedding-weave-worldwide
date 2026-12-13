@@ -64,6 +64,7 @@ import { Route as ApiPublicAiAutoOutreachRouteImport } from './routes/api/public
 import { Route as ApiPublicContactRouteImport } from './routes/api/public/contact'
 import { Route as ApiPublicCustomerEmailRouteImport } from './routes/api/public/customer-email'
 import { Route as ApiPublicGuestbookPhotoRouteImport } from './routes/api/public/guestbook-photo'
+import { Route as ApiPublicProfessionalEmailRouteImport } from './routes/api/public/professional-email'
 import { Route as ApiPublicRsvpRouteImport } from './routes/api/public/rsvp'
 import { Route as ApiPublicVendorMediaRouteImport } from './routes/api/public/vendor-media'
 import { Route as YpiresiesCategorySlugCitySlugRouteImport } from './routes/ypiresies.$categorySlug.$citySlug'
@@ -359,6 +360,12 @@ const ApiPublicGuestbookPhotoRoute = ApiPublicGuestbookPhotoRouteImport.update({
   path: '/api/public/guestbook-photo',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicProfessionalEmailRoute =
+  ApiPublicProfessionalEmailRouteImport.update({
+    id: '/api/public/professional-email',
+    path: '/api/public/professional-email',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicRsvpRoute = ApiPublicRsvpRouteImport.update({
   id: '/api/public/rsvp',
   path: '/api/public/rsvp',
@@ -495,6 +502,7 @@ export interface FileRoutesByFullPath {
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/customer-email': typeof ApiPublicCustomerEmailRoute
   '/api/public/guestbook-photo': typeof ApiPublicGuestbookPhotoRoute
+  '/api/public/professional-email': typeof ApiPublicProfessionalEmailRoute
   '/api/public/rsvp': typeof ApiPublicRsvpRoute
   '/api/public/vendor-media': typeof ApiPublicVendorMediaRoute
   '/ypiresies/$categorySlug/$citySlug': typeof YpiresiesCategorySlugCitySlugRoute
@@ -565,6 +573,7 @@ export interface FileRoutesByTo {
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/customer-email': typeof ApiPublicCustomerEmailRoute
   '/api/public/guestbook-photo': typeof ApiPublicGuestbookPhotoRoute
+  '/api/public/professional-email': typeof ApiPublicProfessionalEmailRoute
   '/api/public/rsvp': typeof ApiPublicRsvpRoute
   '/api/public/vendor-media': typeof ApiPublicVendorMediaRoute
   '/ypiresies/$categorySlug/$citySlug': typeof YpiresiesCategorySlugCitySlugRoute
@@ -637,6 +646,7 @@ export interface FileRoutesById {
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/customer-email': typeof ApiPublicCustomerEmailRoute
   '/api/public/guestbook-photo': typeof ApiPublicGuestbookPhotoRoute
+  '/api/public/professional-email': typeof ApiPublicProfessionalEmailRoute
   '/api/public/rsvp': typeof ApiPublicRsvpRoute
   '/api/public/vendor-media': typeof ApiPublicVendorMediaRoute
   '/ypiresies/$categorySlug/$citySlug': typeof YpiresiesCategorySlugCitySlugRoute
@@ -709,6 +719,7 @@ export interface FileRouteTypes {
     | '/api/public/contact'
     | '/api/public/customer-email'
     | '/api/public/guestbook-photo'
+    | '/api/public/professional-email'
     | '/api/public/rsvp'
     | '/api/public/vendor-media'
     | '/ypiresies/$categorySlug/$citySlug'
@@ -779,6 +790,7 @@ export interface FileRouteTypes {
     | '/api/public/contact'
     | '/api/public/customer-email'
     | '/api/public/guestbook-photo'
+    | '/api/public/professional-email'
     | '/api/public/rsvp'
     | '/api/public/vendor-media'
     | '/ypiresies/$categorySlug/$citySlug'
@@ -850,6 +862,7 @@ export interface FileRouteTypes {
     | '/api/public/contact'
     | '/api/public/customer-email'
     | '/api/public/guestbook-photo'
+    | '/api/public/professional-email'
     | '/api/public/rsvp'
     | '/api/public/vendor-media'
     | '/ypiresies/$categorySlug/$citySlug'
@@ -913,6 +926,7 @@ export interface RootRouteChildren {
   ApiPublicContactRoute: typeof ApiPublicContactRoute
   ApiPublicCustomerEmailRoute: typeof ApiPublicCustomerEmailRoute
   ApiPublicGuestbookPhotoRoute: typeof ApiPublicGuestbookPhotoRoute
+  ApiPublicProfessionalEmailRoute: typeof ApiPublicProfessionalEmailRoute
   ApiPublicRsvpRoute: typeof ApiPublicRsvpRoute
   ApiPublicVendorMediaRoute: typeof ApiPublicVendorMediaRoute
   YpiresiesCategorySlugCitySlugRoute: typeof YpiresiesCategorySlugCitySlugRoute
@@ -1316,6 +1330,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicGuestbookPhotoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/professional-email': {
+      id: '/api/public/professional-email'
+      path: '/api/public/professional-email'
+      fullPath: '/api/public/professional-email'
+      preLoaderRoute: typeof ApiPublicProfessionalEmailRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/rsvp': {
       id: '/api/public/rsvp'
       path: '/api/public/rsvp'
@@ -1492,6 +1513,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicContactRoute: ApiPublicContactRoute,
   ApiPublicCustomerEmailRoute: ApiPublicCustomerEmailRoute,
   ApiPublicGuestbookPhotoRoute: ApiPublicGuestbookPhotoRoute,
+  ApiPublicProfessionalEmailRoute: ApiPublicProfessionalEmailRoute,
   ApiPublicRsvpRoute: ApiPublicRsvpRoute,
   ApiPublicVendorMediaRoute: ApiPublicVendorMediaRoute,
   YpiresiesCategorySlugCitySlugRoute: YpiresiesCategorySlugCitySlugRoute,

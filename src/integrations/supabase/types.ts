@@ -924,6 +924,48 @@ export type Database = {
         }
         Relationships: []
       }
+      professional_email_deliveries: {
+        Row: {
+          campaign: string
+          commission_id: string | null
+          created_at: string
+          id: string
+          provider_id: string | null
+          recipient_user_id: string
+          sent_at: string | null
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          campaign: string
+          commission_id?: string | null
+          created_at?: string
+          id?: string
+          provider_id?: string | null
+          recipient_user_id: string
+          sent_at?: string | null
+          status?: string
+        }
+        Update: {
+          campaign?: string
+          commission_id?: string | null
+          created_at?: string
+          id?: string
+          provider_id?: string | null
+          recipient_user_id?: string
+          sent_at?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "professional_email_deliveries_commission_id_fkey"
+            columns: ["commission_id"]
+            isOneToOne: false
+            referencedRelation: "partner_commissions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           created_at: string
@@ -1877,6 +1919,7 @@ export type Database = {
       }
       claim_customer_email_run: { Args: { _lease: string }; Returns: boolean }
       claim_outreach_execution: { Args: { _lease: string }; Returns: boolean }
+      claim_professional_email: { Args: { _id: string }; Returns: boolean }
       claim_published_vendor: { Args: { _user_id: string }; Returns: boolean }
       consume_vendor_application_limit: {
         Args: { _key: string }
@@ -1979,6 +2022,10 @@ export type Database = {
         Returns: string
       }
       photo_stream_is_active: { Args: { _slug: string }; Returns: boolean }
+      prepare_professional_emails: {
+        Args: { _blog: boolean; _names: string[]; _week: number }
+        Returns: undefined
+      }
       redeem_creator_vip: {
         Args: { _code: string; _feedback: string; _user_id: string }
         Returns: Json

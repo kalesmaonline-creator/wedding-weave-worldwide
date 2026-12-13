@@ -1,0 +1,14 @@
+CREATE TABLE public.professional_email_deliveries (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), recipient_user_id uuid NOT NULL, campaign text NOT NULL, commission_id uuid REFERENCES public.partner_commissions(id), status text NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','sending','sent','unknown','skipped')), provider_id text, created_at timestamptz NOT NULL DEFAULT now(), sent_at timestamptz, UNIQUE(recipient_user_id,campaign));
+ALTER TABLE public.professional_email_deliveries ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.professional_email_deliveries FROM anon, authenticated;
+GRANT ALL ON public.professional_email_deliveries TO service_role;
+CREATE INDEX professional_email_pending ON public.professional_email_deliveries(created_at) WHERE status='pending';
+CREATE FUNCTION public.queue_commission_email() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ BEGIN INSERT INTO public.professional_email_deliveries(recipient_user_id,campaign,commission_id) SELECT p.user_id,'commission-'||NEW.id,NEW.id FROM public.partners p JOIN public.event_purchases e ON e.id=NEW.purchase_id WHERE p.id=NEW.partner_id AND p.user_id IS NOT NULL AND NEW.tier=1 AND NEW.amount>0 AND e.status='paid' AND e.environment='live' ON CONFLICT DO NOTHING; RETURN NEW; END $$;
+REVOKE ALL ON FUNCTION public.queue_commission_email() FROM PUBLIC,anon,authenticated;
+CREATE TRIGGER queue_commission_email AFTER INSERT ON public.partner_commissions FOR EACH ROW EXECUTE FUNCTION public.queue_commission_email();
+CREATE FUNCTION public.prepare_professional_emails(_names text[], _blog boolean, _week integer) RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ BEGIN
+IF _blog THEN INSERT INTO public.professional_email_deliveries(recipient_user_id,campaign) SELECT DISTINCT v.user_id,'blog-2026-12-11' FROM public.vendor_profiles v JOIN public.marketing_consents m ON m.user_id=v.user_id AND m.consent WHERE v.user_id IS NOT NULL AND (v.approved OR v.published_at IS NOT NULL) AND v.business_name=ANY(_names) ON CONFLICT DO NOTHING; END IF;
+INSERT INTO public.professional_email_deliveries(recipient_user_id,campaign) SELECT DISTINCT v.user_id,'weekly-'||_week FROM public.vendor_profiles v JOIN public.marketing_consents m ON m.user_id=v.user_id AND m.consent WHERE v.user_id IS NOT NULL AND (v.approved OR v.published_at IS NOT NULL) AND NOT EXISTS(SELECT 1 FROM public.professional_email_deliveries d WHERE d.recipient_user_id=v.user_id AND d.created_at>now()-interval '7 days' AND d.campaign NOT LIKE 'commission-%') ON CONFLICT DO NOTHING;
+END $$;
+REVOKE ALL ON FUNCTION public.prepare_professional_emails(text[],boolean,integer) FROM PUBLIC,anon,authenticated;
+GRANT EXECUTE ON FUNCTION public.prepare_professional_emails(text[],boolean,integer) TO service_role;

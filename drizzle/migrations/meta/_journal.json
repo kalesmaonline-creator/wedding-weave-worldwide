@@ -288,6 +288,20 @@
       "when": 1797142664017,
       "tag": "0040_customer_email_fair_scan",
       "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1797143587655,
+      "tag": "0041_professional_email_delivery_queue",
+      "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "7",
+      "when": 1797143714746,
+      "tag": "0042_serialize_professional_delivery_claims",
+      "breakpoints": true
     }
   ]
 }
