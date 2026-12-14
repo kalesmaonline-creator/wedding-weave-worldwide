@@ -1,3 +1,4 @@
+import { PRINTABLES_LABEL } from "@/lib/printables";
 import { LANDING_LINKS, landingLinkLabel } from "@/lib/landing-pages";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Check, ChevronDown, Globe, Heart, Menu, X } from "lucide-react";
@@ -317,6 +318,7 @@ export function Footer() {
             <li><Link to="/vendors" className={link}>{t.footer.professionals}</Link></li>
             <li><Link to="/destination-weddings-greece" search={{ lang }} className={link}>{DESTINATION_LABEL[lang]}</Link></li>
             <li><Link to="/blog" className={link}>{BLOG_LABEL[lang]}</Link></li>
+            <li><Link to="/printables" className={link}>{PRINTABLES_LABEL[lang]}</Link></li>
             <li><Link to="/ypiresies" className={link}>{SERVICES_LABEL[lang]}</Link></li>
             <li><Link to="/for-professionals" className={link}>{FOR_PROS_LABEL[lang]}</Link></li>
             <li><Link to="/partners" className={link}>{PARTNERS_LABEL[lang]}</Link></li>

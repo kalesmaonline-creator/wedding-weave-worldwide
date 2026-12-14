@@ -3,6 +3,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { PageShell } from "@/components/site";
 import { useI18n } from "@/lib/i18n";
 import { BLOG_PAGE, getPost } from "@/lib/blog-data";
+import { PRINTABLES_COPY } from "@/lib/printables";
 import { VENDOR_FEATURE_LABELS } from "@/lib/vendor-blog-feature";
 
 export const Route = createFileRoute("/blog/$slug")({
@@ -75,6 +76,7 @@ function BlogPostPage() {
             <h2 className="font-display text-2xl text-foreground">{s.h[lang]}</h2>
             {s.p.map((para, j) => <p key={j} className="mt-3 leading-relaxed text-foreground/90">{para[lang]}</p>)}
             {s.link && <Link to="/blog/$slug" params={{ slug: s.link }} className="mt-3 inline-block font-medium text-gold hover:underline">{BLOG_PAGE.readMore[lang]}</Link>}
+            {s.pageLink && <Link to={s.pageLink} className="btn-gold mt-4 inline-flex min-h-12 items-center px-6 py-3 text-sm">{PRINTABLES_COPY[lang].buy} →</Link>}
           </section>
         ))}
         {post.directoryFeature && <div className="mt-10 text-center"><Link to="/vendors" className="btn-gold inline-flex min-h-12 items-center justify-center px-6 py-3 text-sm">{VENDOR_FEATURE_LABELS.directory[lang]}</Link></div>}

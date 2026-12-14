@@ -309,6 +309,13 @@
       "when": 1797243468967,
       "tag": "0043_free_guest_limit_20",
       "breakpoints": true
+    },
+    {
+      "idx": 44,
+      "version": "7",
+      "when": 1797245308464,
+      "tag": "0044_printable_downloads",
+      "breakpoints": true
     }
   ]
 }

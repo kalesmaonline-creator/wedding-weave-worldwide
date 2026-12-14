@@ -25,6 +25,7 @@ import { Route as McpRouteImport } from './routes/mcp'
 import { Route as PartnerRouteImport } from './routes/partner'
 import { Route as PartnerTermsRouteImport } from './routes/partner-terms'
 import { Route as PartnersRouteImport } from './routes/partners'
+import { Route as PrintablesRouteImport } from './routes/printables'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PsifiakesProsklisisGamouRouteImport } from './routes/psifiakes-prosklisis-gamou'
 import { Route as PsifiakesProsklisisPaidikoPartyRouteImport } from './routes/psifiakes-prosklisis-paidiko-party'
@@ -159,6 +160,11 @@ const PartnerTermsRoute = PartnerTermsRouteImport.update({
 const PartnersRoute = PartnersRouteImport.update({
   id: '/partners',
   path: '/partners',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrintablesRoute = PrintablesRouteImport.update({
+  id: '/printables',
+  path: '/printables',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -463,6 +469,7 @@ export interface FileRoutesByFullPath {
   '/partner': typeof PartnerRoute
   '/partner-terms': typeof PartnerTermsRoute
   '/partners': typeof PartnersRoute
+  '/printables': typeof PrintablesRoute
   '/privacy': typeof PrivacyRoute
   '/psifiakes-prosklisis-gamou': typeof PsifiakesProsklisisGamouRoute
   '/psifiakes-prosklisis-paidiko-party': typeof PsifiakesProsklisisPaidikoPartyRoute
@@ -534,6 +541,7 @@ export interface FileRoutesByTo {
   '/partner': typeof PartnerRoute
   '/partner-terms': typeof PartnerTermsRoute
   '/partners': typeof PartnersRoute
+  '/printables': typeof PrintablesRoute
   '/privacy': typeof PrivacyRoute
   '/psifiakes-prosklisis-gamou': typeof PsifiakesProsklisisGamouRoute
   '/psifiakes-prosklisis-paidiko-party': typeof PsifiakesProsklisisPaidikoPartyRoute
@@ -607,6 +615,7 @@ export interface FileRoutesById {
   '/partner': typeof PartnerRoute
   '/partner-terms': typeof PartnerTermsRoute
   '/partners': typeof PartnersRoute
+  '/printables': typeof PrintablesRoute
   '/privacy': typeof PrivacyRoute
   '/psifiakes-prosklisis-gamou': typeof PsifiakesProsklisisGamouRoute
   '/psifiakes-prosklisis-paidiko-party': typeof PsifiakesProsklisisPaidikoPartyRoute
@@ -680,6 +689,7 @@ export interface FileRouteTypes {
     | '/partner'
     | '/partner-terms'
     | '/partners'
+    | '/printables'
     | '/privacy'
     | '/psifiakes-prosklisis-gamou'
     | '/psifiakes-prosklisis-paidiko-party'
@@ -751,6 +761,7 @@ export interface FileRouteTypes {
     | '/partner'
     | '/partner-terms'
     | '/partners'
+    | '/printables'
     | '/privacy'
     | '/psifiakes-prosklisis-gamou'
     | '/psifiakes-prosklisis-paidiko-party'
@@ -823,6 +834,7 @@ export interface FileRouteTypes {
     | '/partner'
     | '/partner-terms'
     | '/partners'
+    | '/printables'
     | '/privacy'
     | '/psifiakes-prosklisis-gamou'
     | '/psifiakes-prosklisis-paidiko-party'
@@ -896,6 +908,7 @@ export interface RootRouteChildren {
   PartnerRoute: typeof PartnerRoute
   PartnerTermsRoute: typeof PartnerTermsRoute
   PartnersRoute: typeof PartnersRoute
+  PrintablesRoute: typeof PrintablesRoute
   PrivacyRoute: typeof PrivacyRoute
   PsifiakesProsklisisGamouRoute: typeof PsifiakesProsklisisGamouRoute
   PsifiakesProsklisisPaidikoPartyRoute: typeof PsifiakesProsklisisPaidikoPartyRoute
@@ -1055,6 +1068,13 @@ declare module '@tanstack/react-router' {
       path: '/partners'
       fullPath: '/partners'
       preLoaderRoute: typeof PartnersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/printables': {
+      id: '/printables'
+      path: '/printables'
+      fullPath: '/printables'
+      preLoaderRoute: typeof PrintablesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -1482,6 +1502,7 @@ const rootRouteChildren: RootRouteChildren = {
   PartnerRoute: PartnerRoute,
   PartnerTermsRoute: PartnerTermsRoute,
   PartnersRoute: PartnersRoute,
+  PrintablesRoute: PrintablesRoute,
   PrivacyRoute: PrivacyRoute,
   PsifiakesProsklisisGamouRoute: PsifiakesProsklisisGamouRoute,
   PsifiakesProsklisisPaidikoPartyRoute: PsifiakesProsklisisPaidikoPartyRoute,

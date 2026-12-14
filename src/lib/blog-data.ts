@@ -3,7 +3,7 @@ import type { Lang } from "@/lib/i18n";
 import { VENDOR_BLOG_FEATURE } from "./vendor-blog-feature";
 
 type L = Record<Lang, string>;
-export type BlogSection = { h: L; p: L[]; link?: string };
+export type BlogSection = { h: L; p: L[]; link?: string; pageLink?: "/printables" };
 export type BlogPost = { slug: string; date: string; minutes: number; title: L; desc: L; tag: L; sections: BlogSection[]; directoryFeature?: boolean };
 
 export const BLOG_LABEL: L = { el: "Blog", en: "Blog", it: "Blog" };
@@ -38,6 +38,57 @@ export const BLOG_PAGE = {
 
 export const BLOG_POSTS: BlogPost[] = [
   VENDOR_BLOG_FEATURE,
+  {
+    slug: "greece-wedding-printables",
+    date: "2026-12-14",
+    minutes: 3,
+    tag: { el: "Εκτυπώσιμα", en: "Printables", it: "Stampabili" },
+    title: {
+      el: "Οργανώνετε γάμο στην Ελλάδα; Δύο εκτυπώσιμα για να μείνετε οργανωμένοι",
+      en: "Planning a Wedding in Greece? Two Printables to Keep You Organised",
+      it: "Organizzate un matrimonio in Grecia? Due stampabili per restare organizzati",
+    },
+    desc: {
+      el: "Όταν οργανώνετε από το εξωτερικό, συντονίζετε επαγγελματίες, έγγραφα και καλεσμένους σε άλλη χώρα. Αυτά τα δύο εκτυπώσιμα τα κρατούν όλα σε ένα σημείο.",
+      en: "Planning from abroad means juggling vendors, paperwork and guests in another country. These two printables keep it all in one place.",
+      it: "Organizzare dall'estero significa gestire fornitori, documenti e ospiti in un altro Paese. Questi due stampabili tengono tutto in un unico posto.",
+    },
+    sections: [
+      {
+        h: { el: "Destination Wedding Planner – 7€", en: "Destination Wedding Planner – €7", it: "Destination Wedding Planner – 7€" },
+        p: [{
+          el: "Παρακολούθηση προϋπολογισμού, λίστες ελέγχου ανά μήνα, αρχείο εγγράφων, σύγκριση επαγγελματιών, ταξίδια καλεσμένων και πλάνο τραπεζιών.",
+          en: "Budget trackers, month-by-month checklists, a paperwork log, vendor comparisons, guest travel and seating plans.",
+          it: "Gestione del budget, checklist mese per mese, registro dei documenti, confronto tra fornitori, viaggi degli ospiti e disposizione dei tavoli.",
+        }],
+      },
+      {
+        h: { el: "Wedding Guest Book – 6€", en: "Wedding Guest Book – €6", it: "Wedding Guest Book – 6€" },
+        p: [{
+          el: "Σελίδες για ευχές και συμβουλές, μαζί με πλαίσια φωτογραφιών, για να σας αφήσουν οι καλεσμένοι κάτι να κρατήσετε.",
+          en: "Pages for wishes and advice, plus photo frames, so your guests leave you something to keep.",
+          it: "Pagine per auguri e consigli, con cornici per foto, così gli ospiti vi lasciano un ricordo da conservare.",
+        }],
+      },
+      {
+        h: { el: "Και τα δύο με 11€", en: "Get both for €11", it: "Entrambi a 11€" },
+        p: [{
+          el: "PDF A4, για προσωπική χρήση. Εκτυπώστε τα στο σπίτι ή σε φωτοτυπείο. Τα αρχεία είναι στα αγγλικά.",
+          en: "A4 PDF, for personal use. Print at home or at a print shop.",
+          it: "PDF A4, per uso personale. Stampateli a casa o in copisteria. I file sono in inglese.",
+        }],
+        pageLink: "/printables",
+      },
+      {
+        h: { el: "Χρειάζεστε και ψηφιακά προσκλητήρια με RSVP;", en: "Need online invitations and RSVP too?", it: "Vi servono anche partecipazioni online e RSVP?" },
+        p: [{
+          el: "Δοκιμάστε το Kalesma δωρεάν για έως 20 καλεσμένους.",
+          en: "Try Kalesma for free with up to 20 guests.",
+          it: "Provate Kalesma gratis fino a 20 ospiti.",
+        }],
+      },
+    ],
+  },
   {
     slug: "theasis-ktima-axiou-thessaloniki",
     date: "2026-12-10",

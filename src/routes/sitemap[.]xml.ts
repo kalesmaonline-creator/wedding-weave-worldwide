@@ -8,7 +8,7 @@ type Entry = { path: string; lastmod?: string | undefined };
 const PAGES: Entry[] = [
   "/", "/psifiakes-prosklisis-gamou", "/psifiakes-prosklisis-vaptisis", "/psifiakes-prosklisis-paidiko-party",
   "/vendors", "/for-professionals", "/digital-invitations", "/digital-christening-invitations",
-  "/destination-weddings-greece", "/demo", "/demo/santorini", "/demo/athens",
+  "/destination-weddings-greece", "/printables", "/demo", "/demo/santorini", "/demo/athens",
   "/events/wedding", "/events/christening", "/events/kids-party", "/events/celebration",
   "/budget", "/godparents", "/partners", "/partner-terms", "/reviews", "/terms", "/refund", "/privacy", "/contact", "/about",
   "/vendors?cat=stationery", "/vendors?cat=bridal", "/vendors?cat=jewelry", "/blog", "/ypiresies",

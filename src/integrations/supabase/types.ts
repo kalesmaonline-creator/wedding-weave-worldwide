@@ -924,6 +924,68 @@ export type Database = {
         }
         Relationships: []
       }
+      printable_files: {
+        Row: {
+          product: string
+          storage_path: string
+          uploaded_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          product: string
+          storage_path: string
+          uploaded_at?: string
+        }
+        Update: {
+          product?: string
+          storage_path?: string
+          uploaded_at?: string
+        }
+        Relationships: []
+      }
+      printable_orders: {
+        Row: {
+          amount: number
+          consent_at: string
+          consent_lang: string
+          created_at: string
+          currency: string
+          id: string
+          immediate_access_consent: boolean
+          paid_at: string | null
+          product: string
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          consent_at?: string
+          consent_lang?: string
+          created_at?: string
+          currency?: string
+          id?: string
+          immediate_access_consent: boolean
+          paid_at?: string | null
+          product: string
+          status?: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          consent_at?: string
+          consent_lang?: string
+          created_at?: string
+          currency?: string
+          id?: string
+          immediate_access_consent?: boolean
+          paid_at?: string | null
+          product?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       professional_email_deliveries: {
         Row: {
           campaign: string
@@ -1990,6 +2052,28 @@ export type Database = {
         SetofOptions: {
           from: "*"
           to: "event_purchases"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      create_printable_order: {
+        Args: { _consent: boolean; _lang: string; _product: string }
+        Returns: {
+          amount: number
+          consent_at: string
+          consent_lang: string
+          created_at: string
+          currency: string
+          id: string
+          immediate_access_consent: boolean
+          paid_at: string | null
+          product: string
+          status: string
+          user_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "printable_orders"
           isOneToOne: true
           isSetofReturn: false
         }

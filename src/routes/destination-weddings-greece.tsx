@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { useI18n, type Lang } from "@/lib/i18n";
 import { seoHead } from "@/lib/seo";
 import { destinationCopy, DESTINATION_CATEGORIES, DESTINATION_IMAGE } from "@/lib/destination-weddings";
+import { PRINTABLES_TEASER } from "@/lib/printables";
 import hero from "@/assets/destination-weddings-greece.jpg";
 
 function destinationHead(lang: Lang) {
@@ -82,6 +83,7 @@ function DestinationWeddingsPage() {
     <section className="px-6 py-16 text-center md:px-12">
       <h2 className="mx-auto max-w-3xl font-display text-3xl md:text-4xl">{c.closing}</h2>
       <Button asChild variant="ghost" className="btn-gold mt-7 h-auto min-h-12 whitespace-normal px-6 py-3 hover:bg-gold hover:text-gold-foreground"><Link to="/create">{c.create}<ArrowRight /></Link></Button>
+      <p className="mt-6 text-sm"><Link to="/printables" className="font-medium text-gold hover:underline">{PRINTABLES_TEASER[activeLang]}</Link></p>
     </section>
   </PageShell>;
 }

@@ -1,3 +1,4 @@
+import { AdminPrintables } from "@/components/AdminPrintables";
 import { AdminLeads } from "@/components/AdminLeads";
 import { AdminOutreach } from "@/components/AdminOutreach";
 import { OutreachEmailControl } from "@/components/OutreachEmailControl";
@@ -422,6 +423,7 @@ function AdminPage() {
             </button>
           </form>
         </Card>
+        <AdminPrintables />
         <AdminPartners />
         <AdminReviews />
         <AdminVendorPro />
