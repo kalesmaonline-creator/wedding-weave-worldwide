@@ -47,4 +47,4 @@
 
 - Reply emails use fixed localized notices; details stay behind sign-in. Why: blocks guest-text injection.
 - Gifts require long random codes; rotation preserves creators and benefits. Why: prevents guessing.
-- Printable PDFs (planner, guestbook, bundle) live in the private printables bucket; orders are in printable_orders (separate from event_purchases), priced and consent-checked by create_printable_order, marked paid only by an admin, and downloaded via 5-minute signed URLs after a server-side paid check. Why: digital files must never be public or self-unlocked.
+- Printable PDFs: private printables bucket, separate printable_orders priced by create_printable_order, admin-only paid, 5-min signed downloads. Why: files never public or self-unlocked.
