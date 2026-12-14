@@ -4,7 +4,7 @@ import type { Lang } from "@/lib/i18n";
 // Rows reuse only features already promised in the homepage plan descriptions.
 const COPY: Record<Lang, { title: string; feature: string; cols: [string, string, string]; rows: [string, (boolean | string)[]][] }> = {
   el: { title: "Αναλυτική σύγκριση πακέτων", feature: "Λειτουργία", cols: ["Δωρεάν", "Basic", "Premium"], rows: [
-    ["Καλεσμένοι", ["έως 40", "έως 150", "Απεριόριστοι"]],
+    ["Καλεσμένοι", ["έως 20", "έως 150", "Απεριόριστοι"]],
     ["Ψηφιακό προσκλητήριο", [true, true, true]],
     ["Αυτόματο RSVP", [true, true, true]],
     ["Διατροφικές προτιμήσεις", [true, true, true]],
@@ -14,7 +14,7 @@ const COPY: Record<Lang, { title: string; feature: string; cols: [string, string
     ["Για ποιον είναι", ["Δοκιμή και μικρές εκδηλώσεις", "Γάμοι και βαπτίσεις έως 150 καλεσμένους", "Μεγάλες λίστες και destination γάμοι"]],
   ] },
   en: { title: "Detailed plan comparison", feature: "Feature", cols: ["Free", "Basic", "Premium"], rows: [
-    ["Guests", ["up to 40", "up to 150", "Unlimited"]],
+    ["Guests", ["up to 20", "up to 150", "Unlimited"]],
     ["Digital invitation", [true, true, true]],
     ["Automatic RSVP", [true, true, true]],
     ["Dietary preferences", [true, true, true]],
@@ -24,7 +24,7 @@ const COPY: Record<Lang, { title: string; feature: string; cols: [string, string
     ["Best for", ["Trying it out and small events", "Weddings and christenings up to 150 guests", "Large guest lists and destination weddings"]],
   ] },
   it: { title: "Confronto dettagliato dei piani", feature: "Funzione", cols: ["Gratis", "Basic", "Premium"], rows: [
-    ["Invitati", ["fino a 40", "fino a 150", "Illimitati"]],
+    ["Invitati", ["fino a 20", "fino a 150", "Illimitati"]],
     ["Invito digitale", [true, true, true]],
     ["RSVP automatico", [true, true, true]],
     ["Preferenze alimentari", [true, true, true]],

@@ -3,8 +3,8 @@ export type Plan = "free" | "standard" | "premium";
 
 export const PLAN_RANK: Record<Plan, number> = { free: 0, standard: 1, premium: 2 };
 
-/** Guest-list limits per package (pricing page: Free 40, Standard 150, Premium unlimited). */
-export const GUEST_CAPS: Record<Plan, number> = { free: 40, standard: 150, premium: Number.POSITIVE_INFINITY };
+/** Guest-list limits per package (pricing page: Free 20, Standard 150, Premium unlimited). */
+export const GUEST_CAPS: Record<Plan, number> = { free: 20, standard: 150, premium: Number.POSITIVE_INFINITY };
 
 export function planAllows(plan: Plan, required: Exclude<Plan, "free">): boolean {
   return PLAN_RANK[plan] >= PLAN_RANK[required];

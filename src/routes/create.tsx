@@ -66,9 +66,9 @@ const NAMES_LABEL: Record<Kind, Record<Lang, string>> = {
   celebration: { el: "Όνομα / Τίτλος εκδήλωσης", en: "Name / Event title", it: "Nome / Titolo dell'evento" },
 };
 const FREE_LINE: Record<Lang, string> = {
-  el: "Δωρεάν έως 40 καλεσμένους · Χωρίς πιστωτική κάρτα",
-  en: "Free for up to 40 guests · No credit card",
-  it: "Gratis fino a 40 invitati · Nessuna carta di credito",
+  el: "Δωρεάν έως 20 καλεσμένους · Χωρίς πιστωτική κάρτα",
+  en: "Free for up to 20 guests · No credit card",
+  it: "Gratis fino a 20 invitati · Nessuna carta di credito",
 };
 const THEME_TITLE: Record<Lang, string> = { el: "Εμφάνιση", en: "Look", it: "Stile" };
 const MORE_STYLES: Record<Lang, string> = { el: "Περισσότερα απλά στυλ", en: "More simple styles", it: "Altri stili semplici" };

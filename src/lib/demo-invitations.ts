@@ -212,7 +212,7 @@ export const DEMO_UI = {
     wishName: "Το όνομά σας", wishText: "Η ευχή σας", wishSend: "Αφήστε ευχή", wishNote: "Δείγμα: η ευχή εμφανίζεται μόνο σε εσάς και δεν αποθηκεύεται.", wishReq: "Συμπληρώστε όνομα και ευχή",
     finalTitle: "Θέλετε ένα τέτοιο προσκλητήριο για τη δική σας μέρα;",
     finalText: "Προσκλητήριο, RSVP με διατροφικές ανάγκες, χάρτες, πλάνο τραπεζιών, λίστα γάμου και βιβλίο ευχών — όλα σε ένα σύνδεσμο που στέλνετε με WhatsApp ή email.",
-    finalPoints: ["Ξεκινάτε δωρεάν έως 40 καλεσμένους", "Χωρίς πιστωτική κάρτα", "Ελληνικά, αγγλικά και ιταλικά"],
+    finalPoints: ["Ξεκινάτε δωρεάν έως 20 καλεσμένους", "Χωρίς πιστωτική κάρτα", "Ελληνικά, αγγλικά και ιταλικά"],
     other: "Δείτε και το άλλο δείγμα", allDemos: "Όλα τα δείγματα",
   },
   en: {
@@ -241,7 +241,7 @@ export const DEMO_UI = {
     wishName: "Your name", wishText: "Your wish", wishSend: "Leave a wish", wishNote: "Sample: your wish is shown only to you and is not saved.", wishReq: "Please add your name and a wish",
     finalTitle: "Want an invitation like this for your own day?",
     finalText: "Invitation, RSVP with dietary needs, maps, seating plan, gift registry and guestbook — all in one link you share by WhatsApp or email.",
-    finalPoints: ["Start free for up to 40 guests", "No credit card", "Greek, English and Italian"],
+    finalPoints: ["Start free for up to 20 guests", "No credit card", "Greek, English and Italian"],
     other: "See the other sample", allDemos: "All samples",
   },
   it: {
@@ -270,7 +270,7 @@ export const DEMO_UI = {
     wishName: "Il tuo nome", wishText: "Il tuo augurio", wishSend: "Lascia un augurio", wishNote: "Esempio: l'augurio è visibile solo a te e non viene salvato.", wishReq: "Inserisci nome e augurio",
     finalTitle: "Volete un invito così per il vostro giorno?",
     finalText: "Invito, RSVP con esigenze alimentari, mappe, disposizione tavoli, lista nozze e libro degli auguri — tutto in un link da inviare via WhatsApp o email.",
-    finalPoints: ["Inizi gratis fino a 40 ospiti", "Nessuna carta di credito", "Greco, inglese e italiano"],
+    finalPoints: ["Inizi gratis fino a 20 ospiti", "Nessuna carta di credito", "Greco, inglese e italiano"],
     other: "Guarda l'altro esempio", allDemos: "Tutti gli esempi",
   },
 } as const;

@@ -49,7 +49,7 @@ export const HOME_V2: Record<Lang, HomeCopy> = {
       ],
       primary: "Create your free invitation",
       secondary: "See a live demo",
-      trust: "Free for up to 40 guests · No credit card · 14-day money-back guarantee on paid plans",
+      trust: "Free for up to 20 guests · No credit card · 14-day money-back guarantee on paid plans",
       imageAlt: "Elegant wedding reception table set for guests in Greece",
     },
     split: {
@@ -103,7 +103,7 @@ export const HOME_V2: Record<Lang, HomeCopy> = {
       ],
       primary: "Φτιάξτε δωρεάν το προσκλητήριό σας",
       secondary: "Δείτε ζωντανό δείγμα",
-      trust: "Δωρεάν έως 40 καλεσμένους · Χωρίς πιστωτική κάρτα · Εγγύηση επιστροφής χρημάτων 14 ημερών στα πακέτα επί πληρωμή",
+      trust: "Δωρεάν έως 20 καλεσμένους · Χωρίς πιστωτική κάρτα · Εγγύηση επιστροφής χρημάτων 14 ημερών στα πακέτα επί πληρωμή",
       imageAlt: "Κομψά στολισμένο τραπέζι γαμήλιας δεξίωσης στην Ελλάδα",
     },
     split: {
@@ -157,7 +157,7 @@ export const HOME_V2: Record<Lang, HomeCopy> = {
       ],
       primary: "Create il vostro invito gratis",
       secondary: "Guarda una demo dal vivo",
-      trust: "Gratis fino a 40 ospiti · Nessuna carta di credito · Garanzia di rimborso di 14 giorni sui piani a pagamento",
+      trust: "Gratis fino a 20 ospiti · Nessuna carta di credito · Garanzia di rimborso di 14 giorni sui piani a pagamento",
       imageAlt: "Elegante tavolo di un ricevimento di matrimonio in Grecia",
     },
     split: {

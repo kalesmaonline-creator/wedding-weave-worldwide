@@ -35,7 +35,7 @@ export const addGuest = createServerFn({ method: "POST" })
     return { name, partySize };
   })
   .handler(async ({ data, context }) => {
-    // Package limits (Free 40 / Standard 150 / Premium unlimited), enforced server-side.
+    // Package limits (Free 20 / Standard 150 / Premium unlimited), enforced server-side.
     const { plan, isAdmin } = await resolveAccess(context.supabase, context.userId);
     if (!isAdmin) {
       const { count, error: cErr } = await guests(context.supabase)

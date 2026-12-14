@@ -147,7 +147,7 @@ function GuestsPage() {
   const confirmed = guestRows.filter((r) => r.attending === true);
   const people = confirmed.reduce((sum, r) => sum + r.party_size, 0);
 
-  // Package guest limit (Free 40 / Standard 150 / Premium unlimited); the server enforces it too.
+  // Package guest limit (Free 20 / Standard 150 / Premium unlimited); the server enforces it too.
   const plan: Plan = planQ.data?.isAdmin ? "premium" : planQ.data?.plan ?? "free";
   const cap = planQ.data ? guestCap(plan) : Number.POSITIVE_INFINITY;
   const atCap = guestRows.length >= cap;

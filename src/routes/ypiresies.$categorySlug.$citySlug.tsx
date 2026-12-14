@@ -111,7 +111,7 @@ function LocalVendorLanding() {
         <section className="mt-10 grid gap-5 md:grid-cols-2" aria-label="Επόμενα βήματα">
           <div className="card-elegant flex flex-col p-6">
             <h2 className="font-display text-2xl">Οργανώνετε εκδήλωση {city.inLocation};</h2>
-            <p className="mt-3 flex-1 text-sm text-muted-foreground">Φτιάξτε δωρεάν ψηφιακό προσκλητήριο και RSVP σε λίγα λεπτά. Δωρεάν έως 40 καλεσμένους, χωρίς πιστωτική κάρτα.</p>
+            <p className="mt-3 flex-1 text-sm text-muted-foreground">Φτιάξτε δωρεάν ψηφιακό προσκλητήριο και RSVP σε λίγα λεπτά. Δωρεάν έως 20 καλεσμένους, χωρίς πιστωτική κάρτα.</p>
             <Link to="/create" className="btn-gold mt-5 self-start px-6 py-3">Δημιουργία δωρεάν προσκλητηρίου</Link>
           </div>
           <div className="card-elegant flex flex-col p-6">

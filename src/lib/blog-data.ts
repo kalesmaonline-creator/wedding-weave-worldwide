@@ -515,9 +515,9 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         h: { el: "Βήμα 1: φτιάξτε το προσκλητήριο", en: "Step 1: create the invitation", it: "Passo 1: create la partecipazione" },
         p: [{
-          el: "Διαλέξτε σχέδιο, γράψτε ονόματα, ημερομηνία και τοποθεσία. Στο Kalesma το προσκλητήριο μπορεί να είναι στα ελληνικά, στα αγγλικά και στα ιταλικά, ώστε να το διαβάσουν και οι καλεσμένοι από το εξωτερικό. Το δωρεάν πακέτο καλύπτει έως 40 καλεσμένους.",
-          en: "Pick a design and add names, date and venue. In Kalesma the invitation can be in Greek, English and Italian, so guests abroad can read it too. The free package covers up to 40 guests.",
-          it: "Scegliete un modello e inserite nomi, data e luogo. In Kalesma la partecipazione può essere in greco, inglese e italiano, così la leggono anche gli ospiti all'estero. Il pacchetto gratuito copre fino a 40 invitati.",
+          el: "Διαλέξτε σχέδιο, γράψτε ονόματα, ημερομηνία και τοποθεσία. Στο Kalesma το προσκλητήριο μπορεί να είναι στα ελληνικά, στα αγγλικά και στα ιταλικά, ώστε να το διαβάσουν και οι καλεσμένοι από το εξωτερικό. Το δωρεάν πακέτο καλύπτει έως 20 καλεσμένους.",
+          en: "Pick a design and add names, date and venue. In Kalesma the invitation can be in Greek, English and Italian, so guests abroad can read it too. The free package covers up to 20 guests.",
+          it: "Scegliete un modello e inserite nomi, data e luogo. In Kalesma la partecipazione può essere in greco, inglese e italiano, così la leggono anche gli ospiti all'estero. Il pacchetto gratuito copre fino a 20 invitati.",
         }],
       },
       {

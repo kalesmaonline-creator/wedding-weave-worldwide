@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { guestCap, planAllows, planFromPurchases, PLAN_RANK, seatingAllowed } from "@/lib/entitlements";
 
-// Package rules from the pricing page: Free up to 40 guests, Standard 150, Premium unlimited.
+// Package rules from the pricing page: Free up to 20 guests, Standard 150, Premium unlimited.
 describe("plan entitlements", () => {
   it("ranks free < standard < premium", () => {
     expect(PLAN_RANK.free).toBeLessThan(PLAN_RANK.standard);
@@ -20,8 +20,8 @@ describe("plan entitlements", () => {
     expect(planAllows("free", "premium")).toBe(false);
   });
 
-  it("caps guests at 40 / 150 / unlimited", () => {
-    expect(guestCap("free")).toBe(40);
+  it("caps guests at 20 / 150 / unlimited", () => {
+    expect(guestCap("free")).toBe(20);
     expect(guestCap("standard")).toBe(150);
     expect(guestCap("premium")).toBe(Number.POSITIVE_INFINITY);
   });

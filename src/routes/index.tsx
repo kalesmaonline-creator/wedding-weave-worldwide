@@ -81,9 +81,9 @@ const NAV = {
   it: { inv: "Inviti", free: "Invito gratuito", finalTitle: "Iniziate oggi il vostro invito" },
 } as const;
 const TRUST = {
-  el: [["Δωρεάν έως 40 καλεσμένους", "Χωρίς πιστωτική κάρτα"], ["Εγγύηση 14 ημερών", "Επιστροφή χρημάτων στα επί πληρωμή"], ["Ελληνική ομάδα", "Τηλέφωνο και WhatsApp"]],
-  en: [["Free up to 40 guests", "No credit card"], ["14-day guarantee", "Refund on paid plans"], ["Greek team", "Phone and WhatsApp"]],
-  it: [["Gratis fino a 40 invitati", "Nessuna carta di credito"], ["Garanzia di 14 giorni", "Rimborso sui piani a pagamento"], ["Team greco", "Telefono e WhatsApp"]],
+  el: [["Δωρεάν έως 20 καλεσμένους", "Χωρίς πιστωτική κάρτα"], ["Εγγύηση 14 ημερών", "Επιστροφή χρημάτων στα επί πληρωμή"], ["Ελληνική ομάδα", "Τηλέφωνο και WhatsApp"]],
+  en: [["Free up to 20 guests", "No credit card"], ["14-day guarantee", "Refund on paid plans"], ["Greek team", "Phone and WhatsApp"]],
+  it: [["Gratis fino a 20 invitati", "Nessuna carta di credito"], ["Garanzia di 14 giorni", "Rimborso sui piani a pagamento"], ["Team greco", "Telefono e WhatsApp"]],
 } as const;
 const FOR_PROS_LABEL = { el: "Για επαγγελματίες", en: "For professionals", it: "Per i professionisti" } as const;
 const reviewStatsQueryOptions = queryOptions({
