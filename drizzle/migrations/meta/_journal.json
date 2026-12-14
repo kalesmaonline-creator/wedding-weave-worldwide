@@ -316,6 +316,13 @@
       "when": 1797245308464,
       "tag": "0044_printable_downloads",
       "breakpoints": true
+    },
+    {
+      "idx": 45,
+      "version": "7",
+      "when": 1797246119892,
+      "tag": "0045_restrict_printable_files_read",
+      "breakpoints": true
     }
   ]
 }
