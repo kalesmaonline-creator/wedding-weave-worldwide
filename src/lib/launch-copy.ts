@@ -2,7 +2,7 @@ export const launchCopy = {
   el: {
     professionalOffer: 'Δωρεάν βασική καταχώριση, με προαιρετική συνδρομή PRO. Προμήθεια 5% μόνο σε επιβεβαιωμένες κρατήσεις. Όποιος μας συστήνει επαγγελματίες κερδίζει 30% της προμήθειάς μας, και 20% για κάθε ζευγάρι που αγοράζει πακέτο.',
     founding: 'Ιδρυτικός συνεργάτης', foundingAdmin: 'Ιδρυτικοί συνεργάτες', allocated: 'Θέσεις που έχουν δοθεί', expires: 'Λήξη προνομίου', save: 'Αποθήκευση', noExpiry: 'Χωρίς προνόμιο',
-    free: { name: 'Δωρεάν', cta: 'Ξεκινήστε δωρεάν', features: ['Έως 40 καλεσμένοι', 'Ψηφιακό προσκλητήριο & ιδιωτικό RSVP', 'Κοινοποίηση συνδέσμου πρόσκλησης', 'Λίστα καλεσμένων & οδηγίες πρόσβασης', 'Διακριτικό σήμα Kalesma'] },
+    free: { name: 'Δωρεάν', cta: 'Ξεκινήστε δωρεάν', features: ['Έως 20 καλεσμένοι', 'Ψηφιακό προσκλητήριο & ιδιωτικό RSVP', 'Κοινοποίηση συνδέσμου πρόσκλησης', 'Λίστα καλεσμένων & οδηγίες πρόσβασης', 'Διακριτικό σήμα Kalesma'] },
     pricingTitle: 'Πακέτα για κάθε εκδήλωση',
     steps: ['Στοιχεία εκδήλωσης', 'Προεπισκόπηση & καλεσμένοι', 'Αποστολή σε WhatsApp / email'], welcome: 'Καλώς ήρθατε! Συμπληρώστε τα στοιχεία σας και δείτε το προσκλητήριο να δημιουργείται ζωντανά.',
     celebrations: 'Τα ίδια πακέτα ισχύουν για γάμους, βαπτίσεις, παιδικά πάρτι και γιορτές.',
@@ -13,7 +13,7 @@ export const launchCopy = {
   en: {
     professionalOffer: 'Free basic listing, with an optional PRO subscription. 5% commission on confirmed bookings only. Referrers earn 30% of our commission for professionals and 20% for every couple who buys a package.',
     founding: 'Founding partner', foundingAdmin: 'Founding partners', allocated: 'Places allocated', expires: 'Benefit expires', save: 'Save', noExpiry: 'No benefit',
-    free: { name: 'Free', cta: 'Start free', features: ['Up to 40 guests', 'Digital invitation & private RSVP', 'Share your invitation link', 'Guest list & directions', 'Discreet Kalesma branding'] },
+    free: { name: 'Free', cta: 'Start free', features: ['Up to 20 guests', 'Digital invitation & private RSVP', 'Share your invitation link', 'Guest list & directions', 'Discreet Kalesma branding'] },
     pricingTitle: 'Packages for every celebration',
     steps: ['Event details', 'Preview & guests', 'Send via WhatsApp / email'], welcome: 'Welcome! Fill in your details and watch your invitation take shape live.',
     celebrations: 'The same packages apply to weddings, christenings, kids’ parties and celebrations.',
@@ -24,7 +24,7 @@ export const launchCopy = {
   it: {
     professionalOffer: 'Inserimento base gratuito, con abbonamento PRO facoltativo. Commissione del 5% solo sulle prenotazioni confermate. Chi ci segnala professionisti guadagna il 30% della nostra commissione, e il 20% per ogni coppia che acquista un pacchetto.',
     founding: 'Partner fondatore', foundingAdmin: 'Partner fondatori', allocated: 'Posti assegnati', expires: 'Scadenza del vantaggio', save: 'Salva', noExpiry: 'Nessun vantaggio',
-    free: { name: 'Gratis', cta: 'Inizia gratis', features: ['Fino a 40 invitati', 'Invito digitale & RSVP privato', 'Condivisione del link dell’invito', 'Lista invitati & indicazioni', 'Firma Kalesma discreta'] },
+    free: { name: 'Gratis', cta: 'Inizia gratis', features: ['Fino a 20 invitati', 'Invito digitale & RSVP privato', 'Condivisione del link dell’invito', 'Lista invitati & indicazioni', 'Firma Kalesma discreta'] },
     pricingTitle: 'Pacchetti per ogni celebrazione',
     steps: ['Dettagli dell’evento', 'Anteprima & invitati', 'Invio via WhatsApp / email'], welcome: 'Benvenuta/o! Inserisci i tuoi dati e guarda il tuo invito prendere forma dal vivo.',
     celebrations: 'Gli stessi pacchetti valgono per matrimoni, battesimi, feste per bambini e celebrazioni.',
