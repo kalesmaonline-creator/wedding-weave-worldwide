@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { QRCodeSVG } from "qrcode.react";
@@ -12,16 +13,21 @@ import { canSell, filesFor, PRINTABLE_NAMES, PRINTABLE_PRICES, PRINTABLE_PRODUCT
 type Avail = { planner: boolean; guestbook: boolean };
 type Order = Awaited<ReturnType<typeof listMyPrintableOrders>>[number];
 
+/** Loaded by the /printables route loader so buy buttons are correct in the first HTML. */
+export const printableAvailabilityOptions = queryOptions({
+  queryKey: ["printables", "availability"],
+  queryFn: (): Promise<Avail> => getPrintableAvailability().catch(() => ({ planner: false, guestbook: false })),
+});
+
 export function PrintablesShop() {
   const { lang } = useI18n();
   const c = PRINTABLES_COPY[lang];
   const { session } = useSession();
-  const [avail, setAvail] = useState<Avail | null>(null);
+  const { data: avail } = useSuspenseQuery(printableAvailabilityOptions);
   const [buying, setBuying] = useState<PrintableProduct | null>(null);
   const [orders, setOrders] = useState<Order[]>([]);
   const loadMine = useServerFn(listMyPrintableOrders);
   const refresh = () => { if (session) loadMine().then(setOrders).catch(() => undefined); };
-  useEffect(() => { getPrintableAvailability().then(setAvail).catch(() => setAvail({ planner: false, guestbook: false })); }, []);
   useEffect(refresh, [session?.user.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return <div className="mx-auto max-w-6xl px-6 py-14 md:py-20">
@@ -29,7 +35,7 @@ export function PrintablesShop() {
     <p className="mt-4 max-w-2xl text-lg text-muted-foreground">{c.intro}</p>
     <div className="mt-10 grid gap-6 md:grid-cols-3">
       {PRINTABLE_PRODUCTS.map((p) => {
-        const ok = avail ? canSell(p, avail) : false;
+        const ok = canSell(p, avail);
         return <article key={p} className="card-elegant flex flex-col p-6">
           <h2 className="font-display text-2xl text-foreground">{PRINTABLE_NAMES[p]}</h2>
           <p className="mt-1 font-display text-3xl text-gold">{PRINTABLE_PRICES[p]}€</p>
