@@ -18,6 +18,8 @@ import { SAMPLE_NAMES, SignatureBack, SignatureFront, monogramOf, signatureQrDar
 import { EnvelopeReveal } from "@/components/EnvelopeReveal";
 import { TemplatePickerModal } from "@/components/TemplatePickerModal";
 import type { InvitationTemplate } from "@/lib/invitation-templates";
+import { QuickFillModal } from "@/components/QuickFillModal";
+import type { QuickFillResult } from "@/lib/quick-fill";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 export const Route = createFileRoute("/_authenticated/invitation")({
@@ -117,6 +119,11 @@ const COPY = {
 
 type Form = { names: string; event_date: string; event_time: string; ceremony: string; reception: string; message: string; rsvp_deadline: string; theme: ThemeId; photo: string | null; photo_position: PhotoPosition };
 const EMPTY: Form = { names: "", event_date: "", event_time: "", ceremony: "", reception: "", message: "", rsvp_deadline: "", theme: "photo-santorini", photo: null, photo_position: "center" };
+const QUICK_COPY: Record<Lang, { button: string; hint: string; done: string; undo: string }> = {
+  el: { button: "AI Γρήγορη Συμπλήρωση", hint: "Μία πρόταση αρκεί για κείμενο, στοιχεία και σχέδιο.", done: "Συμπληρώθηκε με AI και δεν έχει αποθηκευτεί ακόμη. Ελέγξτε το, διορθώστε ό,τι θέλετε και μετά πατήστε Αποθήκευση.", undo: "Αναίρεση" },
+  en: { button: "AI Quick Fill", hint: "One sentence is enough for the text, details and design.", done: "Filled in with AI and not saved yet. Review it, edit anything you like, then press Save.", undo: "Undo" },
+  it: { button: "Compilazione rapida AI", hint: "Basta una frase per testo, dettagli e design.", done: "Compilato con l’AI e non ancora salvato. Controlla, modifica ciò che vuoi e poi premi Salva.", undo: "Annulla" },
+};
 const LOCALE: Record<Lang, string> = { el: "el-GR", en: "en-GB", it: "it-IT" };
 
 function fmtDate(d: string, lang: Lang) {
@@ -183,6 +190,9 @@ function InvitationPage() {
   const [status, setStatus] = useState<"idle" | "saving" | "saved" | "err">("idle");
   const [registry, setRegistry] = useState<{ iban: string | null; iris: string | null } | null>(null);
   const [tplOpen, setTplOpen] = useState(false);
+  const [quickOpen, setQuickOpen] = useState(false);
+  const [beforeQuickFill, setBeforeQuickFill] = useState<Form | null>(null);
+  const qc = QUICK_COPY[lang];
 
   useEffect(() => {
     if (!userId) return;
@@ -221,6 +231,22 @@ function InvitationPage() {
     setStatus("idle");
   }
 
+  // AI Quick Fill only changes the form on screen; empty answers keep what the couple already typed.
+  function applyQuickFill(fill: QuickFillResult) {
+    setBeforeQuickFill(form);
+    setForm((f) => ({
+      ...f, theme: fill.theme, names: fill.names || f.names, event_date: fill.event_date || f.event_date, event_time: fill.event_time || f.event_time,
+      ceremony: fill.ceremony || f.ceremony, reception: fill.reception || f.reception, message: fill.message || f.message,
+    }));
+    setStatus("idle");
+  }
+  function undoQuickFill() {
+    if (!beforeQuickFill) return;
+    setForm(beforeQuickFill);
+    setBeforeQuickFill(null);
+    setStatus("idle");
+  }
+
   async function save() {
     if (!userId) return;
     setStatus("saving");
@@ -230,6 +256,7 @@ function InvitationPage() {
       rsvp_deadline: form.rsvp_deadline || null, theme: form.theme, photo: form.photo, photo_position: form.photo_position, updated_at: new Date().toISOString(),
     });
     setStatus(error ? "err" : "saved");
+    if (!error) setBeforeQuickFill(null);
   }
 
   const input = "w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gold/50";
@@ -261,6 +288,20 @@ function InvitationPage() {
         <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
           {/* Editor */}
           <div className="card-elegant space-y-4 p-6">
+            <div className="rounded-lg border border-gold/40 bg-gold/5 p-3">
+              <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
+                <p className="min-w-0 text-xs text-muted-foreground">{qc.hint}</p>
+                <button type="button" onClick={() => setQuickOpen(true)} className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-gold px-4 text-sm font-medium text-white transition hover:opacity-90">
+                  <Sparkles className="h-4 w-4" />{qc.button}
+                </button>
+              </div>
+              {beforeQuickFill && (
+                <div role="status" className="mt-3 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-t border-gold/30 pt-3">
+                  <p className="min-w-0 text-xs text-foreground">{qc.done}</p>
+                  <button type="button" onClick={undoQuickFill} className="min-h-11 shrink-0 rounded-full border border-input px-4 text-sm text-foreground hover:bg-secondary">{qc.undo}</button>
+                </div>
+              )}
+            </div>
             <div>
               <span className={label}>{c.style}</span>
               <p className="text-sm font-medium text-foreground">{sc.newDesigns}</p>
@@ -428,6 +469,7 @@ function InvitationPage() {
         onClose={() => setTplOpen(false)}
         onSelect={applyTemplate}
       />
+      <QuickFillModal open={quickOpen} lang={lang} onClose={() => setQuickOpen(false)} onFill={applyQuickFill} />
     </PageShell>
   );
 }
