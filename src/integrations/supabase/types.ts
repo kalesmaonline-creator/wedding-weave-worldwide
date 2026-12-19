@@ -1312,6 +1312,126 @@ export type Database = {
         }
         Relationships: []
       }
+      sales_b2b_contacts: {
+        Row: {
+          business_name: string
+          category: string | null
+          city: string | null
+          created_at: string
+          id: string
+          note: string | null
+          stage: string
+          updated_at: string
+          vendor_profile_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          business_name: string
+          category?: string | null
+          city?: string | null
+          created_at?: string
+          id?: string
+          note?: string | null
+          stage?: string
+          updated_at?: string
+          vendor_profile_id?: string | null
+        }
+        Update: {
+          business_name?: string
+          category?: string | null
+          city?: string | null
+          created_at?: string
+          id?: string
+          note?: string | null
+          stage?: string
+          updated_at?: string
+          vendor_profile_id?: string | null
+        }
+        Relationships: []
+      }
+      sales_logs: {
+        Row: {
+          approved_at: string | null
+          body: string | null
+          created_at: string
+          dedupe_key: string | null
+          id: string
+          kind: string
+          meta: NonNullable<Json>
+          provider_id: string | null
+          reason: string | null
+          recipient_email: string | null
+          recipient_name: string | null
+          sent_at: string | null
+          status: string
+          subject: string | null
+          trigger: string | null
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          approved_at?: string | null
+          body?: string | null
+          created_at?: string
+          dedupe_key?: string | null
+          id?: string
+          kind: string
+          meta?: NonNullable<Json>
+          provider_id?: string | null
+          reason?: string | null
+          recipient_email?: string | null
+          recipient_name?: string | null
+          sent_at?: string | null
+          status: string
+          subject?: string | null
+          trigger?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          approved_at?: string | null
+          body?: string | null
+          created_at?: string
+          dedupe_key?: string | null
+          id?: string
+          kind?: string
+          meta?: NonNullable<Json>
+          provider_id?: string | null
+          reason?: string | null
+          recipient_email?: string | null
+          recipient_name?: string | null
+          sent_at?: string | null
+          status?: string
+          subject?: string | null
+          trigger?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      sales_settings: {
+        Row: {
+          autopilot: boolean
+          daily_cap: number
+          id: boolean
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          autopilot?: boolean
+          daily_cap?: number
+          id?: boolean
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          autopilot?: boolean
+          daily_cap?: number
+          id?: boolean
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
       site_reviews: {
         Row: {
           admin_note: string | null
@@ -1691,6 +1811,7 @@ export type Database = {
         Row: {
           accent_color: string | null
           ceremony: string | null
+          created_at: string | null
           default_lang: string | null
           event_date: string | null
           event_starts_at: string | null
@@ -1715,6 +1836,7 @@ export type Database = {
         Insert: {
           accent_color?: string | null
           ceremony?: string | null
+          created_at?: string | null
           default_lang?: string | null
           event_date?: string | null
           event_starts_at?: string | null
@@ -1738,6 +1860,7 @@ export type Database = {
         Update: {
           accent_color?: string | null
           ceremony?: string | null
+          created_at?: string | null
           default_lang?: string | null
           event_date?: string | null
           event_starts_at?: string | null
@@ -2118,6 +2241,18 @@ export type Database = {
       release_outreach_execution: {
         Args: { _lease: string; _pause?: string }
         Returns: undefined
+      }
+      sales_couple_signals: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          email: string
+          full_name: string
+          guest_count: number
+          invitation_at: string
+          invitation_names: string
+          pending_order: boolean
+          user_id: string
+        }[]
       }
       submit_site_review: {
         Args: {

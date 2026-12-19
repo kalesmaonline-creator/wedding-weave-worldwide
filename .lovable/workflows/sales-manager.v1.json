@@ -1,0 +1,139 @@
+{
+  "manifestVersion": 1,
+  "sdkVersion": "1.1.0",
+  "workflowId": "sales-manager",
+  "description": "AI Sales Manager: prepares sales emails for couples and new professionals, and sends them only when Auto-Pilot is on or the owner approved them.",
+  "workflowVersion": "v1",
+  "triggers": [
+    {
+      "id": "sales-manager-every-6-hours",
+      "schedule": {
+        "cadence": {
+          "daily": {
+            "hours": [
+              1,
+              7,
+              13,
+              19
+            ]
+          }
+        },
+        "timeZone": "Europe/Athens",
+        "enabled": true,
+        "overlapPolicy": "skip",
+        "input": {}
+      }
+    }
+  ],
+  "graph": {
+    "source": "inferred",
+    "scope": "handler",
+    "complete": true,
+    "nodes": [
+      {
+        "id": "node-0",
+        "label": "Find couples ready to buy",
+        "step": {
+          "stepId": "find-couples",
+          "description": "Reads the couples without a paid plan and picks those who reached a moment worth a message.\n- A free invitation created between 48 hours and 7 days ago.\n- 16 or more guests on the list (the free limit is 20).\n- The 12-month checklist downloaded between 3 and 14 days ago.\n- Each person is handled once per reason, at most 5 people per run.\n- Leaves out professionals, admins and anyone who already bought.",
+          "executionPolicy": {
+            "maxAttempts": 1,
+            "retryBackoffStrategy": "WORKFLOW_MANIFEST_RETRY_BACKOFF_STRATEGY_V1_EXPONENTIAL",
+            "retryBaseMs": 500,
+            "hasCustomShouldRetry": false
+          }
+        }
+      },
+      {
+        "id": "node-1",
+        "label": "Couple emails",
+        "loop": {
+          "groupId": "couple-drafts",
+          "step": {
+            "stepIdTemplate": "draft-couple-{couple.id}",
+            "description": "Asks the AI for a personal Greek email recommending Basic or Premium, and saves it as a draft in the dashboard. Nothing is sent here.\n- Skipped, with the reason logged, when the person has not agreed to updates, unsubscribed or has not confirmed their email.\n- The 15% coupon is mentioned only to people who downloaded the checklist.\n- A text that mentions a price, discount, code or link that does not exist in the app is rejected.",
+            "executionPolicy": {
+              "maxAttempts": 1,
+              "retryBackoffStrategy": "WORKFLOW_MANIFEST_RETRY_BACKOFF_STRATEGY_V1_EXPONENTIAL",
+              "retryBaseMs": 500,
+              "hasCustomShouldRetry": false,
+              "timeoutMs": 180000
+            }
+          }
+        }
+      },
+      {
+        "id": "node-2",
+        "label": "Find new professionals",
+        "step": {
+          "stepId": "find-new-professionals",
+          "description": "Reads the professionals who registered themselves through the professionals page in the last 24 hours and have no welcome message yet. At most 5 per run.",
+          "executionPolicy": {
+            "maxAttempts": 1,
+            "retryBackoffStrategy": "WORKFLOW_MANIFEST_RETRY_BACKOFF_STRATEGY_V1_EXPONENTIAL",
+            "retryBaseMs": 500,
+            "hasCustomShouldRetry": false
+          }
+        }
+      },
+      {
+        "id": "node-3",
+        "label": "Welcome emails",
+        "loop": {
+          "groupId": "vendor-drafts",
+          "step": {
+            "stepIdTemplate": "draft-vendor-{vendor.id}",
+            "description": "Asks the AI for a Greek welcome email that presents Kalesma PRO and the partner programme with the real prices and rates, and saves it as a draft. Skipped when the address unsubscribed. Nothing is sent here.",
+            "executionPolicy": {
+              "maxAttempts": 1,
+              "retryBackoffStrategy": "WORKFLOW_MANIFEST_RETRY_BACKOFF_STRATEGY_V1_EXPONENTIAL",
+              "retryBaseMs": 500,
+              "hasCustomShouldRetry": false,
+              "timeoutMs": 180000
+            }
+          }
+        }
+      },
+      {
+        "id": "node-4",
+        "label": "Send the allowed emails",
+        "step": {
+          "stepId": "send-allowed-emails",
+          "description": "Sends prepared emails through Resend, each with its unsubscribe link.\n- Auto-Pilot off: sends nothing new; drafts wait in the dashboard for approval.\n- Auto-Pilot on: sends drafts to people who agreed to updates.\n- At most one sales email per person every 7 days.\n- Stops at the daily limit set in the dashboard.\n- An email whose outcome is unknown is never sent a second time.",
+          "executionPolicy": {
+            "maxAttempts": 1,
+            "retryBackoffStrategy": "WORKFLOW_MANIFEST_RETRY_BACKOFF_STRATEGY_V1_EXPONENTIAL",
+            "retryBaseMs": 500,
+            "hasCustomShouldRetry": false,
+            "timeoutMs": 300000
+          }
+        }
+      }
+    ],
+    "edges": [
+      {
+        "source": "node-0",
+        "target": "node-1",
+        "order": {}
+      },
+      {
+        "source": "node-1",
+        "target": "node-2",
+        "order": {}
+      },
+      {
+        "source": "node-2",
+        "target": "node-3",
+        "order": {}
+      },
+      {
+        "source": "node-3",
+        "target": "node-4",
+        "order": {}
+      }
+    ],
+    "diagnostics": []
+  },
+  "current": true,
+  "routePath": "/api/workflows"
+}

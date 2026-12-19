@@ -323,6 +323,13 @@
       "when": 1797246119892,
       "tag": "0045_restrict_printable_files_read",
       "breakpoints": true
+    },
+    {
+      "idx": 46,
+      "version": "7",
+      "when": 1797658902920,
+      "tag": "0046_ai_sales_manager",
+      "breakpoints": true
     }
   ]
 }
