@@ -40,7 +40,7 @@ export function HomePaymentOptions({ lang }: { lang: Lang }) {
                 {session ? (
                   <Link to="/guests">{c.buy}<ArrowRight className="shrink-0" aria-hidden /></Link>
                 ) : (
-                  <Link to="/auth" search={{ next: "/guests" }}>{c.buy}<ArrowRight className="shrink-0" aria-hidden /></Link>
+                  <Link to="/create">{c.buy}<ArrowRight className="shrink-0" aria-hidden /></Link>
                 )}
               </Button>
             </div>
