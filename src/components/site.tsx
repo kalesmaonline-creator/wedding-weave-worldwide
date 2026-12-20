@@ -181,7 +181,8 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
           {isAdmin && <Link to="/admin" className="hidden text-sm font-medium text-gold md:block">{t.nav.admin}</Link>}
           <AccountMenu light={overlay} />
           <LanguageSwitcher light={overlay} />
-          <Link to="/auth" className="btn-gold px-4 py-2.5 text-sm">{session ? t.auth.account : t.nav.getStarted}</Link>
+          {!session && <Link to="/auth" className={`hidden text-sm md:block ${subtle}`}>{t.auth.signIn}</Link>}
+          <Link to={session ? "/auth" : "/create"} className="btn-gold px-4 py-2.5 text-sm">{session ? t.auth.account : t.nav.getStarted}</Link>
           <button
             type="button"
             aria-label={open ? t.nav.close : t.nav.menu}
@@ -232,13 +233,18 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
             )}
 
             {!session && (
-              <Link
-                to="/auth"
-                onClick={close}
-                className="btn-gold mt-1 block rounded-md px-4 py-3 text-center text-sm font-semibold"
-              >
-                {t.nav.getStarted}
-              </Link>
+              <>
+                <Link
+                  to="/create"
+                  onClick={close}
+                  className="btn-gold mt-1 block rounded-md px-4 py-3 text-center text-sm font-semibold"
+                >
+                  {t.nav.getStarted}
+                </Link>
+                <Link to="/auth" onClick={close} className="mt-2 block px-3 py-2 text-center text-sm text-muted-foreground hover:text-foreground">
+                  {t.auth.signIn}
+                </Link>
+              </>
             )}
 
             <span className="my-4 h-px bg-border" />
