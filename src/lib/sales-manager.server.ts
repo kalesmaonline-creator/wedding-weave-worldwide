@@ -8,7 +8,8 @@ import { GUEST_CAPS } from "./entitlements";
 import { exactEmailPattern, escapeHtml } from "./security-input";
 import {
   DRAFTS_PER_RUN, TRIGGER_LABEL, b2bAngle, coupleConsentBlock, coupleTriggers, hotLeadScore, recommendedPlan, salesSendDecision, validateSalesDraft,
-  type AllowedFacts, type CoupleTrigger,
+  UNSUBSCRIBE_LABEL, detectMessageLang, languageInstruction, parseSalesLang, quickReplySignature, salesSignature, withLang,
+  type AllowedFacts, type CoupleTrigger, type SalesLang,
 } from "./sales-manager";
 
 /** Service-role client. Every caller verifies an admin first, or runs inside the scheduled workflow. */
@@ -21,7 +22,7 @@ function ok<T>(result: { data: T; error: unknown }): T {
   if (result.error) throw new Error("sales_storage_failed");
   return result.data;
 }
-const SIGNATURE = "\n\nΜε εκτίμηση,\nΑγγελική\nKalesma.online · WhatsApp 693 448 9451";
+const SIGNATURE = salesSignature("el");
 const SENDABLE = ["couple", "vendor_welcome", "reward"];
 
 // ---------- Facts the AI may use: read from the app, never typed by the model ----------
@@ -73,7 +74,7 @@ const RULES = `Γράφεις εκ μέρους της Αγγελικής, ιδ�
 - Επέστρεψε JSON: subject (σύντομο θέμα, έως 70 χαρακτήρες) και body.`;
 const SCHEMA = { type: "object", additionalProperties: false, required: ["subject", "body"], properties: { subject: { type: "string" }, body: { type: "string" } } };
 
-async function aiDraft(task: string, facts: string, data: Record<string, unknown>, allowed: AllowedFacts, needsSubject = true) {
+async function aiDraft(task: string, facts: string, data: Record<string, unknown>, allowed: AllowedFacts, needsSubject = true, lang: SalesLang = "el") {
   const { streamResponse, GatewayError } = await import("@lovable.dev/ai-gateway");
   let lastError = "ai_output_empty";
   for (let attempt = 0; attempt < 2; attempt++) {
@@ -81,7 +82,7 @@ async function aiDraft(task: string, facts: string, data: Record<string, unknown
     try {
       const stream = await streamResponse({
         model: "openai/gpt-6-astra",
-        instructions: `${RULES}\n\nΕΡΓΑΣΙΑ: ${task}\n\nΣΤΟΙΧΕΙΑ:\n${facts}`,
+        instructions: `${RULES}\n\nΕΡΓΑΣΙΑ: ${task}${languageInstruction(lang) ? `\n\n${languageInstruction(lang)}` : ""}\n\nΣΤΟΙΧΕΙΑ:\n${facts}`,
         input: `ΔΕΔΟΜΕΝΑ: ${JSON.stringify(data).slice(0, 4000)}`,
         text: { format: { type: "json_schema", name: "sales_draft", schema: SCHEMA, strict: true } },
       });
@@ -172,17 +173,28 @@ async function coupleConsent(db: Db, userId: string | null, email: string) {
   return { block: block ?? (sub ? null : "no_consent"), sub };
 }
 
+/** The couple's language: their invitation's default language, else the language of their email subscription, else Greek. */
+export async function coupleLang(db: Db, userId: string | null, email: string): Promise<SalesLang> {
+  if (userId) {
+    const inv = ok(await db.from("wedding_invitations").select("default_lang").eq("user_id", userId).maybeSingle());
+    if (inv?.default_lang) return parseSalesLang(inv.default_lang);
+  }
+  const sub = ok(await db.from("customer_email_subscriptions").select("lang").eq("email", email).maybeSingle());
+  return parseSalesLang(sub?.lang);
+}
+
 export async function draftCoupleEmail(db: Db, w: CoupleWork): Promise<string> {
   const base = { kind: "couple", trigger: w.trigger, dedupe_key: `couple:${w.trigger}:${w.ref}`, user_id: w.userId, recipient_email: w.email, recipient_name: w.name };
   const consent = await coupleConsent(db, w.userId, w.email);
   if (consent.block) { await writeLog(db, { ...base, status: "skipped", reason: consent.block }); return `skipped:${consent.block}`; }
   const facts = await loadFacts(db);
+  const lang = await coupleLang(db, w.userId, w.email);
   const withCoupon = w.trigger === "checklist";
   const plan = recommendedPlan(w.trigger);
   const task = `Γράψε ένα προσωπικό email (90 έως 150 λέξεις) σε ζευγάρι που χρησιμοποιεί δωρεάν το Kalesma. Αφορμή: ${TRIGGER_LABEL[w.trigger]}. Πρότεινε κυρίως το πακέτο ${plan === "premium" ? "Premium (με το Live Photo Stream)" : "Basic"}, εξήγησε σε μία πρόταση γιατί τους ταιριάζει, και ανάφερε το άλλο πακέτο μόνο με μία σύντομη φράση.${withCoupon ? " Θύμισε τον κωδικό της έκπτωσης που αναφέρουν τα ΣΤΟΙΧΕΙΑ." : " Μην αναφέρεις καμία έκπτωση ή κωδικό."} Κλείσε λέγοντας ότι μπορούν να απαντήσουν σε αυτό το email ή να γράψουν στο WhatsApp για ό,τι χρειαστούν.`;
   try {
-    const draft = await aiDraft(task, facts.couple(withCoupon), { ονομα: w.name, ονοματα_στο_προσκλητηριο: w.invitationNames, καλεσμενοι: w.guestCount }, facts.coupleAllowed(withCoupon));
-    await writeLog(db, { ...base, status: "draft", subject: draft.subject, body: draft.body + SIGNATURE, meta: { plan, guest_count: w.guestCount } });
+    const draft = await aiDraft(task, facts.couple(withCoupon), { ονομα: w.name, ονοματα_στο_προσκλητηριο: w.invitationNames, καλεσμενοι: w.guestCount }, facts.coupleAllowed(withCoupon), true, lang);
+    await writeLog(db, { ...base, status: "draft", subject: draft.subject, body: draft.body + salesSignature(lang), meta: { plan, guest_count: w.guestCount, lang } });
     return "draft";
   } catch (error) {
     if (error instanceof SalesAiUnavailable) return "ai_unavailable"; // tried again on the next run
@@ -230,16 +242,16 @@ export async function draftVendorWelcome(db: Db, w: VendorWork): Promise<string>
 }
 
 // ---------- Sending ----------
-async function sendSalesEmail(to: string, subject: string, body: string, unsubscribeUrl: string, logId: string) {
+async function sendSalesEmail(to: string, subject: string, body: string, unsubscribeUrl: string, logId: string, lang: SalesLang = "el") {
   const apiKey = process.env["RESEND_API_KEY"]; const gatewayKey = process.env["LOVABLE_API_KEY"];
   if (!apiKey || !gatewayKey) throw new Error("no_provider");
-  const text = `${body}\n\nKalesma · Καραϊσκάκη 4, Μιντιλόγλι\nΔιαγραφή από τις ενημερώσεις: ${unsubscribeUrl}`;
+  const text = `${body}\n\nKalesma · Καραϊσκάκη 4, Μιντιλόγλι\n${UNSUBSCRIBE_LABEL[lang]}: ${unsubscribeUrl}`;
   let response: Response;
   try {
     response = await fetch("https://connector-gateway.lovable.dev/resend/emails", {
       method: "POST", headers: { Authorization: `Bearer ${gatewayKey}`, "X-Connection-Api-Key": apiKey, "Content-Type": "application/json", "Idempotency-Key": `sales-${logId}` },
       body: JSON.stringify({ from: "Kalesma <info@kalesma.online>", reply_to: "kalesmaonline@gmail.com", to: [to], subject, text,
-        html: `<div style="font-family:Arial,sans-serif;white-space:pre-wrap">${escapeHtml(body)}</div><p style="font-family:Arial,sans-serif;font-size:12px;color:#666">Kalesma · Καραϊσκάκη 4, Μιντιλόγλι<br><a href="${escapeHtml(unsubscribeUrl)}">Διαγραφή από τις ενημερώσεις</a></p>`,
+        html: `<div style="font-family:Arial,sans-serif;white-space:pre-wrap">${escapeHtml(body)}</div><p style="font-family:Arial,sans-serif;font-size:12px;color:#666">Kalesma · Καραϊσκάκη 4, Μιντιλόγλι<br><a href="${escapeHtml(unsubscribeUrl)}">${UNSUBSCRIBE_LABEL[lang]}</a></p>`,
         headers: { "List-Unsubscribe": `<${unsubscribeUrl}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } }),
       signal: AbortSignal.timeout(15000),
     });
@@ -260,7 +272,7 @@ async function recipientState(db: Db, log: Log): Promise<{ block: string | null;
       if (paid?.length) return { block: "paid_meanwhile", unsubscribeUrl: "", subId: null };
     }
     const c = await coupleConsent(db, log.user_id, email);
-    return { block: c.block, subId: c.sub?.id ?? null, unsubscribeUrl: c.sub ? `https://kalesma.online/api/public/customer-email?action=unsubscribe&token=${c.sub.token}&lang=el` : "" };
+    return { block: c.block, subId: c.sub?.id ?? null, unsubscribeUrl: c.sub ? withLang(`https://kalesma.online/api/public/customer-email?action=unsubscribe&token=${c.sub.token}`, parseSalesLang(meta["lang"])) : "" };
   }
   if (await unsubscribedAnywhere(db, email)) return { block: "unsubscribed", unsubscribeUrl: "", subId: null };
   if (log.kind === "vendor_welcome") {
@@ -330,7 +342,7 @@ export async function deliverSalesLog(db: Db, id: string, approved: boolean): Pr
     deliveryId = delivery.data.id;
   }
   try {
-    const providerId = await sendSalesEmail(log.recipient_email, log.subject, log.body, who.unsubscribeUrl, id);
+    const providerId = await sendSalesEmail(log.recipient_email, log.subject, log.body, who.unsubscribeUrl, id, parseSalesLang(((log.meta ?? {}) as Record<string, unknown>)["lang"]));
     const sentAt = new Date().toISOString();
     ok(await db.from("sales_logs").update({ status: "sent", sent_at: sentAt, provider_id: providerId }).eq("id", id));
     if (deliveryId) await db.from("customer_email_deliveries").update({ status: "sent", provider_id: providerId, sent_at: sentAt }).eq("id", deliveryId);
@@ -381,6 +393,7 @@ export async function loadSalesDashboard(db: Db) {
   const ids = people.flatMap((p) => (p.userId ? [p.userId] : []));
   const consents = ids.length ? ok(await db.from("marketing_consents").select("user_id,consent,withdrawn_at").in("user_id", ids)) ?? [] : [];
   const consentOk = new Set(consents.filter((c) => c.consent && !c.withdrawn_at).map((c) => c.user_id));
+  const langs = await Promise.all(people.map((p) => coupleLang(db, p.userId, p.email)));
   const [settings, logs, contacts, partners, commissions, attributions, sent] = await Promise.all([
     getSalesSettings(db),
     db.from("sales_logs").select("id,created_at,kind,trigger,recipient_email,recipient_name,subject,body,status,reason,sent_at,approved_at").order("created_at", { ascending: false }).limit(300),
@@ -398,7 +411,7 @@ export async function loadSalesDashboard(db: Db) {
     .sort((a, b) => b.purchases - a.purchases || b.signups - a.signups).slice(0, 10);
   return {
     settings, sentLast24h: sent, providerReady: !!process.env["RESEND_API_KEY"] && !!process.env["LOVABLE_API_KEY"],
-    hot: people.map((p) => ({ ref: p.ref, email: p.email, name: p.name, guestCount: p.guestCount, score: p.score, pendingOrder: p.pendingOrder, reasons: p.triggers.map((t) => TRIGGER_LABEL[t]), canEmail: p.userId ? consentOk.has(p.userId) : false })),
+    hot: people.map((p, i) => ({ lang: langs[i] ?? ("el" as SalesLang), ref: p.ref, email: p.email, name: p.name, guestCount: p.guestCount, score: p.score, pendingOrder: p.pendingOrder, reasons: p.triggers.map((t) => TRIGGER_LABEL[t]), canEmail: p.userId ? consentOk.has(p.userId) : false })),
     logs: ok(logs) ?? [], contacts: ok(contacts) ?? [], top,
   };
 }
@@ -435,18 +448,19 @@ export async function markProposalSent(db: Db, id: string) {
   return !!log;
 }
 
-export async function draftQuickReply(db: Db, message: string) {
+export async function draftQuickReply(db: Db, message: string, langChoice: "auto" | SalesLang = "auto") {
+  const lang: SalesLang = langChoice === "auto" ? detectMessageLang(message) : langChoice;
   const facts = await loadFacts(db);
   const allowed: AllowedFacts = { amounts: [...facts.coupleAllowed(false).amounts, ...facts.b2bAllowed.amounts], percents: facts.b2bAllowed.percents, codes: [] };
   const task = "Γράψε μια έτοιμη απάντηση (έως 120 λέξεις) στο μήνυμα πελάτη των ΔΕΔΟΜΕΝΩΝ (WhatsApp ή email). Απάντησε πρώτα σε αυτό που ρωτά, και αν ταιριάζει πρότεινε το κατάλληλο πακέτο ή τη συνεργασία. Αν ρωτά κάτι που δεν καλύπτουν τα ΣΤΟΙΧΕΙΑ, γράψε ότι θα το ελέγξεις και θα επανέλθεις, χωρίς να μαντέψεις. Το subject άφησέ το κενό.";
   try {
-    const draft = await aiDraft(task, `Για ζευγάρια:\n${facts.couple(false)}\n\nΓια επαγγελματίες:\n${facts.b2b}`, { μηνυμα_πελατη: message }, allowed, false);
-    const reply = `${draft.body}\n\nΑγγελική\nKalesma.online`;
-    await writeLog(db, { kind: "quick_reply", status: "done", body: reply });
-    return { ok: true as const, reply };
+    const draft = await aiDraft(task, `Για ζευγάρια:\n${facts.couple(false)}\n\nΓια επαγγελματίες:\n${facts.b2b}`, { μηνυμα_πελατη: message }, allowed, false, lang);
+    const reply = `${draft.body}${quickReplySignature(lang)}`;
+    await writeLog(db, { kind: "quick_reply", status: "done", body: reply, meta: { lang } });
+    return { ok: true as const, reply, lang };
   } catch (error) {
     const reason = error instanceof SalesAiUnavailable ? "ai_unavailable" : error instanceof Error ? error.message : "ai_output_empty";
-    await writeLog(db, { kind: "quick_reply", status: "failed", reason });
+    await writeLog(db, { kind: "quick_reply", status: "failed", reason, meta: { lang } });
     return { ok: false as const, reason };
   }
 }

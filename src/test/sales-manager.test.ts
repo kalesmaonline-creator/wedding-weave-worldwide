@@ -113,3 +113,35 @@ describe("sales manager: B2B drafts", () => {
     expect(b2bAngle("Wedding Planners")).toContain("Πλάνο τραπεζιών");
   });
 });
+
+import { detectMessageLang, languageInstruction, parseSalesLang, quickReplySignature, salesSignature, withLang } from "@/lib/sales-manager";
+describe("sales manager languages", () => {
+  it("falls back to Greek for anything that is not English or Italian", () => {
+    expect(parseSalesLang("en-GB")).toBe("en");
+    expect(parseSalesLang("IT")).toBe("it");
+    expect(parseSalesLang("el")).toBe("el");
+    expect(parseSalesLang(null)).toBe("el");
+    expect(parseSalesLang("de")).toBe("el");
+  });
+  it("detects the language of a pasted message", () => {
+    expect(detectMessageLang("Γεια σας, θέλω πληροφορίες")).toBe("el");
+    expect(detectMessageLang("Ciao, vorrei un invito per il nostro matrimonio")).toBe("it");
+    expect(detectMessageLang("Hi, how much does the premium plan cost?")).toBe("en");
+  });
+  it("signs in the recipient's language", () => {
+    expect(salesSignature("el")).toContain("Αγγελική Καρβελά · Kalesma");
+    expect(salesSignature("en")).toContain("Angeliki Karvela · Kalesma");
+    expect(salesSignature("it")).toContain("Cordiali saluti");
+    expect(quickReplySignature("it")).toContain("Angeliki Karvela · Kalesma");
+  });
+  it("puts the language on the unsubscribe link", () => {
+    expect(withLang("https://kalesma.online/api/public/customer-email?action=unsubscribe&token=t", "it")).toMatch(/&lang=it$/);
+    expect(withLang("https://kalesma.online/x?token=t&lang=el", "en")).toBe("https://kalesma.online/x?token=t&lang=en");
+    expect(withLang("", "en")).toBe("");
+  });
+  it("asks the AI for another language only when needed", () => {
+    expect(languageInstruction("el")).toBe("");
+    expect(languageInstruction("en")).toContain("ΑΓΓΛΙΚΑ");
+    expect(languageInstruction("it")).toContain("ΙΤΑΛΙΚΑ");
+  });
+});

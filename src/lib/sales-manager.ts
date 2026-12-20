@@ -178,3 +178,42 @@ export function reasonLabel(reason: string | null | undefined): string {
   if (reason.startsWith("provider_")) return `Η υπηρεσία αποστολής απάντησε με σφάλμα (${reason.slice(9)})`;
   return SALES_REASON_LABEL[reason] ?? reason;
 }
+
+// ---------- Languages: Greek, English, Italian ----------
+export const SALES_LANGS = ["el", "en", "it"] as const;
+export type SalesLang = (typeof SALES_LANGS)[number];
+export const SALES_LANG_LABEL: Record<SalesLang, string> = { el: "🇬🇷 EL", en: "🇬🇧 EN", it: "🇮🇹 IT" };
+/** Any stored language value (el, en-GB, IT, null) becomes one of the three; unknown or missing means Greek. */
+export function parseSalesLang(value: unknown): SalesLang {
+  const v = typeof value === "string" ? value.trim().toLowerCase().slice(0, 2) : "";
+  return v === "en" || v === "it" ? v : "el";
+}
+/** Language of a pasted customer message: Greek letters mean Greek, Italian words mean Italian, otherwise English. */
+export function detectMessageLang(text: string): SalesLang {
+  if (/[\u0370-\u03ff\u1f00-\u1fff]/.test(text)) return "el";
+  const italian = text.toLowerCase().match(/\b(ciao|grazie|buongiorno|buonasera|vorrei|matrimonio|invito|inviti|ospiti|per favore|quanto|costa|sposi|nozze|salve|siamo|abbiamo)\b/g) ?? [];
+  return italian.length >= 2 ? "it" : "en";
+}
+const SIGN_NAME: Record<SalesLang, string> = { el: "Αγγελική Καρβελά · Kalesma", en: "Angeliki Karvela · Kalesma", it: "Angeliki Karvela · Kalesma" };
+const SIGN_CLOSING: Record<SalesLang, string> = { el: "Με εκτίμηση,", en: "Kind regards,", it: "Cordiali saluti," };
+const SIGN_PHONE: Record<SalesLang, string> = { el: "693 448 9451", en: "+30 693 448 9451", it: "+30 693 448 9451" };
+/** Signature added to every email after the AI text, in the recipient's language. */
+export function salesSignature(lang: SalesLang): string {
+  return `\n\n${SIGN_CLOSING[lang]}\n${SIGN_NAME[lang]}\nKalesma.online · WhatsApp ${SIGN_PHONE[lang]}`;
+}
+/** Short signature for a pasted-reply (WhatsApp or email) that is copied by hand. */
+export function quickReplySignature(lang: SalesLang): string {
+  return `\n\n${SIGN_NAME[lang]}\nKalesma.online`;
+}
+export const UNSUBSCRIBE_LABEL: Record<SalesLang, string> = { el: "Διαγραφή από τις ενημερώσεις", en: "Unsubscribe from updates", it: "Annulla l'iscrizione agli aggiornamenti" };
+/** Added to the AI task when the email is not Greek. The facts stay Greek: only the output language changes. */
+export function languageInstruction(lang: SalesLang): string {
+  if (lang === "en") return "ΓΛΩΣΣΑ ΕΞΟΔΟΥ: γράψε το θέμα και το κείμενο στα ΑΓΓΛΙΚΑ (ζεστό, ευγενικό ύφος, όχι ελληνικά), παρά το ότι οι κανόνες και τα στοιχεία είναι στα ελληνικά. Ίδιοι κανόνες για τιμές, κωδικούς και συνδέσμους.";
+  if (lang === "it") return "ΓΛΩΣΣΑ ΕΞΟΔΟΥ: γράψε το θέμα και το κείμενο στα ΙΤΑΛΙΚΑ (ζεστό, ευγενικό ύφος, σε «Lei», όχι ελληνικά), παρά το ότι οι κανόνες και τα στοιχεία είναι στα ελληνικά. Ίδιοι κανόνες για τιμές, κωδικούς και συνδέσμους.";
+  return "";
+}
+/** Unsubscribe links carry the language so the page that opens is in the recipient's language. */
+export function withLang(url: string, lang: SalesLang): string {
+  if (!url) return url;
+  return /([?&])lang=/.test(url) ? url.replace(/([?&])lang=[a-z]{2}/i, `$1lang=${lang}`) : `${url}${url.includes("?") ? "&" : "?"}lang=${lang}`;
+}
