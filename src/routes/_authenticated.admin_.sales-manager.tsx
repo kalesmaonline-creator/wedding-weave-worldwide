@@ -22,7 +22,7 @@ import {
   runSalesManagerNow, setB2bStage, updateSalesSettings,
 } from "@/lib/sales-manager.functions";
 import {
-  B2B_CATEGORIES, B2B_CITIES, B2B_STAGES, B2B_STAGE_LABEL, MAX_DAILY_CAP, QUICK_REPLY_MAX, SALES_KIND_LABEL, SALES_STATUS_LABEL, TRIGGER_LABEL,
+  B2B_CATEGORIES, B2B_CITIES, B2B_STAGES, B2B_STAGE_LABEL, MAX_DAILY_CAP, QUICK_REPLY_MAX, SALES_KIND_LABEL, SALES_LANG_LABEL, SALES_STATUS_LABEL, TRIGGER_LABEL,
   reasonLabel, type B2bStage,
 } from "@/lib/sales-manager";
 
@@ -100,7 +100,7 @@ function SalesManagerPage() {
               </div>
             </div>
             <Button type="button" disabled={run.isPending} onClick={() => run.mutate()}>
-              {run.isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Play className="mr-2 h-4 w-4" />}Εκτέλεση Τώρα
+              {run.isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Play className="mr-2 h-4 w-4" />}Έλεγχος &amp; Αποστολή Τώρα
             </Button>
             <div className="text-sm text-muted-foreground">
               Στάλθηκαν τελευταίο 24ωρο: {data.sentLast24h} / {data.settings.dailyCap}
@@ -127,11 +127,11 @@ function SalesManagerPage() {
 
         <Tabs defaultValue="hot">
           <TabsList className="flex h-auto flex-wrap">
-            <TabsTrigger value="hot">Θερμοί Πελάτες</TabsTrigger>
-            <TabsTrigger value="b2b">Επαγγελματίες B2B</TabsTrigger>
-            <TabsTrigger value="crm">B2B CRM</TabsTrigger>
-            <TabsTrigger value="reply">Quick Reply AI</TabsTrigger>
+            <TabsTrigger value="hot">Θερμοί Πελάτες (Ζευγάρια)</TabsTrigger>
+            <TabsTrigger value="reply">Γρήγορη Απάντηση (Quick Reply AI)</TabsTrigger>
             <TabsTrigger value="history">Ιστορικό Ενεργειών</TabsTrigger>
+            <TabsTrigger value="b2b">B2B Hunting</TabsTrigger>
+            <TabsTrigger value="crm">B2B CRM</TabsTrigger>
           </TabsList>
           <TabsContent value="hot"><HotLeads data={data} onChange={refresh} /></TabsContent>
           <TabsContent value="b2b"><B2bProposals onChange={refresh} /></TabsContent>
@@ -179,9 +179,10 @@ function HotLeads({ data, onChange }: { data: Dashboard; onChange: () => void })
                   <p className="text-xs text-muted-foreground">{h.email} · {h.guestCount} καλεσμένοι</p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
+                  <Badge variant="outline">{SALES_LANG_LABEL[h.lang]}</Badge>
                   <Badge variant="secondary">Προτεινόμενο: {premium ? "Premium 119€" : "Basic 59€"}</Badge>
                   {h.pendingOrder && <Badge>Εκκρεμής παραγγελία</Badge>}
-                  {!h.canEmail && <Badge variant="outline">Χωρίς συγκατάθεση</Badge>}
+                  {h.canEmail ? <Badge variant="outline">Με συγκατάθεση</Badge> : <Badge variant="outline">Χωρίς συγκατάθεση</Badge>}
                   <Badge variant={log?.status === "sent" ? "default" : "outline"}>{log ? SALES_STATUS_LABEL[log.status] ?? log.status : "Χωρίς email"}</Badge>
                 </div>
               </div>
@@ -326,17 +327,30 @@ function B2bCrm({ data, onChange }: { data: Dashboard; onChange: () => void }) {
 function QuickReply() {
   const reply = useServerFn(quickSalesReply);
   const [message, setMessage] = useState("");
-  const m = useMutation({ mutationFn: () => reply({ data: { message } }) });
+  const [lang, setLang] = useState<"auto" | "el" | "en" | "it">("auto");
+  const m = useMutation({ mutationFn: () => reply({ data: { message, lang } }) });
   return (
     <div className="space-y-3 pt-4">
       <Label htmlFor="client-message">Μήνυμα πελάτη (WhatsApp ή email)</Label>
       <Textarea id="client-message" rows={6} value={message} maxLength={QUICK_REPLY_MAX} onChange={(e) => setMessage(e.target.value)} />
+      <div className="space-y-1">
+        <Label>Γλώσσα απάντησης</Label>
+        <Select value={lang} onValueChange={(v) => setLang(v as "auto" | "el" | "en" | "it")}>
+          <SelectTrigger className="w-64"><SelectValue /></SelectTrigger>
+          <SelectContent>
+            <SelectItem value="auto">Αυτόματα (όπως το μήνυμα)</SelectItem>
+            <SelectItem value="el">Ελληνικά</SelectItem>
+            <SelectItem value="en">Αγγλικά</SelectItem>
+            <SelectItem value="it">Ιταλικά</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
       <Button type="button" disabled={m.isPending || message.trim().length < 5} onClick={() => m.mutate()}>
         {m.isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}Παραγωγή απάντησης
       </Button>
       {m.isError && <p className="text-sm text-destructive">Η απάντηση δεν δημιουργήθηκε.</p>}
       {m.data && (m.data.ok ? (
-        <Card><CardContent className="space-y-3 pt-6"><p className="whitespace-pre-wrap text-sm">{m.data.reply}</p><CopyButton value={m.data.reply} /></CardContent></Card>
+        <Card><CardContent className="space-y-3 pt-6"><Badge variant="outline">{SALES_LANG_LABEL[m.data.lang]}</Badge><p className="whitespace-pre-wrap text-sm">{m.data.reply}</p><CopyButton value={m.data.reply} /></CardContent></Card>
       ) : <p className="text-sm text-destructive">{reasonLabel(m.data.reason)}</p>)}
     </div>
   );

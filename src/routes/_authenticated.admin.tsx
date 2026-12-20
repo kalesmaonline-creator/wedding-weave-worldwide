@@ -13,7 +13,7 @@ import { AdminVendorMedia } from "@/components/AdminVendorMedia";
 import { AdminVendorReminder } from "@/components/AdminVendorReminder";
 import { AdminVendorSuspend } from "@/components/AdminVendorSuspend";
 import { queryOptions, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { PageShell } from "@/components/site";
 import { directoryCopy } from "@/lib/vendors";
@@ -149,6 +149,9 @@ function AdminPage() {
         <p className="text-xs uppercase tracking-[0.3em] text-[var(--gold)]">Kalesma</p>
         <h1 className="mt-3 font-serif text-4xl text-[var(--navy)]">{c.title}</h1>
         <p className="mt-2 max-w-2xl text-[var(--muted-foreground)]">{c.sub}</p>
+        <Link to="/admin/sales-manager" className="mt-5 inline-flex items-center rounded-[var(--radius)] border border-[var(--gold)] px-4 py-2 text-sm font-medium text-[var(--navy)] hover:bg-[var(--secondary)]">
+          AI Sales Manager
+        </Link>
 
         {error && (
           <p className="mt-6 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--secondary)] px-4 py-3 text-sm text-[var(--secondary-foreground)]">

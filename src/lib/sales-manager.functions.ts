@@ -61,11 +61,11 @@ export const generateB2bProposals = createServerFn({ method: "POST" }).middlewar
   });
 
 export const quickSalesReply = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
-  .inputValidator((v: unknown) => z.object({ message: z.string().trim().min(5).max(QUICK_REPLY_MAX) }).parse(v))
+  .inputValidator((v: unknown) => z.object({ message: z.string().trim().min(5).max(QUICK_REPLY_MAX), lang: z.enum(["auto", "el", "en", "it"]).default("auto") }).parse(v))
   .handler(async ({ data, context }) => {
     const db = await adminDb(context.supabase);
     const { draftQuickReply } = await import("./sales-manager.server");
-    return draftQuickReply(db, data.message);
+    return draftQuickReply(db, data.message, data.lang);
   });
 
 export const setB2bStage = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
