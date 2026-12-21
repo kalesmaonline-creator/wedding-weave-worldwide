@@ -60,6 +60,7 @@ import { Route as GuestbookEventRouteImport } from './routes/guestbook.$event'
 import { Route as RsvpTokenRouteImport } from './routes/rsvp.$token'
 import { Route as YpiresiesIndexRouteImport } from './routes/ypiresies.index'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
+import { Route as AuthenticatedAdminSalesManagerRouteImport } from './routes/_authenticated.admin_.sales-manager'
 import { Route as ApiPublicAdvisorRouteImport } from './routes/api/public/advisor'
 import { Route as ApiPublicAiAutoOutreachRouteImport } from './routes/api/public/ai-auto-outreach'
 import { Route as ApiPublicContactRouteImport } from './routes/api/public/contact'
@@ -342,6 +343,12 @@ const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
   path: '/.lovable/oauth/consent',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminSalesManagerRoute =
+  AuthenticatedAdminSalesManagerRouteImport.update({
+    id: '/admin_/sales-manager',
+    path: '/admin/sales-manager',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const ApiPublicAdvisorRoute = ApiPublicAdvisorRouteImport.update({
   id: '/api/public/advisor',
   path: '/api/public/advisor',
@@ -511,6 +518,7 @@ export interface FileRoutesByFullPath {
   '/demo/': typeof DemoIndexRoute
   '/ypiresies/': typeof YpiresiesIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
+  '/admin/sales-manager': typeof AuthenticatedAdminSalesManagerRoute
   '/api/public/advisor': typeof ApiPublicAdvisorRoute
   '/api/public/ai-auto-outreach': typeof ApiPublicAiAutoOutreachRoute
   '/api/public/contact': typeof ApiPublicContactRoute
@@ -584,6 +592,7 @@ export interface FileRoutesByTo {
   '/demo': typeof DemoIndexRoute
   '/ypiresies': typeof YpiresiesIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
+  '/admin/sales-manager': typeof AuthenticatedAdminSalesManagerRoute
   '/api/public/advisor': typeof ApiPublicAdvisorRoute
   '/api/public/ai-auto-outreach': typeof ApiPublicAiAutoOutreachRoute
   '/api/public/contact': typeof ApiPublicContactRoute
@@ -659,6 +668,7 @@ export interface FileRoutesById {
   '/demo/': typeof DemoIndexRoute
   '/ypiresies/': typeof YpiresiesIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
+  '/_authenticated/admin_/sales-manager': typeof AuthenticatedAdminSalesManagerRoute
   '/api/public/advisor': typeof ApiPublicAdvisorRoute
   '/api/public/ai-auto-outreach': typeof ApiPublicAiAutoOutreachRoute
   '/api/public/contact': typeof ApiPublicContactRoute
@@ -734,6 +744,7 @@ export interface FileRouteTypes {
     | '/demo/'
     | '/ypiresies/'
     | '/.lovable/oauth/consent'
+    | '/admin/sales-manager'
     | '/api/public/advisor'
     | '/api/public/ai-auto-outreach'
     | '/api/public/contact'
@@ -807,6 +818,7 @@ export interface FileRouteTypes {
     | '/demo'
     | '/ypiresies'
     | '/.lovable/oauth/consent'
+    | '/admin/sales-manager'
     | '/api/public/advisor'
     | '/api/public/ai-auto-outreach'
     | '/api/public/contact'
@@ -881,6 +893,7 @@ export interface FileRouteTypes {
     | '/demo/'
     | '/ypiresies/'
     | '/.lovable/oauth/consent'
+    | '/_authenticated/admin_/sales-manager'
     | '/api/public/advisor'
     | '/api/public/ai-auto-outreach'
     | '/api/public/contact'
@@ -1329,6 +1342,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DotlovableOauthConsentRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin_/sales-manager': {
+      id: '/_authenticated/admin_/sales-manager'
+      path: '/admin/sales-manager'
+      fullPath: '/admin/sales-manager'
+      preLoaderRoute: typeof AuthenticatedAdminSalesManagerRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/api/public/advisor': {
       id: '/api/public/advisor'
       path: '/api/public/advisor'
@@ -1489,6 +1509,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedRequestsRoute: typeof AuthenticatedRequestsRoute
   AuthenticatedSpaceRoute: typeof AuthenticatedSpaceRoute
   AuthenticatedVendorRoute: typeof AuthenticatedVendorRoute
+  AuthenticatedAdminSalesManagerRoute: typeof AuthenticatedAdminSalesManagerRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -1501,6 +1522,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedRequestsRoute: AuthenticatedRequestsRoute,
   AuthenticatedSpaceRoute: AuthenticatedSpaceRoute,
   AuthenticatedVendorRoute: AuthenticatedVendorRoute,
+  AuthenticatedAdminSalesManagerRoute: AuthenticatedAdminSalesManagerRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

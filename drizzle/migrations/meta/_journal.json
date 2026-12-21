@@ -330,6 +330,13 @@
       "when": 1797658902920,
       "tag": "0046_ai_sales_manager",
       "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1797829809067,
+      "tag": "0047_fix_five_critical_findings",
+      "breakpoints": true
     }
   ]
 }
