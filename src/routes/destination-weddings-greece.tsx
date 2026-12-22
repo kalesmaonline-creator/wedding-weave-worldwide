@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ArrowRight, Camera, Car, ClipboardCheck, Globe, MapPin, Music, Sparkles, Building2 } from "lucide-react";
 import { PageShell } from "@/components/site";
+import { EllwedFeature } from "@/components/EllwedFeature";
 import { Button } from "@/components/ui/button";
 import { useI18n, type Lang } from "@/lib/i18n";
 import { seoHead } from "@/lib/seo";
@@ -80,6 +81,7 @@ function DestinationWeddingsPage() {
         </nav>
       </div>
     </section>
+    <EllwedFeature lang={activeLang} />
     <section className="px-6 py-16 text-center md:px-12">
       <h2 className="mx-auto max-w-3xl font-display text-3xl md:text-4xl">{c.closing}</h2>
       <Button asChild variant="ghost" className="btn-gold mt-7 h-auto min-h-12 whitespace-normal px-6 py-3 hover:bg-gold hover:text-gold-foreground"><Link to="/create">{c.create}<ArrowRight /></Link></Button>

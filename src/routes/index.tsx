@@ -22,6 +22,7 @@ import { launchCopy } from "@/lib/launch-copy";
 import { HomeExtras } from "@/components/HomeExtras";
 import { HomeReviews } from "@/components/HomeReviews";
 import { HomeProShowcase } from "@/components/HomeProShowcase";
+import { EllwedFeature } from "@/components/EllwedFeature";
 import { HomePhotoInvite } from "@/components/home/HomePhotoInvite";
 import { GoogleReviewCard } from "@/components/GoogleReviewCard";
 import { TrustBadges } from "@/components/TrustBadges";
@@ -216,6 +217,7 @@ function Index() {
       </section>
       <HomePhotoInvite lang={lang} />
       <HomeProShowcase lang={lang} />
+      <EllwedFeature lang={lang} />
       <section aria-label="Vendors" className="px-5 pb-10 text-center">
         <Button asChild variant="outline" className="min-h-12 whitespace-normal px-6"><Link to="/vendors">{lang === "el" ? "Βρείτε επαγγελματίες γάμου →" : lang === "it" ? "Trova professionisti per il matrimonio →" : "Find wedding professionals →"}</Link></Button>
       </section>
