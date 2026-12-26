@@ -1,6 +1,6 @@
 {
   "manifestVersion": 1,
-  "sdkVersion": "1.2.0",
+  "sdkVersion": "1.4.0",
   "workflowId": "sales-manager",
   "description": "AI Sales Manager: prepares sales emails for couples and new professionals, and sends them only when Auto-Pilot is on or the owner approved them.",
   "workflowVersion": "v1",
