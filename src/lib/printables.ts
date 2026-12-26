@@ -39,7 +39,7 @@ export const PRINTABLES_COPY = {
   el: {
     title: "Εκτυπώσιμα για γάμο στην Ελλάδα",
     intro: "Δύο εκτυπώσιμα PDF A4 για να οργανώσετε τον γάμο σας στην Ελλάδα και να κρατήσετε τις ευχές των καλεσμένων. Τα αρχεία είναι στα αγγλικά.",
-    pages: "109 σελίδες · PDF A4 · για προσωπική χρήση",
+    pages: "111 σελίδες · PDF A4 · QR προς το Kalesma · για προσωπική χρήση",
     desc: {
       planner: "Παρακολούθηση προϋπολογισμού, λίστες ανά μήνα, αρχείο εγγράφων, σύγκριση επαγγελματιών, ταξίδια καλεσμένων και πλάνο τραπεζιών.",
       guestbook: "Σελίδες για ευχές και συμβουλές, μαζί με πλαίσια φωτογραφιών, για να σας αφήσουν οι καλεσμένοι κάτι να κρατήσετε.",
@@ -57,7 +57,7 @@ export const PRINTABLES_COPY = {
   en: {
     title: "Printables for your wedding in Greece",
     intro: "Two A4 printable PDFs to plan your wedding in Greece and keep your guests' wishes. The files are in English.",
-    pages: "109 pages · A4 PDF · personal use",
+    pages: "111 pages · A4 PDF · QR to Kalesma · personal use",
     desc: {
       planner: "Budget trackers, month-by-month checklists, a paperwork log, vendor comparisons, guest travel and seating plans.",
       guestbook: "Pages for wishes and advice, plus photo frames, so your guests leave you something to keep.",
@@ -75,7 +75,7 @@ export const PRINTABLES_COPY = {
   it: {
     title: "Stampabili per il vostro matrimonio in Grecia",
     intro: "Due PDF A4 stampabili per organizzare il matrimonio in Grecia e conservare gli auguri degli ospiti. I file sono in inglese.",
-    pages: "109 pagine · PDF A4 · uso personale",
+    pages: "111 pagine · PDF A4 · QR per Kalesma · uso personale",
     desc: {
       planner: "Gestione del budget, checklist mese per mese, registro dei documenti, confronto tra fornitori, viaggi degli ospiti e disposizione dei tavoli.",
       guestbook: "Pagine per auguri e consigli, con cornici per foto, così gli ospiti vi lasciano un ricordo da conservare.",
