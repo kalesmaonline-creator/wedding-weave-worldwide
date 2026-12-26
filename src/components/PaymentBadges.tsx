@@ -1,5 +1,5 @@
 /** Plain text badges (no brand logos): the accepted ways to pay, shown next to the pay buttons. */
-const BADGES = ["Visa", "Mastercard", "IRIS"] as const;
+const BADGES = ["PayPal", "IRIS", "IBAN"] as const;
 
 export function PaymentBadges({ label, className = "" }: { label: string; className?: string }) {
   return (
