@@ -8,7 +8,7 @@ export const launchCopy = {
     celebrations: 'Τα ίδια πακέτα ισχύουν για γάμους, βαπτίσεις, παιδικά πάρτι και γιορτές.',
     watermark: 'Φτιάχτηκε με Kalesma · kalesma.online',
     sampleRequest: 'Αυτό είναι δείγμα προφίλ. Σύντομα θα δείτε πραγματικούς επαγγελματίες εδώ.', join: 'Εγγραφή επαγγελματία', browse: 'Βρες επαγγελματίες',
-    trust: ['Ασφαλής πληρωμή με IRIS ή τραπεζική μεταφορά', 'Διαγραφή των δεδομένων των καλεσμένων σου με ένα κλικ', 'Ιδιωτικός σύνδεσμος για κάθε καλεσμένο', 'Επαγγελματίες εγκεκριμένοι από την ομάδα μας', 'Πολιτική επιστροφής'],
+    trust: ['Ασφαλής πληρωμή με PayPal, IRIS ή τραπεζική μεταφορά', 'Διαγραφή των δεδομένων των καλεσμένων σου με ένα κλικ', 'Ιδιωτικός σύνδεσμος για κάθε καλεσμένο', 'Επαγγελματίες εγκεκριμένοι από την ομάδα μας', 'Πολιτική επιστροφής'],
   },
   en: {
     professionalOffer: 'Free basic listing, with an optional PRO subscription. 5% commission on confirmed bookings only. Referrers earn 30% of our commission for professionals and 20% for every couple who buys a package.',
@@ -19,7 +19,7 @@ export const launchCopy = {
     celebrations: 'The same packages apply to weddings, christenings, kids’ parties and celebrations.',
     watermark: 'Made with Kalesma · kalesma.online',
     sampleRequest: 'This is a sample profile. Real professionals will appear here soon.', join: 'Join as a professional', browse: 'Find professionals',
-    trust: ['Secure payment via IRIS or bank transfer', 'Delete your guest data with one click', 'A private link for each guest', 'Professionals approved by our team', 'Refund policy'],
+    trust: ['Secure payment via PayPal, IRIS or bank transfer', 'Delete your guest data with one click', 'A private link for each guest', 'Professionals approved by our team', 'Refund policy'],
   },
   it: {
     professionalOffer: 'Inserimento base gratuito, con abbonamento PRO facoltativo. Commissione del 5% solo sulle prenotazioni confermate. Chi ci segnala professionisti guadagna il 30% della nostra commissione, e il 20% per ogni coppia che acquista un pacchetto.',
@@ -30,6 +30,6 @@ export const launchCopy = {
     celebrations: 'Gli stessi pacchetti valgono per matrimoni, battesimi, feste per bambini e celebrazioni.',
     watermark: 'Creato con Kalesma · kalesma.online',
     sampleRequest: 'Questo è un profilo di esempio. Presto vedrai professionisti reali qui.', join: 'Registrati come professionista', browse: 'Trova professionisti',
-    trust: ['Pagamento sicuro con IRIS o bonifico bancario', 'Elimina i dati degli invitati con un clic', 'Un link privato per ogni invitato', 'Professionisti approvati dal nostro team', 'Politica di rimborso'],
+    trust: ['Pagamento sicuro con PayPal, IRIS o bonifico bancario', 'Elimina i dati degli invitati con un clic', 'Un link privato per ogni invitato', 'Professionisti approvati dal nostro team', 'Politica di rimborso'],
   },
 } as const;
