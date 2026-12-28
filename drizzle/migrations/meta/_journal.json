@@ -344,6 +344,13 @@
       "when": 1798437194510,
       "tag": "0048_fix_security_warnings",
       "breakpoints": true
+    },
+    {
+      "idx": 49,
+      "version": "7",
+      "when": 1798437195510,
+      "tag": "0049_restrict_paid_plan_lookup",
+      "breakpoints": true
     }
   ]
 }
