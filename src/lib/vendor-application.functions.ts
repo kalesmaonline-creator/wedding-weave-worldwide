@@ -11,8 +11,11 @@ export const submitPublicVendorApplication = createServerFn({ method: "POST" })
     const origin = request.headers.get("origin");
     if (origin && origin !== new URL(request.url).origin) return { ok: false, error: "invalid" };
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const ip = request.headers.get("cf-connecting-ip");
-    const identity = ip ? `ip:${ip}` : `email:${data.email}`;
+    const ip = request.headers.get("cf-connecting-ip")
+      || request.headers.get("x-forwarded-for")?.split(",")[0]?.trim()
+      || request.headers.get("x-real-ip");
+    // Never key the rate limit on the submitted email, or an attacker could lock out another professional's address.
+    const identity = ip ? `ip:${ip}` : "ip:unknown";
     const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(identity));
     const key = Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
     const { data: allowed, error: limitError } = await supabaseAdmin.rpc("consume_vendor_application_limit", { _key: key });

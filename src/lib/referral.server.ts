@@ -70,12 +70,11 @@ export async function findApprovedPartner(rawCode: unknown): Promise<{ id: strin
 }
 
 /** Counts a visit that arrived through a partner link. Stores no visitor identity. */
-export async function recordClick(rawCode: unknown): Promise<{ valid: boolean; windowDays: number }> {
-  const settings = await getReferralSettings();
+export async function recordClick(rawCode: unknown): Promise<{ valid: boolean }> {
   const partner = await findApprovedPartner(rawCode);
-  if (!partner) return { valid: false, windowDays: settings.attribution_window_days };
+  if (!partner) return { valid: false };
   await db.from("referral_clicks").insert({ partner_id: partner.id });
-  return { valid: true, windowDays: settings.attribution_window_days };
+  return { valid: true };
 }
 
 /** A signed-in user was referred by a partner. The last valid referral wins; expired ones are ignored. */

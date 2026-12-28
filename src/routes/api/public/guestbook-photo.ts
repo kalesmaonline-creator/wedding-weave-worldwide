@@ -40,6 +40,15 @@ export const Route = createFileRoute("/api/public/guestbook-photo")({
             const { data: active, error: activeError } = await supabaseAdmin.rpc("photo_stream_is_active", { _slug: event });
             if (activeError || active !== true) return new Response("Not found", { status: 404 });
           }
+          // Serve only files referenced by an actual guestbook entry for this event.
+          const { data: listed } = await supabaseAdmin
+            .from("guestbook_entries")
+            .select("id")
+            .eq("event_slug", event)
+            .eq("photo_path", path)
+            .limit(1)
+            .maybeSingle();
+          if (!listed) return new Response("Not found", { status: 404 });
           const { data, error } = await supabaseAdmin.storage
             .from("guestbook-photos")
             .download(path);

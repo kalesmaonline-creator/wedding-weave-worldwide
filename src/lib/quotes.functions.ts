@@ -150,7 +150,8 @@ export const postQuoteMessage = createServerFn({ method: "POST" })
     if (role === "vendor") {
       const { notifyUser } = await import("@/lib/email/send.server");
       const { tplQuoteAnswered } = await import("@/lib/email/templates");
-      const r = tplQuoteAnswered({ vendorName: req.vendor_name, offerAmount: null, reply: data.body });
+      // Fixed notice only: message content stays behind sign-in to prevent caller-text injection.
+      const r = tplQuoteAnswered({ vendorName: req.vendor_name, offerAmount: null, reply: "" });
       await notifyUser(req.user_id, `Νέο μήνυμα από ${req.vendor_name} — Kalesma`, r.text, r);
     } else {
       const { data: v } = await admin.from("vendor_profiles").select("user_id").eq("id", req.vendor_id.replace(/^v:/, "")).maybeSingle();
@@ -185,7 +186,8 @@ export const vendorSendOffer = createServerFn({ method: "POST" })
     await qm(admin).insert({ quote_id: req.id, sender: "vendor", sender_user_id: context.userId, kind: "offer", body: data.note || `${data.amount} €`, offer_amount: data.amount });
     const { notifyUser } = await import("@/lib/email/send.server");
     const { tplQuoteAnswered } = await import("@/lib/email/templates");
-    const r = tplQuoteAnswered({ vendorName: req.vendor_name, offerAmount: data.amount, reply: data.note || "" });
+    // Fixed notice only: vendor offer notes stay behind sign-in.
+    const r = tplQuoteAnswered({ vendorName: req.vendor_name, offerAmount: data.amount, reply: "" });
     await notifyUser(req.user_id, `Νέα προσφορά από ${req.vendor_name} — Kalesma`, r.text, r);
     return { ok: true };
   });
@@ -215,7 +217,7 @@ export const answerQuoteRequest = createServerFn({ method: "POST" })
   .inputValidator((v: { id: string; reply: string; offerAmount: number | null; status: QuoteStatus }) => {
     if (!/^[0-9a-f-]{36}$/.test(v.id)) throw new Error("Invalid id");
     if (v.reply.length > 4000) throw new Error("Reply too long");
-    if (v.offerAmount !== null && !(v.offerAmount >= 0)) throw new Error("Invalid amount");
+    if (v.offerAmount !== null && !(v.offerAmount > 0 && v.offerAmount <= 1_000_000)) throw new Error("Invalid amount");
     return v;
   })
   .handler(async ({ data, context }) => {
@@ -224,7 +226,7 @@ export const answerQuoteRequest = createServerFn({ method: "POST" })
     if (!isAdmin) throw new Error("Admin access is required for this area.");
     const { data: row } = await qr(context.supabase).select("*").eq("id", data.id).maybeSingle();
     const req = row as QuoteRow | null;
-    if (!req) throw new Error("Not allowed");
+    if (!req || req.user_id === context.userId) throw new Error("Not allowed");
     const { error } = await qr(context.supabase)
       .update({ reply: data.reply.trim() || null, offer_amount: data.offerAmount, status: data.status, replied_at: new Date().toISOString() })
       .eq("id", data.id);
@@ -233,7 +235,7 @@ export const answerQuoteRequest = createServerFn({ method: "POST" })
     if (data.status === "answered") {
       const { notifyUser } = await import("@/lib/email/send.server");
       const { tplQuoteAnswered } = await import("@/lib/email/templates");
-      const rendered = tplQuoteAnswered({ vendorName: req.vendor_name, offerAmount: req.offer_amount, reply: data.reply.trim() });
+      const rendered = tplQuoteAnswered({ vendorName: req.vendor_name, offerAmount: data.offerAmount, reply: "" });
       await notifyUser(req.user_id, `Νέα απάντηση από ${req.vendor_name} — Kalesma`, rendered.text, rendered);
     }
     return { ok: true };

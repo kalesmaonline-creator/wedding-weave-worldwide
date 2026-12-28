@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyCoupon, findCoupon, MAX_COUPON_RATE, COUPONS } from "@/lib/coupons";
+import { applyCoupon, findCoupon, MAX_COUPON_RATE, COUPONS, SEASON_OFFER } from "@/lib/coupons";
 
 describe("coupons", () => {
   it("never exceeds the 20% cap", () => {
@@ -32,5 +32,12 @@ describe("coupons", () => {
     const p = findCoupon("LIMIT40", "premium");
     expect(b && applyCoupon(59, b)).toBe(47.2);
     expect(p && applyCoupon(119, p)).toBe(95.2);
+  });
+
+  it("KALESMA20 (Season 2027 offer) gives 95.20 EUR on Premium and ends after 31 January 2027", () => {
+    const c = findCoupon(SEASON_OFFER.code, "premium");
+    expect(c && applyCoupon(119, c)).toBe(95.2);
+    expect(findCoupon(SEASON_OFFER.code, "standard")).toBeNull();
+    expect(new Date(SEASON_OFFER.until).toISOString()).toBe("2027-01-31T22:00:00.000Z");
   });
 });

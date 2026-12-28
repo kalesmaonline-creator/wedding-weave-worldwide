@@ -31,6 +31,8 @@ export const COUPONS: readonly Coupon[] = [
 ];
 
 export const BLACK_FRIDAY = { code: "BF2027", from: "2026-11-27T00:00:00+02:00", until: "2026-12-01T00:00:00+02:00" } as const;
+/** Real dated offer for the 2027 season launch (inclusive through 31 January 2027, Athens time). */
+export const SEASON_OFFER = { code: "KALESMA20", from: "2026-12-28T00:00:00+02:00", until: "2027-02-01T00:00:00+02:00" } as const;
 
 export function couponActive(c: Coupon, now: Date = new Date()): boolean {
   const t = now.getTime();

@@ -21,17 +21,18 @@ export async function sendCustomerEmail(sub: Subscription, campaign: string, del
 }
 export async function registerChecklist(email: string, lang: Lang, consent: boolean) {
   check(await db.from('leads').insert({ source: 'checklist_lead', email, meta: { lang, code: 'KALESMA15', marketing_consent: consent } }));
-  if (!consent) return { ok: true, confirmationSent: false };
+  if (!consent) return { ok: true };
   // Never reactivate a withdrawn or confirmed subscription from an unauthenticated form.
   const existing = check(await db.from('customer_email_subscriptions').select('*').eq('email', email).maybeSingle());
-  if (existing) return { ok: true, confirmationSent: false };
+  // Return the same shape whether the address existed or not so callers cannot probe subscribers.
+  if (existing) return { ok: true };
   const sub = required(check(await db.from('customer_email_subscriptions').insert({ email, lang, source: 'checklist', consent: true, consent_at: new Date().toISOString() }).select('*').single()));
   const delivery = required(check(await db.from('customer_email_deliveries').insert({ subscription_id: sub.id, campaign: 'confirmation' }).select('id').single()));
   try {
     const provider_id = await sendCustomerEmail(sub, 'confirmation', delivery.id);
     check(await db.from('customer_email_deliveries').update({ status: 'sent', provider_id, sent_at: new Date().toISOString() }).eq('id', delivery.id));
-    return { ok: true, confirmationSent: true };
-  } catch { check(await db.from('customer_email_deliveries').update({ status: 'unknown' }).eq('id', delivery.id)); return { ok: true, confirmationSent: false }; }
+    return { ok: true };
+  } catch { check(await db.from('customer_email_deliveries').update({ status: 'unknown' }).eq('id', delivery.id)); return { ok: true }; }
 }
 export async function changeCustomerSubscription(token: string, action: 'confirm' | 'unsubscribe') {
   const sub = check(await db.from('customer_email_subscriptions').select('*').eq('token', token).maybeSingle());

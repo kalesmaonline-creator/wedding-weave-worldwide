@@ -86,6 +86,18 @@ export const getMyPartner = createServerFn({ method: "POST" })
     const s = await srv();
     const partner = await s.getPartnerForUser(context.userId);
     if (!partner) return { partner: null };
+    // Suspended, rejected or pending partners never receive commission or referral activity data.
+    if (partner.status !== "approved") {
+      return {
+        partner: {
+          status: partner.status as string,
+          code: "",
+          businessName: partner.business_name as string,
+          rate: 0,
+          payoutIban: null,
+        },
+      };
+    }
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const db = supabaseAdmin as any;
     await s.approveDueCommissions(partner.id);

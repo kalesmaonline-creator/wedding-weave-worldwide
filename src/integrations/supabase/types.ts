@@ -14,6 +14,25 @@ export type Database = {
   }
   public: {
     Tables: {
+      advisor_rate_limits: {
+        Row: {
+          hits: number
+          key: string
+          window_start: string
+        }
+        ComputedFields: never
+        Insert: {
+          hits?: number
+          key: string
+          window_start?: string
+        }
+        Update: {
+          hits?: number
+          key?: string
+          window_start?: string
+        }
+        Relationships: []
+      }
       ai_leads: {
         Row: {
           ai_email_content: string | null
@@ -2106,6 +2125,7 @@ export type Database = {
       claim_outreach_execution: { Args: { _lease: string }; Returns: boolean }
       claim_professional_email: { Args: { _id: string }; Returns: boolean }
       claim_published_vendor: { Args: { _user_id: string }; Returns: boolean }
+      consume_advisor_limit: { Args: { _key: string }; Returns: boolean }
       consume_vendor_application_limit: {
         Args: { _key: string }
         Returns: boolean
@@ -2264,6 +2284,8 @@ export type Database = {
         }
         Returns: string
       }
+      user_can_add_guest: { Args: { _user_id: string }; Returns: boolean }
+      user_has_paid_plan: { Args: { _user_id: string }; Returns: boolean }
       vip30_seats_left: { Args: Record<PropertyKey, never>; Returns: number }
     }
     Enums: {

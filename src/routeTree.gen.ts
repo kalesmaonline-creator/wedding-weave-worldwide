@@ -61,6 +61,7 @@ import { Route as RsvpTokenRouteImport } from './routes/rsvp.$token'
 import { Route as YpiresiesIndexRouteImport } from './routes/ypiresies.index'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 import { Route as AuthenticatedAdminSalesManagerRouteImport } from './routes/_authenticated.admin_.sales-manager'
+import { Route as ApiPrintablesDownloadRouteImport } from './routes/api/printables/download'
 import { Route as ApiPublicAdvisorRouteImport } from './routes/api/public/advisor'
 import { Route as ApiPublicAiAutoOutreachRouteImport } from './routes/api/public/ai-auto-outreach'
 import { Route as ApiPublicContactRouteImport } from './routes/api/public/contact'
@@ -349,6 +350,11 @@ const AuthenticatedAdminSalesManagerRoute =
     path: '/admin/sales-manager',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const ApiPrintablesDownloadRoute = ApiPrintablesDownloadRouteImport.update({
+  id: '/api/printables/download',
+  path: '/api/printables/download',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicAdvisorRoute = ApiPublicAdvisorRouteImport.update({
   id: '/api/public/advisor',
   path: '/api/public/advisor',
@@ -519,6 +525,7 @@ export interface FileRoutesByFullPath {
   '/ypiresies/': typeof YpiresiesIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/admin/sales-manager': typeof AuthenticatedAdminSalesManagerRoute
+  '/api/printables/download': typeof ApiPrintablesDownloadRoute
   '/api/public/advisor': typeof ApiPublicAdvisorRoute
   '/api/public/ai-auto-outreach': typeof ApiPublicAiAutoOutreachRoute
   '/api/public/contact': typeof ApiPublicContactRoute
@@ -593,6 +600,7 @@ export interface FileRoutesByTo {
   '/ypiresies': typeof YpiresiesIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/admin/sales-manager': typeof AuthenticatedAdminSalesManagerRoute
+  '/api/printables/download': typeof ApiPrintablesDownloadRoute
   '/api/public/advisor': typeof ApiPublicAdvisorRoute
   '/api/public/ai-auto-outreach': typeof ApiPublicAiAutoOutreachRoute
   '/api/public/contact': typeof ApiPublicContactRoute
@@ -669,6 +677,7 @@ export interface FileRoutesById {
   '/ypiresies/': typeof YpiresiesIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/_authenticated/admin_/sales-manager': typeof AuthenticatedAdminSalesManagerRoute
+  '/api/printables/download': typeof ApiPrintablesDownloadRoute
   '/api/public/advisor': typeof ApiPublicAdvisorRoute
   '/api/public/ai-auto-outreach': typeof ApiPublicAiAutoOutreachRoute
   '/api/public/contact': typeof ApiPublicContactRoute
@@ -745,6 +754,7 @@ export interface FileRouteTypes {
     | '/ypiresies/'
     | '/.lovable/oauth/consent'
     | '/admin/sales-manager'
+    | '/api/printables/download'
     | '/api/public/advisor'
     | '/api/public/ai-auto-outreach'
     | '/api/public/contact'
@@ -819,6 +829,7 @@ export interface FileRouteTypes {
     | '/ypiresies'
     | '/.lovable/oauth/consent'
     | '/admin/sales-manager'
+    | '/api/printables/download'
     | '/api/public/advisor'
     | '/api/public/ai-auto-outreach'
     | '/api/public/contact'
@@ -894,6 +905,7 @@ export interface FileRouteTypes {
     | '/ypiresies/'
     | '/.lovable/oauth/consent'
     | '/_authenticated/admin_/sales-manager'
+    | '/api/printables/download'
     | '/api/public/advisor'
     | '/api/public/ai-auto-outreach'
     | '/api/public/contact'
@@ -960,6 +972,7 @@ export interface RootRouteChildren {
   DemoIndexRoute: typeof DemoIndexRoute
   YpiresiesIndexRoute: typeof YpiresiesIndexRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
+  ApiPrintablesDownloadRoute: typeof ApiPrintablesDownloadRoute
   ApiPublicAdvisorRoute: typeof ApiPublicAdvisorRoute
   ApiPublicAiAutoOutreachRoute: typeof ApiPublicAiAutoOutreachRoute
   ApiPublicContactRoute: typeof ApiPublicContactRoute
@@ -1349,6 +1362,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminSalesManagerRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/printables/download': {
+      id: '/api/printables/download'
+      path: '/api/printables/download'
+      fullPath: '/api/printables/download'
+      preLoaderRoute: typeof ApiPrintablesDownloadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/advisor': {
       id: '/api/public/advisor'
       path: '/api/public/advisor'
@@ -1572,6 +1592,7 @@ const rootRouteChildren: RootRouteChildren = {
   DemoIndexRoute: DemoIndexRoute,
   YpiresiesIndexRoute: YpiresiesIndexRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
+  ApiPrintablesDownloadRoute: ApiPrintablesDownloadRoute,
   ApiPublicAdvisorRoute: ApiPublicAdvisorRoute,
   ApiPublicAiAutoOutreachRoute: ApiPublicAiAutoOutreachRoute,
   ApiPublicContactRoute: ApiPublicContactRoute,

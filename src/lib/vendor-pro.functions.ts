@@ -85,6 +85,7 @@ export const decideVendorPro = createServerFn({ method: "POST" })
     const { data: row } = await orders(admin).select("*").eq("id", data.id).maybeSingle();
     const order = row as (ProOrder & { user_id: string }) | null;
     if (!order || order.status !== "pending") throw new Error("Order is not pending");
+    if (data.confirm && order.user_id === context.userId) throw new Error("Cannot confirm your own PRO order");
     if (!data.confirm) {
       await orders(admin).update({ status: "rejected" }).eq("id", order.id).eq("status", "pending");
       return { ok: true };

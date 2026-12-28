@@ -20,13 +20,12 @@ export function ChecklistLead({ lang }: { lang: Lang }) {
   const [done, setDone] = useState(false);
   const [copied, setCopied] = useState(false);
   const [consent, setConsent] = useState(false);
-  const [confirmationSent, setConfirmationSent] = useState(false);
   const run = useServerFn(submitChecklist);
   const save = useMutation({ mutationFn: (email: string) => run({ data: { email, lang, consent } }) });
   const notices = {
-    el: { failed: "Δεν αποθηκεύτηκε το email. Δοκιμάστε ξανά.", confirm: "Ελέγξτε το email σας και επιβεβαιώστε τις ενημερώσεις. Ελέγξτε και τα ανεπιθύμητα.", pending: "Ο οδηγός είναι διαθέσιμος εδώ. Δεν επιβεβαιώθηκε νέα αποστολή email· οι ενημερώσεις ξεκινούν μόνο μετά την επιβεβαίωση της διεύθυνσης." },
-    en: { failed: "Your email could not be saved. Try again.", confirm: "Check your email and confirm updates. Check spam too.", pending: "Your guide is available here. No new email send was confirmed; updates start only after email confirmation." },
-    it: { failed: "L’indirizzo non è stato salvato. Riprova.", confirm: "Controlla l’email e conferma gli aggiornamenti. Controlla anche lo spam.", pending: "La guida è disponibile qui. Nessun nuovo invio è stato confermato; gli aggiornamenti iniziano solo dopo la conferma dell’indirizzo." },
+    el: { failed: "Δεν αποθηκεύτηκε το email. Δοκιμάστε ξανά.", confirm: "Αν η διεύθυνση είναι νέα, θα λάβετε email επιβεβαίωσης για τις ενημερώσεις. Ελέγξτε και τα ανεπιθύμητα." },
+    en: { failed: "Your email could not be saved. Try again.", confirm: "If this is a new address, you will receive a confirmation email for updates. Check spam too." },
+    it: { failed: "L’indirizzo non è stato salvato. Riprova.", confirm: "Se questo è un nuovo indirizzo, riceverai un’email di conferma per gli aggiornamenti. Controlla anche lo spam." },
   }[lang];
 
   const submit = async (e: React.FormEvent) => {
@@ -35,7 +34,7 @@ export function ChecklistLead({ lang }: { lang: Lang }) {
     setErr(""); setBusy(true);
     try {
       const result = await save.mutateAsync(email);
-      setConfirmationSent(result.confirmationSent); setDone(result.ok);
+      setDone(result.ok);
     } catch { setErr(notices.failed); }
     finally { setBusy(false); }
   };
@@ -61,7 +60,7 @@ export function ChecklistLead({ lang }: { lang: Lang }) {
         ) : (
           <div className="mt-6">
             <p role="status" className="text-center font-medium">{c.doneTitle}</p>
-            {consent && <p className="mt-3 text-center text-sm">{confirmationSent ? notices.confirm : notices.pending}</p>}
+            {consent && <p className="mt-3 text-center text-sm">{notices.confirm}</p>}
             <p className="mt-1 text-center text-sm text-muted-foreground">{c.doneText}</p>
             <div className="mx-auto mt-4 flex max-w-xs items-center justify-between rounded-lg border-2 border-dashed border-gold bg-background px-4 py-3">
               <span><span className="mr-2 text-xs text-muted-foreground">{c.couponLabel}</span><span className="font-mono text-lg font-bold tracking-wider">{checklistCoupon}</span></span>

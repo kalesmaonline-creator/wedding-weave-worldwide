@@ -42,6 +42,10 @@ export const Route = createFileRoute("/api/public/advisor")({
   server: {
     handlers: {
       POST: async ({ request }) => {
+        const origin = request.headers.get("origin");
+        if (origin && origin !== new URL(request.url).origin) {
+          return Response.json({ error: "forbidden" }, { status: 403 });
+        }
         let messages: ReturnType<typeof advisorMessages>;
         try { messages = advisorMessages(await request.json()); }
         catch { return Response.json({ error: "bad_request" }, { status: 400 }); }
@@ -49,6 +53,14 @@ export const Route = createFileRoute("/api/public/advisor")({
         let SYSTEM: string;
         try {
           const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+          const ip = request.headers.get("cf-connecting-ip")
+            || request.headers.get("x-forwarded-for")?.split(",")[0]?.trim()
+            || request.headers.get("x-real-ip")
+            || "unknown";
+          const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`advisor:${ip}`));
+          const key = Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
+          const { data: allowed, error: limitError } = await supabaseAdmin.rpc("consume_advisor_limit", { _key: key });
+          if (limitError || !allowed) return Response.json({ error: "rate_limit" }, { status: 429 });
           const [ebRow, priceRows] = await Promise.all([
             supabaseAdmin.from("early_bird_settings" as any).select("active").maybeSingle(),
             supabaseAdmin.from("prices" as any).select("tier,early_bird_price,regular_price").in("tier", ["standard", "premium"]),

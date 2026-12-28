@@ -2,7 +2,6 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { assertAdmin } from "@/lib/admin.functions";
-import { canDownload } from "@/lib/printables";
 
 const FILE = z.enum(["planner", "guestbook"]);
 const PRODUCT = z.enum(["planner", "guestbook", "bundle"]);
@@ -37,21 +36,6 @@ export const listMyPrintableOrders = createServerFn({ method: "POST" })
     return data.map((r) => ({ ...r, amount: Number(r.amount) }));
   });
 
-/** Short-lived signed link, only for the buyer's own paid order that includes the file. */
-export const getPrintableDownload = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
-  .inputValidator((v) => z.object({ orderId: z.string().uuid(), file: FILE }).parse(v))
-  .handler(async ({ data, context }) => {
-    const { data: order } = await context.supabase.from("printable_orders").select("user_id,status,product").eq("id", data.orderId).maybeSingle();
-    if (!order || order.user_id !== context.userId || !canDownload(order, data.file)) return { error: "not_allowed" } as const;
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: f } = await supabaseAdmin.from("printable_files").select("storage_path").eq("product", data.file).maybeSingle();
-    if (!f) return { error: "missing" } as const;
-    const { data: signed, error } = await supabaseAdmin.storage.from("printables").createSignedUrl(f.storage_path, 300, { download: true });
-    if (error || !signed) return { error: "failed" } as const;
-    return { url: signed.signedUrl };
-  });
-
 export const listPrintableOrdersAdmin = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
@@ -70,7 +54,9 @@ export const markPrintableOrderPaid = createServerFn({ method: "POST" })
   .inputValidator((v) => z.object({ id: z.string().uuid() }).parse(v))
   .handler(async ({ data, context }) => {
     await assertAdmin(context.supabase, context.userId);
-    const { data: row, error } = await context.supabase.from("printable_orders").update({ status: "paid", paid_at: new Date().toISOString() }).eq("id", data.id).eq("status", "pending").select("user_id").maybeSingle();
+    const { data: existing } = await context.supabase.from("printable_orders").select("user_id,status").eq("id", data.id).maybeSingle();
+    if (!existing || existing.status !== "pending" || existing.user_id === context.userId) throw new Error("Not allowed");
+    const { data: row, error } = await context.supabase.from("printable_orders").update({ status: "paid", paid_at: new Date().toISOString() }).eq("id", data.id).eq("status", "pending").neq("user_id", context.userId).select("user_id").maybeSingle();
     if (error) throw new Error(error.message);
     if (row) {
       const { notifyUser } = await import("@/lib/email/send.server");

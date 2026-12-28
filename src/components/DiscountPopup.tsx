@@ -2,11 +2,67 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate, useRouterState } from "@tanstack/react-router";
 import { Check, Copy, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useI18n, type Lang } from "@/lib/i18n";
 import { submitLead } from "@/lib/leads";
 
 const FLAG  = "kalesma-discount-popup-v1";
 const CODE  = "KALESMA20";
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+const COPY: Record<Lang, {
+  close: string; title: string; bodyLead: string; bodyStrong: string; bodyTail: string;
+  placeholder: string; invalid: string; busy: string; submit: string; demo: string;
+  ready: string; copied: string; copy: string; apply: string;
+}> = {
+  el: {
+    close: "Κλείσιμο",
+    title: "Σχεδιάζεις τον Γάμο ή τη Βάπτισή σου;",
+    bodyLead: "Κλείδωσε ",
+    bodyStrong: "20% Έκπτωση",
+    bodyTail: " στο Premium Πακέτο (95,20€ αντί 119€) & φτιάξε το προσκλητήριό σου δωρεάν!",
+    placeholder: "Το email σας",
+    invalid: "Συμπληρώστε ένα έγκυρο email.",
+    busy: "Αποστολή…",
+    submit: `Αποκτήστε τον Κωδικό ${CODE}`,
+    demo: "Δοκιμάστε το Δωρεάν Demo Τώρα",
+    ready: "Ο κωδικός σας είναι έτοιμος!",
+    copied: "Αντιγράφηκε",
+    copy: "Αντιγραφή",
+    apply: "Εφαρμογή στην πληρωμή →",
+  },
+  en: {
+    close: "Close",
+    title: "Planning your Wedding or Christening?",
+    bodyLead: "Unlock ",
+    bodyStrong: "20% off",
+    bodyTail: " the Premium Plan (€95.20 instead of €119) & start your digital invitation for free!",
+    placeholder: "Your email",
+    invalid: "Please enter a valid email address.",
+    busy: "Sending…",
+    submit: `Get Code ${CODE}`,
+    demo: "Try the Free Demo Now",
+    ready: "Your code is ready!",
+    copied: "Copied",
+    copy: "Copy",
+    apply: "Apply at checkout →",
+  },
+  it: {
+    close: "Chiudi",
+    title: "Stai organizzando il tuo Matrimonio o Battesimo?",
+    bodyLead: "Sblocca il ",
+    bodyStrong: "20% di sconto",
+    bodyTail: " sul pacchetto Premium (95,20€ invece di 119€) e crea la tua partecipazione gratis!",
+    placeholder: "La tua email",
+    invalid: "Inserisci un indirizzo email valido.",
+    busy: "Invio…",
+    submit: `Ottieni il Codice ${CODE}`,
+    demo: "Prova la Demo Gratuita Ora",
+    ready: "Il tuo codice è pronto!",
+    copied: "Copiato",
+    copy: "Copia",
+    apply: "Applica al pagamento →",
+  },
+};
 
 const seen = () => { try { return !!localStorage.getItem(FLAG); } catch { return false; } };
 const mark = () => { try { localStorage.setItem(FLAG, String(Date.now())); } catch { /* ignore */ } };
@@ -16,6 +72,8 @@ const mark = () => { try { localStorage.setItem(FLAG, String(Date.now())); } cat
  * Mount once inside the root layout (inside the router context).
  */
 export default function DiscountPopup() {
+  const { lang } = useI18n();
+  const c = COPY[lang];
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const navigate  = useNavigate();
 
@@ -63,9 +121,9 @@ export default function DiscountPopup() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!EMAIL.test(email)) { setErr("Συμπληρώστε ένα έγκυρο email."); return; }
+    if (!EMAIL.test(email)) { setErr(c.invalid); return; }
     setErr(""); setBusy(true);
-    await submitLead({ source: "discount_popup", email, meta: { code: CODE } });
+    await submitLead({ source: "discount_popup", email, meta: { code: CODE, lang } });
     setBusy(false); setDone(true); mark();
   };
 
@@ -89,12 +147,12 @@ export default function DiscountPopup() {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-md rounded-t-2xl border border-[#D4AF37]/40 bg-[#FFFBF2] p-6 text-[#2B2118] shadow-2xl sm:rounded-2xl sm:p-8"
+        className="relative w-full max-w-md rounded-t-2xl border border-gold/40 bg-card p-6 text-foreground shadow-2xl sm:rounded-2xl sm:p-8"
       >
         <button
           onClick={close}
-          aria-label="Κλείσιμο"
-          className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full hover:bg-black/5"
+          aria-label={c.close}
+          className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full hover:bg-muted"
         >
           <X className="h-5 w-5" />
         </button>
@@ -102,14 +160,10 @@ export default function DiscountPopup() {
         {!done ? (
           <>
             <h2 id="dp-title" className="pr-8 font-serif text-2xl leading-tight">
-              Σχεδιάζεις τον Γάμο ή τη Βάπτισή σου;
+              {c.title}
             </h2>
             <p className="mt-3 text-[15px] leading-relaxed">
-              Κλείδωσε <strong>20% Έκπτωση</strong> στο Premium Πακέτο &amp; Φτιάξε το
-              Προσκλητήριό σου Δωρεάν σε 30 δευτερόλεπτα!
-            </p>
-            <p className="mt-3 rounded-lg border border-[#D4AF37]/50 bg-white px-3 py-2 text-sm">
-              ★ Οι πρώτοι 30: δωρεάν Premium με τον κωδικό <strong>VIP30</strong> · Η γνώμη σας μετράει — αφήστε μας κριτική.
+              {c.bodyLead}<strong>{c.bodyStrong}</strong>{c.bodyTail}
             </p>
             <form onSubmit={submit} className="mt-5 space-y-3" noValidate>
               <input
@@ -118,47 +172,47 @@ export default function DiscountPopup() {
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="Το email σας"
-                className="h-12 w-full rounded-lg border border-[#D4AF37]/50 bg-white px-4 outline-none focus:ring-2 focus:ring-[#D4AF37]"
+                placeholder={c.placeholder}
+                className="h-12 w-full rounded-lg border border-gold/50 bg-background px-4 outline-none focus:ring-2 focus:ring-gold"
               />
-              {err && <p className="text-sm text-red-600">{err}</p>}
+              {err && <p className="text-sm text-destructive">{err}</p>}
               <Button
                 type="submit"
                 disabled={busy}
-                className="h-12 w-full bg-[#D4AF37] text-[#2B2118] hover:bg-[#c29f2f]"
+                className="btn-gold h-12 w-full"
               >
-                {busy ? "Αποστολή…" : "Αποκτήστε τον Κωδικό KALESMA20"}
+                {busy ? c.busy : c.submit}
               </Button>
             </form>
             <Button
               type="button"
               variant="outline"
               onClick={demo}
-              className="mt-3 h-auto min-h-12 w-full whitespace-normal border-[#D4AF37] bg-transparent py-2"
+              className="mt-3 h-auto min-h-12 w-full whitespace-normal border-gold bg-transparent py-2"
             >
-              Δοκιμάστε το Δωρεάν Demo Τώρα (Χωρίς Εγγραφή)
+              {c.demo}
             </Button>
           </>
         ) : (
           <div className="space-y-4 text-center">
             <h2 id="dp-title" className="font-serif text-2xl">
-              Ο κωδικός σας είναι έτοιμος!
+              {c.ready}
             </h2>
-            <div className="flex items-center justify-between rounded-lg border-2 border-dashed border-[#D4AF37] bg-white px-4 py-3">
+            <div className="flex items-center justify-between rounded-lg border-2 border-dashed border-gold bg-background px-4 py-3">
               <span className="font-mono text-xl font-bold tracking-wider">{CODE}</span>
               <Button size="sm" variant="ghost" onClick={copy}>
                 {copied ? (
-                  <><Check className="mr-1 h-4 w-4" />Αντιγράφηκε</>
+                  <><Check className="mr-1 h-4 w-4" />{c.copied}</>
                 ) : (
-                  <><Copy className="mr-1 h-4 w-4" />Αντιγραφή</>
+                  <><Copy className="mr-1 h-4 w-4" />{c.copy}</>
                 )}
               </Button>
             </div>
             <Button
-              className="h-12 w-full bg-[#D4AF37] text-[#2B2118] hover:bg-[#c29f2f]"
+              className="btn-gold h-12 w-full"
               onClick={() => { close(); void navigate({ to: "/auth", search: { plan: "premium", promo: CODE } as never }); }}
             >
-              Εφαρμογή στο checkout →
+              {c.apply}
             </Button>
           </div>
         )}

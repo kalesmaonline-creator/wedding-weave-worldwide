@@ -7,7 +7,8 @@ import { useSession } from "@/lib/auth";
 import { useI18n } from "@/lib/i18n";
 import { PAYEE, paypalUrl } from "@/lib/payee";
 import { PaymentBadges } from "@/components/PaymentBadges";
-import { createPrintableOrder, getPrintableAvailability, getPrintableDownload, listMyPrintableOrders } from "@/lib/printables.functions";
+import { createPrintableOrder, getPrintableAvailability, listMyPrintableOrders } from "@/lib/printables.functions";
+import { supabase } from "@/integrations/supabase/client";
 import { canSell, filesFor, PRINTABLE_NAMES, PRINTABLE_PRICES, PRINTABLE_PRODUCTS, PRINTABLES_COPY, type PrintableProduct } from "@/lib/printables";
 
 type Avail = { planner: boolean; guestbook: boolean };
@@ -58,13 +59,33 @@ export function PrintablesShop() {
 function OrderRow({ o }: { o: Order }) {
   const { lang } = useI18n();
   const c = PRINTABLES_COPY[lang];
-  const dl = useServerFn(getPrintableDownload);
   const [err, setErr] = useState(false);
   const product = o.product as PrintableProduct;
+  const downloadFile = async (f: "planner" | "guestbook") => {
+    setErr(false);
+    try {
+      const { data } = await supabase.auth.getSession();
+      const token = data.session?.access_token;
+      if (!token) { setErr(true); return; }
+      const res = await fetch(`/api/printables/download?orderId=${encodeURIComponent(o.id)}&file=${encodeURIComponent(f)}`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (!res.ok) { setErr(true); return; }
+      const blob = await res.blob();
+      const href = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = href;
+      a.download = `${f}-kalesma.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(href);
+    } catch { setErr(true); }
+  };
   return <li className="border-t pt-3 text-sm">
     <strong>{PRINTABLE_NAMES[product]}</strong> · {o.amount}€ · {new Date(o.created_at).toLocaleDateString()}
     {o.status === "paid" ? <span className="mt-2 flex flex-wrap gap-2">{filesFor(product).map((f) => <button key={f} type="button" className="min-h-11 rounded-[var(--radius)] border border-gold px-4 text-xs uppercase tracking-[0.15em]"
-      onClick={async () => { setErr(false); const r = await dl({ data: { orderId: o.id, file: f } }).catch(() => ({ error: "failed" as const })); if ("url" in r) window.location.assign(r.url); else setErr(true); }}>{c.download}: {PRINTABLE_NAMES[f]}</button>)}</span>
+      onClick={() => { void downloadFile(f); }}>{c.download}: {PRINTABLE_NAMES[f]}</button>)}</span>
       : <span className="block text-muted-foreground">{c.pending}</span>}
     {err && <span role="alert" className="block text-xs text-destructive">{c.fail}</span>}
   </li>;
