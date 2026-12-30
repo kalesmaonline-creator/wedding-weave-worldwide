@@ -24,6 +24,8 @@ import { HomeReviews } from "@/components/HomeReviews";
 import { HomeProShowcase } from "@/components/HomeProShowcase";
 import { EllwedFeature } from "@/components/EllwedFeature";
 import { HomePhotoInvite } from "@/components/home/HomePhotoInvite";
+import { HomeBooks } from "@/components/home/HomeBooks";
+import { PRINTABLES_LABEL } from "@/lib/printables";
 import { GoogleReviewCard } from "@/components/GoogleReviewCard";
 import { TrustBadges } from "@/components/TrustBadges";
 import { FaqSection, faqJsonLd } from "@/components/FaqSection";
@@ -171,6 +173,7 @@ function Index() {
             <DropdownMenuItem asChild className="min-h-12"><a href="#pricing">{t.nav.pricing}</a></DropdownMenuItem>
             <DropdownMenuItem asChild className="min-h-12"><Link to="/budget">{lang === "en" ? "Budget calculator" : lang === "it" ? "Calcolatore budget" : "Υπολογιστής Budget"}</Link></DropdownMenuItem>
             <DropdownMenuItem asChild className="min-h-12"><Link to="/vendors">{t.nav.professionals}</Link></DropdownMenuItem>
+            <DropdownMenuItem asChild className="min-h-12"><Link to="/printables">{PRINTABLES_LABEL[lang]}</Link></DropdownMenuItem>
             <DropdownMenuItem asChild className="min-h-12"><Link to="/destination-weddings-greece" search={{ lang }}>{DESTINATION_LABEL[lang]}</Link></DropdownMenuItem>
             <DropdownMenuItem asChild className="min-h-12"><Link to="/for-professionals">{FOR_PROS_LABEL[lang]}</Link></DropdownMenuItem>
             <DropdownMenuItem asChild className="min-h-12"><Link to="/events/$type" params={{ type: "christening" }}>{x.christening}</Link></DropdownMenuItem>
@@ -216,6 +219,7 @@ function Index() {
         </ul>
       </section>
       <HomePhotoInvite lang={lang} />
+      <HomeBooks lang={lang} />
       <HomeProShowcase lang={lang} />
       <EllwedFeature lang={lang} />
       <section aria-label="Vendors" className="px-5 pb-10 text-center">
@@ -279,6 +283,7 @@ function Index() {
           <div>
             <p className="mb-2 font-display text-base text-foreground">{({ el: "Πληροφορίες", en: "Information", it: "Informazioni" } as Record<string, string>)[lang]}</p>
             <Link to="/blog" className="flex min-h-12 items-center justify-center sm:justify-start">Blog</Link>
+            <Link to="/printables" className="flex min-h-12 items-center justify-center sm:justify-start">{PRINTABLES_LABEL[lang]}</Link>
             <Link to="/privacy" className="flex min-h-12 items-center justify-center sm:justify-start">{t.footer.privacy}</Link>
             <Link to="/terms" className="flex min-h-12 items-center justify-center sm:justify-start">{t.footer.terms}</Link>
             <Link to="/refund" className="flex min-h-12 items-center justify-center sm:justify-start">{t.footer.refund}</Link>
