@@ -212,9 +212,9 @@ function Index() {
         </section>
       </div>
       <section aria-label="Trust" className="border-b bg-card px-5 py-6">
-        <ul className={`mx-auto grid max-w-5xl grid-cols-2 gap-4 text-center text-sm ${trustItems.length === 4 ? "md:grid-cols-4" : "md:grid-cols-3"}`}>
+        <ul className={`mx-auto grid max-w-5xl grid-cols-1 gap-4 text-left text-sm md:text-center ${trustItems.length === 4 ? "md:grid-cols-4" : "md:grid-cols-3"}`}>
           {trustItems.map(({ title, sub, Icon }) => (
-            <li key={title}><Icon className="mx-auto mb-1 h-5 w-5 text-gold" aria-hidden /><p className="font-semibold">{title}</p><p className="text-xs text-muted-foreground">{sub}</p></li>
+            <li key={title} className="flex items-start gap-3 md:block"><Icon className="mt-0.5 h-5 w-5 shrink-0 text-gold md:mx-auto md:mb-1" aria-hidden /><div className="min-w-0"><p className="font-semibold">{title}</p><p className="text-xs text-muted-foreground">{sub}</p></div></li>
           ))}
         </ul>
       </section>
