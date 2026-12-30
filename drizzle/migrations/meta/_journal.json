@@ -351,6 +351,13 @@
       "when": 1798437195510,
       "tag": "0049_restrict_paid_plan_lookup",
       "breakpoints": true
+    },
+    {
+      "idx": 50,
+      "version": "7",
+      "when": 1798613690675,
+      "tag": "0050_close_security_warnings_batch",
+      "breakpoints": true
     }
   ]
 }

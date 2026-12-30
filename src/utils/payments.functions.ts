@@ -128,6 +128,10 @@ export const confirmCardPayment = createServerFn({ method: "POST" })
   })
   .handler(async ({ data, context }): Promise<{ status: "paid" | "pending" } | { error: string }> => {
     try {
+      // Only an account that has an order of its own may ask the payment provider about a session.
+      const { data: own } = await asAdminDb(context.supabase).from("event_purchases")
+        .select("id").eq("user_id", context.userId).limit(1).maybeSingle();
+      if (!own) return { error: "purchase_not_found" };
       const stripe = createStripeClient(data.environment);
       const session = await stripe.checkout.sessions.retrieve(data.sessionId);
       if (session.metadata?.["userId"] !== context.userId) return { error: "not_your_session" };

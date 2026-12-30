@@ -74,6 +74,11 @@ export const reviewVendorApplication = createServerFn({ method: "POST" })
   .inputValidator((v: { id: string; status: Exclude<ApplicationStatus, "pending">; note?: string | undefined }) => v)
   .handler(async ({ data, context }) => {
     await assertAdmin(context.supabase, context.userId);
+    const { data: before } = await asAdminDb(context.supabase).from("vendor_applications").select("user_id, status").eq("id", data.id).maybeSingle();
+    if (!before) throw new Error("Application not found");
+    // Nobody reviews their own application, and a repeated approval never re-sends the welcome email.
+    if (before.user_id === context.userId) throw new Error("Not allowed");
+    const alreadyApproved = before.status === "approved";
     const { error } = await asAdminDb(context.supabase)
       .from("vendor_applications")
       .update({
@@ -110,7 +115,7 @@ export const reviewVendorApplication = createServerFn({ method: "POST" })
       }
       const { error: reviewError } = await db.from("vendor_profiles").update({ approved: true, published_at: new Date().toISOString() }).eq("application_id", app.id);
       if (reviewError) throw new Error(reviewError.message);
-      await sendVendorWelcome(app.email, app.business_name);
+      if (!alreadyApproved) await sendVendorWelcome(app.email, app.business_name);
     } else {
       const { error: hideError } = await db.from("vendor_profiles").update({ approved: false, published_at: null }).eq("application_id", app.id);
       if (hideError) throw new Error(hideError.message);
@@ -128,12 +133,14 @@ export const recordBooking = createServerFn({ method: "POST" })
     const gross = Number(data.grossAmount);
     if (coupleLabel.length < 2 || vendorName.length < 2) throw new Error("Please enter the couple and the professional.");
     if (!/^\d{4}-\d{2}-\d{2}$/.test(data.eventDate)) throw new Error("Please choose the event date.");
-    if (!Number.isFinite(gross) || gross < 0) throw new Error("Please enter a valid amount.");
+    if (!Number.isFinite(gross) || gross <= 0) throw new Error("Please enter a valid amount.");
     let vendorUserId: string | null = null;
     let verifiedName = vendorName;
     if (data.vendorProfileId) {
       const { data: vendor, error: vendorError } = await context.supabase.from("vendor_profiles").select("user_id,business_name").eq("id", data.vendorProfileId).maybeSingle();
       if (vendorError || !vendor) throw new Error("Invalid professional");
+      // A booking for one's own listing is recorded by another administrator.
+      if (vendor.user_id && vendor.user_id === context.userId) throw new Error("Not allowed");
       vendorUserId = vendor.user_id;
       verifiedName = vendor.business_name;
     }
@@ -360,7 +367,7 @@ export const updatePricingConfig = createServerFn({ method: "POST" })
     const premiumRegular = Number(data.premiumRegular);
     const limit = Math.floor(Number(data.limit));
     if (
-      [standardEarly, standardRegular, premiumEarly, premiumRegular].some((n) => !Number.isFinite(n) || n < 0) ||
+      [standardEarly, standardRegular, premiumEarly, premiumRegular].some((n) => !Number.isFinite(n) || n <= 0) ||
       !Number.isFinite(limit) || limit < 0
     ) {
       throw new Error("Please enter valid, non-negative prices and limit.");

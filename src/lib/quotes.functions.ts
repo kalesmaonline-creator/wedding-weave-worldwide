@@ -111,10 +111,12 @@ export const listVendorQuoteRequests = createServerFn({ method: "POST" })
   .handler(async ({ context }) => {
     const vendorId = await ownVendorId(context.supabase, context.userId);
     if (!vendorId) return [] as VendorQuoteRow[];
-    const { data: rows, error } = await qr(context.supabase).select("*").eq("vendor_id", vendorId).order("created_at", { ascending: false });
+    // Read on the server after the ownership check: professionals have no direct table access, so couple ids never reach them.
+    const admin = await adminClient();
+    const { data: rows, error } = await qr(admin).select("*").eq("vendor_id", vendorId).order("created_at", { ascending: false });
     if (error) throw new Error(error.message);
     const clean = (rows as QuoteRow[]).map(({ user_id: _u, ...r }) => r);
-    return withMessages(context.supabase, clean) as Promise<VendorQuoteRow[]>;
+    return withMessages(admin, clean) as Promise<VendorQuoteRow[]>;
   });
 
 /** Loads a request the caller may act on, as couple or as the professional it is addressed to. */
@@ -232,7 +234,9 @@ export const answerQuoteRequest = createServerFn({ method: "POST" })
       .eq("id", data.id);
     if (error) throw new Error(error.message);
     // Best-effort email to the couple so they learn about the reply without checking in.
-    if (data.status === "answered") {
+    // Saving the same answer again never sends a second notice.
+    const changed = req.status !== "answered" || Number(req.offer_amount ?? 0) !== Number(data.offerAmount ?? 0) || (req.reply ?? "") !== data.reply.trim();
+    if (data.status === "answered" && changed) {
       const { notifyUser } = await import("@/lib/email/send.server");
       const { tplQuoteAnswered } = await import("@/lib/email/templates");
       const rendered = tplQuoteAnswered({ vendorName: req.vendor_name, offerAmount: data.offerAmount, reply: "" });
@@ -254,9 +258,11 @@ export const respondToOffer = createServerFn({ method: "POST" })
     if (error || !req || req.user_id !== context.userId || req.status !== "answered") throw new Error("Not allowed");
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const admin = supabaseAdmin as unknown as SupabaseClient;
-    const { error: upd } = await qr(admin)
-      .update({ status: data.accept ? "accepted" : "declined" }).eq("id", data.id).eq("user_id", context.userId).eq("status", "answered").eq("offer_amount", req.offer_amount);
+    const { data: changedRows, error: upd } = await qr(admin)
+      .update({ status: data.accept ? "accepted" : "declined" }).eq("id", data.id).eq("user_id", context.userId).eq("status", "answered").eq("offer_amount", req.offer_amount).select("id");
     if (upd) throw new Error(upd.message);
+    // Two simultaneous answers: only the one that actually changed the request continues to the booking.
+    if (!(changedRows as unknown[] | null)?.length) throw new Error("Not allowed");
     // Accepted offer → automatic booking in the 5% commission ledger.
     if (data.accept && req.offer_amount !== null && req.event_date) {
       const { data: vendor } = await admin.from("vendor_profiles").select("user_id,business_name,category").eq("id", req.vendor_id.replace(/^v:/, "")).maybeSingle();
