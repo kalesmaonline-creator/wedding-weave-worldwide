@@ -3,8 +3,8 @@ import { BookOpen, Download, Printer, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PRINTABLE_PRICES, PRINTABLES_COPY } from "@/lib/printables";
 import type { Lang } from "@/lib/i18n";
-import plannerCover from "@/assets/books/planner.webp.asset.json";
-import guestbookCover from "@/assets/books/guestbook.webp.asset.json";
+import plannerCover from "@/assets/books/planner-rich.webp.asset.json";
+import guestbookCover from "@/assets/books/guestbook-rich.webp.asset.json";
 
 const COVERS = { planner: plannerCover.url, guestbook: guestbookCover.url };
 
@@ -26,7 +26,7 @@ export function HomeBooks({ lang }: { lang: Lang }) {
       </div>
       <div className="mt-7 grid gap-4 sm:grid-cols-2">
         {(["planner", "guestbook"] as const).map((product) => <article key={product} className="rounded-lg border bg-card p-6">
-          <Link to="/printables" className="mb-6 flex justify-center rounded-md bg-secondary p-4 focus-visible:outline-2 focus-visible:outline-ring">
+          <Link to="/printables" className="mb-6 flex justify-center rounded-md border bg-muted p-4 focus-visible:outline-2 focus-visible:outline-ring">
             <img src={COVERS[product]} alt={c[product]} width={560} height={792} loading="lazy" decoding="async" className="aspect-[560/792] w-full max-w-48 rounded-sm object-contain shadow-lg" />
           </Link>
           <h3 className="font-display text-2xl">{c[product]}</h3>
