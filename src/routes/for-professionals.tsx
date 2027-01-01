@@ -2,6 +2,7 @@ import { createFileRoute, Link } from '@tanstack/react-router';
 import { ArrowRight } from 'lucide-react';
 import { PageShell, SectionHead } from '@/components/site';
 import { VendorPricing } from '@/components/VendorPricing';
+import { PartnerCreditPackages } from '@/components/PartnerCreditPackages';
 import { Button } from '@/components/ui/button';
 import { useI18n } from '@/lib/i18n';
 import { launchCopy } from '@/lib/launch-copy';
@@ -28,6 +29,7 @@ function ForProfessionalsPage() {
         <Button asChild className="btn-gold mt-8 h-auto min-h-12 whitespace-normal px-6 py-3"><Link to="/vendor-apply">{c.cta}</Link></Button>
       </section>
       <VendorPricing lang={lang} />
+      <PartnerCreditPackages />
       <section className="mx-auto max-w-3xl px-6 py-14 text-center">
         <h2 className="font-display text-3xl">{c.partnerTitle}</h2>
         <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{c.partnerText}</p>

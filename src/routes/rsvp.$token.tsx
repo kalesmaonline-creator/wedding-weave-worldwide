@@ -167,6 +167,7 @@ function RsvpPage() {
   const [registry, setRegistry] = useState<Registry>(null);
   const [logistics, setLogistics] = useState<Logistics>(null);
   const [invitation, setInvitation] = useState<PublicInvitation | null>(null);
+  const [partnerBrand, setPartnerBrand] = useState<{ name: string | null } | null>(null);
   const [busy, setBusy] = useState(false);
   const [linkState, setLinkState] = useState<"loading" | "ready" | "unavailable" | "error">(real ? "loading" : "ready");
 
@@ -174,7 +175,7 @@ function RsvpPage() {
     if (!real) return;
     const controller = new AbortController();
     setLinkState("loading");
-    setInvitation(null); setSent(false); setRegistry(null); setLogistics(null);
+    setInvitation(null); setPartnerBrand(null); setSent(false); setRegistry(null); setLogistics(null);
     fetch(`/api/public/rsvp?token=${token}`, { signal: controller.signal })
       .then(async (r) => {
         if (controller.signal.aborted) return null;
@@ -188,6 +189,7 @@ function RsvpPage() {
         if (!d.guest) throw new Error("missing guest");
         setLinkState("ready");
         setInvitation(publicInvitation(d?.invitation));
+        setPartnerBrand(d?.partner_brand && typeof d.partner_brand === "object" ? { name: typeof d.partner_brand.name === "string" ? d.partner_brand.name : null } : null);
         setName(d.guest.name ?? "");
         setGuests(d.guest.party_size ?? 1);
         const savedDiet = d.guest.diet ?? "";
@@ -237,7 +239,7 @@ function RsvpPage() {
   };
 
   if (real && (linkState === "loading" || linkState === "unavailable")) {
-    return <PageShell><div className="mx-auto max-w-xl px-6 py-16 text-center"><p role="status">{linkState === "loading" ? LINK_STATUS[lang].loading : LINK_STATUS[lang].unavailable}</p></div><InviteFooter /></PageShell>;
+    return <PageShell><div className="mx-auto max-w-xl px-6 py-16 text-center"><p role="status">{linkState === "loading" ? LINK_STATUS[lang].loading : LINK_STATUS[lang].unavailable}</p></div><InviteFooter brand={linkState === "loading" ? { name: null } : null} /></PageShell>;
   }
 
   const kind = real ? "wedding" : demoKindFromToken(token);
@@ -384,7 +386,7 @@ function RsvpPage() {
         {real && logistics && <div className="mt-8 text-left">{[logistics.hotels, logistics.shuttle, logistics.discount_code].filter(Boolean).map((text, i) => <p key={i} className="mt-3 whitespace-pre-line text-sm">{text}</p>)}</div>}
         {!real && <DemoHostTools kind={kind} />}
       </div>
-      <InviteFooter />
+      <InviteFooter brand={partnerBrand} />
     </PageShell>
   );
 }

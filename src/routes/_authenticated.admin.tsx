@@ -6,6 +6,7 @@ import { productLabel } from "@/lib/addons";
 import { AdminQuotes } from "@/components/AdminQuotes";
 import { AdminMarketing } from "@/components/AdminMarketing";
 import { AdminPartners } from "@/components/AdminPartners";
+import { AdminPartnerOrders } from "@/components/AdminPartnerOrders";
 import { AdminReviews } from "@/components/AdminReviews";
 import { AdminUnpaid } from "@/components/AdminUnpaid";
 import { AdminVendorPro } from "@/components/AdminVendorPro";
@@ -427,6 +428,7 @@ function AdminPage() {
           </form>
         </Card>
         <AdminPrintables />
+        <AdminPartnerOrders />
         <AdminPartners />
         <AdminReviews />
         <AdminVendorPro />

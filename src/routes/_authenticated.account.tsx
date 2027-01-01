@@ -5,6 +5,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { PageShell } from "@/components/site";
 import { deleteMyAccount, getMyPlan, updateMyProfile, type MyPlanInfo } from "@/lib/account.functions";
+import { PartnerPanel } from "@/components/PartnerPanel";
 import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/_authenticated/account")({
@@ -115,6 +116,8 @@ function AccountPage() {
             <Link to="/" hash="pricing" className="btn-gold mt-5 inline-block px-6 py-2.5 text-sm">{c.upgrade}</Link>
           )}
         </div>
+
+        <PartnerPanel ownEmail={userEmail} />
 
         <form onSubmit={saveName} className="card-elegant mt-8 p-6">
           <h2 className="font-display text-xl text-foreground">{c.name}</h2>

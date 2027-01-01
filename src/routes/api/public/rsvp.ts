@@ -40,7 +40,10 @@ export const Route = createFileRoute("/api/public/rsvp")({
         const { user_id: _omit, ...guest } = data;
         const { data: saved } = await db.from("wedding_invitations").select(PUBLIC_INVITATION_FIELDS).eq("user_id", data.user_id).maybeSingle();
         // The guest token still authorizes RSVP when no invitation exists or its optional read fails.
-        return Response.json({ guest, logistics, invitation: publicInvitation(saved) }, { headers: { "Cache-Control": "private, no-store" } });
+        // White-label: only the brand name of a B2B partner owner is exposed, never the account itself.
+        const { data: acct } = await db.from("partner_accounts").select("is_partner,partner_brand_name").eq("user_id", data.user_id).maybeSingle();
+        const partner_brand = acct?.is_partner ? { name: typeof acct.partner_brand_name === "string" && acct.partner_brand_name.trim() ? acct.partner_brand_name.trim().slice(0, 80) : null } : null;
+        return Response.json({ guest, logistics, invitation: publicInvitation(saved), partner_brand }, { headers: { "Cache-Control": "private, no-store" } });
       },
       POST: async ({ request }) => {
         let body: any;
