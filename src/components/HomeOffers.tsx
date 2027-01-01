@@ -8,6 +8,7 @@ import { submitChecklist } from "@/lib/customer-email.functions";
 import { MARKETING_LABEL, MARKETING_HINT } from "@/lib/marketing-consent";
 import { CONCIERGE, checklistCoupon, waLink } from "@/lib/concierge";
 import { OFFERS_COPY } from "@/lib/home-offers-copy";
+import { PlanningUpsell } from "@/components/PlanningUpsell";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -100,6 +101,7 @@ export function VipConcierge({ lang }: { lang: Lang }) {
           <a href={waLink(c.msg)} target="_blank" rel="noopener noreferrer">{c.cta}</a>
         </Button>
         <p className="mt-3 text-xs text-muted-foreground">{c.note}</p>
+        {lang === "el" && <PlanningUpsell />}
       </div>
     </section>
   );
