@@ -6,7 +6,7 @@ const { useSession } = vi.hoisted(() => ({ useSession: vi.fn() }));
 
 vi.mock("@/lib/auth", () => ({ useSession }));
 vi.mock("@/lib/stripe", () => ({ isCardPaymentAvailable: () => true }));
-vi.mock("@/lib/admin.functions", () => ({ requestIrisPayment: vi.fn(), redeemPromoCode: vi.fn() }));
+vi.mock("@/lib/admin.functions", () => ({ requestIrisPayment: vi.fn(), redeemPromoCode: vi.fn(), quotePlanPayment: vi.fn(() => new Promise(() => undefined)) }));
 vi.mock("@/components/StripeEmbeddedCheckout", () => ({
   StripeEmbeddedCheckout: () => <div>Secure card checkout</div>,
 }));

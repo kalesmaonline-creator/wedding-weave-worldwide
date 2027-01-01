@@ -353,6 +353,77 @@ export const requestIrisPayment = createServerFn({ method: "POST" })
     return { ok: true, amount: total, earlyBird: Boolean(order.is_early_bird) };
   });
 
+/**
+ * Read-only quote of what the buyer has to pay, shown before payment so the PayPal link, the bank QR and
+ * the recorded order agree. Creates and changes nothing, and is never proof of payment: requestIrisPayment
+ * still locks the order. A pending order keeps its locked price (no repricing).
+ */
+export const quotePlanPayment = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((v: { plan: "standard" | "premium"; partnerCode?: string | undefined; bump?: boolean | undefined }) => ({
+    plan: v.plan === "premium" ? "premium" : "standard",
+    partnerCode: typeof v.partnerCode === "string" ? v.partnerCode.trim().slice(0, 20) : "",
+    bump: v.bump === true,
+  }) as { plan: "standard" | "premium"; partnerCode: string; bump: boolean })
+  .handler(async ({ data, context }): Promise<import("@/lib/plan-quote").PlanQuote> => {
+    const db = asAdminDb(context.supabase);
+    const { findCoupon, applyCoupon } = await import("@/lib/coupons");
+    const { lockedPlanPrice } = await import("@/lib/plan-quote");
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const coupon = findCoupon(data.partnerCode, data.plan);
+    const referralCode = coupon ? "" : data.partnerCode;
+    let codeInvalid = false;
+    if (referralCode) {
+      const { findApprovedPartner } = await import("@/lib/referral.server");
+      codeInvalid = !(await findApprovedPartner(referralCode));
+    }
+    const { data: cfg, error: cfgErr } = await supabaseAdmin.from("pricing_config").select("*").eq("id", 1).single();
+    if (cfgErr || !cfg) throw new Error("quote_unavailable");
+    const { data: existing } = await db
+      .from("event_purchases")
+      .select("id, amount, reserved_until")
+      .eq("user_id", context.userId)
+      .eq("plan", data.plan)
+      .eq("status", "pending")
+      .maybeSingle();
+    const locked = Boolean(existing && (!existing.reserved_until || new Date(existing.reserved_until) > new Date()));
+    let base: number;
+    let percent: number | null = null;
+    if (locked && existing) {
+      base = Number(existing.amount);
+    } else {
+      const { count, error: countErr } = await supabaseAdmin
+        .from("event_purchases")
+        .select("id", { count: "exact", head: true })
+        .eq("is_early_bird", true)
+        .eq("environment", "live")
+        .or(`status.eq.paid,and(status.eq.pending,reserved_until.gte.${new Date().toISOString()})`);
+      if (countErr) throw new Error("quote_unavailable");
+      base = lockedPlanPrice(cfg, count ?? 0, data.plan);
+      if (coupon) { base = applyCoupon(base, coupon); percent = Math.round(coupon.rate * 100); }
+      else if (referralCode && !codeInvalid) {
+        const { applyCreatorDiscount, CREATOR_DISCOUNT_RATE } = await import("@/lib/creator-discount");
+        base = applyCreatorDiscount(base); percent = Math.round(CREATOR_DISCOUNT_RATE * 100);
+      }
+    }
+    // Same rule as the order bump: Basic only, fixed price, not for accounts that already own the Live Photo Stream.
+    let bumpAmount: number | null = null;
+    if (data.bump && LPS_SALES_ENABLED && data.plan === "standard") {
+      const { data: owned } = await db.from("event_purchases").select("id").eq("user_id", context.userId).eq("status", "paid")
+        .in("plan", ["premium", "live_photo_stream", "basic_lps"]).limit(1);
+      if (!owned || owned.length === 0) {
+        let pendingBump: { amount: number } | null = null;
+        if (locked && existing) {
+          const r = await db.from("event_purchases").select("amount").eq("user_id", context.userId)
+            .eq("parent_purchase_id", existing.id).eq("status", "pending").limit(1).maybeSingle();
+          pendingBump = r.data as { amount: number } | null;
+        }
+        bumpAmount = Number(pendingBump ? pendingBump.amount : cfg.live_photo_stream_bump_price);
+      }
+    }
+    return { amount: orderTotal(base, bumpAmount), percent, locked, codeInvalid };
+  });
+
 /** Admin edits the early-bird limit, the four prices, or closes/extends the offer manually. */
 export const updatePricingConfig = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])

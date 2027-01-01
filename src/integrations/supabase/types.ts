@@ -712,6 +712,34 @@ export type Database = {
         }
         Relationships: []
       }
+      partner_accounts: {
+        Row: {
+          created_at: string
+          is_partner: boolean
+          partner_brand_name: string | null
+          premium_credits: number
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          is_partner?: boolean
+          partner_brand_name?: string | null
+          premium_credits?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          is_partner?: boolean
+          partner_brand_name?: string | null
+          premium_credits?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       partner_commissions: {
         Row: {
           amount: number
@@ -799,6 +827,89 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      partner_credit_uses: {
+        Row: {
+          client_email: string | null
+          client_user_id: string
+          id: string
+          partner_user_id: string
+          purchase_id: string | null
+          used_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          client_email?: string | null
+          client_user_id: string
+          id?: string
+          partner_user_id: string
+          purchase_id?: string | null
+          used_at?: string
+        }
+        Update: {
+          client_email?: string | null
+          client_user_id?: string
+          id?: string
+          partner_user_id?: string
+          purchase_id?: string | null
+          used_at?: string
+        }
+        Relationships: []
+      }
+      partner_orders: {
+        Row: {
+          afm: string
+          approved_at: string | null
+          approved_by: string | null
+          company_name: string
+          created_at: string
+          credits_amount: number
+          doy: string
+          email: string
+          id: string
+          package_name: string
+          payment_method: string
+          phone: string
+          status: string
+          total_price: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          afm: string
+          approved_at?: string | null
+          approved_by?: string | null
+          company_name: string
+          created_at?: string
+          credits_amount: number
+          doy: string
+          email: string
+          id?: string
+          package_name: string
+          payment_method: string
+          phone: string
+          status?: string
+          total_price: number
+          user_id: string
+        }
+        Update: {
+          afm?: string
+          approved_at?: string | null
+          approved_by?: string | null
+          company_name?: string
+          created_at?: string
+          credits_amount?: number
+          doy?: string
+          email?: string
+          id?: string
+          package_name?: string
+          payment_method?: string
+          phone?: string
+          status?: string
+          total_price?: number
+          user_id?: string
+        }
+        Relationships: []
       }
       partners: {
         Row: {
@@ -2117,6 +2228,7 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: number
       }
+      approve_partner_order: { Args: { _order_id: string }; Returns: number }
       cancel_partner_commission: {
         Args: { _purchase_id: string; _reason: string }
         Returns: undefined
@@ -2274,6 +2386,7 @@ export type Database = {
           user_id: string
         }[]
       }
+      set_partner_brand: { Args: { _name: string }; Returns: undefined }
       submit_site_review: {
         Args: {
           _author_name: string
@@ -2284,6 +2397,7 @@ export type Database = {
         }
         Returns: string
       }
+      use_partner_credit: { Args: { _client_email: string }; Returns: string }
       user_can_add_guest: { Args: { _user_id: string }; Returns: boolean }
       user_has_paid_plan: { Args: { _user_id: string }; Returns: boolean }
       vip30_seats_left: { Args: Record<PropertyKey, never>; Returns: number }
