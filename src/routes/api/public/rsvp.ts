@@ -41,7 +41,10 @@ export const Route = createFileRoute("/api/public/rsvp")({
         const { data: saved } = await db.from("wedding_invitations").select(PUBLIC_INVITATION_FIELDS).eq("user_id", data.user_id).maybeSingle();
         // The guest token still authorizes RSVP when no invitation exists or its optional read fails.
         // White-label: only the brand name of a B2B partner owner is exposed, never the account itself.
-        const { data: acct } = await db.from("partner_accounts").select("is_partner,partner_brand_name").eq("user_id", data.user_id).maybeSingle();
+        // The brand belongs to the partner who activated this couple's Premium with a credit; otherwise to the owner if they are a partner themselves.
+        const { data: used } = await db.from("partner_credit_uses").select("partner_user_id").eq("client_user_id", data.user_id).order("used_at", { ascending: false }).limit(1).maybeSingle();
+        const brandOwnerId: string = used?.partner_user_id ?? data.user_id;
+        const { data: acct } = await db.from("partner_accounts").select("is_partner,partner_brand_name").eq("user_id", brandOwnerId).maybeSingle();
         const partner_brand = acct?.is_partner ? { name: typeof acct.partner_brand_name === "string" && acct.partner_brand_name.trim() ? acct.partner_brand_name.trim().slice(0, 80) : null } : null;
         return Response.json({ guest, logistics, invitation: publicInvitation(saved), partner_brand }, { headers: { "Cache-Control": "private, no-store" } });
       },
