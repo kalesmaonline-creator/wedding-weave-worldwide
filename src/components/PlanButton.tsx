@@ -1,11 +1,12 @@
 import { findCoupon } from "@/lib/coupons";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { QRCodeSVG } from "qrcode.react";
 import { Button } from "@/components/ui/button";
 import { useSession } from "@/lib/auth";
 import { useI18n } from "@/lib/i18n";
-import { requestIrisPayment, redeemPromoCode } from "@/lib/admin.functions";
+import { quotePlanPayment, requestIrisPayment, redeemPromoCode } from "@/lib/admin.functions";
+import type { PlanQuote } from "@/lib/plan-quote";
 import { PaymentBadges } from "@/components/PaymentBadges";
 import { PAYEE, paypalUrl } from "@/lib/payee";
 import { trackMeta } from "@/lib/meta-pixel";
@@ -36,6 +37,21 @@ export function PlanButton({ plan, early, label, className, amount }: { plan: "f
   const [couponLate, setCouponLate] = useState(false);
   const [bump, setBump] = useState(false);
   const [guestEmail, setGuestEmail] = useState("");
+  const [quote, setQuote] = useState<PlanQuote | null>(null);
+  const userId = session?.user.id;
+  const wantBump = LPS_SALES_ENABLED && plan === "standard" && bump;
+  const settled = state === "sent" || state === "vip";
+  // Signed-in buyers see the total the order will be recorded at (code and add-on included) before they pay.
+  useEffect(() => {
+    if (!open || !userId || plan === "free" || isVip || settled) return;
+    let stale = false;
+    const t = setTimeout(() => {
+      quotePlanPayment({ data: { plan, partnerCode: partnerCode.trim(), bump: wantBump } })
+        .then((q) => { if (!stale) setQuote(q); })
+        .catch(() => { if (!stale) setQuote(null); });
+    }, 400);
+    return () => { stale = true; clearTimeout(t); };
+  }, [open, userId, plan, partnerCode, wantBump, isVip, settled]);
 
   if (plan === "free") {
     return <Link to="/auth" search={{ plan }} className={className}>{label}</Link>;
@@ -45,8 +61,11 @@ export function PlanButton({ plan, early, label, className, amount }: { plan: "f
   const lps = PHOTO_STREAM_COPY[lang];
   // Display only: the server locks the real amounts.
   const shownAmount = amount === undefined ? undefined : amount + (bumpOffered && bump ? ADDON_FALLBACK.bump : 0);
+  // One amount for the amount row, the bank QR and the PayPal link: the recorded order, else the server quote, else the listed price.
+  const payAmount = finalAmount ?? (session && quote && !isVip ? quote.amount : shownAmount);
+  const typedCode = partnerCode.trim();
   const ref = `KALESMA ${plan.toUpperCase()} ${session?.user.email ?? guestEmail.trim()}`.trim();
-  const epc = ["BCD", "002", "1", "SCT", "", PAYEE.name, PAYEE.iban, shownAmount ? `EUR${shownAmount.toFixed(2)}` : "", "", "", ref].join("\n");
+  const epc = ["BCD", "002", "1", "SCT", "", PAYEE.name, PAYEE.iban, payAmount ? `EUR${payAmount.toFixed(2)}` : "", "", "", ref].join("\n");
   const row = (k: string, v: string) => (
     <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] py-2 text-sm">
       <span className="text-[var(--muted-foreground)]">{k}</span>
@@ -63,19 +82,19 @@ export function PlanButton({ plan, early, label, className, amount }: { plan: "f
             <h3 className="font-serif text-2xl text-[var(--navy)]">{c.title}</h3>
             <div className="my-4 flex justify-center rounded bg-[var(--card)] p-3"><QRCodeSVG value={epc} size={180} /></div>
             <p className="mb-3 text-center text-xs text-[var(--muted-foreground)]">{c.scan}</p>
-            {shownAmount !== undefined && row(c.amount, `${shownAmount}€`)}
+            {payAmount !== undefined && row(c.amount, `${payAmount}€`)}
             {row(c.name, PAYEE.name)}
             {row("IBAN", PAYEE.iban)}
             {row(c.iris, PAYEE.iris)}
             {row(c.ref, ref)}
-            {state !== "vip" && (finalAmount ?? shownAmount) !== undefined && (
+            {state !== "vip" && payAmount !== undefined && (
               <Button asChild variant="outline" className="mt-3 min-h-12 w-full whitespace-normal text-center">
-                <a href={paypalUrl((finalAmount ?? shownAmount) as number)} target="_blank" rel="noreferrer" onClick={() => trackFunnel("funnel_checkout_started", { plan: plan === "standard" ? "basic" : plan, price: finalAmount ?? shownAmount, method: "paypal" })}>
-                  {lang === "el" ? "Πληρωμή με PayPal" : lang === "it" ? "Paga con PayPal" : "Pay with PayPal"} · {(finalAmount ?? shownAmount)}€
+                <a href={paypalUrl(payAmount as number)} target="_blank" rel="noreferrer" onClick={() => trackFunnel("funnel_checkout_started", { plan: plan === "standard" ? "basic" : plan, price: payAmount, method: "paypal" })}>
+                  {lang === "el" ? "Πληρωμή με PayPal" : lang === "it" ? "Paga con PayPal" : "Pay with PayPal"} · {payAmount}€
                 </a>
               </Button>
             )}
-            {state !== "vip" && (finalAmount ?? shownAmount) !== undefined && (
+            {state !== "vip" && payAmount !== undefined && (
               <div className="mt-2">
                 <PaymentBadges label={lang === "el" ? "Τρόποι πληρωμής" : lang === "it" ? "Metodi di pagamento" : "Payment methods"} />
                 <p className="mt-2 text-center text-xs text-[var(--muted-foreground)]">
@@ -107,6 +126,12 @@ export function PlanButton({ plan, early, label, className, amount }: { plan: "f
                   onChange={(e) => { setPartnerCode(e.target.value.toUpperCase()); if (state === "badcode") setState("idle"); }}
                   className="mt-1 h-11 w-full rounded-lg border border-input bg-background px-3 text-base uppercase outline-none focus:border-gold" />
               </label>
+            )}
+            {session && !settled && !isVip && typedCode && quote && (
+              quote.codeInvalid ? <p role="status" className="mt-2 text-xs text-destructive">{c.badCode}</p>
+              : quote.locked && findCoupon(typedCode, plan) ? <p role="status" className="mt-2 text-xs text-[var(--muted-foreground)]">{c.couponLate}</p>
+              : quote.percent !== null ? <p role="status" className="mt-2 text-xs font-medium text-[var(--navy)]">{c.discount.replace("{percent}", String(quote.percent))}{quote.amount}€</p>
+              : null
             )}
             {isGiveaway && state !== "vip" && (
               <label className="mt-3 block text-sm">

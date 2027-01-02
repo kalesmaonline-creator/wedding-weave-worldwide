@@ -86,6 +86,8 @@ export default function DiscountPopup() {
   const armed = useRef(false);
 
   const show = useCallback(() => {
+    // Never cover a window the visitor opened (payment, Wedding Planning…); the next scroll or exit tries again.
+    if (document.querySelector('[role="dialog"]')) return;
     if (!armed.current && !seen()) { armed.current = true; setOpen(true); }
   }, []);
 

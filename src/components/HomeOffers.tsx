@@ -101,7 +101,7 @@ export function VipConcierge({ lang }: { lang: Lang }) {
           <a href={waLink(c.msg)} target="_blank" rel="noopener noreferrer">{c.cta}</a>
         </Button>
         <p className="mt-3 text-xs text-muted-foreground">{c.note}</p>
-        {lang === "el" && <PlanningUpsell />}
+        <PlanningUpsell />
       </div>
     </section>
   );
